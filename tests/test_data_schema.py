@@ -1,0 +1,365 @@
+"""Valida i dati veri del repo con gli schemi in schemas/ e controlla che app e Crowdin non cambino."""
+import ast
+import fnmatch
+import importlib
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+from collections import Counter
+
+import pytest
+from jsonschema import Draft202012Validator
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATA = ROOT / 'data'
+sys.path.insert(0, str(ROOT / 'scripts'))
+
+import migrate_provenance as mig  # noqa: E402
+import provenance as prov  # noqa: E402
+
+# libri letti ma assenti da sources.json (da aggiungere al catalogo)
+KNOWN_MISSING_BOOKS = {'FRUpd'}
+SCHEMAS = ['entry-en.schema.json', 'entry-it.schema.json', 'page.schema.json', 'ocr-progress.schema.json']
+ALL_CATEGORIES = prov.CATEGORIES + ['equipment']
+
+
+def load(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def validator(name):
+    schema = load(ROOT / 'schemas' / name)
+    return Draft202012Validator(schema)
+
+
+def errors(v, obj, where):
+    return [f'{where}: {"/".join(map(str, e.path))} {e.message[:200]}' for e in v.iter_errors(obj)]
+
+
+def page_files():
+    return [p for d in ('ocr', 'text-en') for p in sorted((DATA / d).glob('*/p*.json'))
+            if not p.parent.name.startswith('_')]
+
+
+def bench_page_files():
+    return sorted((DATA / 'ocr/_bench').glob('*/*_p*.json'))
+
+
+def registry_files():
+    return [p for p in sorted((DATA / 'ocr-progress').glob('*.json')) if p.name != 'catalogo-pdf.json']
+
+
+# ── Schemi ───────────────────────────────────────────────────────────────
+
+@pytest.mark.parametrize('name', SCHEMAS)
+def test_schema_is_valid_and_versioned(name):
+    schema = load(ROOT / 'schemas' / name)
+    Draft202012Validator.check_schema(schema)
+    assert schema['schema_version'] == prov.SCHEMA_VERSION
+    assert prov.SCHEMA_VERSION in schema['$id']
+
+
+def test_manifest_declares_version_and_existing_schemas():
+    m = load(DATA / 'schema-version.json')
+    assert m['schema_version'] == prov.SCHEMA_VERSION
+    assert {pathlib.Path(s).name for s in m['files'].values()} == set(SCHEMAS)
+    for path in ('data/spells.json', 'data/i18n/it/spells.json', 'data/ocr/CW/p040.json',
+                 'data/text-en/PH/p000.json', 'data/ocr-progress/CW.json'):
+        assert any(fnmatch.fnmatch(path, g) for g in m['files']), path
+
+
+@pytest.mark.parametrize('cat', ALL_CATEGORIES)
+def test_base_entries_match_schema(cat):
+    v = validator('entry-en.schema.json')
+    errs = [x for e in load(DATA / f'{cat}.json') for x in errors(v, e, e.get('slug'))]
+    assert not errs, errs[:10]
+
+
+@pytest.mark.parametrize('cat', ALL_CATEGORIES)
+def test_overlay_entries_match_schema(cat):
+    v = validator('entry-it.schema.json')
+    errs = [x for e in load(DATA / f'i18n/it/{cat}.json') for x in errors(v, e, e.get('slug'))]
+    assert not errs, errs[:10]
+
+
+def test_pages_match_schema():
+    v = validator('page.schema.json')
+    files = page_files() + bench_page_files()
+    assert files
+    errs = [x for p in files for x in errors(v, load(p), p.relative_to(ROOT))]
+    assert not errs, errs[:10]
+
+
+def test_page_file_matches_its_path():
+    for p in page_files():
+        d = load(p)
+        assert (d['book_id'], f"p{d['page_pdf']:03d}.json") == (p.parent.name, p.name)
+
+
+def test_registries_match_schema():
+    v = validator('ocr-progress.schema.json')
+    assert registry_files()
+    errs = [x for p in registry_files() for x in errors(v, load(p), p.name)]
+    assert not errs, errs[:10]
+
+
+BAD_OVERLAYS = [
+    ({'slug': 'a', 'text_origin': 'ufficiale', 'language': 'it'}, 'valore non previsto'),
+    ({'slug': 'a', 'text_origin': 'official_en', 'language': 'it'}, 'origine inglese su testo italiano'),
+    ({'slug': 'a', 'text_origin': 'unknown'}, 'origine senza lingua'),
+    ({'slug': 'a', 'language': 'en', 'text_origin': 'unknown'}, 'fallback con origine italiana'),
+    ({'slug': 'a', 'language': 'it'}, 'testo italiano senza origine'),
+    ({'slug': 'a', 'language': 'it', 'text_origin': 'machine_from_en'}, 'automatica senza modello e data'),
+    ({'slug': 'a', 'language': 'it', 'text_origin': 'unknown', 'translation_model': 'm'}, 'modello su non automatica'),
+    ({'slug': 'a', 'page_printed_it': 'pag. 3', 'book_id_it': 'PH'}, 'pagina non numerica'),
+    ({'slug': 'a', 'page_printed_it': 3}, 'pagina senza libro'),
+    ({'slug': 'a', 'page_printed_en': 3}, 'pagina inglese nella voce italiana'),
+    ({'slug': 'a', 'reviewed': 'no'}, 'reviewed non booleano'),
+    ({'name': 'A'}, 'senza slug'),
+]
+
+
+@pytest.mark.parametrize('bad,why', BAD_OVERLAYS, ids=[w for _, w in BAD_OVERLAYS])
+def test_overlay_schema_rejects(bad, why):
+    assert errors(validator('entry-it.schema.json'), bad, why)
+
+
+def test_overlay_schema_accepts_complete_machine_translation():
+    ok = {'slug': 'a', 'language': 'it', 'text_origin': 'machine_from_en', 'translated_from': 'en',
+          'translation_model': 'google/gemma-4-31B-it', 'translation_date': '2026-12-02',
+          'translation_source': 'auto', 'reviewed': False}
+    assert not errors(validator('entry-it.schema.json'), ok, 'ok')
+
+
+BAD_BASES = [
+    ({'slug': 'a', 'name': 'A', 'language': 'it', 'text_origin': 'unknown'}, 'base non inglese'),
+    ({'slug': 'a', 'name': 'A', 'language': 'en', 'text_origin': 'official_it'}, 'origine italiana su base'),
+    ({'slug': 'a', 'name': 'A', 'language': 'en'}, 'lingua senza origine'),
+    ({'slug': 'a', 'name': 'A', 'page_printed_it': 3}, 'pagina italiana nella base'),
+    ({'slug': 'a', 'name': 'A', 'book_id': 'PH', 'page_printed_en': 0}, 'pagina zero'),
+    ({'slug': 'a', 'name': 'A', 'edition': '4.0'}, 'edizione non prevista'),
+]
+
+
+@pytest.mark.parametrize('bad,why', BAD_BASES, ids=[w for _, w in BAD_BASES])
+def test_base_schema_rejects(bad, why):
+    assert errors(validator('entry-en.schema.json'), bad, why)
+
+
+@pytest.mark.parametrize('change', [{'language': 'fr'}, {'stato': 'boh'}, {'date': 'ieri'}, {'page_pdf': -1},
+                                    {'book_id': ''}, {'schema_version': '9.9.9'}])
+def test_page_schema_rejects(change):
+    good = {'book_id': 'PH', 'page_pdf': 3, 'page_printed': None, 'language': 'en', 'engine': 'x',
+            'date': '2026-12-02', 'text_raw': ''}
+    v = validator('page.schema.json')
+    assert not errors(v, good, 'ok')
+    assert errors(v, dict(good, **change), 'bad')
+
+
+def rec_keys(script):
+    """Chiavi del dizionario `rec` scritto da uno script Colab (letto senza eseguirlo)."""
+    tree = ast.parse((ROOT / 'scripts/colab' / script).read_text(encoding='utf-8'))
+    for node in ast.walk(tree):
+        if (isinstance(node, ast.Assign) and isinstance(node.value, ast.Dict)
+                and getattr(node.targets[0], 'id', '') == 'rec'):
+            return {k.value for k in node.value.keys}
+    raise AssertionError(f'{script}: rec non trovato')
+
+
+@pytest.mark.parametrize('script', ['ocr_batch.py', 'extract_text.py'])
+def test_page_schema_covers_what_colab_scripts_write(script):
+    schema = load(ROOT / 'schemas/page.schema.json')
+    keys = rec_keys(script)
+    assert keys <= set(schema['properties'])
+    assert set(schema['required']) <= keys
+
+
+# ── Dati migrati ─────────────────────────────────────────────────────────
+
+def test_migration_of_real_data_is_idempotent(tmp_path):
+    """Su una copia dei dati veri: dopo una migrazione, la seconda non cambia niente.
+
+    Non si pretende che il repo sia già migrato: un import da Crowdin non deve bloccare il deploy.
+    """
+    for rel in ('data/i18n/it', 'data/5clone', 'sources/srd', 'sources/pdf-ita'):
+        shutil.copytree(ROOT / rel, tmp_path / rel)
+    (tmp_path / 'sources/contrib').mkdir()
+    shutil.copy(ROOT / 'sources/contrib/5clone_spells_raw.json', tmp_path / 'sources/contrib')
+    for f in DATA.glob('*.json'):
+        shutil.copy(f, tmp_path / 'data')
+    mig.migrate(tmp_path)
+    assert mig.migrate(tmp_path)['changed'] == []
+
+
+@pytest.mark.parametrize('cat', prov.CATEGORIES)
+def test_every_base_entry_declares_language_and_origin(cat):
+    missing = [e['slug'] for e in load(DATA / f'{cat}.json') if 'text_origin' not in e or 'language' not in e]
+    assert not missing, missing[:10]
+
+
+@pytest.mark.parametrize('cat', prov.CATEGORIES)
+def test_every_overlay_with_text_declares_language(cat):
+    missing = [e['slug'] for e in load(DATA / f'i18n/it/{cat}.json')
+               if 'language' not in e and any(e.get(f) for f in prov.MAIN_TEXT[cat])]
+    assert not missing, missing[:10]
+
+
+def test_ocr_spells_are_not_official():
+    bad = [e['slug'] for e in load(DATA / 'i18n/it/spells.json')
+           if e.get('translation_source') == 'ocr' and e.get('text_origin') == 'official_it']
+    assert not bad, bad[:10]
+
+
+def test_book_ids_exist_in_catalog():
+    known = set(load(DATA / 'sources.json'))
+    used = set()
+    for cat in prov.CATEGORIES:
+        used.update(e['book_id'] for e in load(DATA / f'{cat}.json') if 'book_id' in e)
+        used.update(e['book_id_it'] for e in load(DATA / f'i18n/it/{cat}.json') if 'book_id_it' in e)
+    used.update(load(p)['book_id'] for p in page_files() + registry_files())
+    assert used - known <= KNOWN_MISSING_BOOKS
+
+
+def test_fireball_pages_are_separate():
+    en = next(e for e in load(DATA / 'spells.json') if e['slug'] == 'fireball')
+    it = next(e for e in load(DATA / 'i18n/it/spells.json') if e['slug'] == 'fireball')
+    assert (en.get('book_id'), en.get('page_printed_en')) == ('PH', 231)
+    assert (it.get('book_id_it'), it.get('page_printed_it')) == ('PH', 266)
+
+
+# ── Frontend ─────────────────────────────────────────────────────────────
+
+NODE_MERGE = r"""
+const fs=require('fs'),vm=require('vm');
+const ctx=vm.createContext({console,localStorage:{getItem(){return null},setItem(){}}});
+vm.runInContext(fs.readFileSync(process.argv[2],'utf8')+';this.applyOverlay=applyOverlay;',ctx);
+const base=JSON.parse(fs.readFileSync(process.argv[3],'utf8'));
+const ov=JSON.parse(fs.readFileSync(process.argv[4],'utf8'));
+const extra=new Set(JSON.parse(process.argv[5]));
+const strip=a=>a.map(e=>Object.fromEntries(Object.entries(e).filter(([k])=>!extra.has(k))));
+const map=o=>{const m={};o.forEach(i=>{if(i.slug)m[i.slug]=i});return m};
+const withP=strip(ctx.applyOverlay(base,map(ov)));
+const without=ctx.applyOverlay(strip(base),map(strip(ov)));
+console.log(JSON.stringify(withP)===JSON.stringify(without)?'uguali':'diversi', withP.length);
+"""
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='node non installato')
+@pytest.mark.parametrize('cat', ALL_CATEGORIES)
+def test_frontend_merge_is_the_same_without_new_fields(cat, tmp_path):
+    """Esegue la vera applyOverlay di frontend/i18n.js: a parte i campi nuovi, l'app riceve gli stessi dati."""
+    js = tmp_path / 'm.js'
+    js.write_text(NODE_MERGE, encoding='utf-8')
+    out = subprocess.run(['node', str(js), str(ROOT / 'frontend/i18n.js'), str(DATA / f'{cat}.json'),
+                          str(DATA / f'i18n/it/{cat}.json'), json.dumps(sorted(prov.ALL_FIELDS))],
+                         capture_output=True, text=True, check=True).stdout.split()
+    assert out[0] == 'uguali' and int(out[1]) == len(load(DATA / f'{cat}.json'))
+
+
+def test_overlay_fields_never_replace_the_english_citation():
+    """L'app fonde overlay sopra base: la citazione inglese (libro e pagina) deve sopravvivere."""
+    assert not set(prov.OVERLAY_FIELDS) & {'book_id', 'page_printed_en', 'page_pdf_en', 'edition'}
+
+
+def test_new_fields_do_not_clash_with_fields_the_app_reads():
+    app = (ROOT / 'frontend/app.js').read_text(encoding='utf-8')
+    used = {'reference', 'manual_name', 'source', 'source_book', 'source_page', 'edition', 'source_url', 'source_site'}
+    assert all(f'.{f}' in app for f in used)
+    assert not prov.ALL_FIELDS & used
+
+
+def test_equipment_has_no_new_fields():
+    """renderEquipment mostra a video tutti i campi: la provenienza non deve comparire nell'app."""
+    for p in ('equipment.json', 'i18n/it/equipment.json'):
+        assert not any(prov.ALL_FIELDS & set(e) for e in load(DATA / p))
+
+
+# ── Crowdin ──────────────────────────────────────────────────────────────
+
+@pytest.fixture
+def crowdin_copy(tmp_path):
+    (tmp_path / 'data').mkdir()
+    for f in DATA.glob('*.json'):
+        shutil.copy(f, tmp_path / 'data')
+    shutil.copytree(DATA / 'i18n', tmp_path / 'data/i18n')
+    return tmp_path
+
+
+def module(name, root, monkeypatch):
+    m = importlib.import_module(name)
+    monkeypatch.setattr(m, 'ROOT', str(root))
+    return m
+
+
+def strip_all(root):
+    """Riporta la copia allo stato di prima della migrazione."""
+    for cat in prov.CATEGORIES:
+        for rel in (f'{cat}.json', f'i18n/it/{cat}.json'):
+            p = root / 'data' / rel
+            d = [{k: v for k, v in e.items() if k not in prov.ALL_FIELDS} for e in load(p)]
+            p.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')
+
+
+def crowdin_files(root):
+    return {p.relative_to(root).as_posix(): p.read_text(encoding='utf-8')
+            for p in sorted((root / 'data/i18n/crowdin').rglob('*.json'))}
+
+
+def test_crowdin_generate_output_ignores_new_fields(crowdin_copy, monkeypatch):
+    gen = module('crowdin_generate', crowdin_copy, monkeypatch)
+    gen.generate()
+    with_fields = crowdin_files(crowdin_copy)
+    strip_all(crowdin_copy)
+    gen.generate()
+    assert crowdin_files(crowdin_copy) == with_fields
+    for cat in prov.CATEGORIES:
+        keys = {k.rsplit('.', 1)[-1] for k in json.loads(with_fields[f'data/i18n/crowdin/en/{cat}.json'])}
+        assert not keys & prov.ALL_FIELDS
+
+
+def test_crowdin_import_is_unchanged_and_keeps_provenance(crowdin_copy, monkeypatch, tmp_path_factory):
+    """L'import dà gli stessi testi con e senza i campi nuovi, e non perde la provenienza dei testi invariati."""
+    plain_copy = tmp_path_factory.mktemp('senza')
+    shutil.copytree(crowdin_copy / 'data', plain_copy / 'data')
+    strip_all(plain_copy)
+    for root in (crowdin_copy, plain_copy):
+        module('crowdin_sync', root, monkeypatch).import_translations('it')
+    kept = 0
+    for cat in ALL_CATEGORIES:
+        rel = f'data/i18n/it/{cat}.json'
+        got = load(crowdin_copy / rel)
+
+        def without(entries):
+            return [{k: v for k, v in e.items() if k not in prov.ALL_FIELDS} for e in entries]
+        assert without(got) == without(load(plain_copy / rel)), cat
+
+        old = {e['slug']: e for e in load(ROOT / rel)}
+        for e in got:
+            before = old.get(e['slug'], {})
+            if all(e.get(f) == before.get(f) for f in prov.MAIN_TEXT.get(cat, [])):
+                assert all(e.get(f) == before.get(f) for f in prov.OVERLAY_FIELDS), (cat, e['slug'])
+                kept += 'language' in e
+    assert kept > 5000
+
+
+def test_crowdin_import_of_new_text_resets_the_origin(crowdin_copy, monkeypatch):
+    feats = load(DATA / 'i18n/it/feats.json')
+    slug = next(e['slug'] for e in feats if e.get('text_origin') == 'official_it')
+    p = crowdin_copy / 'data/i18n/crowdin/it/feats.json'
+    flat = load(p)
+    flat[f'{slug}.desc_html'] = '<p>Il personaggio che usa questo talento ottiene un bonus alle prove di abilità.</p>'
+    p.write_text(json.dumps(flat, ensure_ascii=False), encoding='utf-8')
+    module('crowdin_sync', crowdin_copy, monkeypatch).import_translations('it')
+    e = next(x for x in load(crowdin_copy / 'data/i18n/it/feats.json') if x['slug'] == slug)
+    assert (e['language'], e['text_origin']) == ('it', 'unknown')
+
+
+def test_translation_source_values_are_still_the_old_ones():
+    """translation_source e reviewed restano come prima: li leggono Crowdin, i test e il connettore."""
+    got = Counter()
+    for cat in prov.CATEGORIES:
+        got.update(e['translation_source'] for e in load(DATA / f'i18n/it/{cat}.json') if 'translation_source' in e)
+    assert got and set(got) <= {'manual', 'auto', 'ocr', 'pdf'}
+    assert not prov.ALL_FIELDS & {'translation_source', 'reviewed'}
