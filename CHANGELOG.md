@@ -12,6 +12,8 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Report della prova del 2026-12-02 (`docs/colab-bench-2026-12.md`): Chandra OCR 2 per l'OCR, Gemma-4-31B per la traduzione, Qwen3-Embedding-4B per la ricerca semantica.
 - Testi OCR delle pagine campione (`data/ocr/`), confronto tra modelli (`data/ocr/_bench/`), registro di avanzamento per manuale (`data/ocr-progress/<libro>.json`) e catalogo dei PDF su Drive con soli metadati (`data/ocr-progress/catalogo-pdf.json`).
 - `HANDOFF.md`: stato del lavoro per chi riprende.
+- Dashboard di catalogo `catalogo.html` (generata da `scripts/build_dashboard.py`, dati in `data/catalogo-stato.json`): per ogni manuale PDF disponibili, pagine lette, voci nel database e tradotte, stato; filtri per stato, edizione e titolo.
+- `data/books-master.json`: elenco di 188 manuali ufficiali D&D 3.0/3.5 (regole, ambientazioni, avventure, lore) con anno, edizione, tipo e sigla; le voci incerte sono marcate `uncertain`.
 
 ### Modificato
 - `.gitignore`: esclusi PDF, immagini delle pagine, input rigenerabili e output grezzo di Colab (`colab-out/`).

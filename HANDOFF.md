@@ -24,6 +24,19 @@ Ultimo aggiornamento: 2026-12-02 22:35, ramo `feat/crystal-ball-mcp` (commit loc
 - **Magazine** (Dragon 251-363, Dungeon 51-200) in download da Davide in `G:\Manuali DnD\magazines`: da scompattare, tenere solo i numeri 3.0/3.5.
 - **Ricerca** di altri archivi 3.0/3.5 e analisi di orbitalflower.github.io e del "Web Compendium".
 
+## Agenti al lavoro (Paseo, worktree separati)
+
+| Agente | Ramo | Compito |
+|---|---|---|
+| Analista Opus | `feat/modello-dati` | tappa 2: schema versionato, migrazione della provenienza, test |
+| Analista Opus | `feat/traduzione-automatica` | tappa 4: pipeline di traduzione Gemma, glossario ufficiale, overlay separato |
+| Esecutore Sonnet | `feat/mcp-distribuzione` | tappa 6: README del connettore, eseguibile a file singolo, guida ngrok |
+| Esecutore Sonnet | `feat/scraper-archivio-wotc` | scraper degli articoli WotC 3e (indice orbitalflower → Wayback) |
+| Esploratore Haiku | (sola lettura) | slug duplicati, rami `l10n_master` e `traduzioni/completamento-it`, numeri del README |
+| Analista Opus | (sola lettura) | revisione del connettore MCP |
+
+I profili Paseo adattati al progetto ("CB · …") sono in `~/.paseo/config.json`: si vedono dopo il riavvio di Paseo. Il Revisore Gemini non parte finché Paseo non rilegge la versione di Antigravity (aggiornato a 1.5.22 il 2026-12-02 dopo un'installazione corrotta).
+
 ## Prossimi passi
 
 1. Portare nel repo il testo inglese (19 PDF digitali, 4.075 pagine, `data/text-en/`) — Davide ha dato l'ok, i PDF restano fuori.

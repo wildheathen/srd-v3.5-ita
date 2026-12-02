@@ -1,0 +1,1732 @@
+[
+ {
+  "title_en": "Player's Handbook (3.0)",
+  "year": 2000,
+  "edition": "3.0",
+  "type": "core",
+  "abbreviation": "PHB3.0",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dungeon Master's Guide (3.0)",
+  "year": 2000,
+  "edition": "3.0",
+  "type": "core",
+  "abbreviation": null,
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Monster Manual (3.0)",
+  "year": 2000,
+  "edition": "3.0",
+  "type": "core",
+  "abbreviation": null,
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Player's Handbook v.3.5",
+  "year": 2003,
+  "edition": "3.5",
+  "type": "core",
+  "abbreviation": "PH",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dungeon Master's Guide v.3.5",
+  "year": 2003,
+  "edition": "3.5",
+  "type": "core",
+  "abbreviation": "DMG",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Monster Manual v.3.5",
+  "year": 2003,
+  "edition": "3.5",
+  "type": "core",
+  "abbreviation": "MM",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dungeons & Dragons Adventure Game",
+  "year": 2000,
+  "edition": "3.0",
+  "type": "core",
+  "abbreviation": null,
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dungeons & Dragons Basic Game (2004)",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "core",
+  "abbreviation": null,
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dungeons & Dragons Basic Game (2006)",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "core",
+  "abbreviation": null,
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dungeons & Dragons Player's Kit",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "core",
+  "abbreviation": null,
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "System Reference Document v3.5",
+  "year": 2003,
+  "edition": "3.5",
+  "type": "core",
+  "abbreviation": "SRD",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Hero Builder's Guidebook",
+  "year": 2000,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "HBG",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Sword and Fist",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "SF",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Psionics Handbook",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "PsiHB",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Defenders of the Faith",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "DF",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Tome and Blood",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "TB",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Manual of the Planes",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "MP",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Enemies and Allies",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "EA",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Song and Silence",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "SaS",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Masters of the Wild",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "MW",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Deities and Demigods",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "DD",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Stronghold Builder's Guidebook",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "SB",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Book of Challenges: Dungeon Rooms, Puzzles, and Traps",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "BC",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Epic Level Handbook",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "EL",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Monster Manual II",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "MM2",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Book of Vile Darkness",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "BV",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Savage Species",
+  "year": 2003,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "SS",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Arms and Equipment Guide",
+  "year": 2003,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "AE",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Fiend Folio",
+  "year": 2003,
+  "edition": "3.0",
+  "type": "supplement",
+  "abbreviation": "FF",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Book of Exalted Deeds",
+  "year": 2003,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "BE",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Miniatures Handbook",
+  "year": 2003,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "MH",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Draconomicon: The Book of Dragons",
+  "year": 2003,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "Dr",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Complete Warrior",
+  "year": 2003,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "CW",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Unearthed Arcana",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "UA",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Expanded Psionics Handbook",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "XPH",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Complete Divine",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "CD",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Planar Handbook",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "PlH",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Races of Stone",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "RS",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Monster Manual III",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "MM3",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Frostburn",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "Fr",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Libris Mortis: The Book of Undead",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "LM",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Complete Arcane",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "CAr",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Races of Destiny",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "RD",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Complete Adventurer",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "CAd",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Races of the Wild",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "RW",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Sandstorm",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "Sa",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Lords of Madness: The Book of Aberrations",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "LoM",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Weapons of Legacy",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "WL",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Heroes of Battle",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "HB",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dungeon Master's Guide II",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "DMG2",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Stormwrack",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "Sto",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Magic of Incarnum",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "MoI",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Heroes of Horror",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "HH",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Spell Compendium",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "SpC",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dragon Compendium Volume 1 (Paizo)",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "DC",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Races of the Dragon",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "RDr",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Tome of Magic",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "TM",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Complete Psionic",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "CP",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Player's Handbook II",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "PH2",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Fiendish Codex I: Hordes of the Abyss",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "FCI",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Monster Manual IV",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "MM4",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Tome of Battle: The Book of Nine Swords",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "ToB",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dragon Magic",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "DM",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Complete Mage",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "CM",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Cityscape",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "Ci",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Fiendish Codex II: Tyrants of the Nine Hells",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "FCII",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Complete Scoundrel",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "CS",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dungeonscape",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "Du",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Magic Item Compendium",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "MIC",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Drow of the Underdark",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "DrU",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Complete Champion",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "CC",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Monster Manual V",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "MM5",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Exemplars of Evil",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "EE",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Rules Compendium",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "RC",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dungeon Survival Guide",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "lore",
+  "abbreviation": null,
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Elder Evils",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "supplement",
+  "abbreviation": "ElE",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Oriental Adventures",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": "OA",
+  "setting": "Rokugan",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Ghostwalk",
+  "year": 2003,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": "Gh",
+  "setting": "Ghostwalk",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "The Sunless Citadel",
+  "year": 2000,
+  "edition": "3.0",
+  "type": "adventure",
+  "abbreviation": "SC",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "The Forge of Fury",
+  "year": 2000,
+  "edition": "3.0",
+  "type": "adventure",
+  "abbreviation": "Fo",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "The Speaker in Dreams",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "adventure",
+  "abbreviation": "SD",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "The Standing Stone",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "adventure",
+  "abbreviation": "StS",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Heart of Nightfang Spire",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "adventure",
+  "abbreviation": "HN",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Deep Horizon",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "adventure",
+  "abbreviation": "DH",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Lord of the Iron Fortress",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "adventure",
+  "abbreviation": "LF",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Bastion of Broken Souls",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "adventure",
+  "abbreviation": "BB",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Sons of Gruumsh",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "adventure",
+  "abbreviation": "SG",
+  "setting": null,
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "The Sinister Spire",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "adventure",
+  "abbreviation": "SiS",
+  "setting": null,
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Fortress of the Yuan-Ti",
+  "year": 2003,
+  "edition": "3.0",
+  "type": "adventure",
+  "abbreviation": "FY",
+  "setting": null,
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Fantastic Locations: Fane of the Drow",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "FLFD",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Fantastic Locations: Hellspike Prison",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "FLHP",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Fantastic Locations: Dragondown Grotto",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": null,
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Fantastic Locations: Fields of Ruin",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "FLFR",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Fantastic Locations: The Frostfell Rift",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": null,
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Fantastic Locations: City of Peril",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "CiP",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Red Hand of Doom",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "RH",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Barrow of the Forgotten King",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "BFK",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Expedition to Castle Ravenloft",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "Rav",
+  "setting": "Ravenloft",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Expedition to the Demonweb Pits",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "EDP",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Scourge of the Howling Horde",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": null,
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "The Shattered Gates of Slaughtergarde",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "ShG",
+  "setting": null,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "The Twilight Tomb",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": null,
+  "setting": null,
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "The Shackled City Adventure Path (Paizo)",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": null,
+  "setting": "Greyhawk",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Living Greyhawk Gazetteer",
+  "year": 2000,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": "LG",
+  "setting": "Greyhawk",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "D&D Gazetteer",
+  "year": 2000,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": "DG",
+  "setting": "Greyhawk",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Return to the Temple of Elemental Evil",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "adventure",
+  "abbreviation": "RT",
+  "setting": "Greyhawk",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Expedition to the Ruins of Greyhawk",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "ERG",
+  "setting": "Greyhawk",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Forgotten Realms Campaign Setting",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": "FRCS",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Magic of Faerûn",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": "Mag",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Monster Compendium: Monsters of Faerûn",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": "Mon",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Lords of Darkness",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": "LD",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Pool of Radiance: Attack on Myth Drannor",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "adventure",
+  "abbreviation": null,
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Faiths and Pantheons",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": "FP",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Silver Marches",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": "SM",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "City of the Spider Queen",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "adventure",
+  "abbreviation": "CSQ",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Races of Faerûn",
+  "year": 2003,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": "Rac",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Unapproachable East",
+  "year": 2003,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": "Una",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Underdark",
+  "year": 2003,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "Und",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Player's Guide to Faerûn",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "PG",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Serpent Kingdoms",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "SK",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Mysteries of the Moonsea",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "Mys",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Shining South",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "ShS",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Lost Empires of Faerûn",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "LE",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Champions of Valor",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "CV",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Champions of Ruin",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "CR",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "City of Splendors: Waterdeep",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "CSW",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Power of Faerûn",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "PF",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dragons of Faerûn",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "DrF",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Shadowdale: The Scouring of the Land",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "SSL",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Cormyr: The Tearing of the Weave",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "Co",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Anauroch: The Empire of Shade",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "An",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Expedition to Undermountain",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "EU",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Grand History of the Realms",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "lore",
+  "abbreviation": "GHR",
+  "setting": "Forgotten Realms",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Eberron Campaign Setting",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "ECS",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Sharn: City of Towers",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "Sh",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Shadows of the Last War",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "SL",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Whispers of the Vampire's Blade",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "WB",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Explorer's Handbook",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "EH",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Races of Eberron",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "RE",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Five Nations",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "FN",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Magic of Eberron",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "MoE",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Grasp of the Emerald Claw",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "GC",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Player's Guide to Eberron",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "PE",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Voyage of the Golden Dragon",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "VGD",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Faiths of Eberron",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "FE",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Secrets of Xen'drik",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "SX",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Eyes of the Lich Queen",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": "ELQ",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dragonmarked",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "Dra",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "The Forge of War",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "FW",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dragons of Eberron",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "DE",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Secrets of Sarlona",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "SoS",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "City of Stormreach",
+  "year": 2008,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "CoS",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "An Adventurer's Guide to Eberron",
+  "year": 2008,
+  "edition": "3.5",
+  "type": "lore",
+  "abbreviation": "AGE",
+  "setting": "Eberron",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Eberron Survival Guide",
+  "year": 2008,
+  "edition": "3.5",
+  "type": "lore",
+  "abbreviation": null,
+  "setting": "Eberron",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dragonlance Campaign Setting",
+  "year": 2003,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": "DCS",
+  "setting": "Dragonlance",
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Age of Mortals",
+  "year": 2003,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Dragonlance",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Towers of High Sorcery",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Dragonlance",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Bestiary of Krynn",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Dragonlance",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "War of the Lance",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Dragonlance",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Key of Destiny",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": null,
+  "setting": "Dragonlance",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Spectre of Sorrows",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": null,
+  "setting": "Dragonlance",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Price of Courage",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": null,
+  "setting": "Dragonlance",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Holy Orders of the Stars",
+  "year": 2005,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Dragonlance",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Legends of the Twins",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Dragonlance",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dragons of Autumn",
+  "year": 2006,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": null,
+  "setting": "Dragonlance",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dragons of Winter",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": null,
+  "setting": "Dragonlance",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dragons of Spring",
+  "year": 2008,
+  "edition": "3.5",
+  "type": "adventure",
+  "abbreviation": null,
+  "setting": "Dragonlance",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Races of Ansalon",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Dragonlance",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Dragons of Krynn",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Dragonlance",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Knightly Orders of Ansalon",
+  "year": 2007,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Dragonlance",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Taladas: The Minotaurs",
+  "year": 2008,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Dragonlance",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Ravenloft (Campaign Setting)",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Ravenloft",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Denizens of Darkness",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Ravenloft",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Van Richten's Arsenal",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Ravenloft",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Ravenloft Gazetteer I",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Ravenloft",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Ravenloft Gazetteer II",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Ravenloft",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Ravenloft Gazetteer III",
+  "year": 2003,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Ravenloft",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Ravenloft Gazetteer IV",
+  "year": 2003,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Ravenloft",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Ravenloft Gazetteer V",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Ravenloft",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Denizens of Dread",
+  "year": 2003,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Ravenloft",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Ravenloft Player's Handbook",
+  "year": 2003,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Ravenloft",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Ravenloft Dungeon Master's Guide",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Ravenloft",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Legacy of the Blood",
+  "year": 2003,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Ravenloft",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Heroes of Light",
+  "year": 2003,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Ravenloft",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Champions of Darkness",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Ravenloft",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Masque of the Red Death",
+  "year": 2004,
+  "edition": "3.5",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Ravenloft",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Kingdoms of Kalamar Campaign Setting",
+  "year": 2001,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Kingdoms of Kalamar",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ },
+ {
+  "title_en": "Kingdoms of Kalamar Player's Guide",
+  "year": 2002,
+  "edition": "3.0",
+  "type": "setting",
+  "abbreviation": null,
+  "setting": "Kingdoms of Kalamar",
+  "uncertain": true,
+  "fonte_elenco": "Wikipedia 'List of Dungeons & Dragons rulebooks' + integrazioni (ricerca 2026-12-02)"
+ }
+]
