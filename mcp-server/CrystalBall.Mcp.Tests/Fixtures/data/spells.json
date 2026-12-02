@@ -1,0 +1,5 @@
+[
+ {"name": "Fireball", "slug": "fireball", "school": "Evocation", "level": "Sor/Wiz 3", "desc_html": "<p>A <i>fireball</i> spell is an explosion of flame that deals 1d6 points of fire damage per caster level.</p>", "source": "PH", "manual_name": "Player's Handbook v.3.5", "reference": "p. 231", "edition": "3.5"},
+ {"name": "Magic Missile", "slug": "magic-missile", "school": "Evocation", "level": "Sor/Wiz 1", "desc_html": "<p>A missile of magical energy darts forth from your fingertip.</p>", "source": "PH", "reference": "p. 251", "edition": "3.5"},
+ {"name": "Old Spell", "slug": "old-spell", "school": "Abjuration", "desc_html": "<p>An ancient ward against goblins.</p>", "source": "PHB3.0", "edition": "3.0"}
+]

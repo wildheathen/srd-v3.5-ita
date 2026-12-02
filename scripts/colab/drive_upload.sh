@@ -5,10 +5,10 @@
 #
 # Uso (in WSL): CB_S=cb-big CB_CONFIG=~/.config/colab-cli/cb-big.json bash drive_upload.sh <sottocartella> file1 [file2 ...]
 set -uo pipefail
-C="/home/gonzo/.local/bin/colab ${CB_CONFIG:+--config $CB_CONFIG}"
+C="timeout 300 /home/gonzo/.local/bin/colab ${CB_CONFIG:+--config $CB_CONFIG}"  # timeout: colab exec a volte resta appeso
 S=${CB_S:-cb-bench}
 SUB="$1"; shift
-DEST="/content/drive/MyDrive/Progetto MCP D&D/$SUB"
+DEST="${CB_DEST:-/content/drive/MyDrive/Progetto MCP D&D/$SUB}"  # CB_DEST: qualsiasi cartella sulla VM
 STAGE="/content/stage_$$"
 JOIN=$(mktemp)
 cat > "$JOIN" <<'EOF'
