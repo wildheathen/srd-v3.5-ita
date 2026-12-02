@@ -17,7 +17,11 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-METADATA_FIELDS = {"translation_source", "reviewed"}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from provenance import OVERLAY_FIELDS, refresh_after_import  # noqa: E402
+
+# Campi non traducibili da conservare. La provenienza si azzera se Crowdin cambia il testo.
+METADATA_FIELDS = ["translation_source", "reviewed"] + OVERLAY_FIELDS
 
 TRANSLATABLE_FIELDS = {
     "skills":    ["name", "source_book", "check", "action", "special", "synergy", "try_again", "restriction", "untrained", "benefit", "desc_html"],
@@ -70,6 +74,10 @@ def import_translations(lang_code):
                 if "slug" in entry:
                     existing[entry["slug"]] = entry
 
+        # Voci inglesi: servono per capire se il testo importato è una traduzione
+        with open(os.path.join(ROOT, "data", f"{name}.json"), encoding="utf-8") as f:
+            base = {e["slug"]: e for e in json.load(f) if e.get("slug")}
+
         # Costruisci nuovo array
         new_entries = []
         translated_count = 0
@@ -85,6 +93,7 @@ def import_translations(lang_code):
                 if field in translations and translations[field].strip():
                     entry[field] = translations[field]
                     translated_count += 1
+            refresh_after_import(entry, existing.get(slug), base.get(slug, {}), name)
             if len(entry) > 1:  # ha almeno un campo oltre slug
                 new_entries.append(entry)
 
