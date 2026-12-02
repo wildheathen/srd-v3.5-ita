@@ -10,8 +10,22 @@ Ultimo aggiornamento: 2026-12-02, ramo `feat/mcp-distribuzione` (commit locali, 
 - **Provato** (build che richiede .NET): stdio (initialize, tools/list, chiamate ai 5 strumenti), HTTP in locale (healthz, 401, token, limite), esempio curl del README, `claude mcp add` stdio e HTTP in una configurazione temporanea.
 - **In attesa di Davide**: eseguibile autonomo **mai creato**. In cache mancano `Microsoft.NET.ILLink.Tasks`, `Microsoft.NETCore.App.Runtime.{win-x64,linux-x64}`, `Microsoft.AspNetCore.App.Runtime.{win-x64,linux-x64}`, `Microsoft.WindowsDesktop.App.Runtime.win-x64`, `Microsoft.NETCore.App.Host.linux-x64`. Con il sì al download da nuget.org: `./mcp-server/publish.ps1`, poi misurare la dimensione e riprovare stdio con l'eseguibile.
 - **Non provato**: ngrok (non installato né scaricato), Claude Desktop, ponte `mcp-remote`, esecuzione su Linux.
-- **Da valutare** (comportamento attuale, documentato): dietro un tunnel il limite di richieste è comune a tutti, e i tentativi con token errato non sono limitati.
+- **Risolto su `fix/mcp-revisione`**: dietro un tunnel il limite può valere per ogni utilizzatore (`CB_TRUSTED_PROXIES`), e i tentativi con token errato sono limitati.
 - Il README fa clonare il repository: vale quando `mcp-server/` sarà sul ramo predefinito di GitHub.
+
+## Revisione del connettore (ramo `fix/mcp-revisione`)
+
+- **Fatto**: tutti i 14 punti della revisione più quelli bassi, ognuno con test che prima falliva. 193 test superati, anche con i dati migrati di `feat/modello-dati` (`CB_TEST_DATA_PATH=<cartella data>`).
+- **Come è fatto**: `TolerantJson` legge i file senza bloccarsi, `LanguageDetector` riconosce la lingua, `ProvenanceBuilder` decide testo e provenienza (campi espliciti dello schema 1.0.0, poi quelli storici), `EntryText` compone il testo, `HttpServer` contiene opzioni e controlli HTTP.
+- **Attenzione**: `InvariantGlobalization` sta in `mcp-server/Directory.Build.props`, così i test girano come il programma. Non spostarlo.
+- **Da sapere**: fino all'unione di `feat/modello-dati` nessuna voce mostra una pagina italiana, perché i campi espliciti mancano.
+- **Per la traduzione automatica**: il connettore legge `data/i18n/it-machine/<categoria>.json`, stesso formato di `data/i18n/it/`.
+- **Problemi nei dati, non nel codice**:
+  - `listen` usato da due abilità: già risolto su `feat/modello-dati`;
+  - colonne spostate nell'equipaggiamento (es. `bolts-5`: il peso sta in "Range Increment") e oggetti senza dati (es. `light-armor`);
+  - `barbarian`: testo dell'SRD ma `book_id` Eberron, p. 33; `acrobatic`: libro inglese *Song and Silence*, libro italiano *Manuale del Giocatore*;
+  - livelli italiani meno completi degli inglesi (es. `accelerated-movement` perde Ranger e Vigilante).
+- **Non provato**: ngrok vero (Host e `X-Forwarded-For` provati solo con richieste costruite a mano), eseguibile linux-x64 dopo le modifiche.
 
 ## Dove stanno le cose
 

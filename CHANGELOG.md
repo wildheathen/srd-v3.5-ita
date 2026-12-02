@@ -26,8 +26,30 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Scraper dell'archivio web di Wizards of the Coast per D&D 3e (`scripts/colab/wotc_archive.py`): manifest di 3.847 voci dall'indice di orbitalflower, download dalla Wayback Machine a ritmo limitato con riserva CDX, HTML grezzo e testo estratto per articolo, secondo passaggio facoltativo per i PDF, ripresa. `colab_session.sh` ha in più `new cpu` e `job wotc`. (#32)
 
 ### Modificato
+- Connettore MCP: la pagina italiana si mostra solo se dichiarata dai campi `book_id_it` e `page_printed_it`, mai per le traduzioni automatiche. Le voci dell'SRD non hanno pagina. Valgono per primi i campi dello schema versionato. (#32)
+- Connettore MCP, modalità HTTP: **senza token il server non parte se ascolta fuori dal PC** (si forza con `--senza-token` o `CB_ALLOW_NO_TOKEN=1`) e **accetta solo gli host ammessi: chi usa un tunnel deve impostare `CB_ALLOWED_HOSTS`**. Nuova opzione `CB_TRUSTED_PROXIES` per l'indirizzo vero dietro un proxy. Limiti di 64 KB per richiesta e 500 caratteri per ricerca. (#32)
+- Connettore MCP: le statistiche tradotte (scuola, livello) sono in italiano con l'inglese tra parentesi. I mostri mostrano anche attacchi, tiri salvezza, caratteristiche e gli altri dati. (#32)
 - Il deploy su GitHub Pages pubblica anche `catalogo.html`.
 - `.gitignore`: esclusi PDF, immagini delle pagine, input rigenerabili e output grezzo di Colab (`colab-out/`).
+
+### Corretto
+- Connettore MCP, testi e provenienza (#32):
+  - un testo inglese non è più presentato come "manuale italiano". La lingua si riconosce dal testo, c'è lo stato "parzialmente tradotto" e `stato_traduzioni` conta a parte tradotte, parziali, automatiche e solo inglesi;
+  - manuale e pagina vengono sempre dagli stessi campi. Anche il filtro per manuale e `elenca_manuali` usano il libro vero, non la sigla ambigua;
+  - le traduzioni automatiche sono etichettate in modo evidente;
+  - dove manca, la provenienza dice "non indicato"; `cerca` dice che la pagina è dell'edizione inglese.
+- Connettore MCP, contenuti (#32):
+  - l'equipaggiamento mostra costo, danni, peso e gli altri campi;
+  - le tabelle tengono tutte le celle, quella delle classi si vede e i titoli non si attaccano più al testo;
+  - le abilità tradotte in parte mostrano i campi italiani;
+  - gli slug doppi sono segnalati.
+- Connettore MCP, `leggi_pagina`: il numero verificato nel registro prevale su quello dell'OCR, gli stati "problema" e "sconosciuto" si vedono, i doppioni sono segnalati. Accetta "051", lingua "IT" e numeri romani; riporta edizione e origine. (#32)
+- Connettore MCP, ricerca e avvio (#32):
+  - un file anomalo non blocca più l'avvio: il motivo compare su stderr;
+  - gli accenti si ignorano davvero ("abilita" trova "abilità");
+  - filtri vuoti, edizione "3.0, 3.5" e categorie al singolare funzionano;
+  - gli errori per argomenti mancanti o sbagliati sono leggibili.
+- Connettore MCP, modalità HTTP: anche i tentativi con token sbagliato consumano il limite, e il contatore non cresce all'infinito. (#32)
 
 ### Problemi noti
 - Connettore MCP: la revisione del 2026-12-02 ha trovato provenienza errata in molti casi (testo inglese etichettato come italiano, libro e pagina da campi diversi) e un avvio fragile con file anomali; correzioni in corso sul ramo `fix/mcp-revisione`. Non esporre il connettore online prima di quelle correzioni.

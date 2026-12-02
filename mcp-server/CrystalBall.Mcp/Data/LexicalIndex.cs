@@ -10,6 +10,8 @@ public sealed partial class LexicalIndex
 {
     private sealed record Doc(Entry Entry, string[] NameTokens, Dictionary<string, int> BodyTf, int BodyLen, string NameFolded);
 
+    public const int MaxQueryLength = 500;
+
     private readonly List<Doc> _docs = [];
     private readonly Dictionary<string, int> _df = new();
     private readonly double _avgLen;
@@ -19,8 +21,8 @@ public sealed partial class LexicalIndex
         foreach (var list in store.ByCategory.Values)
             foreach (var e in list)
             {
-                var names = $"{e.NameEn} {e.NameIt} {e.En["alt_name"]}";
-                var body = Tokens($"{e.TextEn} {e.TextIt}").ToList();
+                var names = $"{e.NameEn} {e.NameIt} {e.En.Str("alt_name")}";
+                var body = Tokens($"{e.TextEn} {e.TextIt} {e.TextMachine}").ToList();
                 var tf = new Dictionary<string, int>();
                 foreach (var t in body) tf[t] = tf.GetValueOrDefault(t) + 1;
                 foreach (var t in tf.Keys.Concat(Tokens(names)).Distinct()) _df[t] = _df.GetValueOrDefault(t) + 1;
@@ -34,9 +36,12 @@ public sealed partial class LexicalIndex
 
     public IEnumerable<(Entry Entry, double Score)> Search(string query, Func<Entry, bool>? filter = null, int limit = 10)
     {
+        if (query.Length > MaxQueryLength) query = query[..MaxQueryLength];
         var q = Tokens(query).Distinct().ToArray();
         var qFolded = DataStore.Fold(query.Trim());
-        if (q.Length == 0) return [];
+        if (q.Length == 0) // solo parole comuni: si accetta il nome esatto
+            return qFolded.Length == 0 ? [] : _docs.Where(d => d.NameFolded.Split('|').Contains(qFolded) && (filter is null || filter(d.Entry)))
+                .Select(d => (d.Entry, 100.0)).Take(limit);
         double n = _docs.Count;
         var results = new List<(Entry, double)>();
         foreach (var d in _docs)

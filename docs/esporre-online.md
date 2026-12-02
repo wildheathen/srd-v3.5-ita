@@ -11,16 +11,17 @@ la propria, a proprio rischio.
 - **Chi ha l'indirizzo e il token legge tutti i dati dell'istanza**, comprese le pagine lette dai manuali presenti in
   `data/`. Condividerli equivale a condividere quei testi: il contenuto che non è sotto Open Game License è protetto
   dal diritto d'autore, e la responsabilità di chi lo rende accessibile è di chi espone l'istanza.
-- **Mai senza `CB_HTTP_TOKEN`.** Se il token manca il server parte comunque: scrive nel log
-  `ATTENZIONE: CB_HTTP_TOKEN non impostato, l'istanza HTTP è aperta a chiunque la raggiunga.` e risponde a tutti.
-  Se compare questo avviso, fermare il tunnel.
+- **Mai senza `CB_HTTP_TOKEN`.** Dietro un tunnel il server ascolta sul PC stesso, quindi senza token parte comunque:
+  scrive nel log `ATTENZIONE: CB_HTTP_TOKEN non impostato, l'istanza HTTP è aperta a chiunque la raggiunga.` e risponde
+  a tutti gli host ammessi. Se compare questo avviso, fermare il tunnel.
 - **Banda**: ogni richiesta consuma la connessione di casa e la quota del piano ngrok.
 - **PC acceso**: l'istanza risponde solo con il PC acceso e non sospeso, e con server e tunnel avviati.
-- **Il limite di richieste è comune a tutti**: dietro il tunnel le richieste arrivano al server dallo stesso indirizzo
-  locale, quindi `CB_RATE_LIMIT` vale per la somma di tutti gli utilizzatori. Chi lo esaurisce blocca anche gli altri
-  fino al minuto successivo.
-- **I tentativi con token sbagliato non sono limitati**: ricevono 401 senza consumare il limite. Il token deve essere
-  lungo e casuale.
+- **Il limite di richieste**: dietro il tunnel le richieste arrivano dallo stesso indirizzo locale. Con
+  `CB_TRUSTED_PROXIES=127.0.0.1` il server legge l'indirizzo vero scritto dal tunnel e il limite vale per ognuno. Senza,
+  vale per la somma di tutti: chi lo esaurisce blocca gli altri fino al minuto successivo. Con quella impostazione
+  anche un programma sullo stesso PC può inventarsi un indirizzo.
+- **I tentativi con token sbagliato consumano il limite**, ma il token deve comunque essere lungo e casuale.
+- **Solo gli host dichiarati**: senza `CB_ALLOWED_HOSTS` con il nome pubblico del tunnel, le richieste ricevono 403.
 - **`/healthz` è pubblico**: chiunque abbia l'indirizzo vede che il servizio è attivo e quante voci e pagine contiene.
 - **Il tunnel passa da un servizio esterno**: il collegamento HTTPS termina sui server di ngrok, che trattano il
   traffico secondo le loro condizioni.
@@ -59,11 +60,15 @@ Primo terminale, il server, in ascolto solo sul PC (`127.0.0.1`; non usare `0.0.
 
 ```powershell
 $env:CB_HTTP_TOKEN = 'IL-TUO-TOKEN'
+$env:CB_ALLOWED_HOSTS = 'IL-TUO-INDIRIZZO.ngrok-free.app'
+$env:CB_TRUSTED_PROXIES = '127.0.0.1'
 ./mcp-server/artifacts/win-x64/crystal-ball-mcp.exe --http --url http://127.0.0.1:5006 --data ./data
 ```
 
 ```bash
 export CB_HTTP_TOKEN='IL-TUO-TOKEN'
+export CB_ALLOWED_HOSTS='IL-TUO-INDIRIZZO.ngrok-free.app'
+export CB_TRUSTED_PROXIES='127.0.0.1'
 ./mcp-server/artifacts/linux-x64/crystal-ball-mcp --http --url http://127.0.0.1:5006 --data ./data
 ```
 
@@ -74,7 +79,8 @@ ngrok http 5006
 ```
 
 ngrok mostra nella riga `Forwarding` l'indirizzo pubblico, per esempio `https://IL-TUO-INDIRIZZO.ngrok-free.app`.
-L'indirizzo da dare ai client è quello seguito da **`/mcp`**.
+L'indirizzo da dare ai client è quello seguito da **`/mcp`**. Se il nome è diverso da quello in `CB_ALLOWED_HOSTS`,
+correggere la variabile e riavviare il server.
 
 ## Prova
 

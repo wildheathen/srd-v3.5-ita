@@ -3,7 +3,6 @@
     <OutputType>Exe</OutputType>
     <AssemblyName>crystal-ball-mcp</AssemblyName>
     <RootNamespace>CrystalBall.Mcp</RootNamespace>
-    <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
