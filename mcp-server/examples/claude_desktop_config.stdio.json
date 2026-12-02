@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "crystal-ball": {
+      "command": "C:\\percorso\\srd-v3.5-ita\\mcp-server\\artifacts\\win-x64\\crystal-ball-mcp.exe",
+      "args": [],
+      "env": {
+        "CB_DATA_PATH": "C:\\percorso\\srd-v3.5-ita\\data"
+      }
+    }
+  }
+}

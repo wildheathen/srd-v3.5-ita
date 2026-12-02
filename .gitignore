@@ -17,3 +17,6 @@ data/ocr/**/*.jpg
 # build .NET
 mcp-server/**/bin/
 mcp-server/**/obj/
+
+# uscita degli script di pubblicazione
+artifacts/

@@ -2,7 +2,16 @@
 
 Stato del lavoro per chi riprende (persona o agente). Aggiornato a ogni passaggio; la cronologia sta in `CHANGELOG.md`, gli obiettivi e le decisioni nella issue #32.
 
-Ultimo aggiornamento: 2026-12-02 22:35, ramo `feat/crystal-ball-mcp` (commit locali, **niente push** senza l'ok di Davide).
+Ultimo aggiornamento: 2026-12-02, ramo `feat/mcp-distribuzione` (commit locali, **niente push** senza l'ok di Davide).
+
+## Tappa 6, distribuzione (ramo `feat/mcp-distribuzione`)
+
+- **Fatto**: `mcp-server/README.md`, `docs/esporre-online.md`, `mcp-server/examples/`, `mcp-server/publish.ps1` e `publish.sh`; codice degli strumenti invariato; 12/12 test superati.
+- **Provato** (build che richiede .NET): stdio (initialize, tools/list, chiamate ai 5 strumenti), HTTP in locale (healthz, 401, token, limite), esempio curl del README, `claude mcp add` stdio e HTTP in una configurazione temporanea.
+- **In attesa di Davide**: eseguibile autonomo **mai creato**. In cache mancano `Microsoft.NET.ILLink.Tasks`, `Microsoft.NETCore.App.Runtime.{win-x64,linux-x64}`, `Microsoft.AspNetCore.App.Runtime.{win-x64,linux-x64}`, `Microsoft.WindowsDesktop.App.Runtime.win-x64`, `Microsoft.NETCore.App.Host.linux-x64`. Con il sì al download da nuget.org: `./mcp-server/publish.ps1`, poi misurare la dimensione e riprovare stdio con l'eseguibile.
+- **Non provato**: ngrok (non installato né scaricato), Claude Desktop, ponte `mcp-remote`, esecuzione su Linux.
+- **Da valutare** (comportamento attuale, documentato): dietro un tunnel il limite di richieste è comune a tutti, e i tentativi con token errato non sono limitati.
+- Il README fa clonare il repository: vale quando `mcp-server/` sarà sul ramo predefinito di GitHub.
 
 ## Dove stanno le cose
 
@@ -29,7 +38,7 @@ Ultimo aggiornamento: 2026-12-02 22:35, ramo `feat/crystal-ball-mcp` (commit loc
 1. Portare nel repo il testo inglese (19 PDF digitali, 4.075 pagine, `data/text-en/`) — Davide ha dato l'ok, i PDF restano fuori.
 2. Portare nel repo l'OCR dei manuali italiani e inglesi, ricalcolando i flag `problema` con il controllo ripetizioni corretto (le tabelle non contano).
 3. Dashboard di catalogo: cosa abbiamo, a che punto è ogni manuale, cosa manca (anche libri di sola ambientazione).
-4. Ricerca semantica nel connettore (ONNX), pacchetto e istruzioni per i client, tappa 2 (modello dati), frontend.
+4. Ricerca semantica nel connettore (ONNX), creazione dell'eseguibile autonomo (vedi tappa 6), tappa 2 (modello dati), frontend.
 5. Revisione indipendente del codice del connettore.
 
 ## Lezioni (non ripetere)
