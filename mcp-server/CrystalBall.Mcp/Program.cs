@@ -1,20 +1,25 @@
 using CrystalBall.Mcp.Data;
 using CrystalBall.Mcp.Http;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
 // Crystal Ball MCP: consultazione D&D 3.5 in sola lettura.
 // Modalità:  (predefinita) stdio  |  --http [--url http://127.0.0.1:5006]
-// Variabili: CB_DATA_PATH (cartella data/ del repo), CB_HTTP_URL, CB_HTTP_TOKEN, CB_RATE_LIMIT (richieste/minuto per IP).
+// Variabili: CB_DATA_PATH (cartella data/ del repo) e, per HTTP, quelle lette da HttpServerOptions.From (vedi README).
 
 var http = args.Contains("--http") || Environment.GetEnvironmentVariable("CB_HTTP_MODE") == "1";
 var dataPath = ArgValue(args, "--data") ?? Environment.GetEnvironmentVariable("CB_DATA_PATH") ?? FindDataPath();
 if (dataPath is null)
 {
     Console.Error.WriteLine("Cartella dati non trovata: imposta CB_DATA_PATH sulla cartella data/ del repository o usa --data <percorso>.");
+    return 1;
+}
+
+var options = http ? HttpServerOptions.From(args, Environment.GetEnvironmentVariable) : null;
+if (options?.Validate() is { } problem)
+{
+    Console.Error.WriteLine("ERRORE: " + problem);
     return 1;
 }
 
@@ -34,31 +39,16 @@ if (!http)
     // CreateEmptyApplicationBuilder: con stdio CreateApplicationBuilder può bloccarsi (come in Mago-mcp). Log solo su stderr.
     var builder = Host.CreateEmptyApplicationBuilder(settings: null);
     builder.Logging.AddConsole(o => o.LogToStandardErrorThreshold = LogLevel.Trace);
-    builder.Services.AddSingleton(store).AddSingleton(index);
-    builder.Services.AddMcpServer(o => o.ServerInstructions = instructions)
-        .WithStdioServerTransport()
-        .WithToolsFromAssembly();
+    builder.Services.AddCrystalBall(store, index, instructions).WithStdioServerTransport();
     await builder.Build().RunAsync();
     return 0;
 }
 
-var url = ArgValue(args, "--url") ?? Environment.GetEnvironmentVariable("CB_HTTP_URL") ?? "http://127.0.0.1:5006";
-var token = Environment.GetEnvironmentVariable("CB_HTTP_TOKEN");
-var rate = int.TryParse(Environment.GetEnvironmentVariable("CB_RATE_LIMIT"), out var r) ? r : 60;
-var web = WebApplication.CreateBuilder(args);
-web.Services.AddSingleton(store).AddSingleton(index);
-web.Services.AddMcpServer(o => o.ServerInstructions = instructions)
-    .WithHttpTransport(o => o.Stateless = true)
-    .WithToolsFromAssembly();
-var app = web.Build();
-var guard = new AccessGuard(token, rate);
-app.Use((ctx, next) => guard.Invoke(ctx, () => next(ctx)));
-app.MapGet("/healthz", () => Results.Ok(new { ok = true, voci = index.Count, pagine = store.Pages.Count }));
-app.MapMcp("/mcp");
-if (string.IsNullOrEmpty(token))
+var app = HttpServer.Build(store, index, options!, instructions);
+if (options!.Token is null)
     Console.Error.WriteLine("ATTENZIONE: CB_HTTP_TOKEN non impostato, l'istanza HTTP è aperta a chiunque la raggiunga.");
-Console.Error.WriteLine($"In ascolto su {url}/mcp (limite {rate} richieste/minuto per IP)");
-await app.RunAsync(url);
+Console.Error.WriteLine($"In ascolto su {options.Url} (percorso /mcp, limite {options.RatePerMinute} richieste al minuto per indirizzo)");
+await app.RunAsync();
 return 0;
 
 static string? ArgValue(string[] a, string name)

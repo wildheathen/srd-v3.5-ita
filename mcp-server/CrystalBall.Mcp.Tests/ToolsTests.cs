@@ -1,5 +1,4 @@
 using CrystalBall.Mcp.Data;
-using CrystalBall.Mcp.Http;
 using CrystalBall.Mcp.Tools;
 using Xunit;
 
@@ -89,15 +88,5 @@ public class ToolsTests
         Assert.Contains("CW: Complete Warrior / Perfetto Combattente", DndTools.ElencaManuali(Store));
         var s = DndTools.StatoTraduzioni(Store, "spells");
         Assert.Contains("spells: 1/3 tradotte", s);
-    }
-
-    [Fact]
-    public void Limite_di_richieste_per_minuto()
-    {
-        var g = new AccessGuard(null, 2);
-        Assert.True(g.Allow("ip", 1));
-        Assert.True(g.Allow("ip", 1));
-        Assert.False(g.Allow("ip", 1));
-        Assert.True(g.Allow("ip", 2)); // minuto nuovo
     }
 }

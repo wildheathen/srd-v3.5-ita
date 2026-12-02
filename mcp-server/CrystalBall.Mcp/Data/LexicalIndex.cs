@@ -10,6 +10,8 @@ public sealed partial class LexicalIndex
 {
     private sealed record Doc(Entry Entry, string[] NameTokens, Dictionary<string, int> BodyTf, int BodyLen, string NameFolded);
 
+    public const int MaxQueryLength = 500;
+
     private readonly List<Doc> _docs = [];
     private readonly Dictionary<string, int> _df = new();
     private readonly double _avgLen;
@@ -34,6 +36,7 @@ public sealed partial class LexicalIndex
 
     public IEnumerable<(Entry Entry, double Score)> Search(string query, Func<Entry, bool>? filter = null, int limit = 10)
     {
+        if (query.Length > MaxQueryLength) query = query[..MaxQueryLength];
         var q = Tokens(query).Distinct().ToArray();
         var qFolded = DataStore.Fold(query.Trim());
         if (q.Length == 0) return [];

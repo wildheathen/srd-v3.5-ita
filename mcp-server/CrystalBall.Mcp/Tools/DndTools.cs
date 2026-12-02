@@ -23,6 +23,7 @@ public static class DndTools
         [Description("Filtro manuale: sigla (es. PH, SpC, CAr) o parte del nome EN/IT")] string? manuale = null,
         [Description("Numero massimo di risultati (1-50)")] int limite = 10)
     {
+        if (query.Length > LexicalIndex.MaxQueryLength) return $"Errore: la ricerca è troppo lunga, al massimo {LexicalIndex.MaxQueryLength} caratteri.";
         string? cat = null;
         if (!string.IsNullOrWhiteSpace(categoria) && (cat = NormalizeCategory(categoria)) is null)
             return $"Errore: categoria sconosciuta '{categoria}'. Valori: {string.Join(", ", DataStore.Categories)}.";
