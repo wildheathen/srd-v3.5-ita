@@ -37,6 +37,12 @@ Ultimo aggiornamento: 2026-12-02 22:35, ramo `feat/crystal-ball-mcp` (commit loc
 
 I profili Paseo adattati al progetto ("CB · …") sono in `~/.paseo/config.json`: si vedono dopo il riavvio di Paseo. Il Revisore Gemini non parte finché Paseo non rilegge la versione di Antigravity (aggiornato a 1.5.22 il 2026-12-02 dopo un'installazione corrotta).
 
+## Verifica dei dati (2026-12-02)
+
+- `data/equipment.json`: 9 slug duplicati con copie identiche; `data/skills.json`: slug `listen` usato da abilità e trucco (overlay mescolato) → affidati all'agente della tappa 2.
+- `origin/l10n_master` (Crowdin): 16 commit non in master con traduzioni più recenti (1.591 campi degli incantesimi: scuola, livello, manuale; ~100 nomi di manuali in talenti e classi). **Da decidere con Davide** come recuperarle (merge del ramo Crowdin o import). `origin/traduzioni/completamento-it` è già tutto in master.
+- README/CLAUDE.md: conteggi superati (es. mostri 312 dichiarati contro 2.154 reali) → affidati all'agente della tappa 2.
+
 ## Prossimi passi
 
 1. Portare nel repo il testo inglese (19 PDF digitali, 4.075 pagine, `data/text-en/`) — Davide ha dato l'ok, i PDF restano fuori.
