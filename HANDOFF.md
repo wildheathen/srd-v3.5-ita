@@ -15,7 +15,7 @@ Ultimo aggiornamento: 2026-12-02, ramo `feat/mcp-distribuzione` (commit locali, 
 
 ## Revisione del connettore (ramo `fix/mcp-revisione`)
 
-- **Fatto**: tutti i 14 punti della revisione più quelli bassi, ognuno con test che prima falliva. 192 test superati, anche con i dati migrati di `feat/modello-dati` (`CB_TEST_DATA_PATH=<cartella data>`).
+- **Fatto**: tutti i 14 punti della revisione più quelli bassi, ognuno con test che prima falliva. 193 test superati, anche con i dati migrati di `feat/modello-dati` (`CB_TEST_DATA_PATH=<cartella data>`).
 - **Come è fatto**: `TolerantJson` legge i file senza bloccarsi, `LanguageDetector` riconosce la lingua, `ProvenanceBuilder` decide testo e provenienza (campi espliciti dello schema 1.0.0, poi quelli storici), `EntryText` compone il testo, `HttpServer` contiene opzioni e controlli HTTP.
 - **Attenzione**: `InvariantGlobalization` sta in `mcp-server/Directory.Build.props`, così i test girano come il programma. Non spostarlo.
 - **Da sapere**: fino all'unione di `feat/modello-dati` nessuna voce mostra una pagina italiana, perché i campi espliciti mancano.

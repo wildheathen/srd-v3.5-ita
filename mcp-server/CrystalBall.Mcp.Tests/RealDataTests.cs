@@ -84,6 +84,31 @@ public class RealDataTests
     }
 
     [Fact]
+    public void I_campi_espliciti_dello_schema_prevalgono_in_tutte_le_voci()
+    {
+        if (Real.Value is not { } r) return;
+        var wrong = new List<string>();
+        foreach (var e in r.Store.ByCategory.Values.SelectMany(l => l))
+        {
+            var (en, _) = ProvenanceBuilder.EnglishRef(r.Store, e);
+            if (e.En.Str("book_id") is { } id)
+            {
+                var page = id == "SRD" ? null : e.En.Str("page_printed_en") is { } n ? $"p. {n}" : null;
+                if (en.BookId != id || en.Page != page) wrong.Add($"{e.Category}/{e.Slug}: inglese {en}");
+            }
+
+            var p = ProvenanceBuilder.Resolve(r.Store, e, "it").Prov;
+            var pageIt = e.It.Str("book_id_it") is not null ? e.It.Str("page_printed_it") : null;
+            var shown = p.Ref.Language == "it" ? p.Ref.Page : null;
+            if (p.State != TranslationState.Machine && p.Ref.Language == "it" && shown != (pageIt is null ? null : $"pag. {pageIt}")) wrong.Add($"{e.Category}/{e.Slug}: italiano {p.Ref}");
+            if (p.Ref.Language == "en" && p.State != TranslationState.Machine && pageIt is not null && p.Also?.Contains($"pag. {pageIt}") != true) wrong.Add($"{e.Category}/{e.Slug}: manca il riferimento italiano");
+            if (e.It.Str("language") == "en" && p.Language == "it" && p.State != TranslationState.Machine) wrong.Add($"{e.Category}/{e.Slug}: dichiarato inglese ma mostrato italiano");
+            if (p.State == TranslationState.Full && e.It.Str("text_origin") == "unknown" && !p.Origin.Contains("non verificata")) wrong.Add($"{e.Category}/{e.Slug}: origine {p.Origin}");
+        }
+        Assert.True(wrong.Count == 0, $"{wrong.Count} voci: {string.Join(" | ", wrong.Take(10))}");
+    }
+
+    [Fact]
     public void Abilita_senza_accento_trova_la_categoria()
     {
         if (Real.Value is not { } r) return;
