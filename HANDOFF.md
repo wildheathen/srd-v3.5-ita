@@ -40,12 +40,23 @@ Ultimo aggiornamento: 2026-12-02, ramo `feat/mcp-distribuzione` (commit locali, 
 | Connettore MCP | `mcp-server/` |
 | Script Colab e note pratiche | `scripts/colab/README.md` |
 
-## In corso adesso
+## Stato a fine giornata (2026-12-02, 23:45) — da qui si riparte
 
-- **L4 (`cb-bench`, 2,73 unità/ora)**: OCR a lotti con Chandra dei "Perfetto…" italiani. Combattente finito (160 pagine, 27 min); Sacerdote, Arcanista, Avventuriero in corso. Drive montato: i risultati vanno anche in Drive `ocr/it/` ogni 2 minuti.
-- **A100 40 GB (`cb-big`, ~9,6 unità/ora, `--config ~/.config/colab-cli/cb-big.json`)**: installazioni e caricamento degli 11 manuali inglesi scansionati + Manuale del Giocatore italiano, poi OCR a lotti.
-- **Riviste**: scompattate in `G:\Manuali DnD\magazines\estratti` (305 PDF, 205 senza testo). Tenute Dragon 274-359 e Dungeon 82-150 (196 file, 5,8 GB, confini verificati sulle copertine), in copia su Drive `riviste/`. Catalogo: `data/magazines-catalog.json`.
-- **Ricerca** di altri archivi 3.0/3.5 e analisi di orbitalflower.github.io e del "Web Compendium".
+**Rami:** tutto il lavoro è in `feat/crystal-ball-mcp` (locale, nessun push). Uniti: distribuzione (tappa 6), scraper WotC, traduzione automatica (tappa 4), correzioni del connettore dopo la revisione (193 test .NET verdi), catena notturna. Test Python: 230 superati.
+**Da unire:** `feat/modello-dati` (tappa 2): la revisione ha chiesto correzioni (4 bloccanti); l'agente le stava facendo quando il PC è stato spento — riprendere da `git log feat/modello-dati` e rilanciare la revisione prima del merge.
+
+**Notte (gira sulle VM Colab, senza il PC):**
+- **A100 `cb-big`** (`--config ~/.config/colab-cli/cb-big.json`): catena `scripts/colab/notte_a100.sh` → fine OCR dei manuali inglesi scansionati (+ PHB italiano) → prova di traduzione 40 voci → lotto completo (~8.950 voci, ~6 h, ~56 unità) → copie su Drive ogni 5 minuti in `Progetto MCP D&D/ocr/` e `traduzioni/`. **Funziona solo se Drive è montato sulla VM** (`drivemount`, lo fa Davide): log in `/content/out/notte.log` e su Drive `traduzioni/notte.log`. Colab chiude la VM quando resta ferma.
+- **L4 `cb-bench`**: OCR dei "Perfetto…" italiani (Combattente e Sacerdote finiti, Arcanista e Avventuriero in corso), copia su Drive `ocr/it/` ogni 2 minuti; poi si ferma e Colab la chiude.
+
+**Domattina, in ordine:**
+1. `colab sessions` e `colab usage` (entrambe le config): spegnere quello che è ancora acceso.
+2. Prendere da Drive `ocr/` e `traduzioni/` → controllare la prova di traduzione (40 voci) e il riepilogo del lotto; `python scripts/mt_apply.py --dry-run` poi senza.
+3. Portare nel repo: OCR (`data/ocr/<libro>/`, ricalcolando i flag ripetizioni con il controllo corretto), testo inglese dei PDF digitali (`data/text-en/`, archivio da rifare: l'ultimo tar era incompleto), testo del Web Compendium.
+4. Riviste: la copia su Drive (`riviste/`, 196 file) è stata interrotta dallo spegnimento: rilanciare `cb-riviste-up.sh` (salta i file già presenti). Rifare anche *Random Encounters* (web enhancement) e verificare l'MD5 del Web Compendium su Drive.
+5. Recuperare le traduzioni Crowdin di `origin/l10n_master` (dopo il merge della tappa 2).
+6. Scraper WotC: in attesa del sì di Davide per la versione ridotta (errata, FAQ, Rules of the Game; 1-2 ore su VM CPU).
+7. Push e PR: in attesa del sì di Davide.
 
 ## Agenti al lavoro (Paseo, worktree separati)
 
