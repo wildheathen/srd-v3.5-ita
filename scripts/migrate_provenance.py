@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Valorizza i campi di provenienza nei dati (issue #32, tappa 2). Idempotente: si può rilanciare.
 
-Aggiunge solo campi nuovi e non tocca quelli esistenti. Un valore già presente non si sovrascrive,
-tranne text_origin = 'unknown', che si ricalcola. Dove non c'è una prova nel repo il campo manca
-o vale 'unknown'.
+Aggiunge solo campi nuovi e non tocca quelli esistenti. Lingua e origine si ricalcolano a ogni giro,
+tranne le origini dichiarate (machine_from_en, community). Libri e pagine già presenti restano. Dove
+non c'è una prova nel repo il campo manca o vale 'unknown'.
 
 Prove usate:
-  - testo inglese ufficiale: ritrovato parola per parola in sources/srd
-  - testo italiano ufficiale: ritrovato in sources/pdf-ita (mai se translation_source = 'ocr')
+  - testo inglese ufficiale: ritrovato parola per parola in sources/srd, sotto il titolo della voce
+  - testo italiano ufficiale: lo stesso in sources/pdf-ita (mai se translation_source = 'ocr')
   - pagina inglese: source_page, altrimenti reference "p. N"
   - pagina italiana: 5clone.com, solo se tutte le righe con quel nome inglese danno lo stesso libro
     e la stessa pagina. Il "pag. N" degli overlay non basta: in molti casi viene dalla memoria di
@@ -27,6 +27,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import provenance as prov  # noqa: E402
+from parse_srd_feats_it import IT_NAME_TO_SLUG  # noqa: E402
+
+# titoli dell'SRD italiano diversi dal nome nell'overlay (Cleave: "Incalzare" contro "Fendente")
+SRD_TITLES = {}
+for _title, _slug in IT_NAME_TO_SLUG.items():
+    SRD_TITLES.setdefault(_slug, []).append(_title)
 
 # file di 5clone per categoria, con i nomi delle colonne di libro e pagina
 FIVECLONE = {
@@ -50,13 +56,6 @@ def name_key(name):
     return re.sub(r"[^a-z0-9]+", "", (name or "").lower())
 
 
-def html_corpus(folder):
-    paths = sorted(p for p in folder.rglob("*") if p.suffix in (".html", ".htm"))
-    if not paths:
-        raise FileNotFoundError(f"nessun testo in {folder}: senza le fonti non si può stabilire l'origine")
-    return prov.Corpus(paths)
-
-
 def italian_pages(root, cat, catalog):
     """nome inglese -> (libro, pagina) italiani, solo dove 5clone dà una risposta sola."""
     if cat not in FIVECLONE:
@@ -71,9 +70,13 @@ def italian_pages(root, cat, catalog):
 
 def migrate_base(entry, cat, catalog, srd):
     entry.setdefault("language", "en")
-    if entry.get("text_origin", "unknown") == "unknown":
+    if entry.get("text_origin") not in prov.DECLARED:
         text = " ".join(plain for f in prov.MAIN_TEXT[cat] if (plain := prov.plain(entry.get(f))))
-        entry["text_origin"] = "official_en" if srd.contains(text) else "unknown"
+        if cat == "rules":  # il nome è in italiano: si confronta con il file da cui viene la pagina
+            official = srd.has_file_text(text, entry.get("source_file") or "")
+        else:
+            official = srd.has_entry(text, [entry.get("name")], family=cat == "monsters")
+        entry["text_origin"] = "official_en" if official else "unknown"
 
     # Il libro si ricava dal nome: le sigle in 'source' sono ambigue ("SC" è Spell Compendium negli
     # incantesimi, Sunless Citadel nel catalogo). 'source' vale solo se il nome manca.
@@ -87,15 +90,9 @@ def migrate_base(entry, cat, catalog, srd):
 
 
 def migrate_overlay(entry, base, cat, srd_it, pages):
-    text = prov.translated_text(entry, base, cat)
-    if text is not None:
-        if not prov.is_italian(text):
-            prov.set_fallback(entry)
-        else:
-            entry["language"] = "it"
-            if entry.get("text_origin", "unknown") == "unknown":
-                official = entry.get("translation_source") != "ocr" and srd_it.contains(text)
-                entry["text_origin"] = "official_it" if official else "unknown"
+    titles = [entry.get("name")] + (SRD_TITLES.get(entry["slug"], []) if cat == "feats" else [])
+    ocr = entry.get("translation_source") == "ocr"
+    prov.set_text_provenance(entry, base, cat, lambda text: not ocr and srd_it.has_entry(text, titles, majority=True))
 
     citation = pages.get(name_key(base.get("name")))
     if citation and "page_printed_it" not in entry and entry.get("book_id_it", citation[0]) == citation[0]:
@@ -112,7 +109,7 @@ def migrate(root, write=True):
     root = Path(root)
     data = root / "data"
     catalog = prov.BookCatalog(load(data / "sources.json"), load(data / "book_name_map.json"))
-    srd, srd_it = html_corpus(root / "sources/srd"), html_corpus(root / "sources/pdf-ita")
+    srd, srd_it = prov.Corpus(root / "sources/srd"), prov.Corpus(root / "sources/pdf-ita")
     report = {"changed": [], "base": {}, "overlay": {}, "pages": {}}
 
     for cat in prov.CATEGORIES:

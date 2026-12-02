@@ -13,7 +13,8 @@
     "data/i18n/it/*.json": "schemas/entry-it.schema.json",
     "data/ocr/*/p*.json": "schemas/page.schema.json",
     "data/text-en/*/p*.json": "schemas/page.schema.json",
-    "data/ocr-progress/*.json": "schemas/ocr-progress.schema.json"
+    "data/ocr-progress/*.json": "schemas/ocr-progress.schema.json",
+    "data/i18n/it-machine/*.json": "schemas/entry-it.schema.json"
   },
   "esclusi": [
     "data/ocr-progress/catalogo-pdf.json"

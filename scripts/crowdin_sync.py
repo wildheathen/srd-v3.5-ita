@@ -34,6 +34,20 @@ TRANSLATABLE_FIELDS = {
     "spells":    ["name", "summary_it", "school", "level", "manual_name", "reference", "desc_html"],
 }
 
+def split_old_listen_keys(flat, existing):
+    """L'abilità Listen e il trucco "Listen to This" avevano lo stesso slug. Finché Crowdin manda le chiavi
+    vecchie (si riconoscono da listen.benefit, che solo il trucco ha), i testi del trucco vanno al suo slug."""
+    if "listen.benefit" not in flat:
+        return
+    for field in ("source_book", "benefit", "desc_html"):
+        if f"listen.{field}" in flat:
+            flat.setdefault(f"listen-to-this.{field}", flat.pop(f"listen.{field}"))
+            flat.pop(f"listen.{field}", None)
+    for slug, field in (("listen", "source_book"), ("listen-to-this", "name")):
+        if existing.get(slug, {}).get(field):
+            flat.setdefault(f"{slug}.{field}", existing[slug][field])
+
+
 def import_translations(lang_code):
     """
     Importa flat JSON da data/i18n/crowdin/{lang}/ 
@@ -55,6 +69,18 @@ def import_translations(lang_code):
         with open(crowdin_path, encoding="utf-8") as f:
             flat = json.load(f)
 
+        # Carica array esistente (se presente) per preservare metadati
+        existing = {}
+        if os.path.exists(app_path):
+            with open(app_path, encoding="utf-8") as f:
+                existing_list = json.load(f)
+            for entry in existing_list:
+                if "slug" in entry:
+                    existing[entry["slug"]] = entry
+
+        if name == "skills":
+            split_old_listen_keys(flat, existing)
+
         # Raggruppa per slug
         by_slug = {}
         for key, val in flat.items():
@@ -65,18 +91,12 @@ def import_translations(lang_code):
                 by_slug[slug] = {}
             by_slug[slug][field] = val
 
-        # Carica array esistente (se presente) per preservare metadati
-        existing = {}
-        if os.path.exists(app_path):
-            with open(app_path, encoding="utf-8") as f:
-                existing_list = json.load(f)
-            for entry in existing_list:
-                if "slug" in entry:
-                    existing[entry["slug"]] = entry
-
         # Voci inglesi: servono per capire se il testo importato è una traduzione
-        with open(os.path.join(ROOT, "data", f"{name}.json"), encoding="utf-8") as f:
-            base = {e["slug"]: e for e in json.load(f) if e.get("slug")}
+        base_path = os.path.join(ROOT, "data", f"{name}.json")
+        base = {}
+        if os.path.exists(base_path):
+            with open(base_path, encoding="utf-8") as f:
+                base = {e["slug"]: e for e in json.load(f) if e.get("slug")}
 
         # Costruisci nuovo array
         new_entries = []

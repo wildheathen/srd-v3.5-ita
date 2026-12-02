@@ -26,13 +26,17 @@ MAIN_TEXT = {
 }
 
 BASE_FIELDS = ["language", "text_origin", "book_id", "page_printed_en", "page_pdf_en"]
-TEXT_FIELDS = ["language", "text_origin", "translated_from", "translation_model", "translation_date"]
+TEXT_FIELDS = ["language", "text_origin", "translated_fields", "translated_from", "translation_model", "translation_date"]
 OVERLAY_FIELDS = TEXT_FIELDS + ["book_id_it", "page_printed_it", "page_pdf_it"]
 ALL_FIELDS = set(BASE_FIELDS) | set(OVERLAY_FIELDS)
 
+# Origini dichiarate da chi scrive il testo: non si possono ricavare dai dati, quindi non si cancellano.
+DECLARED = {"machine_from_en", "community"}
+
 _IT_WORDS = set("il lo la i gli le un una di del della dei delle che per con non sono è nel nella al alla "
                 "da dal si questo può come ogni".split())
-_EN_WORDS = set("the of and to is that with for are this as can by from you it if or an be on at not "
+# manca "for": in italiano è anche l'abbreviazione di Forza
+_EN_WORDS = set("the of and to is that with are this as can by from you it if or an be on at not "
                 "which each".split())
 
 
@@ -48,31 +52,58 @@ def words(value):
     return re.findall(r"[a-zàèéìòù0-9]+", plain(value).lower())
 
 
-def is_italian(text):
-    """Vero se tra le parole comuni riconosciute almeno il 55% sono italiane.
-
-    Soglia scelta sui dati: sotto ci sono testi inglesi con le sole etichette tradotte (fino a 0,51),
-    sopra testi italiani che contengono una tabella inglese (da 0,56).
-    """
+def text_language(text):
+    """'it', 'en', 'mixed' (parti nelle due lingue) oppure 'unknown' se non ci sono parole riconoscibili."""
     w = words(text)
     it, en = sum(x in _IT_WORDS for x in w), sum(x in _EN_WORDS for x in w)
-    return it > 0 and it / (it + en) >= 0.55
+    if not it + en:
+        return "unknown"
+    share = it / (it + en)
+    return "it" if share >= 0.9 else "en" if share <= 0.1 else "mixed"
 
 
-def translated_text(overlay, base, cat):
-    """Testo dell'overlay che differisce dall'inglese; None se l'overlay non ha testo."""
-    fields = [f for f in MAIN_TEXT[cat] if overlay.get(f)]
-    if not fields:
-        return None
-    return " ".join(plain(overlay[f]) for f in fields if plain(overlay[f]) != plain(base.get(f)))
+def overlay_language(overlay, base, cat):
+    """Lingua di tutto il testo che l'app mostra: i campi dell'overlay, più quelli inglesi che non copre.
+
+    Ritorna (lingua, campi tradotti). Lingua None se l'overlay non ha testo.
+    """
+    if not any(plain(overlay.get(f)) for f in MAIN_TEXT[cat]):
+        return None, []
+    langs = {}
+    for f in MAIN_TEXT[cat]:
+        mine, english = plain(overlay.get(f)), plain(base.get(f))
+        if mine or english:
+            langs[f] = "en" if mine in ("", english) else text_language(mine)
+    known = set(langs.values()) - {"unknown"}
+    lang = "unknown" if not known else known.pop() if len(known) == 1 else "mixed"
+    return lang, [f for f, x in langs.items() if x in ("it", "mixed")]
 
 
-def set_fallback(entry):
-    """Il testo mostrato è inglese: non è una traduzione, quindi non ha un'origine propria."""
+def _set_or_drop(entry, values):
+    """Scrive i campi del testo. Chi c'è già resta al suo posto: spostarlo cambierebbe il file a ogni giro."""
     for f in TEXT_FIELDS:
-        if f != "language":  # toglierlo e rimetterlo cambierebbe l'ordine dei campi a ogni giro
+        if f not in values:
             entry.pop(f, None)
-    entry["language"] = "en"
+    entry.update(values)
+
+
+def set_text_provenance(entry, base, cat, is_official=lambda text: False):
+    """Ricava lingua e origine del testo dell'overlay. Non tocca le origini dichiarate."""
+    if entry.get("text_origin") in DECLARED:
+        entry.setdefault("language", "it")
+        return
+    lang, fields = overlay_language(entry, base, cat)
+    if lang is None:
+        _set_or_drop(entry, {})
+    elif lang == "en":
+        # testo ancora inglese: non è una traduzione, quindi non ha un'origine propria
+        _set_or_drop(entry, {"language": "en"})
+    elif lang == "mixed":
+        _set_or_drop(entry, {"language": "mixed", "text_origin": "mixed", "translated_fields": fields})
+    elif lang == "it" and is_official(" ".join(plain(entry[f]) for f in fields)):
+        _set_or_drop(entry, {"language": "it", "text_origin": "official_it"})
+    else:
+        _set_or_drop(entry, {"language": lang, "text_origin": "unknown"})
 
 
 def refresh_after_import(new, old, base, cat):
@@ -83,13 +114,8 @@ def refresh_after_import(new, old, base, cat):
         return
     for f in TEXT_FIELDS:
         new.pop(f, None)
-    text = translated_text(new, base, cat)
-    if text is None:
-        return
-    if is_italian(text):
-        new["language"], new["text_origin"] = "it", "unknown"
-    else:
-        set_fallback(new)
+    if base:
+        set_text_provenance(new, base, cat)
 
 
 class BookCatalog:
@@ -124,24 +150,82 @@ class BookCatalog:
         return None
 
 
+def title_key(title):
+    """Parole di un titolo, senza il tipo tra quadre: 'CREARE COSTRUTTO [CREAZIONE]' -> {creare, costrutto}."""
+    return frozenset(words(re.sub(r"\[.*?\]", "", plain(title)).replace("\u2019", "'")))
+
+
+def short_title_key(title):
+    """Come title_key, ma senza le parentesi: 'ASCOLTARE (SAG)' -> {ascoltare}."""
+    return title_key(re.sub(r"\(.*?\)", "", plain(title)))
+
+
 class Corpus:
-    """Testi ufficiali presenti nel repo: dice quanta parte di un testo vi compare parola per parola."""
+    """Testi ufficiali presenti nel repo, divisi per titolo.
+
+    Un testo è ufficiale se compare quasi parola per parola sotto il titolo della voce: trovarlo altrove
+    non basta, perché potrebbe essere il testo di un'altra voce (è successo con 'Colpo Terrificante').
+    """
 
     N = 5               # sequenze di 5 parole
     MIN_GRAMS = 8       # testi più corti: troppo poco per decidere
     THRESHOLD = 0.90    # soglia per dire "è quel testo"
+    SIMILAR = 0.50      # soglia per dire "è un'altra versione dello stesso testo"
 
-    def __init__(self, paths):
-        self._grams = set()
+    def __init__(self, folder):
+        paths = sorted(p for p in folder.rglob("*") if p.suffix in (".html", ".htm"))
+        if not paths:
+            raise FileNotFoundError(f"nessun testo in {folder}: senza le fonti non si può stabilire l'origine")
+        self._folder = folder
+        self._all, self._full, self._short = set(), {}, {}
         for p in paths:
-            self._grams.update(self._split(p.read_text(encoding="utf-8")))
+            self._add(p.read_text(encoding="utf-8"))
 
-    def _split(self, text):
+    def _add(self, text):
+        heads = [(m.start(), int(m[1]), m[2]) for m in re.finditer(r"<h([1-6])[^>]*>(.*?)</h\1>", text, re.S)]
+        self._all |= self._grams(text)
+        for i, (start, level, title) in enumerate(heads):
+            # la sezione finisce al prossimo titolo dello stesso livello o superiore
+            end = next((s for s, lv, _ in heads[i + 1:] if lv <= level), len(text))
+            grams = self._grams(text[start:end])
+            if len(grams) >= self.MIN_GRAMS:
+                self._full.setdefault(title_key(title), []).append(grams)
+                self._short.setdefault(short_title_key(title), []).append(grams)
+
+    def _grams(self, text):
         w = words(text)
-        return [" ".join(w[i:i + self.N]) for i in range(len(w) - self.N + 1)]
+        return {" ".join(w[i:i + self.N]) for i in range(len(w) - self.N + 1)}
 
-    def contains(self, text):
-        grams = self._split(text)
-        if len(grams) < self.MIN_GRAMS:
+    def _inside(self, grams, section, threshold=THRESHOLD):
+        return len(grams & section) / len(grams) >= threshold
+
+    def _candidate(self, text):
+        """Sequenze del testo, o None se è troppo corto o non compare nelle fonti."""
+        grams = self._grams(text)
+        return grams if len(grams) >= self.MIN_GRAMS and self._inside(grams, self._all) else None
+
+    def has_entry(self, text, titles, majority=False, family=False):
+        """Vero se il testo sta sotto uno dei titoli.
+
+        majority: più della metà delle sezioni con quel titolo deve averne un testo simile. Serve per le fonti
+        convertite dal PDF: 'Colpo Terrificante' vi compare tre volte, una con il testo di un altro talento.
+        family: vale anche un titolo fatto solo di parole del nome ('Elemental' per 'Air Elemental, Large').
+        """
+        grams = self._candidate(text)
+        if grams is None:
             return False
-        return sum(g in self._grams for g in grams) / len(grams) >= self.THRESHOLD
+        for t in titles:
+            sections = self._full.get(title_key(t), []) + self._short.get(short_title_key(t), [])
+            similar = sum(self._inside(grams, s, self.SIMILAR) for s in sections)
+            if any(self._inside(grams, s) for s in sections) and (not majority or similar * 2 > len(sections)):
+                return True
+        if family:
+            names = [title_key(t) for t in titles]
+            return any(self._inside(grams, s) for key, sections in self._full.items()
+                       if key and any(key < n for n in names) for s in sections)
+        return False
+
+    def has_file_text(self, text, name):
+        """Vero se il testo sta nel file indicato."""
+        grams, path = self._candidate(text), self._folder / name
+        return grams is not None and path.is_file() and self._inside(grams, self._grams(path.read_text(encoding="utf-8")))

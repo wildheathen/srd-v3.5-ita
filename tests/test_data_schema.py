@@ -117,6 +117,10 @@ BAD_OVERLAYS = [
     ({'slug': 'a', 'page_printed_it': 3}, 'pagina senza libro'),
     ({'slug': 'a', 'page_printed_en': 3}, 'pagina inglese nella voce italiana'),
     ({'slug': 'a', 'reviewed': 'no'}, 'reviewed non booleano'),
+    ({'slug': 'a', 'language': 'mixed', 'text_origin': 'official_it'}, 'misto ma ufficiale'),
+    ({'slug': 'a', 'language': 'it', 'text_origin': 'mixed', 'translated_fields': ['check']}, 'origine mista su italiano'),
+    ({'slug': 'a', 'language': 'mixed', 'text_origin': 'mixed'}, 'misto senza elenco dei campi'),
+    ({'slug': 'a', 'language': 'unknown', 'text_origin': 'official_it'}, 'lingua ignota ma ufficiale'),
     ({'name': 'A'}, 'senza slug'),
 ]
 
@@ -241,11 +245,25 @@ def test_listen_skill_and_trick_are_separate():
     assert 'benefit' in over['listen-to-this'] and 'check' not in over['listen-to-this']
 
 
-@pytest.mark.parametrize('lang', ['en', 'it'])
-def test_crowdin_files_do_not_mix_listen_skill_and_trick(lang):
-    """Se restano i testi vecchi, il prossimo import da Crowdin rimescola le due voci."""
-    flat = load(DATA / f'i18n/crowdin/{lang}/skills.json')
+def test_crowdin_english_file_does_not_mix_listen_skill_and_trick():
+    """Solo il file inglese: quello italiano lo scrive Crowdin e può essere ancora vecchio (vedi il test dell'import)."""
+    flat = load(DATA / 'i18n/crowdin/en/skills.json')
     assert 'listen.benefit' not in flat and 'listen-to-this.benefit' in flat
+
+
+def test_text_of_another_feat_is_not_official():
+    """awesome-blow contiene il testo di 'Creare Costrutto'."""
+    feats = {e['slug']: e for e in load(DATA / 'i18n/it/feats.json')}
+    assert feats['awesome-blow']['text_origin'] == 'unknown'
+
+
+def test_no_skill_showing_english_is_marked_italian():
+    base = {e['slug']: e for e in load(DATA / 'skills.json')}
+    for e in load(DATA / 'i18n/it/skills.json'):
+        if e.get('language') == 'it':
+            b = base[e['slug']]
+            shown = [f for f in prov.MAIN_TEXT['skills'] if e.get(f) or b.get(f)]
+            assert all(prov.plain(e.get(f)) not in ('', prov.plain(b.get(f))) for f in shown), e['slug']
 
 
 # ── Frontend ─────────────────────────────────────────────────────────────
@@ -373,6 +391,45 @@ def test_crowdin_import_of_new_text_resets_the_origin(crowdin_copy, monkeypatch)
     module('crowdin_sync', crowdin_copy, monkeypatch).import_translations('it')
     e = next(x for x in load(crowdin_copy / 'data/i18n/it/feats.json') if x['slug'] == slug)
     assert (e['language'], e['text_origin']) == ('it', 'unknown')
+
+
+def old_crowdin_listen_keys(root):
+    """Riporta crowdin/it/skills.json alla forma di prima della separazione (come su origin/l10n_master)."""
+    p = root / 'data/i18n/crowdin/it/skills.json'
+    flat = load(p)
+    trick = {k.split('.', 1)[1]: flat.pop(k) for k in list(flat) if k.startswith('listen-to-this.')}
+    for f in ('benefit', 'desc_html', 'source_book'):
+        if f in trick:  # se Crowdin ha già rimandato la forma vecchia non c'è niente da riportare
+            flat[f'listen.{f}'] = trick[f]
+    p.write_text(json.dumps(flat, ensure_ascii=False), encoding='utf-8')
+
+
+def test_crowdin_import_with_old_listen_keys_does_not_mix_them(crowdin_copy, monkeypatch):
+    old_crowdin_listen_keys(crowdin_copy)
+    module('crowdin_sync', crowdin_copy, monkeypatch).import_translations('it')
+    got = {e['slug']: e for e in load(crowdin_copy / 'data/i18n/it/skills.json')}
+    want = {e['slug']: e for e in load(DATA / 'i18n/it/skills.json')}
+    assert got['listen'] == want['listen']
+    assert got['listen-to-this'] == want['listen-to-this']
+
+
+def test_crowdin_import_works_without_english_file(tmp_path, monkeypatch):
+    """Le fixture della traduzione automatica hanno solo i file di traduzione."""
+    d = tmp_path / 'data/i18n/crowdin/it'
+    d.mkdir(parents=True)
+    (d / 'spells.json').write_text(json.dumps({'a.name': 'Nome', 'a.desc_html': 'testo'}), encoding='utf-8')
+    module('crowdin_sync', tmp_path, monkeypatch).import_translations('it')
+    assert load(tmp_path / 'data/i18n/it/spells.json') == [{'slug': 'a', 'name': 'Nome', 'desc_html': 'testo'}]
+
+
+def test_machine_overlay_entries_match_schema():
+    """Forma scritta da mt_apply.py: origine automatica, senza language."""
+    v = validator('entry-it.schema.json')
+    e = {'slug': 'a', 'name': 'A', 'desc_html': 'x', 'text_origin': 'machine_from_en', 'translated_from': 'en',
+         'translation_model': 'm', 'translation_date': '2026-12-02', 'reviewed': False, 'review_flags': ['x']}
+    assert not errors(v, e, 'esempio')
+    for p in sorted((DATA / 'i18n/it-machine').glob('*.json')):
+        assert not [x for e in load(p) for x in errors(v, e, p.name)]
 
 
 def test_translation_source_values_are_still_the_old_ones():

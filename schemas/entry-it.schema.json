@@ -24,18 +24,21 @@
     "language": {
       "enum": [
         "it",
-        "en"
+        "en",
+        "mixed",
+        "unknown"
       ],
-      "description": "it = testo tradotto. en = il testo è ancora quello inglese (fallback), anche se il nome è tradotto. Assente = la voce non ha testo."
+      "description": "Lingua di TUTTO il testo che l'app mostra, compresi i campi inglesi che l'overlay non copre. it = tutto tradotto. en = ancora il testo inglese, o inglese con qualche etichetta tradotta. mixed = in parte italiano e in parte inglese (vedi translated_fields). unknown = testo diverso dall'inglese ma senza parole riconoscibili. Assente = la voce non ha testo."
     },
     "text_origin": {
       "enum": [
         "official_it",
         "machine_from_en",
         "community",
+        "mixed",
         "unknown"
       ],
-      "description": "official_it = ritrovato nell'SRD italiano ufficiale (sources/pdf-ita). machine_from_en = traduzione automatica. community = approvata su Crowdin. unknown = testo italiano di origine non tracciata."
+      "description": "official_it = ritrovato nell'SRD italiano ufficiale (sources/pdf-ita) sotto il titolo della voce. machine_from_en = traduzione automatica. community = approvata su Crowdin. mixed = testo solo in parte tradotto, quindi senza un'origine unica. unknown = origine non tracciata. machine_from_en e community le dichiara chi scrive il testo e la migrazione non le tocca."
     },
     "translated_from": {
       "const": "en"
@@ -78,12 +81,18 @@
     },
     "book_id": false,
     "page_printed_en": false,
-    "page_pdf_en": false
+    "page_pdf_en": false,
+    "translated_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Solo con language = mixed: campi che contengono testo italiano. Gli altri sono in inglese."
+    }
   },
   "dependentRequired": {
-    "text_origin": [
-      "language"
-    ],
     "page_printed_it": [
       "book_id_it"
     ],
@@ -123,6 +132,90 @@
       "then": {
         "required": [
           "text_origin"
+        ],
+        "properties": {
+          "text_origin": {
+            "not": {
+              "const": "mixed"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "language": {
+            "const": "mixed"
+          }
+        },
+        "required": [
+          "language"
+        ]
+      },
+      "then": {
+        "required": [
+          "text_origin",
+          "translated_fields"
+        ],
+        "properties": {
+          "text_origin": {
+            "const": "mixed"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "translated_fields": false,
+          "text_origin": {
+            "not": {
+              "const": "mixed"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "language": {
+            "const": "unknown"
+          }
+        },
+        "required": [
+          "language"
+        ]
+      },
+      "then": {
+        "required": [
+          "text_origin"
+        ],
+        "properties": {
+          "text_origin": {
+            "const": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "text_origin": {
+            "enum": [
+              "official_it",
+              "community",
+              "mixed",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "text_origin"
+        ]
+      },
+      "then": {
+        "required": [
+          "language"
         ]
       }
     },

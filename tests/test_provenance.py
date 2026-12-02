@@ -84,9 +84,10 @@ def repo(tmp_path):
         {'name_en': 'Fireball', 'manual_name': 'Manuale del Giocatore 3.5', 'page': '266'},
         {'name_en': 'Frenzy', 'manual_name': 'Perfetto Avventuriero', 'page': '93'},
     ])
-    for sub, text in (('sources/srd/spells', EN_TEXT), ('sources/pdf-ita/05-talenti', SRD_IT_TEXT)):
+    for sub, titles, text in (('sources/srd/spells', ['Fireball', 'Aid, Mass', 'Bold', 'Shy'], EN_TEXT),
+                              ('sources/pdf-ita/05-talenti', ['AUDACE [GENERALE]'], SRD_IT_TEXT)):
         (tmp_path / sub).mkdir(parents=True)
-        (tmp_path / sub / 'a.html').write_text(text, encoding='utf-8')
+        (tmp_path / sub / 'a.html').write_text(''.join(f'<h2>{t}</h2>{text}' for t in titles), encoding='utf-8')
     return tmp_path
 
 
@@ -149,7 +150,7 @@ def test_existing_declared_values_are_kept(repo):
 
 def test_ocr_overlay_is_never_official_it(repo):
     """Anche se il testo fosse nell'SRD italiano, 'ocr' non basta a chiamarlo ufficiale."""
-    (repo / 'sources/pdf-ita/05-talenti/b.html').write_text(IT_TEXT, encoding='utf-8')
+    (repo / 'sources/pdf-ita/05-talenti/b.html').write_text('<h2>PALLA DI FUOCO</h2>' + IT_TEXT, encoding='utf-8')
     mig.migrate(repo)
     e = entry(repo, 'i18n/it/spells.json', 'fireball')
     assert (e['language'], e['text_origin']) == ('it', 'unknown')
@@ -345,6 +346,138 @@ def test_book_name_with_broken_accent_is_recognised(repo):
     assert entry(repo, 'feats.json', 'bold')['book_id'] == 'PG'
 
 
-def test_text_half_english_is_not_italian():
-    assert not prov.is_italian('il mago può usare la spell of wizard and the')  # 3 parole italiane, 3 inglesi
-    assert prov.is_italian('il mago può lanciare un incantesimo della lista con the spell')
+def test_text_language():
+    assert prov.text_language('il mago può usare la sua lista') == 'it'
+    assert prov.text_language('the wizard can use this list') == 'en'
+    assert prov.text_language('il mago può usare la spell of wizard and the') == 'mixed'
+    assert prov.text_language('Bonus +2 Forza') == 'unknown', 'nessuna parola riconoscibile'
+
+
+# ── Testi tradotti solo in parte ─────────────────────────────────────────
+
+def add_skill(repo, overlay):
+    dump(repo / 'data/skills.json', [{'name': 'Appraise', 'slug': 'appraise', 'source': 'PH',
+                                      'check': EN_TEXT, 'desc_html': EN_TEXT + ' z'}])
+    dump(repo / 'data/i18n/it/skills.json', [dict(overlay, slug='appraise', name='Valutare')])
+    mig.migrate(repo)
+    return entry(repo, 'i18n/it/skills.json', 'appraise')
+
+
+def test_partly_translated_entry_is_mixed_not_italian(repo):
+    e = add_skill(repo, {'check': IT_TEXT, 'desc_html': EN_TEXT + ' z'})
+    assert (e['language'], e['text_origin'], e['translated_fields']) == ('mixed', 'mixed', ['check'])
+
+
+def test_field_missing_in_overlay_is_shown_in_english_so_entry_is_mixed(repo):
+    e = add_skill(repo, {'check': IT_TEXT})
+    assert (e['language'], e['translated_fields']) == ('mixed', ['check'])
+
+
+def test_fully_translated_entry_is_italian(repo):
+    e = add_skill(repo, {'check': IT_TEXT, 'desc_html': IT_TEXT})
+    assert (e['language'], e['text_origin']) == ('it', 'unknown') and 'translated_fields' not in e
+
+
+def test_translated_fields_disappear_when_translation_is_completed(repo):
+    add_skill(repo, {'check': IT_TEXT})
+    p = repo / 'data/i18n/it/skills.json'
+    d = read(p)
+    d[0]['desc_html'] = IT_TEXT
+    dump(p, d)
+    mig.migrate(repo)
+    e = entry(repo, 'i18n/it/skills.json', 'appraise')
+    assert e['language'] == 'it' and 'translated_fields' not in e
+
+
+# ── Il testo ufficiale deve stare sotto il titolo giusto ─────────────────
+
+def replace_slug(repo, rel, old, **new):
+    p = repo / 'data' / rel
+    dump(p, [dict(e, **new) if e['slug'] == old else e for e in read(p)])
+
+
+def test_official_text_under_another_title_is_not_official(repo):
+    """Caso vero: 'Colpo Terrificante' aveva il testo di 'Creare Costrutto'."""
+    (repo / 'sources/pdf-ita/05-talenti/a.html').write_text('<h2>ALTRO TALENTO [GENERALE]</h2>' + SRD_IT_TEXT,
+                                                            encoding='utf-8')
+    mig.migrate(repo)
+    assert entry(repo, 'i18n/it/feats.json', 'bold')['text_origin'] == 'unknown'
+
+
+def test_most_italian_sections_with_that_title_must_agree(repo):
+    """L'SRD convertito ha più sezioni 'Colpo Terrificante', una con il testo di un altro talento."""
+    (repo / 'sources/pdf-ita/05-talenti/b.html').write_text('<h2>AUDACE [CREAZIONE]</h2>' + IT_TEXT, encoding='utf-8')
+    mig.migrate(repo)
+    assert entry(repo, 'i18n/it/feats.json', 'bold')['text_origin'] == 'unknown'
+
+
+def test_known_srd_title_different_from_overlay_name_is_accepted(repo):
+    """Cleave si chiama 'Incalzare' nell'SRD e 'Fendente' nell'overlay."""
+    replace_slug(repo, 'feats.json', 'bold', slug='cleave', name='Cleave')
+    replace_slug(repo, 'i18n/it/feats.json', 'bold', slug='cleave', name='Fendente')
+    (repo / 'sources/pdf-ita/05-talenti/a.html').write_text('<h2>INCALZARE [GENERALE]</h2>' + SRD_IT_TEXT,
+                                                            encoding='utf-8')
+    mig.migrate(repo)
+    assert entry(repo, 'i18n/it/feats.json', 'cleave')['text_origin'] == 'official_it'
+
+
+def test_subsections_belong_to_their_title(repo):
+    """Il testo di una classe continua dopo i sottotitoli <h3>."""
+    (repo / 'sources/srd/spells/a.html').write_text(
+        '<h2>Fireball</h2><p>x</p><h3>Detail</h3>' + EN_TEXT + '<h2>Other</h2>', encoding='utf-8')
+    mig.migrate(repo)
+    assert entry(repo, 'spells.json', 'fireball')['text_origin'] == 'official_en'
+    assert entry(repo, 'spells.json', 'aid-mass')['text_origin'] == 'unknown'
+
+
+def test_monster_variant_is_found_under_its_family_title(repo):
+    """'Air Elemental, Large' sta nella sezione 'Elemental'; una parola in comune non basta se il testo è altrove."""
+    (repo / 'sources/srd/spells/m.html').write_text('<h2>Elemental</h2>' + EN_TEXT, encoding='utf-8')
+    m = {'type': 'x', 'source': 'SRD', 'desc_html': EN_TEXT}
+    dump(repo / 'data/monsters.json', [dict(m, name='Air Elemental, Large', slug='ael'), dict(m, name='Golem', slug='gol')])
+    mig.migrate(repo)
+    assert entry(repo, 'monsters.json', 'ael')['text_origin'] == 'official_en'
+    assert entry(repo, 'monsters.json', 'gol')['text_origin'] == 'unknown'
+
+
+def test_rules_page_is_compared_with_its_own_file(repo):
+    """Le pagine di regole hanno un nome italiano nei dati base: si confronta il file sorgente dichiarato."""
+    r = {'source': 'SRD', 'desc_html': EN_TEXT}
+    dump(repo / 'data/rules.json', [dict(r, name='Regole', slug='r1', source_file='spells/a.html'),
+                                    dict(r, name='Altre', slug='r2', source_file='spells/manca.html')])
+    mig.migrate(repo)
+    assert entry(repo, 'rules.json', 'r1')['text_origin'] == 'official_en'
+    assert entry(repo, 'rules.json', 'r2')['text_origin'] == 'unknown'
+
+
+# ── Rilanciare la migrazione quando il testo cambia ──────────────────────
+
+def test_official_origin_is_recomputed_when_text_changes(repo):
+    mig.migrate(repo)
+    replace_slug(repo, 'spells.json', 'fireball', desc_html=IT_TEXT)
+    replace_slug(repo, 'i18n/it/feats.json', 'bold', desc_html=IT_TEXT)
+    mig.migrate(repo)
+    assert entry(repo, 'spells.json', 'fireball')['text_origin'] == 'unknown'
+    assert entry(repo, 'i18n/it/feats.json', 'bold')['text_origin'] == 'unknown'
+
+
+@pytest.mark.parametrize('origin', ['machine_from_en', 'community'])
+@pytest.mark.parametrize('text', ['<p>Bonus +2</p>', IT_TEXT, EN_LABELS], ids=['breve', 'italiano', 'etichette'])
+def test_declared_origin_is_never_erased(repo, origin, text):
+    p = repo / 'data/i18n/it/spells.json'
+    d = read(p)
+    extra = {'language': 'it', 'text_origin': origin}
+    if origin == 'machine_from_en':
+        extra.update(translated_from='en', translation_model='m', translation_date='2026-12-02')
+    d[0] = {'slug': 'fireball', 'name': 'Palla di fuoco', 'desc_html': text, **extra}
+    dump(p, d)
+    mig.migrate(repo)
+    e = entry(repo, 'i18n/it/spells.json', 'fireball')
+    assert {k: e.get(k) for k in extra} == extra
+
+
+def test_short_text_without_known_words_is_unknown(repo):
+    replace_slug(repo, 'i18n/it/spells.json', 'fireball', desc_html='<p>Bonus +2 Forza</p>')
+    mig.migrate(repo)
+    e = entry(repo, 'i18n/it/spells.json', 'fireball')
+    assert (e['language'], e['text_origin']) == ('unknown', 'unknown')

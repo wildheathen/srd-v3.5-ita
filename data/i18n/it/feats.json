@@ -1204,7 +1204,7 @@
     "reference": "pag. 286",
     "desc_html": "<p><strong>Prerequisiti:</strong> Creare Armi e Armature Magiche, Creare Oggetti Meravigliosi.</p>\n<p><strong>Beneficio:</strong> Una creatura con questo talento può creare qualsiasi costrutto di cui soddisfi i prerequisiti.<br>\nIncantare un costrutto richiede un giorno per ogni 1.000 mo del suo prezzo di mercato.<br>\nPer incantare un costrutto, un incantatore deve spendere 1/25 del prezzo dell'oggetto in PE e consumare materie prime pari a metà del suo prezzo (vedi le schede di \"Golem\", \"Guardiano protettore\" e \"Omuncolo\" per i dettagli).<br>\nUna creatura con questo talento può riparare costrutti che hanno subito danni.<br>\nIn una giornata di lavoro, la creatura può riparare fino a 20 danni, spendendo 50 mo per ogni punto di danno riparato.<br>\nUn costrutto appena creato ha i punti ferita medi per i suoi Dadi Vita.</p>",
     "language": "it",
-    "text_origin": "official_it",
+    "text_origin": "unknown",
     "book_id_it": "MM",
     "page_printed_it": 304
   },

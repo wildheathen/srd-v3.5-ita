@@ -6852,10 +6852,13 @@
     "manual_name": "Manuale del Giocatore 3.5",
     "reference": "pag. 219",
     "desc_html": "<p>Cambi il tempo meteorologico nell'area locale. Ci vogliono 10 minuti per lanciare l'incantesimo e altri 10 minuti perché gli effetti si manifestino. Puoi invocare condizioni meteorologiche appropriate al clima e alla stagione dell'area in cui ti trovi.</p>\n<p>Puoi controllare il tempo generale: pioggia, neve, grandine, nebbia, vento, tempesta. Puoi cambiare il tempo al momento del lancio e poi di nuovo una volta ogni 10 minuti per la durata dell'incantesimo.</p>\n<table class=\"half-width-table\" data-debug=\"no-caption\">\n<tbody>\n<tr>\n<th>Season</th>\n<th>Possible Weather</th>\n</tr>\n<tr>\n<td>Spring</td>\n<td>Tornado, thunderstorm, sleet storm, or hot weather</td>\n</tr>\n<tr>\n<td>Summer</td>\n<td>Torrential rain, heat wave, or hailstorm</td>\n</tr>\n<tr>\n<td>Autumn</td>\n<td>Hot or cold weather, fog, or sleet</td>\n</tr>\n<tr>\n<td>Winter</td>\n<td>Frigid cold, blizzard, or thaw</td>\n</tr>\n<tr>\n<td>Late winter</td>\n<td>Hurricane-force winds or early spring (coastal area)</td>\n</tr>\n</tbody>\n</table>",
-    "language": "it",
-    "text_origin": "unknown",
+    "language": "mixed",
+    "text_origin": "mixed",
     "book_id_it": "PH",
-    "page_printed_it": 219
+    "page_printed_it": 219,
+    "translated_fields": [
+      "desc_html"
+    ]
   },
   {
     "slug": "control-winds",
@@ -9081,10 +9084,13 @@
     "manual_name": "Manuale del Giocatore 3.5",
     "reference": "pag. 244",
     "desc_html": "<p>Puoi percepire la presenza del male. La quantità di informazioni rivelate dipende da quanto tempo studi una particolare area o soggetto.</p>\n<p><em>1° Round:</em> Presenza o assenza di male.</p>\n<p><em>2° Round:</em> Numero di aure malvagie (creature, oggetti o incantesimi) nell'area e il potere dell'aura malvagia più potente presente.</p>\n<p><em>3° Round:</em> Il potere e la posizione di ogni aura. Se un'aura è fuori dal tuo campo visivo, ne conosci la direzione ma non la posizione esatta.</p>\n<p><em>Potenza dell'Aura:</em> Il potere di un'aura malvagia dipende dal tipo di creatura od oggetto che la emana e dalla sua potenza.</p>\n<p>Se un'aura di allineamento è travolgente (vedi sotto), e la forza dell'aura è almeno il doppio del tuo livello del personaggio, sei <i>stordito</i> per 1 round e l'aura ti risulta come se fosse solo forte.</p>\n<table class=\"half-width-table\" data-debug=\"no-caption\">\n<tbody>\n<tr>\n<td></td>\n<th class=\"middle-line\" colspan=\"4\">Aura Power</th>\n</tr>\n<tr>\n<th>Creature/Object</th>\n<th>Faint</th>\n<th>Moderate</th>\n<th>Strong</th>\n<th>Overwhelming</th>\n</tr>\n<tr>\n<td>Evil creature<sup>1</sup>(HD)</td>\n<td>10 or lower</td>\n<td>11–25</td>\n<td>26–50</td>\n<td>51 or higher</td>\n</tr>\n<tr>\n<td>Undead (HD)</td>\n<td>2 or lower</td>\n<td>3–8</td>\n<td>9–20</td>\n<td>21 or higher</td>\n</tr>\n<tr>\n<td>Evil outsider (HD)</td>\n<td>1 or lower</td>\n<td>2–4</td>\n<td>5–10</td>\n<td>11 or higher</td>\n</tr>\n<tr>\n<td>Cleric of an evil deity <sup>2</sup>(class levels)</td>\n<td>1</td>\n<td>2–4</td>\n<td>5–10</td>\n<td>11 or higher</td>\n</tr>\n<tr>\n<td>Evil magic item or spell (caster level)</td>\n<td>2nd or lower</td>\n<td>3rd–8th</td>\n<td>9th–20th</td>\n<td>21st or higher</td>\n</tr>\n<tr>\n<td colspan=\"5\">1 Except for undead and outsiders, which have their own entries on the table.</td>\n</tr>\n<tr>\n<td colspan=\"5\">\n            2 Some characters who are not clerics may radiate an aura of equivalent power. The class description will\n            indicate whether this applies.\n          </td>\n</tr>\n</tbody>\n</table>\n<table class=\"half-width-table\" data-debug=\"no-caption\">\n<tbody>\n<tr>\n<th>Original Strength</th>\n<th>Duration of Lingering Aura</th>\n</tr>\n<tr>\n<td>Faint</td>\n<td>1d6 rounds</td>\n</tr>\n<tr>\n<td>Moderate</td>\n<td>1d6 minutes</td>\n</tr>\n<tr>\n<td>Strong</td>\n<td>1d6x10 minutes</td>\n</tr>\n<tr>\n<td>Overwhelming</td>\n<td>1d6 days</td>\n</tr>\n</tbody>\n</table>",
-    "language": "it",
-    "text_origin": "unknown",
+    "language": "mixed",
+    "text_origin": "mixed",
     "book_id_it": "PH",
-    "page_printed_it": 244
+    "page_printed_it": 244,
+    "translated_fields": [
+      "desc_html"
+    ]
   },
   {
     "slug": "detect-favored-enemy",
@@ -9295,10 +9301,13 @@
     "manual_name": "Manuale del Giocatore 3.5",
     "reference": "pag. 245",
     "desc_html": "<p>Puoi individuare l'aura che circonda le creature non morte. La quantità di informazioni rivelate dipende da quanto tempo studi una particolare area.</p>\n<p><em>1° Round:</em> Presenza o assenza di aure non morte.</p>\n<p><em>2° Round:</em> Numero di aure non morte nell'area e il potere dell'aura non morta più potente presente.</p>\n<p><em>3° Round:</em> La forza e la posizione di ogni aura. Se un'aura è fuori dal tuo campo visivo, ne conosci la direzione ma non la posizione esatta.</p>\n<table class=\"half-width-table\" data-debug=\"no-caption\">\n<tbody>\n<tr>\n<th>HD</th>\n<th>Strength</th>\n</tr>\n<tr>\n<td>1 or lower</td>\n<td>Faint</td>\n</tr>\n<tr>\n<td>2–4</td>\n<td>Moderate</td>\n</tr>\n<tr>\n<td>5–10</td>\n<td>Strong</td>\n</tr>\n<tr>\n<td>11 or higher</td>\n<td>Overwhelming</td>\n</tr>\n</tbody>\n</table>\n<table class=\"half-width-table\" data-debug=\"no-caption\">\n<tbody>\n<tr>\n<th>Original Strength</th>\n<th>Duration of Lingering Aura</th>\n</tr>\n<tr>\n<td>Faint</td>\n<td>1d6 rounds</td>\n</tr>\n<tr>\n<td>Moderate</td>\n<td>1d6 minutes</td>\n</tr>\n<tr>\n<td>Strong</td>\n<td>1d6x10 minutes</td>\n</tr>\n<tr>\n<td>Overwhelming</td>\n<td>1d6 days</td>\n</tr>\n</tbody>\n</table>",
-    "language": "it",
-    "text_origin": "unknown",
+    "language": "mixed",
+    "text_origin": "mixed",
     "book_id_it": "PH",
-    "page_printed_it": 245
+    "page_printed_it": 245,
+    "translated_fields": [
+      "desc_html"
+    ]
   },
   {
     "slug": "detect-vestige",
@@ -17966,10 +17975,13 @@
     "manual_name": "Manuale del Giocatore 3.5",
     "reference": "pag. 246",
     "desc_html": "<p>Questo incantesimo trasferisce una porzione del tuo potere magico a un altro soggetto. Il soggetto ottiene la capacità di lanciare un incantesimo predeterminato, come se fosse un incantatore. Il soggetto deve avere un punteggio di Intelligenza e Saggezza di almeno 1 per ricevere questo dono. Solo gli incantesimi del chierico possono essere trasferiti in questo modo.</p>\n<p>Il soggetto non può mai ottenere più incantesimi di quanti tu trasferisca. Una volta che il soggetto lancia l'incantesimo, l'abilità viene consumata.</p>\n<table class=\"half-width-table\" data-debug=\"no-caption\">\n<tbody>\n<tr>\n<th>HD of Recipient</th>\n<th>Spells Imbued</th>\n</tr>\n<tr>\n<td>2 or lower</td>\n<td>One 1st-level spell</td>\n</tr>\n<tr>\n<td>3–4</td>\n<td>One or two 1st-level spells</td>\n</tr>\n<tr>\n<td>5 or higher</td>\n<td>One or two 1st-level spells and one 2nd-level spell</td>\n</tr>\n</tbody>\n</table>",
-    "language": "it",
-    "text_origin": "unknown",
+    "language": "mixed",
+    "text_origin": "mixed",
     "book_id_it": "PH",
-    "page_printed_it": 246
+    "page_printed_it": 246,
+    "translated_fields": [
+      "desc_html"
+    ]
   },
   {
     "slug": "immediate-assistance",
@@ -25683,10 +25695,13 @@
     "manual_name": "Manuale del Giocatore 3.5",
     "reference": "pag. 260",
     "desc_html": "<p><i>Muro prismatico</i> crea un muro verticale e opaco — un piano scintillante e multicolore di luce che ti protegge da tutte le forme di attacco. Il muro lampeggia con sette colori, ciascuno dei quali ha un potere e uno scopo distinti. Il muro è immobile, e puoi passarvi attraverso e restare vicino al muro senza danni. Tuttavia, qualsiasi altra creatura con meno di 8 DV che si trovi entro 6 metri dal muro viene accecata per 2d4 round dalla luminosità cangiante.</p>\n<p>Ogni colore nel muro ha un effetto speciale. La tabella seguente mostra i sette colori del muro, l'ordine in cui appaiono, i loro effetti sui bersagli e ciò che può annullarli.</p>\n<table class=\"half-width-table\" data-debug=\"no-caption\">\n<tbody>\n<tr>\n<th>Color</th>\n<th>Order</th>\n<th>Effect of Color</th>\n<th>Negated By</th>\n</tr>\n<tr>\n<td>Red</td>\n<td>1st</td>\n<td>Stops nonmagical ranged weapons.<br/>Deals 20 points of fire damage (Reflex half).</td>\n<td><i>Cone of cold</i></td>\n</tr>\n<tr>\n<td>Orange</td>\n<td>2nd</td>\n<td>Stops magical ranged weapons.<br/>Deals 40 points of acid damage (Reflex half).</td>\n<td><i>Gust of wind</i></td>\n</tr>\n<tr>\n<td>Yellow</td>\n<td>3rd</td>\n<td>Stops poisons, gases, and petrification.<br/>Deals 80 points of electricity damage (Reflex half).</td>\n<td><i>Disintegrate</i></td>\n</tr>\n<tr>\n<td>Green</td>\n<td>4th</td>\n<td>Stops breath weapons.<br/>Poison (Kills; Fortitude partial for 1d6 points of Con damage instead).</td>\n<td><i>Passwall</i></td>\n</tr>\n<tr>\n<td>Blue</td>\n<td>5th</td>\n<td>Stops divination and mental attacks.<br/>Turned to stone (Fortitude negates).</td>\n<td><i>Magic missile</i></td>\n</tr>\n<tr>\n<td>Indigo</td>\n<td>6th</td>\n<td>Stops all spells.<br/>Will save or become insane (as <i>insanity</i> spell).</td>\n<td><i>Daylight</i></td>\n</tr>\n<tr>\n<td>Violet</td>\n<td>7th</td>\n<td>\n            Energy field destroys all objects and effects.<sup>1</sup><br/>Creatures sent to another plane (Will\n            negates).\n          </td>\n<td><i>Dispel magic</i></td>\n</tr>\n<tr>\n<td colspan=\"4\">\n            1 The violet effect makes the special effects of the other six colors redundant, but these six effects are\n            included here because certain magic items can create prismatic effects one color at a time, and spell\n            resistance might render some colors ineffective (see above).\n          </td>\n</tr>\n</tbody>\n</table>",
-    "language": "it",
-    "text_origin": "unknown",
+    "language": "mixed",
+    "text_origin": "mixed",
     "book_id_it": "PH",
-    "page_printed_it": 260
+    "page_printed_it": 260,
+    "translated_fields": [
+      "desc_html"
+    ]
   },
   {
     "slug": "probe-thoughts",
@@ -28908,10 +28923,13 @@
     "manual_name": "Manuale del Giocatore 3.5",
     "reference": "pag. 288",
     "desc_html": "<p>Puoi vedere e sentire una creatura, che può trovarsi a qualsiasi distanza. Se il soggetto riesce in un tiro salvezza sulla Volontà, il tentativo di scrutamento fallisce semplicemente. La difficoltà del tiro salvezza dipende da quanto bene conosci il soggetto e da che tipo di connessione fisica (se presente) hai con quella creatura. Inoltre, se il soggetto si trova su un altro piano, ottiene un bonus di +5 al tiro salvezza sulla Volontà.</p>\n<p>Se il tiro salvezza fallisce, puoi vedere e sentire il soggetto e l'area circostante (circa 3 metri in tutte le direzioni dal soggetto). Se il soggetto si muove, il sensore segue a una velocità fino a 45 metri.</p>\n<p><em>Focus:</em> Uno specchio d'argento del valore di almeno 1.000 mo.</p>\n<table class=\"half-width-table\" data-debug=\"no-caption\">\n<tbody>\n<tr>\n<th>Knowledge</th>\n<th>Will Save Modifier</th>\n</tr>\n<tr>\n<td>None<sup>1</sup></td>\n<td>+10</td>\n</tr>\n<tr>\n<td>Secondhand (you have heard of the subject)</td>\n<td>+5</td>\n</tr>\n<tr>\n<td>Firsthand (you have met the subject)</td>\n<td>+0</td>\n</tr>\n<tr>\n<td>Familiar (you know the subject well)</td>\n<td>–5</td>\n</tr>\n<tr>\n<td colspan=\"2\">1 You must have some sort of connection to a creature you have no knowledge of.</td>\n</tr>\n<tr>\n<th>Connection</th>\n<th>Will Save Modifier</th>\n</tr>\n<tr>\n<td>Likeness or picture</td>\n<td>–2</td>\n</tr>\n<tr>\n<td>Possession or garment</td>\n<td>–4</td>\n</tr>\n<tr>\n<td>Body part, lock of hair, bit of nail, etc.</td>\n<td>–10</td>\n</tr>\n</tbody>\n</table>",
-    "language": "it",
-    "text_origin": "unknown",
+    "language": "mixed",
+    "text_origin": "mixed",
     "book_id_it": "PH",
-    "page_printed_it": 288
+    "page_printed_it": 288,
+    "translated_fields": [
+      "desc_html"
+    ]
   },
   {
     "slug": "scrying-greater",
@@ -31767,10 +31785,13 @@
     "manual_name": "Manuale del Giocatore 3.5",
     "reference": "pag. 280",
     "desc_html": "<p>Gli incantesimi e gli effetti simili a incantesimi mirati su di te vengono rivolti contro l'incantatore originale. L'abiurazione devia solo gli incantesimi che ti hanno come bersaglio. Gli incantesimi ad effetto e ad area non sono influenzati. <i>Deviare incantesimi</i> non riesce nemmeno a fermare gli incantesimi a contatto.</p>\n<p>Da sette a dieci (1d4+6) livelli di incantesimo vengono deviati. L'esatto numero di livelli di incantesimo è determinato al momento del lancio.</p>\n<table class=\"half-width-table\" data-debug=\"no-caption\">\n<tbody>\n<tr>\n<th>d%</th>\n<th>Effect</th>\n</tr>\n<tr>\n<td>01–70</td>\n<td>Spell drains away without effect.</td>\n</tr>\n<tr>\n<td>71–80</td>\n<td>Spell affects both of you equally at full effect.</td>\n</tr>\n<tr>\n<td>81–97</td>\n<td>Both turning effects are rendered nonfunctional for 1d4 minutes.</td>\n</tr>\n<tr>\n<td>98–100</td>\n<td>Both of you go through a rift into another plane.</td>\n</tr>\n</tbody>\n</table>",
-    "language": "it",
-    "text_origin": "unknown",
+    "language": "mixed",
+    "text_origin": "mixed",
     "book_id_it": "PH",
-    "page_printed_it": 280
+    "page_printed_it": 280,
+    "translated_fields": [
+      "desc_html"
+    ]
   },
   {
     "slug": "spell-vulnerability",
@@ -33884,9 +33905,13 @@
     "manual_name": "Manuale del Giocatore 3.5",
     "reference": "pag. 231",
     "desc_html": "<p>Questo incantesimo funziona come <i>evocare alleato naturale I</i>, tranne che puoi evocare una creatura del 9° livello, 1d3 creature dell'8° livello dello stesso tipo, o 1d4+1 creature di livello inferiore dello stesso tipo.</p>\n<table class=\"half-width-table\" data-debug=\"no-caption\">\n<tbody>\n<tr>\n<th>Summon Nature’s Ally</th>\n</tr>\n<tr>\n<th>1st Level</th>\n</tr>\n<tr>\n<td>Dire rat</td>\n</tr>\n<tr>\n<td>Eagle (animal)</td>\n</tr>\n<tr>\n<td>Monkey (animal)</td>\n</tr>\n<tr>\n<td>Octopus<sup>1</sup>(animal)</td>\n</tr>\n<tr>\n<td>Owl (animal)</td>\n</tr>\n<tr>\n<td>Porpoise<sup>1</sup>(animal)</td>\n</tr>\n<tr>\n<td>Snake, Small viper (animal)</td>\n</tr>\n<tr>\n<td>Wolf (animal)</td>\n</tr>\n<tr>\n<th>2nd Level</th>\n</tr>\n<tr>\n<td>Bear, black (animal)</td>\n</tr>\n<tr>\n<td>Crocodile (animal)</td>\n</tr>\n<tr>\n<td>Dire badger</td>\n</tr>\n<tr>\n<td>Dire bat</td>\n</tr>\n<tr>\n<td>Elemental, Small (any)</td>\n</tr>\n<tr>\n<td>Hippogriff</td>\n</tr>\n<tr>\n<td>Shark, Medium<sup>1</sup>(animal)</td>\n</tr>\n<tr>\n<td>Snake, Medium viper (animal)</td>\n</tr>\n<tr>\n<td>Squid<sup>1</sup>(animal)</td>\n</tr>\n<tr>\n<td>Wolverine (animal)</td>\n</tr>\n<tr>\n<th>3rd Level</th>\n</tr>\n<tr>\n<td>Ape (animal)</td>\n</tr>\n<tr>\n<td>Dire weasel</td>\n</tr>\n<tr>\n<td>Dire wolf</td>\n</tr>\n<tr>\n<td>Eagle, giant [NG]</td>\n</tr>\n<tr>\n<td>Lion</td>\n</tr>\n<tr>\n<td>Owl, giant [NG]</td>\n</tr>\n<tr>\n<td>Satyr [CN; without pipes]</td>\n</tr>\n<tr>\n<td>Shark, Large<sup>1</sup>(animal)</td>\n</tr>\n<tr>\n<td>Snake, constrictor (animal)</td>\n</tr>\n<tr>\n<td>Snake, Large viper (animal)</td>\n</tr>\n<tr>\n<td>Thoqqua</td>\n</tr>\n<tr>\n<th>4th Level</th>\n</tr>\n<tr>\n<td>Arrowhawk, juvenile</td>\n</tr>\n<tr>\n<td>Bear, brown (animal)</td>\n</tr>\n<tr>\n<td>Crocodile, giant (animal)</td>\n</tr>\n<tr>\n<td>Deinonychus (dinosaur)</td>\n</tr>\n<tr>\n<td>Dire ape</td>\n</tr>\n<tr>\n<td>Dire boar</td>\n</tr>\n<tr>\n<td>Dire wolverine</td>\n</tr>\n<tr>\n<td>Elemental, Medium (any)</td>\n</tr>\n<tr>\n<td>Salamander, flamebrother [NE]</td>\n</tr>\n<tr>\n<td>Sea cat<sup>1</sup></td>\n</tr>\n<tr>\n<td>Shark, Huge<sup>1</sup>(animal)</td>\n</tr>\n<tr>\n<td>Snake, Huge viper (animal)</td>\n</tr>\n<tr>\n<td>Tiger (animal)</td>\n</tr>\n<tr>\n<td>Tojanida, juvenile<sup>1</sup></td>\n</tr>\n<tr>\n<td>Unicorn [CG]</td>\n</tr>\n<tr>\n<td>Xorn, minor</td>\n</tr>\n<tr>\n<th>5th Level</th>\n</tr>\n<tr>\n<td>Arrowhawk, adult</td>\n</tr>\n<tr>\n<td>Bear, polar (animal)</td>\n</tr>\n<tr>\n<td>Dire lion</td>\n</tr>\n<tr>\n<td>Elasmosaurus<sup>1</sup>(dinosaur)</td>\n</tr>\n<tr>\n<td>Elemental, Large (any)</td>\n</tr>\n<tr>\n<td>Griffon</td>\n</tr>\n<tr>\n<td>Janni (genie)</td>\n</tr>\n<tr>\n<td>Rhinoceros (animal)</td>\n</tr>\n<tr>\n<td>Satyr [CN; with pipes]</td>\n</tr>\n<tr>\n<td>Snake, giant constrictor (animal)</td>\n</tr>\n<tr>\n<td>Nixie (sprite)</td>\n</tr>\n<tr>\n<td>Tojanida, adult<sup>1</sup></td>\n</tr>\n<tr>\n<td>Whale, orca<sup>1</sup>(animal)</td>\n</tr>\n<tr>\n<th>6th Level</th>\n</tr>\n<tr>\n<td>Dire bear</td>\n</tr>\n<tr>\n<td>Elemental, Huge (any)</td>\n</tr>\n<tr>\n<td>Elephant (animal)</td>\n</tr>\n<tr>\n<td>Girallon</td>\n</tr>\n<tr>\n<td>Megaraptor (dinosaur)</td>\n</tr>\n<tr>\n<td>Octopus, giant<sup>1</sup>(animal)</td>\n</tr>\n<tr>\n<td>Pixie* (sprite) [NG; no special arrows]</td>\n</tr>\n<tr>\n<td>Salamander, average [NE]</td>\n</tr>\n<tr>\n<td>Whale, baleen<sup>1</sup></td>\n</tr>\n<tr>\n<td>Xorn, average</td>\n</tr>\n<tr>\n<td>*Can’t cast <i>irresistible dance</i></td>\n</tr>\n<tr>\n<th>7th Level</th>\n</tr>\n<tr>\n<td>Arrowhawk, elder</td>\n</tr>\n<tr>\n<td>Dire tiger</td>\n</tr>\n<tr>\n<td>Elemental, greater (any)</td>\n</tr>\n<tr>\n<td>Djinni (genie) [NG]</td>\n</tr>\n<tr>\n<td>Invisible stalker</td>\n</tr>\n<tr>\n<td>Pixie* (sprite) [NG; with sleep arrows]</td>\n</tr>\n<tr>\n<td>Squid, giant<sup>1</sup>(animal)</td>\n</tr>\n<tr>\n<td>Triceratops (dinosaur)</td>\n</tr>\n<tr>\n<td>Tyrannosaurus (dinosaur)</td>\n</tr>\n<tr>\n<td>Whale, cachalot<sup>1</sup>(animal)</td>\n</tr>\n<tr>\n<td>Xorn, elder</td>\n</tr>\n<tr>\n<td>*Can’t cast <i>irresistible dance</i></td>\n</tr>\n<tr>\n<th>8th Level</th>\n</tr>\n<tr>\n<td>Dire shark<sup>1</sup></td>\n</tr>\n<tr>\n<td>Roc</td>\n</tr>\n<tr>\n<td>Salamander, noble [NE]</td>\n</tr>\n<tr>\n<td>Tojanida, elder</td>\n</tr>\n<tr>\n<th>9th Level</th>\n</tr>\n<tr>\n<td>Elemental, elder</td>\n</tr>\n<tr>\n<td>Grig [NG; with fiddle] (sprite)</td>\n</tr>\n<tr>\n<td>Pixie* (sprite) [NG; with sleep and memory loss arrows]</td>\n</tr>\n<tr>\n<td>Unicorn, celestial charger</td>\n</tr>\n<tr>\n<td>*Can cast <i>irresistible dance</i></td>\n</tr>\n<tr>\n<td>1 May be summoned only into an aquatic or watery environment.</td>\n</tr>\n</tbody>\n</table>",
-    "language": "en",
+    "language": "mixed",
     "book_id_it": "PH",
-    "page_printed_it": 231
+    "page_printed_it": 231,
+    "text_origin": "mixed",
+    "translated_fields": [
+      "desc_html"
+    ]
   },
   {
     "slug": "summon-natures-ally-v",

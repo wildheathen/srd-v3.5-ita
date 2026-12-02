@@ -33,7 +33,7 @@
         "community",
         "unknown"
       ],
-      "description": "official_en = ritrovato parola per parola nell'SRD inglese (sources/srd). unknown = origine non dimostrata (per esempio copie di dndtools.net non confrontate con il manuale)."
+      "description": "official_en = ritrovato parola per parola nell'SRD inglese (sources/srd), sotto il titolo della voce. unknown = origine non dimostrata (per esempio copie di dndtools.net non confrontate con il manuale)."
     },
     "book_id": {
       "type": "string",
