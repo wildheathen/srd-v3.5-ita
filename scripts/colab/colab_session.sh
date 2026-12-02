@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Pilota la sessione Colab della prova (da WSL). Ogni sottocomando fa una cosa sola.
+#   bash colab_session.sh gpus            GPU permesse dal piano, saldo e consumo (non avvia nulla)
 #   bash colab_session.sh new [GPU]      crea la VM (default G4) e mostra consumo e GPU   <- costa unità
 #   bash colab_session.sh push            carica script, input e pagine PNG sulla VM
 #   bash colab_session.sh setup           installazioni (in background) ; poi: log setup
@@ -20,6 +21,7 @@ bg() {  # $1 nome log, $2 comando shell da lanciare staccato sulla VM
 }
 
 case "${1:-}" in
+  gpus) /home/gonzo/.local/share/uv/tools/google-colab-cli/bin/python "$HERE/colab_gpus.py" ;;
   new)
     $C new -s $S --gpu "${2:-G4}"
     $C usage
@@ -29,8 +31,13 @@ case "${1:-}" in
     tar -C "$HERE" --exclude=__pycache__ -czf "$tmp/cb.tgz" .
     $C upload -s $S "$tmp/cb.tgz" /content/cb.tgz
     if [ -d "$PAGES" ]; then tar -C "$PAGES" -czf "$tmp/pages.tgz" . && $C upload -s $S "$tmp/pages.tgz" /content/pages.tgz; fi
-    printf '%s\n' '!mkdir -p /content/cb /content/pages && tar -xzf /content/cb.tgz -C /content/cb && (test -f /content/pages.tgz && tar -xzf /content/pages.tgz -C /content/pages || true) && ls /content/cb /content/pages' | $C exec -s $S
+    printf '%s\n' '!mkdir -p /content/cb /content/pages /content/pdf && tar -xzf /content/cb.tgz -C /content/cb && (test -f /content/pages.tgz && tar -xzf /content/pages.tgz -C /content/pages || true) && ls /content/cb /content/pages' | $C exec -s $S
     rm -rf "$tmp" ;;
+  pdfs)  # alternativa al rendering locale: carica i PDF sulla VM (dopo setup, serve pymupdf) e genera le PNG lì
+    PDFDIR="${CB_PDFS:-/mnt/c/Users/david/Desktop/D&D}"
+    python3 -c 'import json,sys; [print(p["pdf"]) for p in json.load(open(sys.argv[1]))]' "$HERE/pages.json" |
+      while IFS= read -r f; do echo "carico $f"; $C upload -s $S "$PDFDIR/$f" "/content/pdf/$f" </dev/null; done
+    printf '%s\n' '!cd /content/cb && python render_pages.py /content/pdf /content/pages' | $C exec -s $S --timeout 300 ;;
   setup) bg setup "bash /content/cb/setup_vm.sh" ;;
   job)
     case "$2" in
@@ -49,5 +56,5 @@ case "${1:-}" in
     $C stop -s $S || true
     $C sessions
     $C usage ;;
-  *) sed -n 2,10p "$0"; exit 2 ;;
+  *) sed -n 2,12p "$0"; exit 2 ;;
 esac
