@@ -17,6 +17,7 @@ for i in $(seq 1 60); do [ -d "$D" ] && break; sleep 60; done
 [ -d "$D" ] && echo "Drive presente" || echo "ATTENZIONE: Drive non montato, i risultati restano solo sulla VM"
 sync
 ( while true; do sleep 300; sync; done ) &
+SYNC_PID=$!
 cd /content/cb
 echo "$(date +%T) prova di traduzione (40 voci)"
 python translate_batch.py --limit 40 --out /content/out/mt_prova --skip-books "$SKIP"
@@ -24,4 +25,6 @@ sync
 echo "$(date +%T) lotto completo"
 python translate_batch.py --out /content/out/mt --skip-books "$SKIP"
 sync
+# niente processi accesi a fine lavoro: la VM resta inattiva e Colab la chiude
+kill $SYNC_PID 2>/dev/null
 echo "$(date +%T) NOTTE_FINITA"
