@@ -30,7 +30,7 @@ Ultimo aggiornamento: 2026-12-02, ramo `feat/mcp-distribuzione` (commit locali, 
 
 - **L4 (`cb-bench`, 2,73 unità/ora)**: OCR a lotti con Chandra dei "Perfetto…" italiani. Combattente finito (160 pagine, 27 min); Sacerdote, Arcanista, Avventuriero in corso. Drive montato: i risultati vanno anche in Drive `ocr/it/` ogni 2 minuti.
 - **A100 40 GB (`cb-big`, ~9,6 unità/ora, `--config ~/.config/colab-cli/cb-big.json`)**: installazioni e caricamento degli 11 manuali inglesi scansionati + Manuale del Giocatore italiano, poi OCR a lotti.
-- **Magazine** (Dragon 251-363, Dungeon 51-200) in download da Davide in `G:\Manuali DnD\magazines`: da scompattare, tenere solo i numeri 3.0/3.5.
+- **Riviste**: scompattate in `G:\Manuali DnD\magazines\estratti` (305 PDF, 205 senza testo). Tenute Dragon 274-359 e Dungeon 82-150 (196 file, 5,8 GB, confini verificati sulle copertine), in copia su Drive `riviste/`. Catalogo: `data/magazines-catalog.json`.
 - **Ricerca** di altri archivi 3.0/3.5 e analisi di orbitalflower.github.io e del "Web Compendium".
 
 ## Agenti al lavoro (Paseo, worktree separati)

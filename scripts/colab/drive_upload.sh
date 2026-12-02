@@ -33,7 +33,12 @@ import os
 p = os.path.join(os.environ["CB_DEST"], os.environ["CB_NAME"])
 print("SIZE", os.path.getsize(p) if os.path.exists(p) else -1)
 EOF
-printf '!mkdir -p "%s" && rm -f "%s"/part_*\n' "$STAGE" "$STAGE" | $C exec -s $S --timeout 100 >/dev/null 2>&1
+# cartella di appoggio: va creata davvero, altrimenti ogni upload risponde 500 (colab exec a volte va a vuoto)
+for try in 1 2 3; do
+  printf '!mkdir -p "%s" && rm -f "%s"/part_* && echo STAGE_OK\n' "$STAGE" "$STAGE" | $C exec -s $S --timeout 100 2>/dev/null | grep -q STAGE_OK && break
+  [ $try = 3 ] && { echo "ERRORE: impossibile creare $STAGE sulla VM"; exit 1; }
+  sleep 10
+done
 ok=0; ko=0; skip=0
 for f in "$@"; do
   n=$(basename "$f"); size=$(stat -c %s "$f")

@@ -18,6 +18,8 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 
 - Controlli: `tests/test_repo_hygiene.py` (nessun PDF, libro o immagine di pagina nel repository, nessun file oltre 50 MB, pagine lette ben formate) e workflow `.github/workflows/ci.yml` che esegue pytest e i test del connettore su ogni PR e push fuori da `master`.
 - Eseguibili autonomi del connettore provati: win-x64 (101 MB) e linux-x64 (98 MB), un file unico senza .NET installato.
+- Catalogo delle riviste Dragon (251-363) e Dungeon (51-200): `data/magazines-catalog.json`, generato da `scripts/classify_magazines.py`. Edizione per numero con i confini verificati sulle copertine (Dragon 274-359 e Dungeon 82-150 = 3.0/3.5); 196 file 3.x tenuti e copiati su Drive (`riviste/`), gli altri scartati come chiesto.
+- Web enhancement 3.5 (23 PDF) e *Libro delle Imprese Eroiche* italiano su Drive; `scripts/colab/drive_upload.sh` più robusto (timeout, cartella di appoggio verificata).
 
 ### Modificato
 - Il deploy su GitHub Pages pubblica anche `catalogo.html`.
