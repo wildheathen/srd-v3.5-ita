@@ -94,7 +94,7 @@ public sealed partial class DataStore
         }
         ByCategory = byCat;
 
-        var sources = new Dictionary<string, JsonObject>(StringComparer.OrdinalIgnoreCase);
+        var sources = new Dictionary<string, JsonObject>(StringComparer.Ordinal);
         if (Read("sources.json") is { } sourcesNode)
         {
             if (sourcesNode is not JsonObject so) Warn("sources.json: atteso un oggetto, catalogo dei manuali ignorato");
@@ -104,6 +104,7 @@ public sealed partial class DataStore
                     else Warn($"sources.json: manuale '{k}' ignorato, atteso un oggetto");
         }
         Sources = sources;
+        foreach (var id in sources.Keys) _sourceIds.TryAdd(id, id);
         foreach (var (id, s) in sources)
             foreach (var field in new[] { "name_en", "name_it" })
                 if (s.Str(field) is { } name) _bookByName.TryAdd(FoldTitle(name), id);
@@ -118,7 +119,11 @@ public sealed partial class DataStore
     private readonly Dictionary<string, string> _bookByName = new();
 
     /// <summary>Sigla del catalogo scritta come nel catalogo, o null se non è un manuale conosciuto.</summary>
-    public string? BookId(string id) => Sources.ContainsKey(id) ? Sources.Keys.First(k => k.Equals(id, StringComparison.OrdinalIgnoreCase)) : null;
+    public string? BookId(string id) => Sources.ContainsKey(id) ? id : _sourceIds.GetValueOrDefault(id);
+    private readonly Dictionary<string, string> _sourceIds = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Riepilogo delle traduzioni già calcolato, per categoria ("" = tutte): i dati non cambiano dopo l'avvio.</summary>
+    internal ConcurrentDictionary<string, string> StatusCache { get; } = new();
 
     /// <summary>Sigla del manuale a partire dal titolo inglese o italiano: titolo esatto, senza "3.5", senza sottotitolo.</summary>
     public string? FindBookId(string title)
@@ -248,6 +253,7 @@ public sealed partial class DataStore
     /// <summary>Edizione del manuale da sources.json o books-master.json, solo se c'è una risposta sola.</summary>
     public string? BookEdition(string bookId)
     {
+        bookId = BookId(bookId) ?? bookId;
         if (Sources.TryGetValue(bookId, out var s) && s.Str("edition") is { } e) return e;
         _masterBooks ??= (Read("books-master.json") as JsonArray)?.OfType<JsonObject>().Where(o => o.Bool("uncertain") != true).ToList() ?? [];
         var byTitle = _masterBooks.Where(o => o.Str("title_en") is { } t && bookId.Equals(FindBookId(t), StringComparison.OrdinalIgnoreCase)).ToList();

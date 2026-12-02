@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using CrystalBall.Mcp.Data;
 using ModelContextProtocol.Server;
 
@@ -9,7 +10,7 @@ namespace CrystalBall.Mcp.Tools;
 
 /// <summary>Strumenti di consultazione D&amp;D 3.5, tutti in sola lettura. Ogni risposta riporta la provenienza.</summary>
 [McpServerToolType]
-public static class DndTools
+public static partial class DndTools
 {
     [McpServerTool(Name = "cerca", ReadOnly = true, Idempotent = true)]
     [Description("Cerca voci di D&D 3.5 (incantesimi, talenti, classi, razze, abilità, mostri, equipaggiamento, regole) per nome o testo, " +
@@ -17,24 +18,34 @@ public static class DndTools
                  "nomi EN/IT, manuale, pagina ed edizione. Per il testo completo usa leggi_voce.")]
     public static string Cerca(
         DataStore store, LexicalIndex index,
-        [Description("Testo da cercare (nome o parole del testo), in italiano o inglese")] string query,
+        [Description("Testo da cercare (nome o parole del testo), in italiano o inglese")] string? query,
         [Description("Filtro categoria: spells/incantesimi, feats/talenti, classes/classi, races/razze, skills/abilità, monsters/mostri, equipment/equipaggiamento, rules/regole")] string? categoria = null,
-        [Description("Filtro edizione: 3.0 o 3.5")] string? edizione = null,
+        [Description("Filtro edizione: 3.0, 3.5 o \"non indicata\"")] string? edizione = null,
         [Description("Filtro manuale: sigla (es. PH, SpC, CAr) o parte del nome EN/IT")] string? manuale = null,
         [Description("Numero massimo di risultati (1-50)")] int limite = 10)
     {
+        if (string.IsNullOrWhiteSpace(query)) return "Errore: indicare il testo da cercare (query).";
         if (query.Length > LexicalIndex.MaxQueryLength) return $"Errore: la ricerca è troppo lunga, al massimo {LexicalIndex.MaxQueryLength} caratteri.";
         string? cat = null;
-        if (!string.IsNullOrWhiteSpace(categoria) && (cat = NormalizeCategory(categoria)) is null)
-            return $"Errore: categoria sconosciuta '{categoria}'. Valori: {string.Join(", ", DataStore.Categories)}.";
+        if (!string.IsNullOrWhiteSpace(categoria) && (cat = NormalizeCategory(categoria)) is null) return UnknownCategory(categoria);
+        var wanted = EditionFilter(edizione);
+        if (wanted is null) return $"Errore: edizione sconosciuta '{edizione}'. Valori: 3.0, 3.5, non indicata.";
+        manuale = string.IsNullOrWhiteSpace(manuale) ? null : manuale.Trim();
         limite = Math.Clamp(limite, 1, 50);
-        var hits = index.Search(query, e =>
-            (cat is null || e.Category == cat) &&
-            (edizione is null || ProvenanceBuilder.Edition(e) == edizione.Trim()) &&
-            (manuale is null || MatchesBook(store, e, manuale)), limite).ToList();
-        if (hits.Count == 0) return $"Nessun risultato per '{query}'.";
+        bool Matches(Entry e) => (cat is null || e.Category == cat) && (manuale is null || MatchesBook(store, e, manuale));
 
-        var sb = new StringBuilder($"{hits.Count} risultati per '{query}':\n");
+        var hits = index.Search(query, e => MatchesEdition(e, wanted) && Matches(e), limite).ToList();
+        var note = "";
+        if (wanted.Length > 0 && !wanted.Contains(NoEdition) &&
+            index.Search(query, e => ProvenanceBuilder.Edition(e) is null && Matches(e), int.MaxValue).Count() is > 0 and var excluded)
+            note = $"Nota: {DataStore.Plural(excluded, "voce senza edizione indicata esclusa", "voci senza edizione indicata escluse")} dal filtro " +
+                   $"(per cercarle: edizione \"{NoEdition}\").\n";
+        if (hits.Count == 0)
+            return (LexicalIndex.Tokens(query).Any()
+                ? $"Nessun risultato per '{query}'."
+                : $"Nessun risultato per '{query}': contiene solo parole troppo comuni, indicare una parola più precisa.") + (note.Length > 0 ? "\n" + note : "");
+
+        var sb = new StringBuilder($"{DataStore.Plural(hits.Count, "risultato", "risultati")} per '{query}':\n").Append(note);
         foreach (var (e, score) in hits)
         {
             var (book, _) = ProvenanceBuilder.EnglishRef(store, e);
@@ -53,16 +64,18 @@ public static class DndTools
                  "(manuale ufficiale, SRD italiano, traduzione non tracciata, traduzione automatica, testo inglese).")]
     public static string LeggiVoce(
         DataStore store,
-        [Description("Categoria della voce (come in cerca)")] string categoria,
-        [Description("Slug della voce, come restituito da cerca (es. fireball)")] string slug,
-        [Description("Lingua preferita: it o en")] string lingua = "it",
+        [Description("Categoria della voce (come in cerca)")] string? categoria,
+        [Description("Slug della voce, come restituito da cerca (es. fireball)")] string? slug,
+        [Description("Lingua preferita: it o en")] string? lingua = "it",
         [Description("Lunghezza massima del testo restituito, in caratteri")] int max_caratteri = 8000)
     {
+        if (string.IsNullOrWhiteSpace(categoria)) return "Errore: indicare la categoria della voce.";
+        if (string.IsNullOrWhiteSpace(slug)) return "Errore: indicare lo slug della voce (lo restituisce cerca).";
         var cat = NormalizeCategory(categoria);
-        if (cat is null) return $"Errore: categoria sconosciuta '{categoria}'.";
+        if (cat is null) return UnknownCategory(categoria);
         var e = store.Get(cat, slug.Trim());
         if (e is null) return $"Errore: nessuna voce '{slug}' in {cat}. Usa cerca per trovare lo slug.";
-        var lang = lingua.Trim().ToLowerInvariant() == "en" ? "en" : "it";
+        var lang = lingua?.Trim().ToLowerInvariant() == "en" ? "en" : "it";
         var (text, prov) = ProvenanceBuilder.Resolve(store, e, lang);
         max_caratteri = Math.Clamp(max_caratteri, 200, 50000);
 
@@ -88,17 +101,18 @@ public static class DndTools
                  "l'edizione e l'origine. Dice se il numero di pagina non è verificato.")]
     public static string LeggiPagina(
         DataStore store,
-        [Description("Sigla del manuale (es. PH, CAr, SpC): vedi elenca_manuali")] string manuale,
+        [Description("Sigla del manuale (es. PH, CAr, SpC): vedi elenca_manuali")] string? manuale,
         [Description("Numero di pagina: un numero (41) o, per i numeri romani, un testo (\"xii\")")] JsonElement pagina,
-        [Description("Lingua del testo: it (manuali italiani) o en (manuali inglesi)")] string lingua = "it",
-        [Description("Tipo di numero: stampato (quello sul libro) o pdf (indice della pagina nel PDF, da 0)")] string numero = "stampato") =>
+        [Description("Lingua del testo: it (manuali italiani) o en (manuali inglesi)")] string? lingua = "it",
+        [Description("Tipo di numero: stampato (quello sul libro) o pdf (indice della pagina nel PDF, da 0)")] string? numero = "stampato") =>
         LeggiPagina(store, manuale, pagina.ValueKind is JsonValueKind.Number or JsonValueKind.String ? pagina.ToString() : null, lingua, numero);
 
-    internal static string LeggiPagina(DataStore store, string manuale, string? pagina, string lingua = "it", string numero = "stampato")
+    internal static string LeggiPagina(DataStore store, string? manuale, string? pagina, string? lingua = "it", string? numero = "stampato")
     {
+        if (string.IsNullOrWhiteSpace(manuale)) return "Errore: indicare la sigla del manuale (vedi elenca_manuali).";
         if (DataStore.NormalizePageNumber(pagina) is not { } wanted) return "Errore: indicare il numero di pagina.";
-        var lang = lingua.Trim().ToLowerInvariant() == "en" ? "en" : "it";
-        var byPdf = numero.Trim().ToLowerInvariant() == "pdf";
+        var lang = lingua?.Trim().ToLowerInvariant() == "en" ? "en" : "it";
+        var byPdf = numero?.Trim().ToLowerInvariant() == "pdf";
         var pages = store.Pages.Where(p => p.Language == lang && p.BookId.Equals(manuale.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
         if (pages.Count == 0)
             return $"Nessuna pagina letta per il manuale '{manuale}' in lingua {lang}. Manuali con pagine: " +
@@ -139,12 +153,12 @@ public static class DndTools
     {
         var counts = store.ByCategory.Values.SelectMany(l => l)
             .GroupBy(e => ProvenanceBuilder.EnglishRef(store, e).Ref.BookId ?? "")
-            .ToDictionary(g => g.Key, g => g.Count(), StringComparer.OrdinalIgnoreCase);
-        var pages = store.Pages.GroupBy(p => (p.BookId, p.Language)).ToDictionary(g => g.Key, g => g.Count());
+            .ToDictionary(g => g.Key, g => g.Count());
+        var pages = store.Pages.GroupBy(p => (store.BookId(p.BookId) ?? p.BookId, p.Language)).ToDictionary(g => g.Key, g => g.Count());
         var sb = new StringBuilder($"{store.Sources.Count} manuali:\n");
-        foreach (var (id, s) in store.Sources.OrderBy(kv => kv.Key))
+        foreach (var (id, s) in store.Sources.OrderBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase))
         {
-            sb.Append($"- {id}: {s.Str("name_en")} / {s.Str("name_it")} - voci: {counts.GetValueOrDefault(id)}");
+            sb.Append($"- {id}: {s.Str("name_en") ?? "nome inglese non indicato"} / {s.Str("name_it") ?? "nome italiano non indicato"} - voci: {counts.GetValueOrDefault(id)}");
             foreach (var lang in new[] { "it", "en" })
                 if (pages.TryGetValue((id, lang), out var n)) sb.Append($", pagine lette {lang}: {n}");
             sb.AppendLine();
@@ -158,8 +172,13 @@ public static class DndTools
         DataStore store,
         [Description("Categoria (facoltativa); senza, tutte")] string? categoria = null)
     {
-        var cats = categoria is null ? DataStore.Categories : NormalizeCategory(categoria) is { } c ? [c] : [];
-        if (cats.Length == 0) return $"Errore: categoria sconosciuta '{categoria}'.";
+        var only = string.IsNullOrWhiteSpace(categoria) ? null : NormalizeCategory(categoria);
+        if (only is null && !string.IsNullOrWhiteSpace(categoria)) return UnknownCategory(categoria);
+        return store.StatusCache.GetOrAdd(only ?? "", _ => BuildStatus(store, only is null ? DataStore.Categories : [only]));
+    }
+
+    private static string BuildStatus(DataStore store, string[] cats)
+    {
         var sb = new StringBuilder("Testo italiano per categoria (\"tradotte\" = testo riconosciuto come italiano in ogni sua parte):\n");
         foreach (var cat in cats)
         {
@@ -185,8 +204,35 @@ public static class DndTools
         var f = DataStore.Fold(c.Trim());
         foreach (var cat in DataStore.Categories)
             if (f == cat || f == DataStore.Fold(DataStore.CategoryNamesIt[cat]) || f + "s" == cat) return cat;
-        return null;
+        return Singulars.GetValueOrDefault(f);
     }
+
+    private static readonly Dictionary<string, string> Singulars = new()
+    {
+        ["incantesimo"] = "spells", ["talento"] = "feats", ["classe"] = "classes", ["class"] = "classes", ["razza"] = "races",
+        ["mostro"] = "monsters", ["oggetto"] = "equipment", ["oggetti"] = "equipment", ["regola"] = "rules",
+    };
+
+    private static string UnknownCategory(string c) => $"Errore: categoria sconosciuta '{c}'. Valori: {string.Join(", ", DataStore.Categories)}.";
+
+    private const string NoEdition = "non indicata";
+
+    /// <summary>Edizioni chieste; lista vuota = nessun filtro; null = valore non riconosciuto.</summary>
+    private static string[]? EditionFilter(string? s)
+    {
+        if (string.IsNullOrWhiteSpace(s)) return [];
+        if (s.Trim().Equals(NoEdition, StringComparison.OrdinalIgnoreCase)) return [NoEdition];
+        var found = Editions(s);
+        return found.Length > 0 ? found : null;
+    }
+
+    private static bool MatchesEdition(Entry e, string[] wanted) =>
+        wanted.Length == 0 || (ProvenanceBuilder.Edition(e) is { } ed ? Editions(ed).Intersect(wanted).Any() : wanted.Contains(NoEdition));
+
+    /// <summary>Le edizioni nominate in un testo: "3.0, 3.5" = due; accetta anche "3,5", "v3.5", "3.5e".</summary>
+    private static string[] Editions(string s) => [.. EditionNumber().Matches(s).Select(m => m.Value.Replace(',', '.')).Distinct()];
+
+    [GeneratedRegex(@"(?<!\d)3[.,][05](?!\d)")] private static partial Regex EditionNumber();
 
     private static string MachineName(Entry e) => e.NameItIsMachine ? " (nome da TRADUZIONE AUTOMATICA)" : "";
 

@@ -39,7 +39,9 @@ public sealed partial class LexicalIndex
         if (query.Length > MaxQueryLength) query = query[..MaxQueryLength];
         var q = Tokens(query).Distinct().ToArray();
         var qFolded = DataStore.Fold(query.Trim());
-        if (q.Length == 0) return [];
+        if (q.Length == 0) // solo parole comuni: si accetta il nome esatto
+            return qFolded.Length == 0 ? [] : _docs.Where(d => d.NameFolded.Split('|').Contains(qFolded) && (filter is null || filter(d.Entry)))
+                .Select(d => (d.Entry, 100.0)).Take(limit);
         double n = _docs.Count;
         var results = new List<(Entry, double)>();
         foreach (var d in _docs)
