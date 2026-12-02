@@ -24,9 +24,13 @@ public sealed class Entry
     /// <summary>Vero se il nome italiano viene da una traduzione automatica.</summary>
     public bool NameItIsMachine => NameIt is not null && (NameIt != It.Str("name") || ProvenanceBuilder.IsMachine(It));
 
-    public string TextEn => DataStore.EntryText(En);
-    public string? TextIt => It is null ? null : DataStore.EntryText(It) is { Length: > 0 } t ? t : null;
-    public string? TextMachine => Machine is null ? null : DataStore.EntryText(Machine) is { Length: > 0 } t ? t : null;
+    private string? _textEn;
+    public string TextEn => _textEn ??= EntryText.English(En);
+    public string? TextIt => EntryText.Overlay(En, It);
+    public string? TextMachine => EntryText.Overlay(En, Machine);
+
+    /// <summary>Altre voci con lo stesso slug e un contenuto diverso (errore nei dati).</summary>
+    public List<Entry> SameSlug { get; } = [];
 
     public string? Edition => En.Str("edition");
 }
@@ -73,12 +77,19 @@ public sealed partial class DataStore
             var machine = ReadOverlay($"i18n/it-machine/{cat}.json");
 
             var list = new List<Entry>();
+            var copies = new SortedSet<string>(StringComparer.Ordinal);
             foreach (var e in ReadRecords(cat + ".json"))
             {
                 var slug = e.Str("slug")!;
                 var entry = new Entry { Category = cat, Slug = slug, En = e, It = overlay.GetValueOrDefault(slug), Machine = machine.GetValueOrDefault(slug) };
-                if (_bySlug.TryAdd((cat, slug), entry)) list.Add(entry); // i duplicati di slug: vince il primo
+                if (_bySlug.TryAdd((cat, slug), entry)) { list.Add(entry); continue; }
+                var first = _bySlug[(cat, slug)]; // i duplicati di slug: vince il primo
+                if (JsonNode.DeepEquals(first.En, e) || first.SameSlug.Any(x => JsonNode.DeepEquals(x.En, e))) copies.Add(slug);
+                else first.SameSlug.Add(entry);
             }
+            foreach (var e in list.Where(e => e.SameSlug.Count > 0))
+                Warn($"{cat}.json: slug '{e.Slug}' usato da voci diverse ({string.Join("; ", e.SameSlug.Prepend(e).Select(x => x.NameEn))}), resta la prima");
+            if (copies.Count > 0) Warn($"{cat}.json: voci ripetute con contenuto identico ({string.Join(", ", copies)})");
             byCat[cat] = list;
         }
         ByCategory = byCat;
@@ -148,7 +159,8 @@ public sealed partial class DataStore
     private Dictionary<string, JsonObject> ReadOverlay(string relativePath)
     {
         var overlay = new Dictionary<string, JsonObject>();
-        foreach (var o in ReadRecords(relativePath)) overlay.TryAdd(o.Str("slug")!, o);
+        foreach (var o in ReadRecords(relativePath))
+            if (!overlay.TryAdd(o.Str("slug")!, o)) Warn($"{relativePath}: slug '{o.Str("slug")}' presente più volte, vale la prima riga");
         return overlay;
     }
 
@@ -247,27 +259,26 @@ public sealed partial class DataStore
 
     // ---------- testo ----------
 
-    private static readonly string[] TextFields = ["desc_html", "benefit", "normal", "special", "check", "action", "try_again", "synergy", "untrained", "restriction"];
-
-    /// <summary>Testo leggibile di una voce: desc_html (o i campi di testo) senza tag HTML.</summary>
-    public static string EntryText(JsonObject o)
-    {
-        if (o.Str("desc_html") is { } d) return StripHtml(d);
-        var sb = new StringBuilder();
-        foreach (var f in TextFields.Skip(1))
-            if (o.Str(f) is { } v) sb.Append(f).Append(": ").AppendLine(StripHtml(v));
-        return sb.ToString().Trim();
-    }
-
     public static string StripHtml(string html)
     {
-        var s = BreakTags().Replace(html, "\n");
+        var s = UnclosedEndTags().Replace(html, "\n"); // "</p" senza ">" presente nei dati
+        s = Tables().Replace(s, m => TableText(m.Value));
+        s = BreakTags().Replace(s, "\n");
         s = Tags().Replace(s, "");
         s = System.Net.WebUtility.HtmlDecode(s);
         s = Spaces().Replace(s, " ");
         s = Newlines().Replace(s, "\n");
         return s.Trim();
     }
+
+    /// <summary>Righe di una tabella con " | " tra le celle; le celle vuote e quelle unite (colspan) restano al loro posto.</summary>
+    private static string TableText(string table) => TableRows().Replace(table, row =>
+        "\n" + string.Join(" | ", TableCells().Matches(row.Groups[1].Value).SelectMany(c =>
+        {
+            var text = AnySpace().Replace(Tags().Replace(c.Groups[2].Value, " "), " ").Trim();
+            var span = ColSpan().Match(c.Groups[1].Value) is { Success: true } m ? Math.Clamp(int.Parse(m.Groups[1].Value), 1, 20) : 1;
+            return Enumerable.Repeat("", span - 1).Prepend(text);
+        })));
 
     /// <summary>
     /// Minuscolo e senza accenti, per confrontare testo italiano e inglese. Usa una tabella: con la globalizzazione
@@ -296,8 +307,14 @@ public sealed partial class DataStore
     private static Dictionary<char, string> BuildFoldTable(params (string Plain, string Accented)[] rows) =>
         rows.SelectMany(r => r.Accented.Select(c => (c, r.Plain))).ToDictionary(x => x.c, x => x.Plain);
 
-    [GeneratedRegex(@"<br\s*/?>|</p>|</div>|</li>|</tr>|</h[1-6]>|</caption>", RegexOptions.IgnoreCase)] private static partial Regex BreakTags();
+    [GeneratedRegex(@"<br\s*/?>|</p>|</div>|</li>|</tr>|<h[1-6][^>]*>|</h[1-6]>|<[ou]l[^>]*>|</caption>|</?table[^>]*>", RegexOptions.IgnoreCase)] private static partial Regex BreakTags();
     [GeneratedRegex(@" v?\.?3\.5$")] private static partial Regex VersionSuffix();
+    [GeneratedRegex(@"</[a-z][a-z0-9]*\s*(?=<|$)", RegexOptions.IgnoreCase)] private static partial Regex UnclosedEndTags();
+    [GeneratedRegex(@"<table\b.*?</table>", RegexOptions.IgnoreCase | RegexOptions.Singleline)] private static partial Regex Tables();
+    [GeneratedRegex(@"<tr\b[^>]*>(.*?)(?=<tr\b|</tr>|</table>)", RegexOptions.IgnoreCase | RegexOptions.Singleline)] private static partial Regex TableRows();
+    [GeneratedRegex(@"<t[hd]\b([^>]*)>(.*?)(?=<t[hd]\b|$)", RegexOptions.IgnoreCase | RegexOptions.Singleline)] private static partial Regex TableCells();
+    [GeneratedRegex(@"colspan\s*=\s*[""']?(\d{1,2})", RegexOptions.IgnoreCase)] private static partial Regex ColSpan();
+    [GeneratedRegex(@"\s+")] private static partial Regex AnySpace();
     [GeneratedRegex(@"<[^>]+>")] private static partial Regex Tags();
     [GeneratedRegex(@"[ \t ]+")] private static partial Regex Spaces();
     [GeneratedRegex(@"\s*\n\s*")] private static partial Regex Newlines();

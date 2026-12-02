@@ -89,8 +89,8 @@ public static partial class ProvenanceBuilder
             return (text, new Provenance("non determinata", TranslationState.Undetermined, enRef, Edition(e), "origine non verificata", e.It.Bool("reviewed"), Also: also));
         if (text is not null && HasTranslatedLines(text, e.TextEn))
             return (text, new Provenance("en", TranslationState.Partial, enRef, Edition(e),
-                EnglishOrigin(e) + ", con alcune parti tradotte di origine non verificata", null, Also: also,
-                Note: "testo in inglese: sono tradotte solo alcune parti (titoli, etichette o tabelle)"));
+                EnglishOrigin(e) + (LanguageDetector.HasBlockIn(text, "it") ? $", con alcune parti in italiano ({ItalianOrigin(e.It!)})" : ", con alcune parti tradotte di origine non verificata"), null, Also: also,
+                Note: "testo in inglese: sono tradotte solo alcune parti"));
         return (e.TextEn, new Provenance("en", TranslationState.None, enRef, Edition(e), EnglishOrigin(e), null, Also: also,
             Note: "traduzione italiana non disponibile, testo in inglese"));
     }

@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using CrystalBall.Mcp.Data;
 using ModelContextProtocol.Server;
 
@@ -69,8 +70,12 @@ public static class DndTools
         sb.AppendLine($"# {(lang == "it" && e.NameIt is { } n ? n : e.NameEn)}" + (e.NameIt is { } ni && ni != e.NameEn ? $" ({(lang == "it" ? e.NameEn : ni)}){MachineName(e)}" : ""));
         sb.AppendLine($"Categoria: {DataStore.CategoryNamesIt[cat]} ({cat}) | Slug: {e.Slug}");
         sb.AppendLine(prov.Format());
-        foreach (var f in StatFields(cat))
-            if (e.En.Str(f) is { Length: > 0 } v) sb.AppendLine($"{f}: {v}");
+        if (e.SameSlug.Count > 0)
+            sb.AppendLine($"ATTENZIONE: lo slug '{e.Slug}' è usato da voci diverse ({string.Join("; ", e.SameSlug.Prepend(e).Select(x => x.NameEn))}): " +
+                          "qui c'è la prima, e la traduzione può contenere parti dell'altra.");
+        var overlay = lang != "it" ? null : prov.State == TranslationState.Machine && !ProvenanceBuilder.IsMachine(e.It) ? e.Machine : e.It;
+        foreach (var (label, value) in cat == "equipment" ? ItemFields(e.En, overlay) : StatFields(cat).Select(f => (f, Value(f, e.En, overlay))))
+            if (value is not null) sb.AppendLine($"{label}: {value}");
         sb.AppendLine();
         sb.AppendLine(text.Length > max_caratteri ? text[..max_caratteri] + "\n[...testo troncato]" : text);
         return sb.ToString();
@@ -197,14 +202,48 @@ public static class DndTools
         return names.Any(n => n is not null && DataStore.Fold(n).Contains(f));
     }
 
+    /// <summary>Valore di una statistica: in italiano, con l'inglese tra parentesi, se l'overlay la traduce.</summary>
+    private static string? Value(string field, JsonObject en, JsonObject? overlay)
+    {
+        string? e = Text(en, field), it = Text(overlay, field);
+        return it is null || it == e ? e : e is null ? it : $"{it} ({e})";
+    }
+
+    private static string? Text(JsonObject? o, string field) => o?[field] is JsonArray a
+        ? string.Join(", ", a.OfType<JsonValue>().Select(v => v.ToString().Trim()).Where(s => s.Length > 0)) is { Length: > 0 } list ? list : null
+        : o.Str(field)?.ReplaceLineEndings(", ");
+
+    private static readonly HashSet<string> NotItemFields = ["name", "slug", "source", "desc_html", "alt_name", "edition", "reference", "manual_name",
+        "source_book", "source_page", "source_url", "source_site", "language", "text_origin", "book_id", "page_printed_en", "page_pdf_en"];
+
+    private static readonly Dictionary<string, string> ItemLabels = new()
+    {
+        ["_category"] = "Categoria dell'oggetto", ["Cost"] = "Costo", ["Dmg (S)"] = "Danni (taglia Piccola)", ["Dmg (M)"] = "Danni (taglia Media)",
+        ["Critical"] = "Critico", ["Range Increment"] = "Incremento di gittata", ["Weight"] = "Peso", ["Type"] = "Tipo di danno", ["Speed"] = "Velocità",
+    };
+
+    /// <summary>Campi propri di un oggetto: tutti, tranne quelli che ripetono il nome. Le cifre in coda al nome del campo sono note a piè di tabella.</summary>
+    private static IEnumerable<(string, string?)> ItemFields(JsonObject en, JsonObject? overlay)
+    {
+        var name = en.Str("name");
+        foreach (var (key, _) in en)
+        {
+            if (NotItemFields.Contains(key) || Text(en, key) is not { } v || v == name) continue;
+            var clean = key.TrimEnd('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
+            yield return (ItemLabels.GetValueOrDefault(clean, clean.Length == 0 ? key : clean), Value(key, en, overlay));
+        }
+    }
+
     private static string[] StatFields(string cat) => cat switch
     {
         "spells" => ["school", "subschool", "descriptor", "level", "components", "casting_time", "range", "target_area_effect", "duration", "saving_throw", "spell_resistance"],
         "feats" => ["type", "prerequisites"],
-        "classes" => ["hit_die", "alignment", "skill_points", "is_prestige"],
-        "races" => ["size", "speed", "ability_adjustments", "level_adjustment"],
-        "skills" => ["key_ability", "trained_only", "armor_check_penalty"],
-        "monsters" => ["type", "challenge_rating", "hit_dice", "armor_class", "alignment", "environment"],
+        "classes" => ["hit_die", "alignment", "skill_points", "class_skills", "is_prestige"],
+        "races" => ["size", "speed", "space", "reach", "ability_adjustments", "level_adjustment", "traits"],
+        "skills" => ["key_ability", "trained_only", "armor_check_penalty", "prerequisites"],
+        "monsters" => ["type", "challenge_rating", "hit_dice", "initiative", "speed", "armor_class", "base_attack_grapple", "attack", "full_attack",
+            "space_reach", "special_attacks", "special_qualities", "saves", "abilities", "skills", "feats", "alignment", "environment", "organization",
+            "treasure", "advancement", "level_adjustment"],
         _ => [],
     };
 }
