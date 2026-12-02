@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Text;
+using System.Text.Json;
 using CrystalBall.Mcp.Data;
 using ModelContextProtocol.Server;
 
@@ -77,29 +78,54 @@ public static class DndTools
 
     [McpServerTool(Name = "leggi_pagina", ReadOnly = true, Idempotent = true)]
     [Description("Testo di una pagina di un manuale come è stata letta (OCR delle scansioni italiane o testo dei PDF inglesi), " +
-                 "con il numero di pagina stampato e lo stato della lettura (letta, problema, verificata).")]
+                 "con il numero di pagina stampato, lo stato della lettura (letta, rivista_auto, verificata, problema, sconosciuto), " +
+                 "l'edizione e l'origine. Dice se il numero di pagina non è verificato.")]
     public static string LeggiPagina(
         DataStore store,
         [Description("Sigla del manuale (es. PH, CAr, SpC): vedi elenca_manuali")] string manuale,
-        [Description("Numero di pagina")] int pagina,
+        [Description("Numero di pagina: un numero (41) o, per i numeri romani, un testo (\"xii\")")] JsonElement pagina,
         [Description("Lingua del testo: it (manuali italiani) o en (manuali inglesi)")] string lingua = "it",
-        [Description("Tipo di numero: stampato (quello sul libro) o pdf (indice della pagina nel PDF, da 0)")] string numero = "stampato")
+        [Description("Tipo di numero: stampato (quello sul libro) o pdf (indice della pagina nel PDF, da 0)")] string numero = "stampato") =>
+        LeggiPagina(store, manuale, pagina.ValueKind is JsonValueKind.Number or JsonValueKind.String ? pagina.ToString() : null, lingua, numero);
+
+    internal static string LeggiPagina(DataStore store, string manuale, string? pagina, string lingua = "it", string numero = "stampato")
     {
+        if (DataStore.NormalizePageNumber(pagina) is not { } wanted) return "Errore: indicare il numero di pagina.";
         var lang = lingua.Trim().ToLowerInvariant() == "en" ? "en" : "it";
         var byPdf = numero.Trim().ToLowerInvariant() == "pdf";
         var pages = store.Pages.Where(p => p.Language == lang && p.BookId.Equals(manuale.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
         if (pages.Count == 0)
             return $"Nessuna pagina letta per il manuale '{manuale}' in lingua {lang}. Manuali con pagine: " +
                    string.Join(", ", store.Pages.Where(p => p.Language == lang).Select(p => p.BookId).Distinct().Order());
-        var page = byPdf ? pages.FirstOrDefault(p => p.PagePdf == pagina)
-                         : pages.FirstOrDefault(p => p.PagePrinted == pagina.ToString());
-        if (page is null)
-            return $"Pagina {pagina} ({(byPdf ? "indice PDF" : "numero stampato")}) non trovata per {manuale} ({lang}). " +
+        var found = pages.Where(p => byPdf ? p.PagePdf.ToString() == wanted : p.PagePrinted == wanted)
+            .OrderByDescending(p => p.PrintedVerified).ThenBy(p => p.Status == "problema").ThenBy(p => p.PagePdf).ToList();
+        if (found.Count == 0)
+            return $"Pagina {wanted} ({(byPdf ? "indice PDF" : "numero stampato")}) non trovata per {manuale} ({lang}). " +
                    $"Pagine disponibili: {pages.Count}.";
+        var page = found[0];
         var book = ProvenanceBuilder.BookName(store, page.BookId, lang == "it" ? "name_it" : "name_en") ?? page.BookId;
-        return $"# {book} ({page.BookId}), pagina stampata {page.PagePrinted ?? "sconosciuta"} (indice PDF {page.PagePdf})\n" +
-               $"Lingua: {lang} | Lettura: {page.Model ?? "?"} | Stato: {page.Status ?? "letta"} | File: {page.File}\n\n{page.Text}";
+        var sb = new StringBuilder();
+        if (page.TextOrigin == "machine_from_en") sb.AppendLine("*** TRADUZIONE AUTOMATICA dall'inglese: non è il testo di un manuale italiano ***");
+        sb.AppendLine($"# {book} ({page.BookId}), pagina stampata {page.PagePrinted ?? "sconosciuta"} (indice PDF {page.PagePdf})");
+        sb.AppendLine($"Lingua: {lang} | Edizione: {page.Edition ?? "non indicata"} | Origine: {PageOrigin(page)}");
+        sb.AppendLine($"Lettura: {page.Model ?? "strumento non indicato"} | Stato: {page.Status ?? "sconosciuto"} | File: {page.File}");
+        if (page.Status == "problema") sb.AppendLine("ATTENZIONE: la lettura di questa pagina ha un problema segnalato, il testo può essere sbagliato.");
+        if (page.PagePrinted is not null && !page.PrintedVerified) sb.AppendLine("Avviso: numero di pagina non verificato.");
+        if (page.PrintedNote is not null) sb.AppendLine($"Avviso: {page.PrintedNote} come numero di pagina.");
+        if (lang == "it" && page.Language == "it" && LanguageDetector.Detect(page.Text) == "en") sb.AppendLine("Avviso: il testo risulta in inglese, anche se il file lo dichiara italiano.");
+        if (found.Count > 1)
+            sb.AppendLine($"Avviso: più pagine con lo stesso numero; non mostrate: {string.Join(", ", found.Skip(1).Select(p => $"indice PDF {p.PagePdf} ({p.File})"))}.");
+        return sb.AppendLine().Append(page.Text).ToString();
     }
+
+    private static string PageOrigin(BookPage p) => p.TextOrigin switch
+    {
+        "official_it" => "testo ufficiale italiano" + (p.IsOcr ? ", letto con OCR" : ""),
+        "official_en" => "testo ufficiale inglese" + (p.IsOcr ? ", letto con OCR" : ""),
+        "machine_from_en" => "TRADUZIONE AUTOMATICA dall'inglese",
+        "community" => "traduzione della comunità",
+        _ => p.IsOcr ? "OCR della scansione di un manuale" : "testo estratto dal PDF di un manuale",
+    };
 
     [McpServerTool(Name = "elenca_manuali", ReadOnly = true, Idempotent = true)]
     [Description("Elenco dei manuali conosciuti con sigla, nome inglese e italiano, numero di voci per manuale e pagine lette disponibili.")]

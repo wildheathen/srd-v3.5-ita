@@ -50,7 +50,7 @@ public class RobustnessTests
         using var d = new TempData()
             .Write("ocr/CW/p040.json", """{"book_id":"CW","page_pdf":40,"text_raw":"Testo"}""")
             .Write("ocr-progress/CW.json", """[{"page_pdf":40,"page_printed":41}]""");
-        Assert.Contains("Testo", DndTools.LeggiPagina(d.Store(), "CW", 41));
+        Assert.Contains("Testo", DndTools.LeggiPagina(d.Store(), "CW", "41"));
     }
 
     [Fact]

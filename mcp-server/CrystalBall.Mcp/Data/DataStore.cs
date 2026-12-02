@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -30,8 +31,12 @@ public sealed class Entry
     public string? Edition => En.Str("edition");
 }
 
-/// <summary>Una pagina letta da un manuale (OCR o testo digitale), con il numero di pagina del PDF e quello stampato.</summary>
-public sealed record BookPage(string BookId, string Language, int PagePdf, string? PagePrinted, string Text, string? Model, string? Status, string File);
+/// <summary>
+/// Una pagina letta da un manuale (OCR o testo digitale). PagePrinted è il numero stampato già normalizzato
+/// ("051" = "51", numeri romani minuscoli); PrintedVerified dice se è stato controllato.
+/// </summary>
+public sealed record BookPage(string BookId, string Language, int PagePdf, string? PagePrinted, bool PrintedVerified, string? PrintedNote,
+    string Text, string? Model, string? Status, string? Edition, string? TextOrigin, bool IsOcr, string File);
 
 /// <summary>Carica in memoria i JSON del repository: dati base EN, overlay IT, catalogo manuali, pagine lette.</summary>
 public sealed partial class DataStore
@@ -161,21 +166,26 @@ public sealed partial class DataStore
             {
                 var book = Path.GetFileName(bookDir);
                 if (book.StartsWith('_')) continue; // _bench: confronti tra modelli, non dati
-                var printedFromRegistry = lang == "it" ? RegistryPrinted(book) : new Dictionary<int, string>();
+                var registry = ReadRegistry(book);
                 foreach (var f in Directory.GetFiles(bookDir, "p*.json"))
                 {
                     var rel = Path.GetRelativePath(DataPath, f).Replace('\\', '/');
                     if (Read(rel) is not { } node) continue;
                     if (node is not JsonObject o) { Warn($"{rel}: atteso un oggetto, pagina ignorata"); continue; }
                     var pdf = o.Int("page_pdf") ?? -1;
-                    pages.Add(new BookPage(
-                        o.Str("book_id") ?? book,
-                        o.Str("language") ?? lang,
-                        pdf,
-                        o.Str("page_printed") ?? printedFromRegistry.GetValueOrDefault(pdf),
+                    if (pdf < 0) Warn($"{rel}: page_pdf manca o non è un numero intero");
+                    var id = o.Str("book_id") ?? book;
+                    var language = o.Str("language")?.ToLowerInvariant() ?? lang;
+                    var reg = registry.Language == language ? registry.Pages.GetValueOrDefault(pdf) : null;
+                    var (printed, verified, note) = PrintedNumber(o, reg);
+                    string? pageStatus = o.Str("stato"), regStatus = reg.Str("stato");
+                    pages.Add(new BookPage(id, language, pdf, printed, verified, note,
                         o.Str("text_raw") ?? "",
                         o.Str("model") ?? o.Str("engine"),
-                        o.Str("stato"),
+                        pageStatus == "problema" ? pageStatus : regStatus ?? pageStatus, // un problema segnalato non si perde mai
+                        o.Str("edition") ?? BookEdition(id),
+                        o.Str("text_origin"),
+                        dir == "ocr",
                         rel));
                 }
             }
@@ -183,21 +193,57 @@ public sealed partial class DataStore
         return pages;
     }
 
-    /// <summary>Numeri di pagina stampati dal registro data/ocr-progress/&lt;libro&gt;.json (l'OCR non sempre li legge).</summary>
-    private Dictionary<int, string> RegistryPrinted(string book)
+    /// <summary>
+    /// Numero stampato di una pagina: prima il registro se verificato, poi quello letto nella pagina, poi il registro non verificato.
+    /// </summary>
+    private static (string? Printed, bool Verified, string? Note) PrintedNumber(JsonObject page, JsonObject? reg)
     {
-        var map = new Dictionary<int, string>();
+        string? own = NormalizePageNumber(page.Str("page_printed")), fromReg = NormalizePageNumber(reg.Str("page_printed"));
+        if (fromReg is not null && reg.Bool("page_printed_verificato") == true)
+            return (fromReg, true, own is not null && own != fromReg ? $"la lettura della pagina riporta {own}" : null);
+        if (own is not null)
+            return (own, page.Bool("page_printed_verificato") == true, fromReg is not null && own != fromReg ? $"il registro riporta {fromReg}" : null);
+        return (fromReg, false, null);
+    }
+
+    /// <summary>"051", "51.0" e " 51 " diventano "51"; i numeri romani diventano minuscoli; vuoto = null.</summary>
+    public static string? NormalizePageNumber(string? s)
+    {
+        s = s?.Trim();
+        if (string.IsNullOrEmpty(s)) return null;
+        return double.TryParse(s, NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var d) && d == Math.Floor(d)
+            ? d.ToString("0", CultureInfo.InvariantCulture) : s.ToLowerInvariant();
+    }
+
+    /// <summary>Registro data/ocr-progress/&lt;libro&gt;.json: numeri verificati e stato delle pagine, per indice PDF.</summary>
+    private (string Language, Dictionary<int, JsonObject> Pages) ReadRegistry(string book)
+    {
+        var map = new Dictionary<int, JsonObject>();
         var rel = $"ocr-progress/{book}.json";
-        if (Read(rel) is not { } node) return map;
-        if ((node as JsonArray ?? (node as JsonObject)?["pages"] as JsonArray) is not { } arr)
+        if (Read(rel) is not { } node) return ("it", map);
+        var root = node as JsonObject;
+        if ((node as JsonArray ?? root?["pages"] as JsonArray) is not { } arr)
         {
             Warn($"{rel}: manca l'elenco delle pagine, registro ignorato");
-            return map;
+            return ("it", map);
         }
         foreach (var p in arr.OfType<JsonObject>())
-            if (p.Int("page_pdf") is { } pdf && p.Str("page_printed") is { } pr) map[pdf] = pr;
-        return map;
+            if (p.Int("page_pdf") is { } pdf && !map.TryAdd(pdf, p))
+                Warn($"{rel}: page_pdf {pdf} presente più volte, vale la prima riga");
+        return (root.Str("language")?.ToLowerInvariant() ?? "it", map);
     }
+
+    /// <summary>Edizione del manuale da sources.json o books-master.json, solo se c'è una risposta sola.</summary>
+    public string? BookEdition(string bookId)
+    {
+        if (Sources.TryGetValue(bookId, out var s) && s.Str("edition") is { } e) return e;
+        _masterBooks ??= (Read("books-master.json") as JsonArray)?.OfType<JsonObject>().Where(o => o.Bool("uncertain") != true).ToList() ?? [];
+        var byTitle = _masterBooks.Where(o => o.Str("title_en") is { } t && bookId.Equals(FindBookId(t), StringComparison.OrdinalIgnoreCase)).ToList();
+        var found = byTitle.Count > 0 ? byTitle : _masterBooks.Where(o => bookId.Equals(o.Str("abbreviation"), StringComparison.OrdinalIgnoreCase));
+        return found.Select(o => o.Str("edition")).OfType<string>().Distinct().ToList() is [var one] ? one : null;
+    }
+
+    private List<JsonObject>? _masterBooks;
 
     // ---------- testo ----------
 

@@ -77,10 +77,10 @@ public class ToolsTests
     [Fact]
     public void Leggi_pagina_per_numero_stampato_e_pdf()
     {
-        Assert.Contains("Forma di orso", DndTools.LeggiPagina(Store, "CW", 41));
-        Assert.Contains("Forma di orso", DndTools.LeggiPagina(Store, "cw", 40, numero: "pdf"));
-        Assert.Contains("Fireball", DndTools.LeggiPagina(Store, "PH", 231, lingua: "en"));
-        Assert.Contains("non trovata", DndTools.LeggiPagina(Store, "CW", 99));
+        Assert.Contains("Forma di orso", DndTools.LeggiPagina(Store, "CW", "41"));
+        Assert.Contains("Forma di orso", DndTools.LeggiPagina(Store, "cw", "40", numero: "pdf"));
+        Assert.Contains("Fireball", DndTools.LeggiPagina(Store, "PH", "231", lingua: "en"));
+        Assert.Contains("non trovata", DndTools.LeggiPagina(Store, "CW", "99"));
     }
 
     [Fact]
