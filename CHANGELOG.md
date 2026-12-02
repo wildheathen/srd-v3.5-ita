@@ -25,6 +25,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Catalogo delle riviste Dragon (251-363) e Dungeon (51-200): `data/magazines-catalog.json`, generato da `scripts/classify_magazines.py`. Edizione per numero con i confini verificati sulle copertine (Dragon 274-359 e Dungeon 82-150 = 3.0/3.5); 196 file 3.x tenuti e copiati su Drive (`riviste/`), gli altri scartati come chiesto.
 - Web enhancement 3.5 (23 PDF) e *Libro delle Imprese Eroiche* italiano su Drive; `scripts/colab/drive_upload.sh` più robusto (timeout, cartella di appoggio verificata).
 - Scraper dell'archivio web di Wizards of the Coast per D&D 3e (`scripts/colab/wotc_archive.py`): manifest di 3.847 voci dall'indice di orbitalflower, download dalla Wayback Machine a ritmo limitato con riserva CDX, HTML grezzo e testo estratto per articolo, secondo passaggio facoltativo per i PDF, ripresa. `colab_session.sh` ha in più `new cpu` e `job wotc`. (#32)
+- Accesso a Drive con **rclone** e scope `drive.file` (il token vede solo i file creati da rclone, non il resto del Drive): remote `cbdrive`, cartella "Crystal Ball (rclone)"; copia dei manuali dal PC con `scripts/colab/rclone_copia_manuali.sh` (riprende da dove si era fermata).
 
 ### Modificato
 - L'import da Crowdin (`scripts/crowdin_sync.py`) conserva i campi di provenienza. Se Crowdin cambia il testo di una voce, la sua origine torna `unknown`. (#32)

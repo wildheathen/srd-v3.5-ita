@@ -57,7 +57,9 @@ Ultimo aggiornamento: 2026-12-02, ramo `feat/mcp-distribuzione` (commit locali, 
 5. Recuperare le traduzioni Crowdin di `origin/l10n_master` (dopo il merge della tappa 2).
 6. Scraper WotC (versione ridotta, 414 articoli: Rules of the Game, Save My Game, Design & Development, web enhancement, errata/FAQ) avviato alle 23:44 sulla VM CPU `cb-scraper` (`--config ~/.config/colab-cli/cb-scraper.json`), scrive su Drive `web-archive/wotc-3e/`. Controllare il log e i `mancante`.
 7. PR #33 aperta (push autorizzato da Davide), contiene anche la tappa 2. Controllare il CI.
-8. Drive senza `drivemount` manuale: proposta rclone con scope `drive.file` (token limitato ai file creati da rclone), in attesa del sì di Davide al download di rclone.
+8. **Drive con rclone (scope `drive.file`)**: rclone v1.76.0 in WSL (`~/.local/bin/rclone`, impronta verificata), login fatto da Davide il 2026-12-02 (remote `cbdrive`, configurazione in `~/.config/rclone/rclone.conf` di WSL: contiene il token, non va mai nel repo). Il token vede solo i file creati da rclone: la cartella di lavoro è **"Crystal Ball (rclone)"**; la vecchia "Progetto MCP D&D" per rclone è invisibile. Copia dei manuali dal PC avviata alle 23:53 con `scripts/colab/rclone_copia_manuali.sh` (interrotta dallo spegnimento: rilanciarla, salta i file già copiati; log in `%TEMP%\cb-rclone-up.log`).
+   - Da fare: copiare sulle VM il file di configurazione e usare `rclone copy` al posto di `drivemount`; spostare nella cartella nuova i risultati della notte (OCR, traduzioni, archivio WotC), che finiscono nella vecchia cartella.
+   - **Avviso di rclone:** il client Google condiviso di rclone viene dismesso nel 2026: Davide deve creare un proprio client ID OAuth (https://rclone.org/drive/#making-your-own-client-id) e rifare `rclone config`. Preparare le istruzioni passo passo.
 
 ## Modello dati (tappa 2) — fatto, ramo `feat/modello-dati`, commit locali
 
