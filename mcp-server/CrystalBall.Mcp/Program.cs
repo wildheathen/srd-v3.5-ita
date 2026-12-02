@@ -20,6 +20,8 @@ if (dataPath is null)
 
 var store = new DataStore(dataPath);
 var index = new LexicalIndex(store);
+foreach (var w in store.Warnings.Take(50)) Console.Error.WriteLine($"AVVISO: {w}");
+if (store.Warnings.Count > 50) Console.Error.WriteLine($"AVVISO: altri {store.Warnings.Count - 50} avvisi non mostrati");
 Console.Error.WriteLine($"Crystal Ball MCP: {index.Count} voci, {store.Pages.Count} pagine, {store.Sources.Count} manuali da {dataPath}");
 
 const string instructions =

@@ -19,7 +19,7 @@ public sealed partial class LexicalIndex
         foreach (var list in store.ByCategory.Values)
             foreach (var e in list)
             {
-                var names = $"{e.NameEn} {e.NameIt} {e.En["alt_name"]}";
+                var names = $"{e.NameEn} {e.NameIt} {e.En.Str("alt_name")}";
                 var body = Tokens($"{e.TextEn} {e.TextIt}").ToList();
                 var tf = new Dictionary<string, int>();
                 foreach (var t in body) tf[t] = tf.GetValueOrDefault(t) + 1;

@@ -70,7 +70,7 @@ public static class DndTools
         sb.AppendLine(prov.Format());
         if (lang == "it" && prov.Language == "en") sb.AppendLine("Nota: traduzione italiana non disponibile, testo in inglese.");
         foreach (var f in StatFields(cat))
-            if (e.En[f]?.ToString() is { Length: > 0 } v) sb.AppendLine($"{f}: {v}");
+            if (e.En.Str(f) is { Length: > 0 } v) sb.AppendLine($"{f}: {v}");
         sb.AppendLine();
         sb.AppendLine(text.Length > max_caratteri ? text[..max_caratteri] + "\n[...testo troncato]" : text);
         return sb.ToString();
@@ -107,13 +107,13 @@ public static class DndTools
     public static string ElencaManuali(DataStore store)
     {
         var counts = store.ByCategory.Values.SelectMany(l => l)
-            .GroupBy(e => e.En["source"]?.ToString() ?? "")
+            .GroupBy(e => e.En.Str("source") ?? "")
             .ToDictionary(g => g.Key, g => g.Count(), StringComparer.OrdinalIgnoreCase);
         var pages = store.Pages.GroupBy(p => (p.BookId, p.Language)).ToDictionary(g => g.Key, g => g.Count());
         var sb = new StringBuilder($"{store.Sources.Count} manuali:\n");
         foreach (var (id, s) in store.Sources.OrderBy(kv => kv.Key))
         {
-            sb.Append($"- {id}: {s["name_en"]} / {s["name_it"]} — voci: {counts.GetValueOrDefault(id)}");
+            sb.Append($"- {id}: {s.Str("name_en")} / {s.Str("name_it")} — voci: {counts.GetValueOrDefault(id)}");
             foreach (var lang in new[] { "it", "en" })
                 if (pages.TryGetValue((id, lang), out var n)) sb.Append($", pagine lette {lang}: {n}");
             sb.AppendLine();
@@ -154,11 +154,11 @@ public static class DndTools
 
     private static bool MatchesBook(DataStore store, Entry e, string q)
     {
-        var src = e.En["source"]?.ToString();
+        var src = e.En.Str("source");
         if (src is not null && src.Equals(q.Trim(), StringComparison.OrdinalIgnoreCase)) return true;
         var f = DataStore.Fold(q.Trim());
         if (f.Length < 3) return false;
-        string?[] names = [e.En["source_book"]?.ToString(), e.En["manual_name"]?.ToString(),
+        string?[] names = [e.En.Str("source_book"), e.En.Str("manual_name"),
             ProvenanceBuilder.BookName(store, src, "name_en"), ProvenanceBuilder.BookName(store, src, "name_it")];
         return names.Any(n => n is not null && DataStore.Fold(n).Contains(f));
     }

@@ -14,13 +14,13 @@ public sealed class Entry
     public required JsonObject En { get; init; }
     public JsonObject? It { get; init; }
 
-    public string NameEn => En["name"]?.GetValue<string>() ?? Slug;
-    public string? NameIt => It?["name"]?.GetValue<string>();
+    public string NameEn => En.Str("name") ?? Slug;
+    public string? NameIt => It.Str("name");
 
     public string TextEn => DataStore.EntryText(En);
     public string? TextIt => It is null ? null : DataStore.EntryText(It) is { Length: > 0 } t ? t : null;
 
-    public string? Edition => En["edition"]?.ToString();
+    public string? Edition => En.Str("edition");
 }
 
 /// <summary>Una pagina letta da un manuale (OCR o testo digitale), con il numero di pagina del PDF e quello stampato.</summary>
@@ -38,6 +38,9 @@ public sealed partial class DataStore
     };
 
     public string DataPath { get; }
+    /// <summary>Problemi trovati nei file durante il caricamento: il programma li scrive su stderr.</summary>
+    public IReadOnlyList<string> Warnings => _warnings;
+    private readonly List<string> _warnings = [];
     public IReadOnlyDictionary<string, IReadOnlyList<Entry>> ByCategory { get; }
     public IReadOnlyDictionary<string, JsonObject> Sources { get; }
     public IReadOnlyList<BookPage> Pages { get; }
@@ -55,15 +58,13 @@ public sealed partial class DataStore
             var basePath = Path.Combine(dataPath, cat + ".json");
             if (!File.Exists(basePath)) continue;
             var overlay = new Dictionary<string, JsonObject>();
-            var ovPath = Path.Combine(dataPath, "i18n", "it", cat + ".json");
-            if (File.Exists(ovPath))
-                foreach (var o in ReadArray(ovPath))
-                    if (o["slug"]?.GetValue<string>() is { } s) overlay.TryAdd(s, o);
+            foreach (var o in ReadRecords($"i18n/it/{cat}.json"))
+                overlay.TryAdd(o.Str("slug")!, o);
 
             var list = new List<Entry>();
-            foreach (var e in ReadArray(basePath))
+            foreach (var e in ReadRecords(cat + ".json"))
             {
-                if (e["slug"]?.GetValue<string>() is not { Length: > 0 } slug) continue;
+                var slug = e.Str("slug")!;
                 var entry = new Entry { Category = cat, Slug = slug, En = e, It = overlay.GetValueOrDefault(slug) };
                 if (_bySlug.TryAdd((cat, slug), entry)) list.Add(entry); // i duplicati di slug: vince il primo
             }
@@ -72,54 +73,75 @@ public sealed partial class DataStore
         ByCategory = byCat;
 
         var sources = new Dictionary<string, JsonObject>(StringComparer.OrdinalIgnoreCase);
-        var srcPath = Path.Combine(dataPath, "sources.json");
-        if (File.Exists(srcPath) && JsonNode.Parse(File.ReadAllText(srcPath)) is JsonObject so)
-            foreach (var (k, v) in so)
-                if (v is JsonObject vo) sources[k] = vo;
+        if (Read("sources.json") is { } sourcesNode)
+        {
+            if (sourcesNode is not JsonObject so) Warn("sources.json: atteso un oggetto, catalogo dei manuali ignorato");
+            else
+                foreach (var (k, v) in so)
+                    if (v is JsonObject vo) sources[k] = vo;
+                    else Warn($"sources.json: manuale '{k}' ignorato, atteso un oggetto");
+        }
         Sources = sources;
 
-        Pages = LoadPages(dataPath);
+        Pages = LoadPages();
     }
 
     public Entry? Get(string category, string slug) => _bySlug.GetValueOrDefault((category, slug));
 
-    private static IEnumerable<JsonObject> ReadArray(string path)
+    private void Warn(string message) => _warnings.Add(message);
+
+    private JsonNode? Read(string relativePath)
     {
-        if (JsonNode.Parse(File.ReadAllText(path)) is not JsonArray arr) yield break;
-        foreach (var n in arr)
-            if (n is JsonObject o) yield return o;
+        var path = Path.Combine(DataPath, relativePath);
+        return File.Exists(path) ? TolerantJson.ReadFile(path, relativePath, Warn) : null;
     }
 
+    /// <summary>Voci di un file (lista di oggetti con slug). Le righe inutilizzabili si saltano con un avviso.</summary>
+    private IEnumerable<JsonObject> ReadRecords(string relativePath)
+    {
+        if (Read(relativePath) is not { } node) yield break;
+        if (node is not JsonArray arr)
+        {
+            Warn($"{relativePath}: attesa una lista di voci, file ignorato");
+            yield break;
+        }
+        var skipped = 0;
+        foreach (var n in arr)
+            if (n is JsonObject o && o.Str("slug") is not null) yield return o;
+            else skipped++;
+        if (skipped > 0) Warn($"{relativePath}: {Plural(skipped, "voce ignorata", "voci ignorate")}, senza slug o non valide");
+    }
+
+    internal static string Plural(int n, string one, string many) => n == 1 ? $"1 {one}" : $"{n} {many}";
+
     /// <summary>Pagine lette: data/ocr/&lt;libro&gt;/pNNN.json (italiano) e data/text-en/&lt;libro&gt;/pNNN.json (inglese).</summary>
-    private static List<BookPage> LoadPages(string dataPath)
+    private List<BookPage> LoadPages()
     {
         var pages = new List<BookPage>();
         foreach (var (dir, lang) in new[] { ("ocr", "it"), ("text-en", "en") })
         {
-            var root = Path.Combine(dataPath, dir);
+            var root = Path.Combine(DataPath, dir);
             if (!Directory.Exists(root)) continue;
             foreach (var bookDir in Directory.GetDirectories(root))
             {
                 var book = Path.GetFileName(bookDir);
                 if (book.StartsWith('_')) continue; // _bench: confronti tra modelli, non dati
-                var printedFromRegistry = lang == "it" ? RegistryPrinted(dataPath, book) : new Dictionary<int, string>();
+                var printedFromRegistry = lang == "it" ? RegistryPrinted(book) : new Dictionary<int, string>();
                 foreach (var f in Directory.GetFiles(bookDir, "p*.json"))
                 {
-                    try
-                    {
-                        if (JsonNode.Parse(File.ReadAllText(f)) is not JsonObject o) continue;
-                        var pdf = o["page_pdf"]?.GetValue<int>() ?? -1;
-                        pages.Add(new BookPage(
-                            o["book_id"]?.ToString() ?? book,
-                            o["language"]?.ToString() ?? lang,
-                            pdf,
-                            o["page_printed"]?.ToString() ?? printedFromRegistry.GetValueOrDefault(pdf),
-                            o["text_raw"]?.ToString() ?? "",
-                            o["model"]?.ToString() ?? o["engine"]?.ToString(),
-                            o["stato"]?.ToString(),
-                            Path.GetRelativePath(dataPath, f).Replace('\\', '/')));
-                    }
-                    catch (JsonException) { /* file di pagina malformato: si salta */ }
+                    var rel = Path.GetRelativePath(DataPath, f).Replace('\\', '/');
+                    if (Read(rel) is not { } node) continue;
+                    if (node is not JsonObject o) { Warn($"{rel}: atteso un oggetto, pagina ignorata"); continue; }
+                    var pdf = o.Int("page_pdf") ?? -1;
+                    pages.Add(new BookPage(
+                        o.Str("book_id") ?? book,
+                        o.Str("language") ?? lang,
+                        pdf,
+                        o.Str("page_printed") ?? printedFromRegistry.GetValueOrDefault(pdf),
+                        o.Str("text_raw") ?? "",
+                        o.Str("model") ?? o.Str("engine"),
+                        o.Str("stato"),
+                        rel));
                 }
             }
         }
@@ -127,19 +149,18 @@ public sealed partial class DataStore
     }
 
     /// <summary>Numeri di pagina stampati dal registro data/ocr-progress/&lt;libro&gt;.json (l'OCR non sempre li legge).</summary>
-    private static Dictionary<int, string> RegistryPrinted(string dataPath, string book)
+    private Dictionary<int, string> RegistryPrinted(string book)
     {
         var map = new Dictionary<int, string>();
-        var f = Path.Combine(dataPath, "ocr-progress", book + ".json");
-        if (!File.Exists(f)) return map;
-        try
+        var rel = $"ocr-progress/{book}.json";
+        if (Read(rel) is not { } node) return map;
+        if ((node as JsonArray ?? (node as JsonObject)?["pages"] as JsonArray) is not { } arr)
         {
-            if (JsonNode.Parse(File.ReadAllText(f))?["pages"] is JsonArray arr)
-                foreach (var p in arr.OfType<JsonObject>())
-                    if (p["page_pdf"]?.GetValue<int>() is int pdf && p["page_printed"]?.ToString() is { Length: > 0 } pr)
-                        map[pdf] = pr;
+            Warn($"{rel}: manca l'elenco delle pagine, registro ignorato");
+            return map;
         }
-        catch (JsonException) { }
+        foreach (var p in arr.OfType<JsonObject>())
+            if (p.Int("page_pdf") is { } pdf && p.Str("page_printed") is { } pr) map[pdf] = pr;
         return map;
     }
 
@@ -150,10 +171,10 @@ public sealed partial class DataStore
     /// <summary>Testo leggibile di una voce: desc_html (o i campi di testo) senza tag HTML.</summary>
     public static string EntryText(JsonObject o)
     {
-        if (o["desc_html"]?.ToString() is { Length: > 0 } d) return StripHtml(d);
+        if (o.Str("desc_html") is { } d) return StripHtml(d);
         var sb = new StringBuilder();
         foreach (var f in TextFields.Skip(1))
-            if (o[f]?.ToString() is { Length: > 0 } v) sb.Append(f).Append(": ").AppendLine(StripHtml(v));
+            if (o.Str(f) is { } v) sb.Append(f).Append(": ").AppendLine(StripHtml(v));
         return sb.ToString().Trim();
     }
 
