@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -188,15 +187,32 @@ public sealed partial class DataStore
         return s.Trim();
     }
 
-    /// <summary>Minuscolo e senza accenti, per confrontare testo italiano e inglese.</summary>
+    /// <summary>
+    /// Minuscolo e senza accenti, per confrontare testo italiano e inglese. Usa una tabella: con la globalizzazione
+    /// invariante (impostazione del programma) la normalizzazione Unicode di .NET non scompone gli accenti.
+    /// </summary>
     public static string Fold(string s)
     {
-        var norm = s.ToLowerInvariant().Normalize(NormalizationForm.FormD);
-        var sb = new StringBuilder(norm.Length);
-        foreach (var c in norm)
-            if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark) sb.Append(c);
-        return sb.ToString().Normalize(NormalizationForm.FormC);
+        var sb = new StringBuilder(s.Length);
+        foreach (var c in s)
+        {
+            var l = char.ToLowerInvariant(c);
+            if (l < 0x80) sb.Append(l);
+            else if (l is >= '\u0300' and <= '\u036F') continue; // accento scritto come carattere separato
+            else if (FoldTable.TryGetValue(l, out var plain)) sb.Append(plain);
+            else sb.Append(l);
+        }
+        return sb.ToString();
     }
+
+    private static readonly Dictionary<char, string> FoldTable = BuildFoldTable(
+        ("a", "àáâãäåāăąǎ"), ("ae", "æ"), ("c", "çćĉċč"), ("d", "ďđð"), ("e", "èéêëēĕėęě"), ("g", "ĝğġģ"), ("h", "ĥħ"),
+        ("i", "ìíîïĩīĭįıǐ"), ("j", "ĵ"), ("k", "ķ"), ("l", "ĺļľŀł"), ("n", "ñńņňŉ"), ("o", "òóôõöøōŏőǒ"), ("oe", "œ"),
+        ("r", "ŕŗř"), ("s", "śŝşšș"), ("ss", "ß"), ("t", "ţťŧț"), ("th", "þ"), ("u", "ùúûüũūŭůűųǔ"), ("w", "ŵ"),
+        ("y", "ýÿŷ"), ("z", "źżž"));
+
+    private static Dictionary<char, string> BuildFoldTable(params (string Plain, string Accented)[] rows) =>
+        rows.SelectMany(r => r.Accented.Select(c => (c, r.Plain))).ToDictionary(x => x.c, x => x.Plain);
 
     [GeneratedRegex(@"<br\s*/?>|</p>|</div>|</li>|</tr>", RegexOptions.IgnoreCase)] private static partial Regex BreakTags();
     [GeneratedRegex(@"<[^>]+>")] private static partial Regex Tags();
