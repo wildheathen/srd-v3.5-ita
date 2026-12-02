@@ -55,8 +55,9 @@ Ultimo aggiornamento: 2026-12-02, ramo `feat/mcp-distribuzione` (commit locali, 
 3. Portare nel repo: OCR (`data/ocr/<libro>/`, ricalcolando i flag ripetizioni con il controllo corretto), testo inglese dei PDF digitali (`data/text-en/`, archivio da rifare: l'ultimo tar era incompleto), testo del Web Compendium.
 4. Riviste: la copia su Drive (`riviste/`, 196 file) è stata interrotta dallo spegnimento: rilanciare `cb-riviste-up.sh` (salta i file già presenti). Rifare anche *Random Encounters* (web enhancement) e verificare l'MD5 del Web Compendium su Drive.
 5. Recuperare le traduzioni Crowdin di `origin/l10n_master` (dopo il merge della tappa 2).
-6. Scraper WotC: in attesa del sì di Davide per la versione ridotta (errata, FAQ, Rules of the Game; 1-2 ore su VM CPU).
-7. Push e PR: in attesa del sì di Davide.
+6. Scraper WotC (versione ridotta, 414 articoli: Rules of the Game, Save My Game, Design & Development, web enhancement, errata/FAQ) avviato alle 23:44 sulla VM CPU `cb-scraper` (`--config ~/.config/colab-cli/cb-scraper.json`), scrive su Drive `web-archive/wotc-3e/`. Controllare il log e i `mancante`.
+7. PR #33 aperta (push autorizzato da Davide), contiene anche la tappa 2. Controllare il CI.
+8. Drive senza `drivemount` manuale: proposta rclone con scope `drive.file` (token limitato ai file creati da rclone), in attesa del sì di Davide al download di rclone.
 
 ## Modello dati (tappa 2) — fatto, ramo `feat/modello-dati`, commit locali
 

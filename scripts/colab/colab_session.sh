@@ -52,14 +52,15 @@ case "${1:-}" in
     printf '%s\n' '!cd /content/cb && python render_pages.py /content/pdf /content/pages' | $C exec -s $S --timeout 300 ;;
   setup) bg setup "bash /content/cb/setup_vm.sh" ;;
   job)
+    A=$(printf "%q " "${@:3}")  # argomenti con le virgolette giuste (es. espressioni regolari con parentesi)
     case "$2" in
-      ocr) bg ocr "python /content/cb/ocr_bench.py ${*:3}" ;;
-      translate) bg translate "python /content/cb/translate_bench.py ${*:3}" ;;
-      embed) bg embed "python /content/cb/embed_bench.py ${*:3}" ;;
+      ocr) bg ocr "python /content/cb/ocr_bench.py $A" ;;
+      translate) bg translate "python /content/cb/translate_bench.py $A" ;;
+      embed) bg embed "python /content/cb/embed_bench.py $A" ;;
       wotc)  # archivio WotC (VM CPU). Senza la cartella di progetto Drive non è montato: i file andrebbero persi
         drive="/content/drive/MyDrive/Progetto MCP D&D"
-        bg wotc "test -d '$drive' || { echo 'Drive non montato: lanciare colab drivemount'; exit 1; }; python -u /content/cb/wotc_archive.py --out '$drive/web-archive/wotc-3e' ${*:3}" ;;
-      mt) bg mt "python /content/cb/translate_batch.py ${*:3}" ;;
+        bg wotc "test -d '$drive' || { echo 'Drive non montato: lanciare colab drivemount'; exit 1; }; python -u /content/cb/wotc_archive.py --out '$drive/web-archive/wotc-3e' $A" ;;
+      mt) bg mt "python /content/cb/translate_batch.py $A" ;;
       *) echo "lavoro sconosciuto: $2"; exit 2 ;;
     esac ;;
   log) printf 'print(open("/content/out/%s.log", errors="replace").read()[-4000:])\n' "$2" | $C exec -s $S ;;
