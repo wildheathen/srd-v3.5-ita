@@ -4,7 +4,7 @@
 #   bash colab_session.sh new [GPU]      crea la VM (default G4) e mostra consumo e GPU   <- costa unità
 #   bash colab_session.sh push            carica script, input e pagine PNG sulla VM
 #   bash colab_session.sh setup           installazioni (in background) ; poi: log setup
-#   bash colab_session.sh job ocr|translate|embed   avvia un lavoro in background sulla VM
+#   bash colab_session.sh job ocr|translate|embed|mt   avvia un lavoro in background sulla VM
 #   bash colab_session.sh log NOME        ultime righe del log di un lavoro
 #   bash colab_session.sh fetch           scarica /content/out in colab-out/ (fuori da git)
 #   bash colab_session.sh stop            spegne la VM e mostra sessioni e saldo
@@ -51,6 +51,7 @@ case "${1:-}" in
       ocr) bg ocr "python /content/cb/ocr_bench.py ${*:3}" ;;
       translate) bg translate "python /content/cb/translate_bench.py ${*:3}" ;;
       embed) bg embed "python /content/cb/embed_bench.py ${*:3}" ;;
+      mt) bg mt "python /content/cb/translate_batch.py ${*:3}" ;;
       *) echo "lavoro sconosciuto: $2"; exit 2 ;;
     esac ;;
   log) printf 'print(open("/content/out/%s.log", errors="replace").read()[-4000:])\n' "$2" | $C exec -s $S ;;
