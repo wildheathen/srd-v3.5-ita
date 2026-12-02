@@ -45,8 +45,9 @@ public class ToolsTests
         Assert.Contains("Lingua: it", r);
         Assert.Contains("Manuale del Giocatore 3.5", r);
         Assert.Contains("pag. 266", r);
-        Assert.Contains("SRD italiano ufficiale", r);
-        Assert.DoesNotContain("p. 231", r); // la pagina inglese non si spaccia per italiana
+        Assert.Contains("testo ufficiale italiano", r);
+        Assert.DoesNotContain("999", r); // il campo storico non è una pagina verificata
+        Assert.Contains("Riferimento inglese: Player's Handbook v.3.5 (PH), p. 231", r); // la pagina inglese non si spaccia per italiana
     }
 
     [Fact]

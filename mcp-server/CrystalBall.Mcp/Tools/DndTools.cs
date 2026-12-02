@@ -27,19 +27,18 @@ public static class DndTools
         limite = Math.Clamp(limite, 1, 50);
         var hits = index.Search(query, e =>
             (cat is null || e.Category == cat) &&
-            (edizione is null || e.Edition == edizione.Trim()) &&
+            (edizione is null || ProvenanceBuilder.Edition(e) == edizione.Trim()) &&
             (manuale is null || MatchesBook(store, e, manuale)), limite).ToList();
         if (hits.Count == 0) return $"Nessun risultato per '{query}'.";
 
         var sb = new StringBuilder($"{hits.Count} risultati per '{query}':\n");
         foreach (var (e, score) in hits)
         {
-            var (_, p) = ProvenanceBuilder.Resolve(store, e, "en");
+            var (book, _) = ProvenanceBuilder.EnglishRef(store, e);
             sb.Append($"- [{e.Category}] {e.Slug}: {e.NameEn}");
-            if (e.NameIt is { } it && it != e.NameEn) sb.Append($" / {it}");
-            sb.Append($" — {p.Book ?? "manuale sconosciuto"}");
-            if (p.Page is not null) sb.Append($", {p.Page}");
-            if (p.Edition is not null) sb.Append($", ed. {p.Edition}");
+            if (e.NameIt is { } it && it != e.NameEn) sb.Append($" / {it}{MachineName(e)}");
+            sb.Append($" - {book.Inline()}");
+            sb.Append(ProvenanceBuilder.Edition(e) is { } ed ? $", ed. {ed}" : ", edizione non indicata");
             sb.Append($" (punteggio {score:0.0})\n");
         }
         return sb.ToString();
@@ -65,10 +64,10 @@ public static class DndTools
         max_caratteri = Math.Clamp(max_caratteri, 200, 50000);
 
         var sb = new StringBuilder();
-        sb.AppendLine($"# {(lang == "it" && e.NameIt is { } n ? n : e.NameEn)}" + (e.NameIt is { } ni && ni != e.NameEn ? $" ({(lang == "it" ? e.NameEn : ni)})" : ""));
+        if (prov.MachineLabel is not null) sb.AppendLine(prov.MachineLabel);
+        sb.AppendLine($"# {(lang == "it" && e.NameIt is { } n ? n : e.NameEn)}" + (e.NameIt is { } ni && ni != e.NameEn ? $" ({(lang == "it" ? e.NameEn : ni)}){MachineName(e)}" : ""));
         sb.AppendLine($"Categoria: {DataStore.CategoryNamesIt[cat]} ({cat}) | Slug: {e.Slug}");
         sb.AppendLine(prov.Format());
-        if (lang == "it" && prov.Language == "en") sb.AppendLine("Nota: traduzione italiana non disponibile, testo in inglese.");
         foreach (var f in StatFields(cat))
             if (e.En.Str(f) is { Length: > 0 } v) sb.AppendLine($"{f}: {v}");
         sb.AppendLine();
@@ -107,13 +106,13 @@ public static class DndTools
     public static string ElencaManuali(DataStore store)
     {
         var counts = store.ByCategory.Values.SelectMany(l => l)
-            .GroupBy(e => e.En.Str("source") ?? "")
+            .GroupBy(e => ProvenanceBuilder.EnglishRef(store, e).Ref.BookId ?? "")
             .ToDictionary(g => g.Key, g => g.Count(), StringComparer.OrdinalIgnoreCase);
         var pages = store.Pages.GroupBy(p => (p.BookId, p.Language)).ToDictionary(g => g.Key, g => g.Count());
         var sb = new StringBuilder($"{store.Sources.Count} manuali:\n");
         foreach (var (id, s) in store.Sources.OrderBy(kv => kv.Key))
         {
-            sb.Append($"- {id}: {s.Str("name_en")} / {s.Str("name_it")} — voci: {counts.GetValueOrDefault(id)}");
+            sb.Append($"- {id}: {s.Str("name_en")} / {s.Str("name_it")} - voci: {counts.GetValueOrDefault(id)}");
             foreach (var lang in new[] { "it", "en" })
                 if (pages.TryGetValue((id, lang), out var n)) sb.Append($", pagine lette {lang}: {n}");
             sb.AppendLine();
@@ -129,14 +128,19 @@ public static class DndTools
     {
         var cats = categoria is null ? DataStore.Categories : NormalizeCategory(categoria) is { } c ? [c] : [];
         if (cats.Length == 0) return $"Errore: categoria sconosciuta '{categoria}'.";
-        var sb = new StringBuilder("Testo italiano per categoria (\"tradotte\" = testo diverso dall'inglese):\n");
+        var sb = new StringBuilder("Testo italiano per categoria (\"tradotte\" = testo riconosciuto come italiano in ogni sua parte):\n");
         foreach (var cat in cats)
         {
             if (!store.ByCategory.TryGetValue(cat, out var list)) continue;
             var resolved = list.Select(e => ProvenanceBuilder.Resolve(store, e, "it").Prov).ToList();
-            var it = resolved.Count(p => p.Language == "it");
-            sb.AppendLine($"- {cat}: {it}/{list.Count} tradotte ({(list.Count == 0 ? 0 : 100.0 * it / list.Count):0}%)");
-            foreach (var g in resolved.Where(p => p.Language == "it").GroupBy(p => p.Origin).OrderByDescending(g => g.Count()))
+            int Count(TranslationState st) => resolved.Count(p => p.State == st);
+            var it = Count(TranslationState.Full);
+            sb.Append($"- {cat}: {it}/{list.Count} tradotte ({(list.Count == 0 ? 0 : 100.0 * it / list.Count):0}%), ");
+            sb.Append(DataStore.Plural(Count(TranslationState.Partial), "parzialmente tradotta", "parzialmente tradotte"));
+            sb.Append($", {Count(TranslationState.Machine)} con TRADUZIONE AUTOMATICA, {Count(TranslationState.None)} solo in inglese");
+            if (Count(TranslationState.Undetermined) is > 0 and var u) sb.Append($", {u} di lingua non determinata");
+            sb.AppendLine();
+            foreach (var g in resolved.Where(p => p.State == TranslationState.Full).GroupBy(p => p.Origin).OrderByDescending(g => g.Count()))
                 sb.AppendLine($"    {g.Key}: {g.Count()}");
         }
         return sb.ToString();
@@ -152,14 +156,18 @@ public static class DndTools
         return null;
     }
 
+    private static string MachineName(Entry e) => e.NameItIsMachine ? " (nome da TRADUZIONE AUTOMATICA)" : "";
+
     private static bool MatchesBook(DataStore store, Entry e, string q)
     {
-        var src = e.En.Str("source");
-        if (src is not null && src.Equals(q.Trim(), StringComparison.OrdinalIgnoreCase)) return true;
+        var (book, citation) = ProvenanceBuilder.EnglishRef(store, e);
+        // se la voce ha un manuale suo, la sigla in "source" non conta: può essere ambigua (SC)
+        var id = book.BookId ?? (book.Book is null ? e.En.Str("source") : null);
+        if (id is not null && id.Equals(q.Trim(), StringComparison.OrdinalIgnoreCase)) return true;
         var f = DataStore.Fold(q.Trim());
         if (f.Length < 3) return false;
-        string?[] names = [e.En.Str("source_book"), e.En.Str("manual_name"),
-            ProvenanceBuilder.BookName(store, src, "name_en"), ProvenanceBuilder.BookName(store, src, "name_it")];
+        string?[] names = [book.Book, citation?.Book,
+            ProvenanceBuilder.BookName(store, book.BookId, "name_en"), ProvenanceBuilder.BookName(store, book.BookId, "name_it")];
         return names.Any(n => n is not null && DataStore.Fold(n).Contains(f));
     }
 

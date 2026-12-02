@@ -20,7 +20,7 @@ public sealed partial class LexicalIndex
             foreach (var e in list)
             {
                 var names = $"{e.NameEn} {e.NameIt} {e.En.Str("alt_name")}";
-                var body = Tokens($"{e.TextEn} {e.TextIt}").ToList();
+                var body = Tokens($"{e.TextEn} {e.TextIt} {e.TextMachine}").ToList();
                 var tf = new Dictionary<string, int>();
                 foreach (var t in body) tf[t] = tf.GetValueOrDefault(t) + 1;
                 foreach (var t in tf.Keys.Concat(Tokens(names)).Distinct()) _df[t] = _df.GetValueOrDefault(t) + 1;

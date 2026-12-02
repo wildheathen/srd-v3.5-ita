@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -13,11 +14,18 @@ public sealed class Entry
     public required JsonObject En { get; init; }
     public JsonObject? It { get; init; }
 
+    /// <summary>Traduzione automatica (data/i18n/it-machine), separata da quella italiana.</summary>
+    public JsonObject? Machine { get; init; }
+
     public string NameEn => En.Str("name") ?? Slug;
-    public string? NameIt => It.Str("name");
+    public string? NameIt => It.Str("name") is { } n && !(n == NameEn && Machine.Str("name") is not null) ? n : Machine.Str("name");
+
+    /// <summary>Vero se il nome italiano viene da una traduzione automatica.</summary>
+    public bool NameItIsMachine => NameIt is not null && (NameIt != It.Str("name") || ProvenanceBuilder.IsMachine(It));
 
     public string TextEn => DataStore.EntryText(En);
     public string? TextIt => It is null ? null : DataStore.EntryText(It) is { Length: > 0 } t ? t : null;
+    public string? TextMachine => Machine is null ? null : DataStore.EntryText(Machine) is { Length: > 0 } t ? t : null;
 
     public string? Edition => En.Str("edition");
 }
@@ -56,15 +64,14 @@ public sealed partial class DataStore
         {
             var basePath = Path.Combine(dataPath, cat + ".json");
             if (!File.Exists(basePath)) continue;
-            var overlay = new Dictionary<string, JsonObject>();
-            foreach (var o in ReadRecords($"i18n/it/{cat}.json"))
-                overlay.TryAdd(o.Str("slug")!, o);
+            var overlay = ReadOverlay($"i18n/it/{cat}.json");
+            var machine = ReadOverlay($"i18n/it-machine/{cat}.json");
 
             var list = new List<Entry>();
             foreach (var e in ReadRecords(cat + ".json"))
             {
                 var slug = e.Str("slug")!;
-                var entry = new Entry { Category = cat, Slug = slug, En = e, It = overlay.GetValueOrDefault(slug) };
+                var entry = new Entry { Category = cat, Slug = slug, En = e, It = overlay.GetValueOrDefault(slug), Machine = machine.GetValueOrDefault(slug) };
                 if (_bySlug.TryAdd((cat, slug), entry)) list.Add(entry); // i duplicati di slug: vince il primo
             }
             byCat[cat] = list;
@@ -81,9 +88,31 @@ public sealed partial class DataStore
                     else Warn($"sources.json: manuale '{k}' ignorato, atteso un oggetto");
         }
         Sources = sources;
+        foreach (var (id, s) in sources)
+            foreach (var field in new[] { "name_en", "name_it" })
+                if (s.Str(field) is { } name) _bookByName.TryAdd(FoldTitle(name), id);
+        if (Read("book_name_map.json") is JsonObject map)
+            foreach (var (name, _) in map)
+                if (map.Str(name) is { } id && BookId(id) is { } known) _bookByName.TryAdd(FoldTitle(name), known);
 
         Pages = LoadPages();
     }
+
+    internal ConcurrentDictionary<Entry, (string Text, Provenance Prov)> ItalianCache { get; } = new();
+    private readonly Dictionary<string, string> _bookByName = new();
+
+    /// <summary>Sigla del catalogo scritta come nel catalogo, o null se non è un manuale conosciuto.</summary>
+    public string? BookId(string id) => Sources.ContainsKey(id) ? Sources.Keys.First(k => k.Equals(id, StringComparison.OrdinalIgnoreCase)) : null;
+
+    /// <summary>Sigla del manuale a partire dal titolo inglese o italiano: titolo esatto, senza "3.5", senza sottotitolo.</summary>
+    public string? FindBookId(string title)
+    {
+        var t = FoldTitle(title);
+        return _bookByName.GetValueOrDefault(t) ?? _bookByName.GetValueOrDefault(VersionSuffix().Replace(t, ""))
+            ?? _bookByName.GetValueOrDefault(t.Split(':')[0].Trim());
+    }
+
+    private static string FoldTitle(string s) => Spaces().Replace(Fold(s), " ").Trim();
 
     public Entry? Get(string category, string slug) => _bySlug.GetValueOrDefault((category, slug));
 
@@ -109,6 +138,13 @@ public sealed partial class DataStore
             if (n is JsonObject o && o.Str("slug") is not null) yield return o;
             else skipped++;
         if (skipped > 0) Warn($"{relativePath}: {Plural(skipped, "voce ignorata", "voci ignorate")}, senza slug o non valide");
+    }
+
+    private Dictionary<string, JsonObject> ReadOverlay(string relativePath)
+    {
+        var overlay = new Dictionary<string, JsonObject>();
+        foreach (var o in ReadRecords(relativePath)) overlay.TryAdd(o.Str("slug")!, o);
+        return overlay;
     }
 
     internal static string Plural(int n, string one, string many) => n == 1 ? $"1 {one}" : $"{n} {many}";
@@ -214,7 +250,8 @@ public sealed partial class DataStore
     private static Dictionary<char, string> BuildFoldTable(params (string Plain, string Accented)[] rows) =>
         rows.SelectMany(r => r.Accented.Select(c => (c, r.Plain))).ToDictionary(x => x.c, x => x.Plain);
 
-    [GeneratedRegex(@"<br\s*/?>|</p>|</div>|</li>|</tr>", RegexOptions.IgnoreCase)] private static partial Regex BreakTags();
+    [GeneratedRegex(@"<br\s*/?>|</p>|</div>|</li>|</tr>|</h[1-6]>|</caption>", RegexOptions.IgnoreCase)] private static partial Regex BreakTags();
+    [GeneratedRegex(@" v?\.?3\.5$")] private static partial Regex VersionSuffix();
     [GeneratedRegex(@"<[^>]+>")] private static partial Regex Tags();
     [GeneratedRegex(@"[ \t ]+")] private static partial Regex Spaces();
     [GeneratedRegex(@"\s*\n\s*")] private static partial Regex Newlines();
