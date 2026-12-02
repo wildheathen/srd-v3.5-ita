@@ -20,6 +20,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Eseguibili autonomi del connettore provati: win-x64 (101 MB) e linux-x64 (98 MB), un file unico senza .NET installato.
 - Catalogo delle riviste Dragon (251-363) e Dungeon (51-200): `data/magazines-catalog.json`, generato da `scripts/classify_magazines.py`. Edizione per numero con i confini verificati sulle copertine (Dragon 274-359 e Dungeon 82-150 = 3.0/3.5); 196 file 3.x tenuti e copiati su Drive (`riviste/`), gli altri scartati come chiesto.
 - Web enhancement 3.5 (23 PDF) e *Libro delle Imprese Eroiche* italiano su Drive; `scripts/colab/drive_upload.sh` più robusto (timeout, cartella di appoggio verificata).
+- Scraper dell'archivio web di Wizards of the Coast per D&D 3e (`scripts/colab/wotc_archive.py`): manifest di 3.847 voci dall'indice di orbitalflower, download dalla Wayback Machine a ritmo limitato con riserva CDX, HTML grezzo e testo estratto per articolo, secondo passaggio facoltativo per i PDF, ripresa. `colab_session.sh` ha in più `new cpu` e `job wotc`. (#32)
 
 ### Modificato
 - Il deploy su GitHub Pages pubblica anche `catalogo.html`.

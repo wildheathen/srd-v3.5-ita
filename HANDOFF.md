@@ -40,7 +40,7 @@ Ultimo aggiornamento: 2026-12-02, ramo `feat/mcp-distribuzione` (commit locali, 
 | Analista Opus | `feat/modello-dati` | tappa 2: schema versionato, migrazione della provenienza, test |
 | Analista Opus | `feat/traduzione-automatica` | tappa 4: pipeline di traduzione Gemma, glossario ufficiale, overlay separato |
 | ~~Esecutore Sonnet~~ | ~~`feat/mcp-distribuzione`~~ | tappa 6 **fatta e unita** (merge `c3705a6`); eseguibili win-x64/linux-x64 provati |
-| Esecutore Sonnet | `feat/scraper-archivio-wotc` | scraper degli articoli WotC 3e (indice orbitalflower → Wayback) |
+| ~~Esecutore Sonnet~~ | ~~`feat/scraper-archivio-wotc`~~ | scraper **fatto e unito**; da lanciare su VM CPU con l'ok di Davide |
 | Esploratore Haiku | (sola lettura) | slug duplicati, rami `l10n_master` e `traduzioni/completamento-it`, numeri del README |
 | ~~Analista Opus~~ | (sola lettura) | revisione del connettore **fatta**: 19 punti (6 gravi: testo inglese etichettato italiano, libro/pagina da campi diversi, pagine EN come IT, avvio fragile, accenti con InvariantGlobalization, registro pagine ignorato) |
 | Analista Opus | `fix/mcp-revisione` | correzioni del connettore dalla revisione, con test |
@@ -58,6 +58,11 @@ I profili Paseo adattati al progetto ("CB · …") sono in `~/.paseo/config.json
 - `feats/awesome-blow`: l'overlay italiano contiene il testo di un altro talento (creazione di costrutti).
 - `feats/acrobatic`: due manuali diversi tra base (SRD) e overlay (Perfetto Avventuriero).
 - ~1.391 incantesimi senza pagina, 1.856 mostri (complete-reference.com) senza manuale.
+## Archivio web WotC (ramo `feat/scraper-archivio-wotc`)
+
+- **Fatto (2026-12-02):** `scripts/colab/wotc_archive.py` con test (`tests/test_wotc_archive.py`), `new cpu` e `job wotc` in `colab_session.sh`. Prova dal PC su 5 snapshot veri: 5 riusciti. L'archivio intero **non** è stato scaricato.
+- **Da fare:** lanciare il giro sulla VM CPU `cb-scraper` (comandi e durata, circa 11-14 ore, in `scripts/colab/README.md`); a fine giro contare i `mancante` e i `modello: pagina intera`, poi `--pdf`.
+- **Da decidere:** scaricare anche gli ZIP (`link_zip`): web enhancement ed errata sono spesso ZIP, che `--pdf` non prende.
 
 ## Prossimi passi
 
