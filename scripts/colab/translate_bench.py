@@ -33,6 +33,14 @@ MODELS = {
     "gemma": {"hf": "google/gemma-4-31B-it",
               "args": ["--max-model-len", "16384", "--limit-mm-per-prompt", '{"image":0,"video":0}'],
               "sampling": {"temperature": 1.0, "top_p": 0.95, "extra_body": {"top_k": 64}}},
+    # Varianti ufficiali compresse per A100 da 40 GB
+    "qwen27fp8": {"hf": "Qwen/Qwen3.8-27B-FP8",
+                  # Qwen3.8 ha strati Mamba: una cache per sequenza, con 40 GB ne restano ~82
+                  "args": ["--max-model-len", "8192", "--max-num-seqs", "16", "--limit-mm-per-prompt", '{"image":0,"video":0}'],
+                  "sampling": {"temperature": 0.7, "top_p": 0.8, "extra_body": {"top_k": 20, "chat_template_kwargs": {"enable_thinking": False}}}},
+    "gemma31qat": {"hf": "google/gemma-4-31B-it-qat-w4a16-ct",
+                   "args": ["--max-model-len", "8192", "--limit-mm-per-prompt", '{"image":0,"video":0}'],
+                   "sampling": {"temperature": 1.0, "top_p": 0.95, "extra_body": {"top_k": 64}}},
     # Varianti per GPU da 24 GB (L4), quando G4 e A100 non sono disponibili
     "qwen9": {"hf": "Qwen/Qwen3.5-9B",
               "args": ["--max-model-len", "8192", "--quantization", "fp8", "--limit-mm-per-prompt", '{"image":0,"video":0}'],

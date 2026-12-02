@@ -79,8 +79,8 @@ MODELS = {
                 "args": ["--trust-remote-code", "--max-model-len", "16384",
                          "--default-chat-template-kwargs", '{"enable_thinking": false}']},
     "mineru": {"hf": "opendatalab/MinerU2.5-Pro-2605-1.2B", "run": run_mineru,
-               "args": ["--max-model-len", "16384",
-                        "--logits-processors", "mineru_vl_utils:MinerULogitsProcessor"]},
+               # senza MinerULogitsProcessor (anti-ripetizione): richiede vLLM < 0.31
+               "args": ["--max-model-len", "8192"]},  # 8192 = limite del modello
 }
 
 

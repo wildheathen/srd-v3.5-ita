@@ -1,0 +1,16 @@
+{
+ "book_id": "FRUpd",
+ "book_it": "Faerun Update 1",
+ "language": "it",
+ "pages": [
+  {
+   "page_pdf": 0,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "problema",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-02",
+   "note": "mappa: Chandra va in ripetizione ('PIANURE DELLA SANGUE'), LightOn elenca i luoghi con errori; serve un trattamento apposito per le mappe"
+  }
+ ]
+}

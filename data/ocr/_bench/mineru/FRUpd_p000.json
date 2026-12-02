@@ -1,0 +1,18 @@
+{
+ "book_id": "FRUpd",
+ "book_it": "Faerun Update 1",
+ "page_pdf": 0,
+ "page_printed": null,
+ "language": "it",
+ "model": "opendatalab/MinerU2.5-Pro-2605-1.2B",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "seconds": 2.1,
+ "model_load_seconds": 110.0,
+ "output_tokens": null,
+ "finish_reason": null,
+ "error": null,
+ "text_raw": "FORGOTTEN REALMS\n\nFAERÛN\n\n- Cityà\n- Rovine\n- Porto/CAPTALE\n- Syrada\n- Montagni [Baine]\n- Pansue/Miyto\n- Guinola\n- Requiteria\n- Grotaclo\n- Decerto Sarsiono\n- Porto\n- Londo\n- Tianto\n- Sextiero\n- Montagni [Alte]\n- Pansue\n- Acquitriano\n- Tarre Buille\n- Fiume\n- Fortezza\n- Capitale\n- Forte\n- Colline\n- Ripi/Sarbate\n- Forstva\n- Palude\n- Vulano\n- Fuome Sotterranio",
+ "tables": [],
+ "raw_output": "[{\"type\": \"image\", \"bbox\": [0.0, 0.0, 0.999, 0.945], \"angle\": 0, \"content\": null}, {\"type\": \"footer\", \"bbox\": [0.017, 0.959, 0.12, 0.986], \"angle\": 0, \"content\": \"FORGOTTEN REALMS\"}, {\"type\": \"footer\", \"bbox\": [0.283, 0.957, 0.373, 0.986], \"angle\": 0, \"content\": \"FAERÛN\"}, {\"type\": \"footer\", \"bbox\": [0.534, 0.955, 0.99, 0.99], \"angle\": 0, \"content\": \"- Cityà\\n- Rovine\\n- Porto/CAPTALE\\n- Syrada\\n- Montagni [Baine]\\n- Pansue/Miyto\\n- Guinola\\n- Requiteria\\n- Grotaclo\\n- Decerto Sarsiono\\n- Porto\\n- Londo\\n- Tianto\\n- Sextiero\\n- Montagni [Alte]\\n- Pansue\\n- Acquitriano\\n- Tarre Buille\\n- Fiume\\n- Fortezza\\n- Capitale\\n- Forte\\n- Colline\\n- Ripi/Sarbate\\n- Forstva\\n- Palude\\n- Vulano\\n- Fuome Sotterranio\"}]"
+}

@@ -1,0 +1,16 @@
+{
+ "book_id": "CW",
+ "book_it": "Perfetto Combattente",
+ "language": "it",
+ "pages": [
+  {
+   "page_pdf": 40,
+   "page_printed": 41,
+   "page_printed_verificato": true,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-02",
+   "note": "prova Colab 2026-12-02; confronto con LightOnOCR-3 e MinerU2.5-Pro in data/ocr/_bench/"
+  }
+ ]
+}

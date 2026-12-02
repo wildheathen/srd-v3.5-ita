@@ -1,0 +1,16 @@
+{
+ "book_id": "CAd",
+ "book_it": "Perfetto Avventuriero",
+ "language": "it",
+ "pages": [
+  {
+   "page_pdf": 100,
+   "page_printed": 100,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-02",
+   "note": "prova Colab 2026-12-02; confronto con LightOnOCR-3 e MinerU2.5-Pro in data/ocr/_bench/"
+  }
+ ]
+}

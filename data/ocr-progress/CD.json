@@ -1,0 +1,16 @@
+{
+ "book_id": "CD",
+ "book_it": "Perfetto Sacerdote",
+ "language": "it",
+ "pages": [
+  {
+   "page_pdf": 60,
+   "page_printed": 61,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-02",
+   "note": "prova Colab 2026-12-02; confronto con LightOnOCR-3 e MinerU2.5-Pro in data/ocr/_bench/"
+  }
+ ]
+}
