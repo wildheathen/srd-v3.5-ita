@@ -24,19 +24,19 @@ L'app carica i JSON da `data/` e non richiede backend.
 
 | Categoria | Entries | Fonti |
 |-----------|---------|-------|
-| Incantesimi | 4,155 | SRD + [dndtools.net](https://dndtools.net) + [5clone.com](https://5clone.com) |
-| Talenti | 3,537 | SRD (111) + dndtools.net (3,426) |
+| Incantesimi | 3,623 | SRD + [dndtools.net](https://dndtools.net) + [5clone.com](https://5clone.com) |
+| Talenti | 2,987 | SRD (110) + dndtools.net (2,877) |
 | Abilita | 113 | dndtools.net (71 skills + 42 skill tricks) |
-| Classi | 730 | SRD (31) + dndtools.net (699, di cui 610 prestigio) |
+| Classi | 753 | SRD (31) + dndtools.net (568) + complete-reference.com (154); 618 di prestigio |
 | Razze | 42 | SRD (7) + dndtools.net (35) |
-| Mostri | 312 | SRD (289) + dndtools.net (23) |
-| Equipaggiamento | 288 | SRD |
+| Mostri | 2,154 | SRD (275) + complete-reference.com (1,856) + dndtools.net (23) |
+| Equipaggiamento | 276 | SRD |
 | Regole | 19 pagine | SRD |
-| Manuali | 110 | Catalogo manuali EN/IT con abbreviazioni |
+| Manuali | 140 | Catalogo manuali EN/IT con abbreviazioni |
 
 ## Feature
 
-- **Virtual scrolling** — con 4,155+ spell, renderizza solo ~30-40 nodi DOM visibili
+- **Virtual scrolling** — con 3.600+ spell, renderizza solo ~30-40 nodi DOM visibili
 - **Ricerca full-text** — toggle per cercare anche nelle descrizioni, con highlighting dei risultati
 - **Multilingua (IT/EN)** — cambio lingua in tempo reale con persistenza dell'item selezionato
 - **Preparazione incantesimi** — lista preparati con contatori uso/preparati, persistenza in localStorage
@@ -67,7 +67,7 @@ index.html          → Entry point
 | [editorifolli.it](https://www.editorifolli.it/f/srd35/) | SRD italiano ufficiale in 249 PDF (regole, razze, classi, incantesimi, ecc.) |
 | Manuale del Giocatore IT (OCR) | Descrizioni italiane di incantesimi e talenti |
 
-Catalogo di 110 manuali D&D 3.5 con nomi EN/IT e abbreviazioni in `data/sources.json`.
+Catalogo di 140 manuali D&D 3.5 con nomi EN/IT e abbreviazioni in `data/sources.json`.
 
 ## Deploy
 

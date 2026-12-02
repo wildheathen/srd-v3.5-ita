@@ -20,7 +20,13 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - I test richiedono `jsonschema` (aggiunto a `requirements.txt` e al workflow di deploy). (#32)
 - `.gitignore`: esclusi PDF, immagini delle pagine, input rigenerabili e output grezzo di Colab (`colab-out/`).
 
+### Corretto
+- Equipaggiamento: tolte 12 righe identiche ripetute (288 → 276); un test vieta gli slug doppi in tutte le categorie. (#32)
+- Abilità: il trucco "Listen to This" ha lo slug `listen-to-this` e non mescola più i suoi testi con l'abilità Ascoltare. (#32)
+- Conteggi delle voci in `README.md` e `CLAUDE.md`. (#32)
+
 ### Problemi noti
+- Equipaggiamento: gli oggetti generici (per esempio serratura, locanda, pasti, selle) non hanno prezzo né gruppo, persi dal parser.
 - L'overlay italiano degli incantesimi marcato `translation_source: ocr` non coincide con il testo ufficiale dell'SRD italiano (somiglianza mediana 0,62 su 498 voci).
 - Il glossario Crowdin in alcuni termini contraddice l'SRD italiano (es. *Range* = "Gittata" contro "Raggio di azione").
 - Il "pag. N" negli overlay italiani spesso non è una pagina italiana: la memoria di traduzione di Crowdin ha sostituito "p. 11" con lo stesso "pag. 106" in libri diversi (tutti i 183 riferimenti distinti dei talenti hanno una sola resa). `page_printed_it` usa solo le pagine confermate da 5clone.com.

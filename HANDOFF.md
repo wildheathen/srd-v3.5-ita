@@ -42,7 +42,9 @@ Resta da fare:
 4. Aggiungere `FRUpd` a `data/sources.json` (è l'unico libro letto che manca).
 5. Decidere dove vanno i manuali inglesi letti con OCR: `data/ocr/CW` e `data/ocr-progress/CW.json` sono già dell'edizione italiana, quindi si sovrascriverebbero. Proposta: `data/text-en/`.
 6. Origine `community`: i file di Crowdin non dicono quali traduzioni sono approvate. Da decidere nella tappa 4.
-7. Correggere i 23 `traits` delle razze e i "pag. N" sbagliati su Crowdin.
+7. Equipaggiamento: rileggere la tabella "Goods and Services" con prezzo e gruppo. Le righe doppie tolte ("Good", "Military", ecc.) erano identiche solo perché questi dati mancano.
+8. Crowdin: alla prima sincronizzazione controllare che `listen.*` e `listen-to-this.*` abbiano i testi giusti (il testo inglese di `listen.name` è cambiato).
+9. Correggere i 23 `traits` delle razze e i "pag. N" sbagliati su Crowdin.
 
 ## Prossimi passi
 
