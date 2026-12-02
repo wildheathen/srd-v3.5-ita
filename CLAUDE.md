@@ -46,6 +46,10 @@ Ogni entry proveniente da dndtools.net ha questi campi aggiuntivi:
 - `edition`: "3.0" o "3.5"
 - `source_site`: "dndtools.net"
 
+### Campi di provenienza
+
+Aggiunti da `scripts/migrate_provenance.py` (dopo ogni merge di dati va rilanciato); significato di ogni campo in `schemas/entry-en.schema.json` e `schemas/entry-it.schema.json`. I campi dell'overlay non devono mai avere il nome di un campo base che l'app legge: l'app fonde l'overlay sopra la base. Niente campi nuovi in `equipment.json`: l'app li mostrerebbe a video.
+
 ### Schema skills.json
 
 Skills (`category: "skill"`):
@@ -63,6 +67,7 @@ Skill Tricks (`category: "skill_trick"`):
 ```
 /data/              → JSON generati dal parser (spells, feats, races, equipment, classes, monsters, rules, skills, sources)
 /data/i18n/{lang}/  → Data overlay files per lingua (solo campi tradotti, keyed by slug)
+/schemas/           → JSON Schema dei dati (voce EN, overlay IT, pagina letta, registro OCR); versione in data/schema-version.json
 /scripts/           → Parser, scraper, import, PDF converter
 /backend/           → FastAPI app (opzionale, non necessario per GitHub Pages)
 /frontend/          → style.css, app.js, i18n.js (caricati da index.html nella root)
@@ -161,6 +166,9 @@ python scripts/parse_srd.py              # parse tutto
 python scripts/parse_srd.py spells       # parse solo incantesimi
 python scripts/parse_srd.py monsters     # parse solo mostri
 
+# ── Campi di provenienza (idempotente) ──
+python scripts/migrate_provenance.py --check   # solo conteggi; senza --check scrive
+
 # ── Import JSON → SQLite ──
 python scripts/import_to_db.py
 
@@ -240,6 +248,8 @@ python -m pytest tests/ -v
 
 **Test disponibili:**
 - `test_json_schema.py` — Validazione schema JSON per tutte le categorie (campi obbligatori, no duplicati, no nomi vuoti, conteggi minimi)
+- `test_provenance.py` — Regole della provenienza e della migrazione, su dati di prova
+- `test_data_schema.py` — Dati veri contro `schemas/`, frontend e Crowdin invariati
 - `test_i18n_overlay.py` — Integrita overlay traduzioni (slug validi, no orfani, merge corretto, fallback EN)
 
 ## API Endpoints (backend opzionale)

@@ -24,12 +24,32 @@ Ultimo aggiornamento: 2026-12-02 22:35, ramo `feat/crystal-ball-mcp` (commit loc
 - **Magazine** (Dragon 251-363, Dungeon 51-200) in download da Davide in `G:\Manuali DnD\magazines`: da scompattare, tenere solo i numeri 3.0/3.5.
 - **Ricerca** di altri archivi 3.0/3.5 e analisi di orbitalflower.github.io e del "Web Compendium".
 
+## Modello dati (tappa 2) — fatto, ramo `feat/modello-dati`, commit locali
+
+Regole: `schemas/*.schema.json` (versione 1.0.0, dichiarata in `data/schema-version.json`). Logica comune: `scripts/provenance.py`. Migrazione già applicata a `data/`: `scripts/migrate_provenance.py` (`--check` per vedere i conteggi).
+
+- **`translation_source` e `reviewed` restano come sono.** `translation_source` dice *come* il testo è entrato, il nuovo `text_origin` dice *di chi è* il testo. Servono entrambi: `ocr` non vuol dire ufficiale.
+- **Origine ufficiale solo con la prova:** almeno il 90% delle sequenze di 5 parole si ritrova in `sources/srd` (inglese) o `sources/pdf-ita` (italiano). Mai `official_it` se `translation_source` è `ocr`.
+- **Testo italiano uguale all'inglese, o inglese con sole etichette tradotte:** `language: en`, niente `text_origin`.
+- **Il libro si ricava dal nome, non da `source`:** negli incantesimi `SC` vuol dire Spell Compendium, in `sources.json` è Sunless Citadel (560 voci).
+- **Le pagine italiane vengono da 5clone.com**, non dal "pag. N" degli overlay (vedi Problemi noti nel `CHANGELOG.md`).
+- **`equipment` è escluso:** `renderEquipment` in `frontend/app.js` mostra a video ogni campo della voce.
+
+Resta da fare:
+1. Connettore MCP: leggere `book_id`, `page_printed_en`, `book_id_it`, `page_printed_it`, `text_origin`, `language`. Oggi usa `source` come sigla e `translation_source` come origine.
+2. Pagine italiane dall'OCR: al momento vengono da 5clone, da confrontare con i manuali letti. Un valore già presente non viene sovrascritto dalla migrazione.
+3. `page_pdf_en` e `page_pdf_it` sono nello schema ma ancora vuoti.
+4. Aggiungere `FRUpd` a `data/sources.json` (è l'unico libro letto che manca).
+5. Decidere dove vanno i manuali inglesi letti con OCR: `data/ocr/CW` e `data/ocr-progress/CW.json` sono già dell'edizione italiana, quindi si sovrascriverebbero. Proposta: `data/text-en/`.
+6. Origine `community`: i file di Crowdin non dicono quali traduzioni sono approvate. Da decidere nella tappa 4.
+7. Correggere i 23 `traits` delle razze e i "pag. N" sbagliati su Crowdin.
+
 ## Prossimi passi
 
 1. Portare nel repo il testo inglese (19 PDF digitali, 4.075 pagine, `data/text-en/`) — Davide ha dato l'ok, i PDF restano fuori.
 2. Portare nel repo l'OCR dei manuali italiani e inglesi, ricalcolando i flag `problema` con il controllo ripetizioni corretto (le tabelle non contano).
 3. Dashboard di catalogo: cosa abbiamo, a che punto è ogni manuale, cosa manca (anche libri di sola ambientazione).
-4. Ricerca semantica nel connettore (ONNX), pacchetto e istruzioni per i client, tappa 2 (modello dati), frontend.
+4. Ricerca semantica nel connettore (ONNX), pacchetto e istruzioni per i client, frontend (la tappa 2, modello dati, è fatta: vedi sopra).
 5. Revisione indipendente del codice del connettore.
 
 ## Lezioni (non ripetere)
