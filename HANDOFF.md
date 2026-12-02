@@ -42,7 +42,8 @@ Ultimo aggiornamento: 2026-12-02, ramo `feat/mcp-distribuzione` (commit locali, 
 | ~~Esecutore Sonnet~~ | ~~`feat/mcp-distribuzione`~~ | tappa 6 **fatta e unita** (merge `c3705a6`); eseguibili win-x64/linux-x64 provati |
 | Esecutore Sonnet | `feat/scraper-archivio-wotc` | scraper degli articoli WotC 3e (indice orbitalflower → Wayback) |
 | Esploratore Haiku | (sola lettura) | slug duplicati, rami `l10n_master` e `traduzioni/completamento-it`, numeri del README |
-| Analista Opus | (sola lettura) | revisione del connettore MCP |
+| ~~Analista Opus~~ | (sola lettura) | revisione del connettore **fatta**: 19 punti (6 gravi: testo inglese etichettato italiano, libro/pagina da campi diversi, pagine EN come IT, avvio fragile, accenti con InvariantGlobalization, registro pagine ignorato) |
+| Analista Opus | `fix/mcp-revisione` | correzioni del connettore dalla revisione, con test |
 
 I profili Paseo adattati al progetto ("CB · …") sono in `~/.paseo/config.json`: si vedono dopo il riavvio di Paseo. Il Revisore Gemini non parte finché Paseo non rilegge la versione di Antigravity (aggiornato a 1.5.22 il 2026-12-02 dopo un'installazione corrotta).
 
@@ -51,6 +52,12 @@ I profili Paseo adattati al progetto ("CB · …") sono in `~/.paseo/config.json
 - `data/equipment.json`: 9 slug duplicati con copie identiche; `data/skills.json`: slug `listen` usato da abilità e trucco (overlay mescolato) → affidati all'agente della tappa 2.
 - `origin/l10n_master` (Crowdin): 16 commit non in master con traduzioni più recenti (1.591 campi degli incantesimi: scuola, livello, manuale; ~100 nomi di manuali in talenti e classi). **Da decidere con Davide** come recuperarle (merge del ramo Crowdin o import). `origin/traduzioni/completamento-it` è già tutto in master.
 - README/CLAUDE.md: conteggi superati (es. mostri 312 dichiarati contro 2.154 reali) → affidati all'agente della tappa 2.
+
+## Problemi nei dati trovati dalla revisione
+
+- `feats/awesome-blow`: l'overlay italiano contiene il testo di un altro talento (creazione di costrutti).
+- `feats/acrobatic`: due manuali diversi tra base (SRD) e overlay (Perfetto Avventuriero).
+- ~1.391 incantesimi senza pagina, 1.856 mostri (complete-reference.com) senza manuale.
 
 ## Prossimi passi
 
