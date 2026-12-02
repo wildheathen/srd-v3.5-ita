@@ -11,6 +11,16 @@ def load_json(name):
         return json.load(f)
 
 
+# ── Slug unici (tutte le categorie) ──────────────────────────────────────
+
+@pytest.mark.parametrize('cat', ['spells', 'feats', 'classes', 'monsters', 'races', 'skills', 'rules', 'equipment'])
+def test_slugs_are_unique(cat):
+    """Lo slug collega voce inglese e traduzione: se è doppio, una delle due voci prende i testi dell'altra."""
+    slugs = [e['slug'] for e in load_json(cat)]
+    dupes = sorted({s for s in slugs if slugs.count(s) > 1})
+    assert not dupes, f'{cat}: slug doppi {dupes}'
+
+
 # ── Spell schema ─────────────────────────────────────────────────────────
 
 class TestSpells:

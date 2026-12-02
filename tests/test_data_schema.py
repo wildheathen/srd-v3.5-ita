@@ -189,7 +189,8 @@ def test_migration_of_real_data_is_idempotent(tmp_path):
     shutil.copy(ROOT / 'sources/contrib/5clone_spells_raw.json', tmp_path / 'sources/contrib')
     for f in DATA.glob('*.json'):
         shutil.copy(f, tmp_path / 'data')
-    mig.migrate(tmp_path)
+    strip_all(tmp_path)  # si parte da zero: partire da dati già migrati nasconde i difetti
+    assert mig.migrate(tmp_path)['changed']
     assert mig.migrate(tmp_path)['changed'] == []
 
 
@@ -227,6 +228,24 @@ def test_fireball_pages_are_separate():
     it = next(e for e in load(DATA / 'i18n/it/spells.json') if e['slug'] == 'fireball')
     assert (en.get('book_id'), en.get('page_printed_en')) == ('PH', 231)
     assert (it.get('book_id_it'), it.get('page_printed_it')) == ('PH', 266)
+
+
+def test_listen_skill_and_trick_are_separate():
+    """Avevano lo stesso slug: l'overlay mescolava l'abilità (PHB p. 78) e il trucco (Complete Scoundrel p. 87)."""
+    base = {e['slug']: e for e in load(DATA / 'skills.json')}
+    over = {e['slug']: e for e in load(DATA / 'i18n/it/skills.json')}
+    assert (base['listen']['category'], base['listen']['name']) == ('skill', 'Listen')
+    assert (base['listen-to-this']['category'], base['listen-to-this']['name']) == ('skill_trick', 'Listen to This')
+    assert over['listen']['name'] == 'Ascoltare' and not {'benefit', 'desc_html'} & set(over['listen'])
+    assert over['listen']['source_book'] == 'Manuale del Giocatore 3.5'
+    assert 'benefit' in over['listen-to-this'] and 'check' not in over['listen-to-this']
+
+
+@pytest.mark.parametrize('lang', ['en', 'it'])
+def test_crowdin_files_do_not_mix_listen_skill_and_trick(lang):
+    """Se restano i testi vecchi, il prossimo import da Crowdin rimescola le due voci."""
+    flat = load(DATA / f'i18n/crowdin/{lang}/skills.json')
+    assert 'listen.benefit' not in flat and 'listen-to-this.benefit' in flat
 
 
 # ── Frontend ─────────────────────────────────────────────────────────────

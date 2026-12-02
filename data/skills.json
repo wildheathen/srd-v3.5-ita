@@ -2713,7 +2713,7 @@
   },
   {
     "name": "Listen to This",
-    "slug": "listen",
+    "slug": "listen-to-this",
     "category": "skill_trick",
     "key_ability": null,
     "trained_only": null,

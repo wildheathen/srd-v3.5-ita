@@ -238,20 +238,6 @@
     "source": "SRD"
   },
   {
-    "Simple Weapons": "Bolts, crossbow (10)",
-    "Cost": "1 gp",
-    "Dmg (S)": "—",
-    "Dmg (M)": "—",
-    "Critical": "—",
-    "Range Increment": "—",
-    "Weight1": "1 lb.",
-    "Type2": "—",
-    "_category": "weapon",
-    "name": "Bolts, crossbow (10)",
-    "slug": "bolts-crossbow-10",
-    "source": "SRD"
-  },
-  {
     "Simple Weapons": "Dart",
     "Cost": "5 sp",
     "Dmg (S)": "1d3",
@@ -784,20 +770,6 @@
     "source": "SRD"
   },
   {
-    "Simple Weapons": "Arrows (20)",
-    "Cost": "1 gp",
-    "Dmg (S)": "—",
-    "Dmg (M)": "—",
-    "Critical": "—",
-    "Range Increment": "—",
-    "Weight1": "3 lb.",
-    "Type2": "—",
-    "_category": "weapon",
-    "name": "Arrows (20)",
-    "slug": "arrows-20",
-    "source": "SRD"
-  },
-  {
     "Simple Weapons": "Shortbow",
     "Cost": "30 gp",
     "Dmg (S)": "1d4",
@@ -812,20 +784,6 @@
     "source": "SRD"
   },
   {
-    "Simple Weapons": "Arrows (20)",
-    "Cost": "1 gp",
-    "Dmg (S)": "—",
-    "Dmg (M)": "—",
-    "Critical": "—",
-    "Range Increment": "—",
-    "Weight1": "3 lb.",
-    "Type2": "—",
-    "_category": "weapon",
-    "name": "Arrows (20)",
-    "slug": "arrows-20",
-    "source": "SRD"
-  },
-  {
     "Simple Weapons": "Shortbow, composite",
     "Cost": "75 gp",
     "Dmg (S)": "1d4",
@@ -837,20 +795,6 @@
     "_category": "weapon",
     "name": "Shortbow, composite",
     "slug": "shortbow-composite",
-    "source": "SRD"
-  },
-  {
-    "Simple Weapons": "Arrows (20)",
-    "Cost": "1 gp",
-    "Dmg (S)": "—",
-    "Dmg (M)": "—",
-    "Critical": "—",
-    "Range Increment": "—",
-    "Weight1": "3 lb.",
-    "Type2": "—",
-    "_category": "weapon",
-    "name": "Arrows (20)",
-    "slug": "arrows-20",
     "source": "SRD"
   },
   {
@@ -1117,20 +1061,6 @@
     "_category": "weapon",
     "name": "Crossbow,repeating light",
     "slug": "crossbow-repeating-light",
-    "source": "SRD"
-  },
-  {
-    "Simple Weapons": "Bolts (5)",
-    "Cost": "1 gp",
-    "Dmg (S)": "—",
-    "Dmg (M)": "—",
-    "Critical": "—",
-    "Range Increment": "1 lb.",
-    "Weight1": "—",
-    "Type2": "",
-    "_category": "weapon",
-    "name": "Bolts (5)",
-    "slug": "bolts-5",
     "source": "SRD"
   },
   {
@@ -2156,13 +2086,6 @@
     "source": "SRD"
   },
   {
-    "Adventuring Gear": "Good",
-    "_category": "goods",
-    "name": "Good",
-    "slug": "good",
-    "source": "SRD"
-  },
-  {
     "Adventuring Gear": "Common",
     "_category": "goods",
     "name": "Common",
@@ -2181,27 +2104,6 @@
     "_category": "goods",
     "name": "Meals (per day)",
     "slug": "meals-per-day",
-    "source": "SRD"
-  },
-  {
-    "Adventuring Gear": "Good",
-    "_category": "goods",
-    "name": "Good",
-    "slug": "good",
-    "source": "SRD"
-  },
-  {
-    "Adventuring Gear": "Common",
-    "_category": "goods",
-    "name": "Common",
-    "slug": "common",
-    "source": "SRD"
-  },
-  {
-    "Adventuring Gear": "Poor",
-    "_category": "goods",
-    "name": "Poor",
-    "slug": "poor",
     "source": "SRD"
   },
   {
@@ -2370,27 +2272,6 @@
     "_category": "goods",
     "name": "Saddle, Exotic",
     "slug": "saddle-exotic",
-    "source": "SRD"
-  },
-  {
-    "Adventuring Gear": "Military",
-    "_category": "goods",
-    "name": "Military",
-    "slug": "military",
-    "source": "SRD"
-  },
-  {
-    "Adventuring Gear": "Pack",
-    "_category": "goods",
-    "name": "Pack",
-    "slug": "pack",
-    "source": "SRD"
-  },
-  {
-    "Adventuring Gear": "Riding",
-    "_category": "goods",
-    "name": "Riding",
-    "slug": "riding",
     "source": "SRD"
   },
   {
