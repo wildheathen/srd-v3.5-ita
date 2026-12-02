@@ -142,6 +142,13 @@ Attenzione: l'app non mostra ancora `it-machine` (tappa 7). Per i talenti mostra
 4. Ricerca semantica nel connettore (ONNX), creazione dell'eseguibile autonomo (vedi tappa 6), tappa 2 (modello dati), frontend.
 5. Revisione indipendente del codice del connettore.
 
+## Incidente: A100 persa (2026-12-03, tra 23:39 e 00:00)
+
+L'A100 `cb-big` è sparita tra le 23:39 (ultimo comando riuscito) e le 00:00:25 (gli eventi `session_terminated` con `reason: pruned` della CLI indicano quando la CLI se n'è accorta, non quando la macchina si è chiusa). Persi l'OCR dei manuali inglesi non ancora copiato su Drive (~7 manuali) e la traduzione non partita. Cause possibili, non distinguibili con i dati raccolti:
+1. **Limite di macchine in parallelo**: in quell'intervallo sono state create la VM CPU dello scraper (22:41 UTC, terza) e una VM di prova (22:59:55 UTC, quarta). Fonti non ufficiali parlano di 1 sola sessione "ad alte risorse" sui piani a pagamento.
+2. **`google.colab.runtime.unassign()`** eseguito sulla VM di prova alle 23:00:01 UTC: ha chiuso la VM di prova, non è escluso che abbia colpito anche l'A100.
+Regole da qui: **al massimo 2 VM in parallelo**; **mai `runtime.unassign()`** finché non è provato con una sola VM accesa; risultati copiati su Drive **ogni 5 minuti durante il lavoro**, mai solo a fine lavoro (`scripts/colab/notte_rclone.sh`).
+
 ## Lezioni (non ripetere)
 
 - **Colab chiude le macchine ferme** (~50 minuti senza comandi): non si "prenota" una GPU lasciandola inattiva. Se è accesa, deve lavorare.
