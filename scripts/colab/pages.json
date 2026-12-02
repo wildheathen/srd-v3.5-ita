@@ -1,0 +1,7 @@
+[
+  {"book_id": "CAr", "book_it": "Perfetto Arcanista", "pdf": "[D&D 3.5 - Ita] Perfetto Arcanista - Guida Alla Magia Arcana Per Tutte Le Classi.pdf", "page_pdf": 60},
+  {"book_id": "CD", "book_it": "Perfetto Sacerdote", "pdf": "Perfetto Sacerdote.pdf", "page_pdf": 60},
+  {"book_id": "CAd", "book_it": "Perfetto Avventuriero", "pdf": "[D&D 3.5 ITA] - Perfetto Avventuriero.pdf", "page_pdf": 100},
+  {"book_id": "CW", "book_it": "Perfetto Combattente", "pdf": "Perfetto Combattente.pdf", "page_pdf": 40},
+  {"book_id": "FRUpd", "book_it": "Faerun Update 1", "pdf": "Faerun Update 1.pdf corretta_.pdf", "page_pdf": 0}
+]

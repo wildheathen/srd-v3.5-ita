@@ -7,3 +7,10 @@ venv/
 reports/
 html_cache/
 _site/
+
+# Prova OCR/Colab: PDF dei manuali e immagini delle pagine mai nel repo
+*.pdf
+colab-out/
+scripts/colab/inputs/
+data/ocr/**/*.png
+data/ocr/**/*.jpg
