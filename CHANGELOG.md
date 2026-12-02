@@ -16,7 +16,11 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Dashboard di catalogo `catalogo.html` (generata da `scripts/build_dashboard.py`, dati in `data/catalogo-stato.json`): per ogni manuale PDF disponibili, pagine lette, voci nel database e tradotte, stato; filtri per stato, edizione e titolo.
 - `data/books-master.json`: elenco di 188 manuali ufficiali D&D 3.0/3.5 (regole, ambientazioni, avventure, lore) con anno, edizione, tipo e sigla; le voci incerte sono marcate `uncertain`.
 
+- Controlli: `tests/test_repo_hygiene.py` (nessun PDF, libro o immagine di pagina nel repository, nessun file oltre 50 MB, pagine lette ben formate) e workflow `.github/workflows/ci.yml` che esegue pytest e i test del connettore su ogni PR e push fuori da `master`.
+- Eseguibili autonomi del connettore provati: win-x64 (101 MB) e linux-x64 (98 MB), un file unico senza .NET installato.
+
 ### Modificato
+- Il deploy su GitHub Pages pubblica anche `catalogo.html`.
 - `.gitignore`: esclusi PDF, immagini delle pagine, input rigenerabili e output grezzo di Colab (`colab-out/`).
 
 ### Problemi noti

@@ -39,7 +39,7 @@ Ultimo aggiornamento: 2026-12-02, ramo `feat/mcp-distribuzione` (commit locali, 
 |---|---|---|
 | Analista Opus | `feat/modello-dati` | tappa 2: schema versionato, migrazione della provenienza, test |
 | Analista Opus | `feat/traduzione-automatica` | tappa 4: pipeline di traduzione Gemma, glossario ufficiale, overlay separato |
-| Esecutore Sonnet | `feat/mcp-distribuzione` | tappa 6: README del connettore, eseguibile a file singolo, guida ngrok |
+| ~~Esecutore Sonnet~~ | ~~`feat/mcp-distribuzione`~~ | tappa 6 **fatta e unita** (merge `c3705a6`); eseguibili win-x64/linux-x64 provati |
 | Esecutore Sonnet | `feat/scraper-archivio-wotc` | scraper degli articoli WotC 3e (indice orbitalflower → Wayback) |
 | Esploratore Haiku | (sola lettura) | slug duplicati, rami `l10n_master` e `traduzioni/completamento-it`, numeri del README |
 | Analista Opus | (sola lettura) | revisione del connettore MCP |
@@ -69,6 +69,10 @@ I profili Paseo adattati al progetto ("CB · …") sono in `~/.paseo/config.json
 - Il controllo "ripetizioni" dell'OCR deve ignorare le tabelle (celle uguali sono normali).
 
 ## Decisioni di Davide (2026-12-02)
+
+- Unione dei rami e gestione dei branch: decide l'agente coordinatore, con controlli (CI) dove utili. Push e PR sempre con l'ok di Davide.
+- Crowdin: si può seguire il flusso, ma è poco affidabile (non mantenuto nel 2026); le traduzioni di `l10n_master` vanno recuperate come dato da verificare, dopo la migrazione della tappa 2.
+- Più GPU A100 in parallelo: sì, se disponibili.
 
 - Testi generati da PDF e testo inglese dei manuali: **sì nel repo**; PDF e immagini delle pagine: **mai**.
 - Riviste: tenere solo quelle per 3.0/3.5.

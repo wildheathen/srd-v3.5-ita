@@ -1,0 +1,32 @@
+name: Controlli
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [master, l10n_master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: pip install pytest
+      - name: Test dei dati e del repository
+        run: python -m pytest tests/ -v
+
+  connettore-mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build e test del connettore
+        run: dotnet test mcp-server/CrystalBall.Mcp.Tests -c Release
