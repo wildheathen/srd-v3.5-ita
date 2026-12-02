@@ -16,8 +16,9 @@ REPO="$(cd "$HERE/../.." && pwd)"
 PAGES="${CB_PAGES:-/mnt/c/Users/david/AppData/Local/Temp/cb-ocr-pages}"
 
 bg() {  # $1 nome log, $2 comando shell da lanciare staccato sulla VM
-  printf 'import subprocess, os\nos.makedirs("/content/out", exist_ok=True)\nsubprocess.Popen(["bash", "-c", %s], start_new_session=True)\nprint("avviato")\n' \
-    "$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1]))' "nohup $2 > /content/out/$1.log 2>&1")" | $C exec -s $S
+  # stdin/stdout del processo staccati dal kernel: altrimenti exec può restare appeso
+  printf 'import subprocess, os\nos.makedirs("/content/out", exist_ok=True)\nf = open("/content/out/%s.log", "a")\np = subprocess.Popen(["bash", "-c", %s], stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.STDOUT, start_new_session=True, close_fds=True)\nprint("avviato pid", p.pid)\n' \
+    "$1" "$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1]))' "$2")" | timeout 180 $C exec -s $S --timeout 120
 }
 
 case "${1:-}" in
@@ -36,14 +37,20 @@ case "${1:-}" in
   pdfs)  # alternativa al rendering locale: carica i PDF sulla VM (dopo setup, serve pymupdf) e genera le PNG lì
     PDFDIR="${CB_PDFS:-/mnt/c/Users/david/Desktop/D&D}"
     python3 -c 'import json,sys; [print(p["pdf"]) for p in json.load(open(sys.argv[1]))]' "$HERE/pages.json" |
-      while IFS= read -r f; do echo "carico $f"; $C upload -s $S "$PDFDIR/$f" "/content/pdf/$f" </dev/null; done
+      while IFS= read -r f; do
+        # i file grandi (oltre ~100 MB il server risponde 500) vanno in parti da 40 MB, ricomposte sulla VM
+        tmp=$(mktemp -d); split -b 40M -d "$PDFDIR/$f" "$tmp/part_"
+        for p in "$tmp"/part_*; do echo "carico $f $(basename "$p")"; $C upload -s $S "$p" "/content/pdf/parts/$(basename "$p")" </dev/null; done
+        python3 -c 'import json,sys; print("import glob,os,shutil\nps=sorted(glob.glob(\"/content/pdf/parts/part_*\"))\nwith open(\"/content/pdf/\"+%s,\"wb\") as o:\n  [shutil.copyfileobj(open(p,\"rb\"),o) for p in ps]\n[os.remove(p) for p in ps]\nprint(len(ps),\"parti ricomposte\")" %% json.dumps(sys.argv[1]))' "$f" | $C exec -s $S --timeout 120
+        rm -rf "$tmp"
+      done
     printf '%s\n' '!cd /content/cb && python render_pages.py /content/pdf /content/pages' | $C exec -s $S --timeout 300 ;;
   setup) bg setup "bash /content/cb/setup_vm.sh" ;;
   job)
     case "$2" in
-      ocr) bg ocr "python /content/cb/ocr_bench.py" ;;
-      translate) bg translate "python /content/cb/translate_bench.py" ;;
-      embed) bg embed "python /content/cb/embed_bench.py" ;;
+      ocr) bg ocr "python /content/cb/ocr_bench.py ${*:3}" ;;
+      translate) bg translate "python /content/cb/translate_bench.py ${*:3}" ;;
+      embed) bg embed "python /content/cb/embed_bench.py ${*:3}" ;;
       *) echo "lavoro sconosciuto: $2"; exit 2 ;;
     esac ;;
   log) printf 'print(open("/content/out/%s.log", errors="replace").read()[-4000:])\n' "$2" | $C exec -s $S ;;

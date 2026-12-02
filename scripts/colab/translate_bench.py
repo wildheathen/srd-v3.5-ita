@@ -33,9 +33,16 @@ MODELS = {
     "gemma": {"hf": "google/gemma-4-31B-it",
               "args": ["--max-model-len", "16384", "--limit-mm-per-prompt", '{"image":0,"video":0}'],
               "sampling": {"temperature": 1.0, "top_p": 0.95, "extra_body": {"top_k": 64}}},
+    # Varianti per GPU da 24 GB (L4), quando G4 e A100 non sono disponibili
+    "qwen9": {"hf": "Qwen/Qwen3.5-9B",
+              "args": ["--max-model-len", "8192", "--quantization", "fp8", "--limit-mm-per-prompt", '{"image":0,"video":0}'],
+              "sampling": {"temperature": 0.7, "top_p": 0.8, "extra_body": {"top_k": 20, "chat_template_kwargs": {"enable_thinking": False}}}},
+    "gemma12": {"hf": "google/gemma-4-12B-it-qat-w4a16-ct",
+                "args": ["--max-model-len", "8192", "--limit-mm-per-prompt", '{"image":0,"video":0}'],
+                "sampling": {"temperature": 1.0, "top_p": 0.95, "extra_body": {"top_k": 64}}},
 }
 
-SYSTEM = """Sei il traduttore ufficiale italiano di Dungeons & Dragons 3.5 (System Reference Document).
+SYSTEM ="""Sei il traduttore ufficiale italiano di Dungeons & Dragons 3.5 (System Reference Document).
 Traduci dall'inglese all'italiano il testo HTML che ricevi.
 Regole:
 - Conserva tutti i tag HTML e la loro struttura; traduci solo il testo.
