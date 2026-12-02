@@ -70,7 +70,8 @@ def translated_text(overlay, base, cat):
 def set_fallback(entry):
     """Il testo mostrato è inglese: non è una traduzione, quindi non ha un'origine propria."""
     for f in TEXT_FIELDS:
-        entry.pop(f, None)
+        if f != "language":  # toglierlo e rimetterlo cambierebbe l'ordine dei campi a ogni giro
+            entry.pop(f, None)
     entry["language"] = "en"
 
 

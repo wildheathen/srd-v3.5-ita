@@ -230,6 +230,15 @@ def test_migration_is_idempotent(repo):
     assert snapshot(repo) == first
 
 
+def test_migration_is_idempotent_on_fallback_entry_with_page(repo):
+    """Il caso sfuggito: voce non tradotta ma con pagina italiana. A ogni giro 'language' cambiava posto."""
+    p = repo / 'sources/contrib/5clone_spells_raw.json'
+    dump(p, read(p) + [{'name_en': 'Aid, Mass', 'manual_name': 'Perfetto Avventuriero', 'page': '150'}])
+    mig.migrate(repo)
+    assert entry(repo, 'i18n/it/spells.json', 'aid-mass')['page_printed_it'] == 150
+    assert mig.migrate(repo)['changed'] == []
+
+
 def test_dry_run_writes_nothing(repo):
     before = snapshot(repo)
     assert mig.migrate(repo, write=False)['changed']
