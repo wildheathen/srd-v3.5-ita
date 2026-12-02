@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "crystal-ball-remoto": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://IL-TUO-INDIRIZZO.ngrok-free.app/mcp",
+        "--header",
+        "Authorization:${CB_AUTH}"
+      ],
+      "env": {
+        "CB_AUTH": "Bearer IL-TUO-TOKEN"
+      }
+    }
+  }
+}
