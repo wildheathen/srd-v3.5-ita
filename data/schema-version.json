@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "nota": "Versione del modello dati. I file di voci sono array, quindi la versione sta qui; regole in schemas/.",
+  "files": {
+    "data/spells.json": "schemas/entry-en.schema.json",
+    "data/feats.json": "schemas/entry-en.schema.json",
+    "data/classes.json": "schemas/entry-en.schema.json",
+    "data/monsters.json": "schemas/entry-en.schema.json",
+    "data/races.json": "schemas/entry-en.schema.json",
+    "data/skills.json": "schemas/entry-en.schema.json",
+    "data/rules.json": "schemas/entry-en.schema.json",
+    "data/equipment.json": "schemas/entry-en.schema.json",
+    "data/i18n/it/*.json": "schemas/entry-it.schema.json",
+    "data/ocr/*/p*.json": "schemas/page.schema.json",
+    "data/text-en/*/p*.json": "schemas/page.schema.json",
+    "data/ocr-progress/*.json": "schemas/ocr-progress.schema.json"
+  },
+  "esclusi": [
+    "data/ocr-progress/catalogo-pdf.json"
+  ]
+}

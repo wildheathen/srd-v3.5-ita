@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "crystal-ball/1.0.0/entry-en.schema.json",
+  "schema_version": "1.0.0",
+  "title": "Voce base (inglese)",
+  "description": "Una voce di data/<categoria>.json. I campi delle singole categorie (scuola, dado vita, ecc.) non sono vincolati qui.",
+  "type": "object",
+  "required": [
+    "slug",
+    "name"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "edition": {
+      "type": "string",
+      "pattern": "^3\\.[05](, 3\\.[05])?$",
+      "description": "Edizione del manuale: 3.0, 3.5 o entrambe."
+    },
+    "language": {
+      "const": "en",
+      "description": "Lingua del testo: i dati base sono sempre in inglese."
+    },
+    "text_origin": {
+      "enum": [
+        "official_en",
+        "community",
+        "unknown"
+      ],
+      "description": "official_en = ritrovato parola per parola nell'SRD inglese (sources/srd). unknown = origine non dimostrata (per esempio copie di dndtools.net non confrontate con il manuale)."
+    },
+    "book_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Sigla in data/sources.json del libro inglese a cui si riferisce page_printed_en."
+    },
+    "page_printed_en": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Numero di pagina stampato nel libro inglese book_id."
+    },
+    "page_pdf_en": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Indice (da 0) della pagina nel PDF inglese, quello di data/text-en o data/ocr."
+    },
+    "page_printed_it": false,
+    "page_pdf_it": false,
+    "book_id_it": false
+  },
+  "dependentRequired": {
+    "language": [
+      "text_origin"
+    ],
+    "text_origin": [
+      "language"
+    ],
+    "page_printed_en": [
+      "book_id"
+    ],
+    "page_pdf_en": [
+      "book_id"
+    ]
+  }
+}
