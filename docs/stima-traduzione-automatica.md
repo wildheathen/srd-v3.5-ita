@@ -4,10 +4,10 @@ File generato da `scripts/mt_prepare.py` il 2026-12-02: non modificarlo a mano.
 
 ## In breve
 
-- Voci da tradurre: **8.766**, di cui 8.600 con almeno un testo.
-- Testo inglese: **17.684.578 caratteri**, divisi in 11.318 richieste.
-- Token da produrre: **circa 6,2 milioni**.
-- Tempo: **circa 5,8 ore** su A100 40 GB, cioè **circa 56 unità** di calcolo.
+- Voci da tradurre: **8.950**, di cui 8.863 con almeno un testo.
+- Testo inglese: **19.135.306 caratteri**, divisi in 11.873 richieste.
+- Token da produrre: **circa 6,7 milioni**.
+- Tempo: **circa 6,3 ore** su A100 40 GB, cioè **circa 60 unità** di calcolo.
 
 Il tempo è una stima, non una misura. Si basa sulla velocità della prova (298 token al secondo con 16 richieste in parallelo). Il lotto ne usa 32. Non sono contati i nomi (poche parole ciascuno), i secondi tentativi e l'avvio del modello (255 secondi nella prova). Il rapporto tra caratteri e token viene da 100 incantesimi: le tabelle possono costare di più.
 
@@ -17,13 +17,13 @@ Il tempo è una stima, non una misura. Si basa sulla velocità della prova (298 
 |---|---|---|---|---|---|---|---|
 | Incantesimi | 3.021 | 2.319 | 3.015 | 2.253.215 | 3.022 | 794.783 | 16 |
 | Talenti | 2.861 | 2.199 | 2.860 | 2.038.659 | 2.868 | 719.102 | 276 |
-| Abilità | 111 | 52 | 106 | 329.083 | 407 | 116.078 | 0 |
-| Classi | 753 | 569 | 753 | 5.118.175 | 2.052 | 1.805.349 | 105 |
+| Abilità | 111 | 52 | 106 | 332.413 | 408 | 117.253 | 0 |
+| Classi | 753 | 569 | 753 | 5.391.497 | 2.135 | 1.901.758 | 105 |
 | Razze | 35 | 33 | 35 | 150.669 | 74 | 53.146 | 0 |
-| Mostri | 1.962 | 1.943 | 1.820 | 6.916.284 | 2.654 | 2.439.601 | 0 |
+| Mostri | 2.146 | 1.943 | 2.083 | 8.090.360 | 3.125 | 2.853.736 | 0 |
 | Equipaggiamento | 8 | 8 | 0 | 0 | 0 | 0 | 0 |
 | Regole | 15 | 15 | 11 | 878.493 | 241 | 309.873 | 0 |
-| **Totale** | **8.766** | **7.138** | **8.600** | **17.684.578** | **11.318** | **6.237.932** | **397** |
+| **Totale** | **8.950** | **7.138** | **8.863** | **19.135.306** | **11.873** | **6.749.651** | **397** |
 
 L'ultima colonna conta le voci di manuali che stiamo già leggendo in italiano con l'OCR (i "Perfetto..."). Per queste arriverà il testo ufficiale: si possono saltare con `--skip-books`.
 
@@ -33,15 +33,15 @@ L'ultima colonna conta le voci di manuali che stiamo già leggendo in italiano c
 |---|---|---|---|---|
 | Incantesimi | 0 | 0 | 0 | 0 |
 | Talenti | 8 | 0 | 0 | 0 |
-| Abilità | 0 | 1 | 0 | 1 |
-| Classi | 0 | 31 | 0 | 0 |
+| Abilità | 0 | 0 | 0 | 1 |
+| Classi | 0 | 0 | 0 | 0 |
 | Razze | 0 | 0 | 0 | 0 |
-| Mostri | 0 | 263 | 0 | 0 |
+| Mostri | 0 | 0 | 0 | 0 |
 | Equipaggiamento | 0 | 0 | 0 | 9 |
 | Regole | 8 | 0 | 0 | 0 |
 
 - **Testo ufficiale:** l'overlay ha ancora l'inglese, ma l'SRD italiano ha il testo. Va copiato da lì, non tradotto.
-- **Testo misto:** l'overlay è diverso dall'inglese ma in gran parte ancora inglese (spesso solo le etichette). In questa stima sono **escluse**; si includono con `--include-mixed`.
+- **Testo misto:** l'overlay è diverso dall'inglese ma in gran parte ancora inglese (spesso solo le etichette). In questa stima sono **incluse**.
 
 ## Unità di misura da verificare sul manuale
 
@@ -49,13 +49,13 @@ Solo i piedi vengono convertiti (1 piede = 0,3 m). Le altre unità restano come 
 
 | Unità | Campi |
 |---|---|
-| libbra | 1.123 |
-| pollice | 186 |
-| miglio | 142 |
-| piede cubo | 42 |
-| grado Fahrenheit | 25 |
+| libbra | 1.288 |
+| pollice | 193 |
+| miglio | 154 |
+| piede cubo | 44 |
+| grado Fahrenheit | 26 |
+| iarda | 23 |
 | oncia | 22 |
-| iarda | 22 |
 | gallone | 11 |
 | piede quadrato | 10 |
 
