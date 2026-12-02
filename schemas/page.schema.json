@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "crystal-ball/1.0.0/page.schema.json",
+  "schema_version": "1.0.0",
+  "title": "Pagina letta",
+  "description": "Una pagina di data/ocr/<libro>/pNNN.json (OCR) o data/text-en/<libro>/pNNN.json (PDF digitale). Senza schema_version vale la 1.0.0.",
+  "type": "object",
+  "required": [
+    "book_id",
+    "page_pdf",
+    "page_printed",
+    "language",
+    "engine",
+    "date",
+    "text_raw"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "book_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Sigla in data/sources.json."
+    },
+    "book_it": {
+      "type": "string"
+    },
+    "page_pdf": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Indice (da 0) della pagina nel PDF letto."
+    },
+    "page_printed": {
+      "type": [
+        "integer",
+        "string",
+        "null"
+      ],
+      "description": "Numero stampato, nella lingua della pagina. Testo per numeri non arabi; null = non letto."
+    },
+    "language": {
+      "enum": [
+        "it",
+        "en"
+      ]
+    },
+    "text_origin": {
+      "enum": [
+        "official_it",
+        "official_en",
+        "machine_from_en",
+        "community",
+        "unknown"
+      ],
+      "description": "Origine del libro letto, non qualità della lettura (quella è stato)."
+    },
+    "engine": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "stato": {
+      "enum": [
+        "non_scansionata",
+        "letta",
+        "rivista_auto",
+        "verificata",
+        "problema"
+      ]
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "seconds": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "model_load_seconds": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "output_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "finish_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "text_raw": {
+      "type": "string",
+      "description": "Lettura grezza, mai sovrascritta."
+    },
+    "raw_output": {
+      "type": "string"
+    },
+    "text_reviewed": {
+      "type": "string"
+    },
+    "review_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "topic": {
+      "type": "string"
+    },
+    "section": {
+      "type": "string"
+    }
+  }
+}

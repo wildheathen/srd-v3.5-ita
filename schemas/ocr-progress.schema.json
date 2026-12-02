@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "crystal-ball/1.0.0/ocr-progress.schema.json",
+  "schema_version": "1.0.0",
+  "title": "Registro di avanzamento di un manuale",
+  "description": "data/ocr-progress/<libro>.json: stato di ogni pagina letta, senza i testi. Senza schema_version vale la 1.0.0.",
+  "type": "object",
+  "required": [
+    "book_id",
+    "language",
+    "pages"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "book_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "book_it": {
+      "type": "string"
+    },
+    "book_en": {
+      "type": "string"
+    },
+    "language": {
+      "enum": [
+        "it",
+        "en"
+      ]
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "page_pdf",
+          "stato"
+        ],
+        "properties": {
+          "page_pdf": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page_printed": {
+            "type": [
+              "integer",
+              "string",
+              "null"
+            ]
+          },
+          "page_printed_verificato": {
+            "type": "boolean"
+          },
+          "stato": {
+            "enum": [
+              "non_scansionata",
+              "letta",
+              "rivista_auto",
+              "verificata",
+              "problema"
+            ]
+          },
+          "modello": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

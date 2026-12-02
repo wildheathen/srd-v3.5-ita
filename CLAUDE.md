@@ -21,21 +21,21 @@ I dati del progetto provengono da diverse fonti, tutte relative al contenuto Ope
 | [5clone.com](https://5clone.com) | HTML IT/EN | Wiki italiana D&D 3.5: nomi italiani degli incantesimi, riferimenti ai manuali, descrizioni brevi (~1368 spell) |
 | [editorifolli.it](https://www.editorifolli.it/f/srd35/) | PDF IT | SRD italiano ufficiale: 249 PDF organizzati in 10 capitoli (regole, razze, classi, abilita, talenti, equipaggiamento, avventura, combattimento, magia, incantesimi) |
 | Testo manuale OCR | TXT IT | Manuale del Giocatore italiano (OCR da PDF), usato per estrarre descrizioni IT di spell e talenti |
-| `data/sources.json` | JSON | Catalogo di 110 manuali D&D 3.5 con nomi EN/IT e abbreviazioni (es. PHB→MdG, DMG→GdDM) |
+| `data/sources.json` | JSON | Catalogo di 140 manuali D&D 3.5 con nomi EN/IT e abbreviazioni (es. PHB→MdG, DMG→GdDM) |
 
 ## Dati estratti
 
 | Categoria | JSON | Entries | Fonti |
 |-----------|------|---------|-------|
-| Incantesimi | `spells.json` | 4,155 | SRD + dndtools.net + 5clone.com |
-| Talenti | `feats.json` | 3,537 | SRD (111) + dndtools.net (3,426) |
+| Incantesimi | `spells.json` | 3,623 | SRD + dndtools.net + 5clone.com |
+| Talenti | `feats.json` | 2,987 | SRD (110) + dndtools.net (2,877) |
 | Abilita | `skills.json` | 113 | dndtools.net (71 skills + 42 skill tricks) |
-| Classi | `classes.json` | 730 | SRD (31) + dndtools.net (699, di cui 610 prestigio) |
+| Classi | `classes.json` | 753 | SRD (31) + dndtools.net (568) + complete-reference.com (154); 618 di prestigio |
 | Razze | `races.json` | 42 | SRD (7) + dndtools.net (35) |
-| Mostri | `monsters.json` | 312 | SRD (289) + dndtools.net (23) |
-| Equipaggiamento | `equipment.json` | 288 | SRD |
+| Mostri | `monsters.json` | 2,154 | SRD (275) + complete-reference.com (1,856) + dndtools.net (23) |
+| Equipaggiamento | `equipment.json` | 276 | SRD |
 | Regole | `rules.json` | 19 pagine | SRD |
-| Manuali | `sources.json` | 110 | Catalogo manuali EN/IT |
+| Manuali | `sources.json` | 140 | Catalogo manuali EN/IT |
 
 ### Campi comuni dndtools.net
 
@@ -45,6 +45,10 @@ Ogni entry proveniente da dndtools.net ha questi campi aggiuntivi:
 - `source_url`: URL dndtools.net della pagina dettaglio
 - `edition`: "3.0" o "3.5"
 - `source_site`: "dndtools.net"
+
+### Campi di provenienza
+
+Aggiunti da `scripts/migrate_provenance.py` (dopo ogni merge di dati va rilanciato); significato di ogni campo in `schemas/entry-en.schema.json` e `schemas/entry-it.schema.json`. I campi dell'overlay non devono mai avere il nome di un campo base che l'app legge: l'app fonde l'overlay sopra la base. Niente campi nuovi in `equipment.json`: l'app li mostrerebbe a video.
 
 ### Schema skills.json
 
@@ -63,6 +67,7 @@ Skill Tricks (`category: "skill_trick"`):
 ```
 /data/              → JSON generati dal parser (spells, feats, races, equipment, classes, monsters, rules, skills, sources)
 /data/i18n/{lang}/  → Data overlay files per lingua (solo campi tradotti, keyed by slug)
+/schemas/           → JSON Schema dei dati (voce EN, overlay IT, pagina letta, registro OCR); versione in data/schema-version.json
 /scripts/           → Parser, scraper, import, PDF converter
 /backend/           → FastAPI app (opzionale, non necessario per GitHub Pages)
 /frontend/          → style.css, app.js, i18n.js (caricati da index.html nella root)
@@ -116,7 +121,7 @@ Tab disponibili: **Incantesimi**, **Preparati**, **Talenti**, **Appresi**, **Abi
 
 ### Feature principali
 
-- **Virtual scrolling**: con 4,155+ spell, il DOM renderizza solo ~30-40 nodi visibili (altezza fissa 52px per riga, buffer ±15 righe). Riduce drasticamente il consumo di memoria.
+- **Virtual scrolling**: con 3.600+ spell, il DOM renderizza solo ~30-40 nodi visibili (altezza fissa 52px per riga, buffer ±15 righe). Riduce drasticamente il consumo di memoria.
 - **Ricerca full-text**: toggle "Cerca nella descrizione" accanto alla barra di ricerca. Quando attivo, cerca anche in `desc_html` e `benefit` (con strip dei tag HTML). Preferenza salvata in localStorage.
 - **Highlighting**: i termini cercati vengono evidenziati con `<mark>` sia nella lista risultati che nel pannello dettaglio.
 - **Persistenza selezione al cambio lingua**: quando si cambia lingua (IT/EN), l'item aperto nel dettaglio resta selezionato e viene aggiornato nella nuova lingua.
@@ -160,6 +165,9 @@ Tab disponibili: **Incantesimi**, **Preparati**, **Talenti**, **Appresi**, **Abi
 python scripts/parse_srd.py              # parse tutto
 python scripts/parse_srd.py spells       # parse solo incantesimi
 python scripts/parse_srd.py monsters     # parse solo mostri
+
+# ── Campi di provenienza (idempotente) ──
+python scripts/migrate_provenance.py --check   # solo conteggi; senza --check scrive
 
 # ── Import JSON → SQLite ──
 python scripts/import_to_db.py
@@ -240,6 +248,8 @@ python -m pytest tests/ -v
 
 **Test disponibili:**
 - `test_json_schema.py` — Validazione schema JSON per tutte le categorie (campi obbligatori, no duplicati, no nomi vuoti, conteggi minimi)
+- `test_provenance.py` — Regole della provenienza e della migrazione, su dati di prova
+- `test_data_schema.py` — Dati veri contro `schemas/`, frontend e Crowdin invariati
 - `test_i18n_overlay.py` — Integrita overlay traduzioni (slug validi, no orfani, merge corretto, fallback EN)
 
 ## API Endpoints (backend opzionale)

@@ -414,7 +414,8 @@ def parse_all_equipment():
         g["slug"] = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
         all_items.append(g)
 
-    return all_items
+    # Righe identiche ripetute nelle tabelle (es. frecce sotto ogni arco): se ne tiene una
+    return [item for i, item in enumerate(all_items) if item not in all_items[:i]]
 
 
 # ---------------------------------------------------------------------------
