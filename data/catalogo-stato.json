@@ -1,0 +1,4353 @@
+{
+ "generato": "2026-12-02T22:35",
+ "riepilogo": {
+  "PDF presente, da leggere": 27,
+  "lettura in corso": 4,
+  "manca il PDF": 159
+ },
+ "manuali": [
+  {
+   "id": "PH",
+   "title_en": "Player's Handbook",
+   "title_it": "Manuale del Giocatore 3.5",
+   "edition": "3.5",
+   "type": "core",
+   "setting": null,
+   "year": 2003,
+   "pdf": {
+    "it": {
+     "tipo": "scansione_con_ocr",
+     "pagine": 328,
+     "file": "D&D.3.5e.-.ITA].-.Manuale.Base.I.v3.5.-.Manuale.del.Giocatore.(ocr).pdf"
+    },
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 322,
+     "file": "D&D 3.5 - Player's Handbook (Premium Edition).pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "spells": 603,
+    "skills": 47
+   },
+   "voci_totali": 650,
+   "voci_tradotte": 603,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "CAr",
+   "title_en": "Complete Arcane",
+   "title_it": "Perfetto Arcanista",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2004,
+   "pdf": {
+    "it": {
+     "tipo": "scansione",
+     "pagine": 196,
+     "file": "[D&D 3.5 - Ita] Perfetto Arcanista - Guida Alla Magia Arcana Per Tutte Le Classi.pdf"
+    },
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 207,
+     "file": "D&D 3.5 - Complete Arcane.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {
+     "letta": 1
+    },
+    "en": {}
+   },
+   "voci": {
+    "spells": 144,
+    "classes": 21
+   },
+   "voci_totali": 165,
+   "voci_tradotte": 2,
+   "stato": "lettura in corso"
+  },
+  {
+   "id": "BE",
+   "title_en": "Book of Exalted Deeds",
+   "title_it": "Libro delle Imprese Eroiche",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 198,
+     "file": "D&D 3.5 - Book of Exalted Deeds [OEF].pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "spells": 119,
+    "classes": 22,
+    "races": 1,
+    "monsters": 15
+   },
+   "voci_totali": 157,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "CD",
+   "title_en": "Complete Divine",
+   "title_it": "Perfetto Sacerdote",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2004,
+   "pdf": {
+    "it": {
+     "tipo": "scansione",
+     "pagine": 192,
+     "file": "Perfetto Sacerdote.pdf"
+    },
+    "en": {
+     "tipo": "scansione",
+     "pagine": 204,
+     "file": "D&D 3.5 - Complete Divine.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {
+     "letta": 1
+    },
+    "en": {}
+   },
+   "voci": {
+    "spells": 104,
+    "classes": 26
+   },
+   "voci_totali": 130,
+   "voci_tradotte": 0,
+   "stato": "lettura in corso"
+  },
+  {
+   "id": "PH2",
+   "title_en": "Player's Handbook II",
+   "title_it": "Manuale del Giocatore II",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "scansione",
+     "pagine": 224,
+     "file": "D&D 3.5 - Players Handbook II.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "spells": 122,
+    "classes": 4,
+    "monsters": 3
+   },
+   "voci_totali": 129,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "CAd",
+   "title_en": "Complete Adventurer",
+   "title_it": "Perfetto Avventuriero",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2005,
+   "pdf": {
+    "it": {
+     "tipo": "scansione",
+     "pagine": 194,
+     "file": "[D&D 3.5 ITA] - Perfetto Avventuriero.pdf"
+    },
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 207,
+     "file": "D&D 3.5 - Complete Adventurer.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {
+     "letta": 1
+    },
+    "en": {}
+   },
+   "voci": {
+    "spells": 65,
+    "classes": 24
+   },
+   "voci_totali": 89,
+   "voci_tradotte": 0,
+   "stato": "lettura in corso"
+  },
+  {
+   "id": "Dr",
+   "title_en": "Draconomicon",
+   "title_it": "Draconomicon",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 290,
+     "file": "D&D 3.5 - Draconomicon.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "spells": 55,
+    "classes": 18
+   },
+   "voci_totali": 73,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "CW",
+   "title_en": "Complete Warrior",
+   "title_it": "Perfetto Combattente",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2003,
+   "pdf": {
+    "it": {
+     "tipo": "scansione",
+     "pagine": 160,
+     "file": "Perfetto Combattente.pdf"
+    },
+    "en": {
+     "tipo": "scansione",
+     "pagine": 162,
+     "file": "D&D 3.5 - Complete-Warrior.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {
+     "letta": 1
+    },
+    "en": {}
+   },
+   "voci": {
+    "spells": 7,
+    "classes": 34
+   },
+   "voci_totali": 41,
+   "voci_tradotte": 0,
+   "stato": "lettura in corso"
+  },
+  {
+   "id": "UA",
+   "title_en": "Unearthed Arcana",
+   "title_it": "Arcani Rivelati",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 224,
+     "file": "D&D 3.5 - Unearthed-Arcana.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 37
+   },
+   "voci_totali": 37,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "ShS",
+   "title_en": "Shining South",
+   "title_it": "Shining South",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 194,
+     "file": "D&D 3.5 - Shining South.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 18,
+    "races": 2
+   },
+   "voci_totali": 20,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "CP",
+   "title_en": "Complete Psionic",
+   "title_it": "Psionico Completo",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 160,
+     "file": "D&D 3.5 - Complete Psionic.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 16
+   },
+   "voci_totali": 16,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "MoI",
+   "title_en": "Magic of Incarnum",
+   "title_it": "Magia dell'Incarnum",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 227,
+     "file": "D&D 3.5 - Magic of Incarnum.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 13,
+    "races": 1
+   },
+   "voci_totali": 14,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "CS",
+   "title_en": "Complete Scoundrel",
+   "title_it": "Furfante Completo",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "scansione",
+     "pagine": 159,
+     "file": "D&D 3.5 - Complete-Scoundrel.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 13
+   },
+   "voci_totali": 13,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "ToB",
+   "title_en": "Tome of Battle: The Book of Nine Swords",
+   "title_it": "Tomo della Battaglia",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 159,
+     "file": "D&D 3.5 - Tome-Of-Battle-The-Book-Of-Nine-Sword.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 11,
+    "skills": 1
+   },
+   "voci_totali": 12,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "CC",
+   "title_en": "Complete Champion",
+   "title_it": "Campione Completo",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 162,
+     "file": "D&D 3.5 - Complete Champion [OEF].pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 11
+   },
+   "voci_totali": 11,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "CM",
+   "title_en": "Complete Mage",
+   "title_it": "Mago Completo",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 158,
+     "file": "D&D 3.5 - Complete Mage [OEF].pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 11
+   },
+   "voci_totali": 11,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "Fr",
+   "title_en": "Frostburn",
+   "title_it": "Gelo e Ghiaccio",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "scansione",
+     "pagine": 237,
+     "file": "D&D 3.5 - Frostburn.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 10
+   },
+   "voci_totali": 10,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "MH",
+   "title_en": "Miniatures Handbook",
+   "title_it": "Manuale delle Miniature",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 194,
+     "file": "D&D 3.5 - Miniatures Handbook.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 9
+   },
+   "voci_totali": 9,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "DM",
+   "title_en": "Dragon Magic",
+   "title_it": "Magia Draconica",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "scansione",
+     "pagine": 159,
+     "file": "D&D 3.5 - Dragon-Magic.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 8
+   },
+   "voci_totali": 8,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "HB",
+   "title_en": "Heroes of Battle",
+   "title_it": "Eroi di Battaglia",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "scansione",
+     "pagine": 162,
+     "file": "D&D 3.5 - Heroes of Battle.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 4
+   },
+   "voci_totali": 4,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "SS",
+   "title_en": "Savage Species",
+   "title_it": "Specie Selvagge",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 224,
+     "file": "D&D 3.5 - Savage Species.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 4
+   },
+   "voci_totali": 4,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "DMG",
+   "title_en": "Dungeon Master's Guide",
+   "title_it": "Guida del Dungeon Master",
+   "edition": "3.5",
+   "type": "core",
+   "setting": null,
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "scansione",
+     "pagine": 322,
+     "file": "D&D 3.5 - Dungeon-Masters-Guide.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "spells": 1,
+    "classes": 1
+   },
+   "voci_totali": 2,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "FF",
+   "title_en": "Fiend Folio",
+   "title_it": "Compendio dei Mostri",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 226,
+     "file": "D&D 3.5 - Fiend Folio.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "monsters": 1
+   },
+   "voci_totali": 1,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "Mag",
+   "title_en": "Magic of Faerun",
+   "title_it": "Magic of Faerun",
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "scansione",
+     "pagine": 193,
+     "file": "D&D 3.5 - Magic-of-Faerun.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 1
+   },
+   "voci_totali": 1,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "DD",
+   "title_en": "Deities and Demigods",
+   "title_it": "Divinita e Semidei",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "scansione",
+     "pagine": 237,
+     "file": "D&D 3.5 - Deities & Demigods.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "EA",
+   "title_en": "Enemies and Allies",
+   "title_it": "Enemies and Allies",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 65,
+     "file": "D&D 3.5 - Enemies-And-Allies.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "EL",
+   "title_en": "Epic Level Handbook",
+   "title_it": "Manuale dei Livelli Epici",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "scansione",
+     "pagine": 322,
+     "file": "D&D 3.5 - Epic-Level-Handbook.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "FRUpd",
+   "title_en": "Faerun Update 1.pdf corretta_.pdf",
+   "title_it": null,
+   "edition": null,
+   "type": null,
+   "setting": null,
+   "year": null,
+   "pdf": {
+    "it": {
+     "tipo": "scansione",
+     "pagine": 1,
+     "file": "Faerun Update 1.pdf corretta_.pdf"
+    },
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "MIC",
+   "title_en": "Magic Item Compendium",
+   "title_it": "Magic Item Compendium",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "scansione_con_ocr",
+     "pagine": 290,
+     "file": "D&D 3.5 - Magic-Item-Compendium.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "PsiHB",
+   "title_en": "Psionics Handbook 3.0",
+   "title_it": "Psionics Handbook 3.0",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 167,
+     "file": "D&D 3.5 - Psionics-Handbook.pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "SpC",
+   "title_en": "Spell Compendium",
+   "title_it": "Compendio degli Incantesimi",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": {
+     "tipo": "testo_digitale",
+     "pagine": 290,
+     "file": "D&D 3.5 - Spell Compendium (Premium Edition).pdf"
+    }
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "PDF presente, da leggere"
+  },
+  {
+   "id": "SRD",
+   "title_en": "System Reference Document v3.5",
+   "title_it": "System Reference Document v3.5",
+   "edition": "3.5",
+   "type": "core",
+   "setting": null,
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "feats": 110,
+    "classes": 31,
+    "races": 7,
+    "monsters": 275,
+    "equipment": 288,
+    "rules": 19
+   },
+   "voci_totali": 730,
+   "voci_tradotte": 417,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "SC",
+   "title_en": "Sunless Citadel, The",
+   "title_it": "",
+   "edition": "3.0",
+   "type": "adventure",
+   "setting": null,
+   "year": 2000,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "spells": 560
+   },
+   "voci_totali": 560,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "PlH",
+   "title_en": "Planar Handbook",
+   "title_it": "Atlante Planare",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "spells": 72,
+    "classes": 9
+   },
+   "voci_totali": 81,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "LM",
+   "title_en": "Libris Mortis",
+   "title_it": "Liber Mortis",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "spells": 48,
+    "classes": 11,
+    "monsters": 1
+   },
+   "voci_totali": 60,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Ci",
+   "title_en": "CityScape",
+   "title_it": "Scena Urbana",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 3,
+    "skills": 42
+   },
+   "voci_totali": 45,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "RD",
+   "title_en": "Races of Destiny",
+   "title_it": "Razze del Destino",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "spells": 27,
+    "classes": 7,
+    "races": 7
+   },
+   "voci_totali": 41,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "HH",
+   "title_en": "Heroes of Horror",
+   "title_it": "Eroi dell'Orrore",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "spells": 29,
+    "classes": 8
+   },
+   "voci_totali": 37,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "OA",
+   "title_en": "Oriental Adventures",
+   "title_it": "Oriental Adventures",
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Rokugan",
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 21,
+    "races": 7,
+    "skills": 4
+   },
+   "voci_totali": 32,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "LoM",
+   "title_en": "Lords of Madness",
+   "title_it": "Signori della Follia",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "spells": 22,
+    "classes": 8
+   },
+   "voci_totali": 30,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "CV",
+   "title_en": "Champions of Valor",
+   "title_it": "Champions of Valor",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 27
+   },
+   "voci_totali": 27,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "RS",
+   "title_en": "Races of Stone",
+   "title_it": "Razze di Pietra",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "spells": 7,
+    "classes": 15,
+    "races": 3
+   },
+   "voci_totali": 25,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "DC",
+   "title_en": "Dragon Compendium",
+   "title_it": "Dragon Compendium",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 17,
+    "races": 5
+   },
+   "voci_totali": 22,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "BV",
+   "title_en": "Book of Vile Darkness",
+   "title_it": "Libro delle Fosche Tenebre",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 17,
+    "races": 2
+   },
+   "voci_totali": 19,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "PG",
+   "title_en": "Player's Guide to Faerun",
+   "title_it": "Player's Guide to Faerun",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 19
+   },
+   "voci_totali": 19,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "TM",
+   "title_en": "Tome of Magic",
+   "title_it": "Tomo della Magia",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 18
+   },
+   "voci_totali": 18,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "FCI",
+   "title_en": "Fiendish Codex I: Hordes of the Abyss",
+   "title_it": "Codex Immondo I: Orde dell'Abisso",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "spells": 17
+   },
+   "voci_totali": 17,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "MW",
+   "title_en": "Masters of the Wild",
+   "title_it": "Masters of the Wild",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 16
+   },
+   "voci_totali": 16,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "XPH",
+   "title_en": "Expanded Psionics Handbook",
+   "title_it": "Manuale Psionico Espanso",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 13,
+    "skills": 2
+   },
+   "voci_totali": 15,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Und",
+   "title_en": "Underdark",
+   "title_it": "Underdark",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 12,
+    "races": 1
+   },
+   "voci_totali": 13,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Dra",
+   "title_en": "Dragonmarked",
+   "title_it": "Dragonmarked",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Eberron",
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 12
+   },
+   "voci_totali": 12,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Una",
+   "title_en": "Unapproachable East",
+   "title_it": "Unapproachable East",
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 11
+   },
+   "voci_totali": 11,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "SF",
+   "title_en": "Sword and Fist",
+   "title_it": "Sword and Fist",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 10
+   },
+   "voci_totali": 10,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "ECS",
+   "title_en": "Eberron Campaign Setting",
+   "title_it": "Eberron Campaign Setting",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Eberron",
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 9
+   },
+   "voci_totali": 9,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "RE",
+   "title_en": "Races of Eberron",
+   "title_it": "Races of Eberron",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Eberron",
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 8,
+    "races": 1
+   },
+   "voci_totali": 9,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "MoE",
+   "title_en": "Magic of Eberron",
+   "title_it": "Magic of Eberron",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Eberron",
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 8
+   },
+   "voci_totali": 8,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "CR",
+   "title_en": "Champions of Ruin",
+   "title_it": "Champions of Ruin",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 7
+   },
+   "voci_totali": 7,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "SaS",
+   "title_en": "Song and Silence",
+   "title_it": "Song and Silence",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 7
+   },
+   "voci_totali": 7,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Sto",
+   "title_en": "Stormwrack",
+   "title_it": "Stormwrack",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 7
+   },
+   "voci_totali": 7,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "DCS",
+   "title_en": "Dragonlance Campaign Setting",
+   "title_it": "Dragonlance Campaign Setting",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Dragonlance",
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 6
+   },
+   "voci_totali": 6,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "DrU",
+   "title_en": "Drow of the Underdark",
+   "title_it": "Drow of the Underdark",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 6
+   },
+   "voci_totali": 6,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "MM",
+   "title_en": "Monster Manual",
+   "title_it": "Manuale dei Mostri",
+   "edition": "3.5",
+   "type": "core",
+   "setting": null,
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "races": 3,
+    "monsters": 3
+   },
+   "voci_totali": 6,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "PHB3.0",
+   "title_en": "Player's Handbook 3.0",
+   "title_it": "Player's Handbook 3.0",
+   "edition": "3.0",
+   "type": "core",
+   "setting": null,
+   "year": 2000,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "skills": 6
+   },
+   "voci_totali": 6,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Sa",
+   "title_en": "Sandstorm",
+   "title_it": "Sabbia e Polvere",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 6
+   },
+   "voci_totali": 6,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "SK",
+   "title_en": "Serpent Kingdoms",
+   "title_it": "Serpent Kingdoms",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 6
+   },
+   "voci_totali": 6,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "DF",
+   "title_en": "Defenders of the Faith",
+   "title_it": "Defenders of the Faith",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 5
+   },
+   "voci_totali": 5,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "FE",
+   "title_en": "Faiths of Eberron",
+   "title_it": "Faiths of Eberron",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Eberron",
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 5
+   },
+   "voci_totali": 5,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "FN",
+   "title_en": "Five Nations",
+   "title_it": "Five Nations",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Eberron",
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 5
+   },
+   "voci_totali": 5,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "LE",
+   "title_en": "Lost Empires of Faerun",
+   "title_it": "Lost Empires of Faerun",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 5
+   },
+   "voci_totali": 5,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "RDr",
+   "title_en": "Races of the Dragon",
+   "title_it": "Races of the Dragon",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 5
+   },
+   "voci_totali": 5,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "CSW",
+   "title_en": "City of Splendors: Waterdeep",
+   "title_it": "City of Splendors: Waterdeep",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 4
+   },
+   "voci_totali": 4,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Du",
+   "title_en": "Dungeonscape",
+   "title_it": "Scena del Dungeon",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 4
+   },
+   "voci_totali": 4,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "FCII",
+   "title_en": "Fiendish Codex II: Tyrants of the Nine Hells",
+   "title_it": "Fiendish Codex II: Tyrants of the Nine Hells",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 4
+   },
+   "voci_totali": 4,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "MP",
+   "title_en": "Manual of the Planes",
+   "title_it": "Manual of the Planes",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 4
+   },
+   "voci_totali": 4,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "ShG",
+   "title_en": "The Shattered Gates of Slaughtergarde",
+   "title_it": "The Shattered Gates of Slaughtergarde",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": null,
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 4
+   },
+   "voci_totali": 4,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "EDP",
+   "title_en": "Expedition to the Demonweb Pits",
+   "title_it": "Expedition to the Demonweb Pits",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": null,
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 3
+   },
+   "voci_totali": 3,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "EH",
+   "title_en": "Explorer's Handbook",
+   "title_it": "Explorer's Handbook",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Eberron",
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 3
+   },
+   "voci_totali": 3,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "PE",
+   "title_en": "Player's Guide to Eberron",
+   "title_it": "Player's Guide to Eberron",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Eberron",
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 3
+   },
+   "voci_totali": 3,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "RW",
+   "title_en": "Races of the Wild",
+   "title_it": "Razze Selvagge",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 2,
+    "races": 1
+   },
+   "voci_totali": 3,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "SX",
+   "title_en": "Secrets of Xen'drik",
+   "title_it": "Secrets of Xen'drik",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Eberron",
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 3
+   },
+   "voci_totali": 3,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Sh",
+   "title_en": "Sharn: City of Towers",
+   "title_it": "Sharn: City of Towers",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Eberron",
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 3
+   },
+   "voci_totali": 3,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Rav",
+   "title_en": "Expedition to Castle Ravenloft",
+   "title_it": "Expedition to Castle Ravenloft",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Ravenloft",
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 2
+   },
+   "voci_totali": 2,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "PF",
+   "title_en": "Power of Faerun",
+   "title_it": "Power of Faerun",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 2
+   },
+   "voci_totali": 2,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "SoS",
+   "title_en": "Secrets of Sarlona",
+   "title_it": "Secrets of Sarlona",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Eberron",
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 2
+   },
+   "voci_totali": 2,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "FRCS",
+   "title_en": "Forgotten Realms Campaign Setting",
+   "title_it": "Forgotten Realms Campaign Setting",
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "races": 1
+   },
+   "voci_totali": 1,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "SM",
+   "title_en": "Silver Marches",
+   "title_it": "Silver Marches",
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 1
+   },
+   "voci_totali": 1,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "WL",
+   "title_en": "Weapons of Legacy",
+   "title_it": "Weapons of Legacy",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 1
+   },
+   "voci_totali": 1,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "W",
+   "title_en": "Web",
+   "title_it": "Web",
+   "edition": null,
+   "type": null,
+   "setting": null,
+   "year": null,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {
+    "classes": 1
+   },
+   "voci_totali": 1,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Age of Mortals",
+   "title_en": "Age of Mortals",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Dragonlance",
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "AGE",
+   "title_en": "An Adventurer's Guide to Eberron",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "lore",
+   "setting": "Eberron",
+   "year": 2008,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "An",
+   "title_en": "Anauroch: The Empire of Shade",
+   "title_it": "",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Forgotten Realms",
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "AE",
+   "title_en": "Arms and Equipment Guide",
+   "title_it": "Arms and Equipment Guide",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "BFK",
+   "title_en": "Barrow of the Forgotten King",
+   "title_it": "",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "BB",
+   "title_en": "Bastion of Broken Souls",
+   "title_it": "",
+   "edition": "3.0",
+   "type": "adventure",
+   "setting": null,
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Bestiary of Krynn",
+   "title_en": "Bestiary of Krynn",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Dragonlance",
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "BC",
+   "title_en": "Book of Challenges: Dungeon Rooms, Puzzles, and Traps",
+   "title_it": "",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Champions of Darkness",
+   "title_en": "Champions of Darkness",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Ravenloft",
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "CiP",
+   "title_en": "City of Peril",
+   "title_it": "",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "CoS",
+   "title_en": "City of Stormreach",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Eberron",
+   "year": 2008,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "CSQ",
+   "title_en": "City of the Spider Queen",
+   "title_it": "",
+   "edition": "3.0",
+   "type": "adventure",
+   "setting": "Forgotten Realms",
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Co",
+   "title_en": "Cormyr: The Tearing of the Weave",
+   "title_it": "",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Forgotten Realms",
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "DG",
+   "title_en": "D&D Gazetteer",
+   "title_it": "",
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Greyhawk",
+   "year": 2000,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "DH",
+   "title_en": "Deep Horizon",
+   "title_it": "",
+   "edition": "3.0",
+   "type": "adventure",
+   "setting": null,
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Denizens of Darkness",
+   "title_en": "Denizens of Darkness",
+   "title_it": null,
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Ravenloft",
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Denizens of Dread",
+   "title_en": "Denizens of Dread",
+   "title_it": null,
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Ravenloft",
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Dragons of Autumn",
+   "title_en": "Dragons of Autumn",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Dragonlance",
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "DE",
+   "title_en": "Dragons of Eberron",
+   "title_it": "Dragons of Eberron",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Eberron",
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "DrF",
+   "title_en": "Dragons of Faerun",
+   "title_it": "Dragons of Faerun",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Dragons of Krynn",
+   "title_en": "Dragons of Krynn",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Dragonlance",
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Dragons of Spring",
+   "title_en": "Dragons of Spring",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Dragonlance",
+   "year": 2008,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Dragons of Winter",
+   "title_en": "Dragons of Winter",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Dragonlance",
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Dungeon Master's Guide (3.0)",
+   "title_en": "Dungeon Master's Guide (3.0)",
+   "title_it": null,
+   "edition": "3.0",
+   "type": "core",
+   "setting": null,
+   "year": 2000,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "DMG2",
+   "title_en": "Dungeon Master's Guide II",
+   "title_it": "Guida del Dungeon Master II",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Dungeon Survival Guide",
+   "title_en": "Dungeon Survival Guide",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "lore",
+   "setting": null,
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Dungeons & Dragons Adventure Game",
+   "title_en": "Dungeons & Dragons Adventure Game",
+   "title_it": null,
+   "edition": "3.0",
+   "type": "core",
+   "setting": null,
+   "year": 2000,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Dungeons & Dragons Basic Game (2004)",
+   "title_en": "Dungeons & Dragons Basic Game (2004)",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "core",
+   "setting": null,
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Dungeons & Dragons Basic Game (2006)",
+   "title_en": "Dungeons & Dragons Basic Game (2006)",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "core",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Dungeons & Dragons Player's Kit",
+   "title_en": "Dungeons & Dragons Player's Kit",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "core",
+   "setting": null,
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Eberron Survival Guide",
+   "title_en": "Eberron Survival Guide",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "lore",
+   "setting": "Eberron",
+   "year": 2008,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "ElE",
+   "title_en": "Elder Evils",
+   "title_it": "Elder Evils",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "EE",
+   "title_en": "Exemplars of Evil",
+   "title_it": "Exemplars of Evil",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "EU",
+   "title_en": "Expedition to Undermountain",
+   "title_it": "",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Forgotten Realms",
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "ERG",
+   "title_en": "Expedition to the Ruins of Greyhawk",
+   "title_it": "",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Greyhawk",
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "ELQ",
+   "title_en": "Eyes of the Lich Queen",
+   "title_it": "Eyes of the Lich Queen",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Eberron",
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "FP",
+   "title_en": "Faiths & Pantheons",
+   "title_it": "Faiths & Pantheons",
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Fantastic Locations: Dragondown Grotto",
+   "title_en": "Fantastic Locations: Dragondown Grotto",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "FLFD",
+   "title_en": "Fantastic Locations: Fane of the Drow",
+   "title_it": "",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": null,
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "FLFR",
+   "title_en": "Fantastic Locations: Fields of Ruin",
+   "title_it": "",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "FLHP",
+   "title_en": "Fantastic Locations: Hellspike Prison",
+   "title_it": "",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Fantastic Locations: The Frostfell Rift",
+   "title_en": "Fantastic Locations: The Frostfell Rift",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Fo",
+   "title_en": "Forge of Fury, The",
+   "title_it": "",
+   "edition": "3.0",
+   "type": "adventure",
+   "setting": null,
+   "year": 2000,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "FW",
+   "title_en": "Forge of War, The",
+   "title_it": "",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Eberron",
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "FY",
+   "title_en": "Fortress of the Yuan-Ti",
+   "title_it": "",
+   "edition": "3.0",
+   "type": "adventure",
+   "setting": null,
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Gh",
+   "title_en": "Ghostwalk",
+   "title_it": "Ghostwalk",
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Ghostwalk",
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "GHR",
+   "title_en": "Grand History of the Realms",
+   "title_it": "",
+   "edition": "3.5",
+   "type": "lore",
+   "setting": "Forgotten Realms",
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "GC",
+   "title_en": "Grasp of the Emerald Claw",
+   "title_it": "",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Eberron",
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "HN",
+   "title_en": "Heart of Nightfang Spire",
+   "title_it": "",
+   "edition": "3.0",
+   "type": "adventure",
+   "setting": null,
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "HBG",
+   "title_en": "Hero Builder's Guidebook",
+   "title_it": "",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2000,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Heroes of Light",
+   "title_en": "Heroes of Light",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Ravenloft",
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Holy Orders of the Stars",
+   "title_en": "Holy Orders of the Stars",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Dragonlance",
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Key of Destiny",
+   "title_en": "Key of Destiny",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Dragonlance",
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Kingdoms of Kalamar Campaign Setting",
+   "title_en": "Kingdoms of Kalamar Campaign Setting",
+   "title_it": null,
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Kingdoms of Kalamar",
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Kingdoms of Kalamar Player's Guide",
+   "title_en": "Kingdoms of Kalamar Player's Guide",
+   "title_it": null,
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Kingdoms of Kalamar",
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Knightly Orders of Ansalon",
+   "title_en": "Knightly Orders of Ansalon",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Dragonlance",
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Legacy of the Blood",
+   "title_en": "Legacy of the Blood",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Ravenloft",
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Legends of the Twins",
+   "title_en": "Legends of the Twins",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Dragonlance",
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "LG",
+   "title_en": "Living Greyhawk Gazetteer",
+   "title_it": "",
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Greyhawk",
+   "year": 2000,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "LF",
+   "title_en": "Lord of the Iron Fortress",
+   "title_it": "",
+   "edition": "3.0",
+   "type": "adventure",
+   "setting": null,
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "LD",
+   "title_en": "Lords of Darkness",
+   "title_it": "Lords of Darkness",
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Masque of the Red Death",
+   "title_en": "Masque of the Red Death",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Ravenloft",
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Mon",
+   "title_en": "Monster Compendium: Monsters of Faerun",
+   "title_it": "Monster Compendium: Monsters of Faerun",
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Monster Manual (3.0)",
+   "title_en": "Monster Manual (3.0)",
+   "title_it": null,
+   "edition": "3.0",
+   "type": "core",
+   "setting": null,
+   "year": 2000,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "MM2",
+   "title_en": "Monster Manual II",
+   "title_it": "Manuale dei Mostri II",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "MM3",
+   "title_en": "Monster Manual III",
+   "title_it": "Manuale dei Mostri III",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "MM4",
+   "title_en": "Monster Manual IV",
+   "title_it": "Manuale dei Mostri IV",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "MM5",
+   "title_en": "Monster Manual V",
+   "title_it": "Manuale dei Mostri V",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Mys",
+   "title_en": "Mysteries of the Moonsea",
+   "title_it": "",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Pool of Radiance: Attack on Myth Drannor",
+   "title_en": "Pool of Radiance: Attack on Myth Drannor",
+   "title_it": null,
+   "edition": "3.0",
+   "type": "adventure",
+   "setting": "Forgotten Realms",
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Price of Courage",
+   "title_en": "Price of Courage",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Dragonlance",
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Races of Ansalon",
+   "title_en": "Races of Ansalon",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Dragonlance",
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Rac",
+   "title_en": "Races of Faerun",
+   "title_it": "Races of Faerun",
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Ravenloft (Campaign Setting)",
+   "title_en": "Ravenloft (Campaign Setting)",
+   "title_it": null,
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Ravenloft",
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Ravenloft Dungeon Master's Guide",
+   "title_en": "Ravenloft Dungeon Master's Guide",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Ravenloft",
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Ravenloft Gazetteer I",
+   "title_en": "Ravenloft Gazetteer I",
+   "title_it": null,
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Ravenloft",
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Ravenloft Gazetteer II",
+   "title_en": "Ravenloft Gazetteer II",
+   "title_it": null,
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Ravenloft",
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Ravenloft Gazetteer III",
+   "title_en": "Ravenloft Gazetteer III",
+   "title_it": null,
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Ravenloft",
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Ravenloft Gazetteer IV",
+   "title_en": "Ravenloft Gazetteer IV",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Ravenloft",
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Ravenloft Gazetteer V",
+   "title_en": "Ravenloft Gazetteer V",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Ravenloft",
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Ravenloft Player's Handbook",
+   "title_en": "Ravenloft Player's Handbook",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Ravenloft",
+   "year": 2003,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "RH",
+   "title_en": "Red Hand of Doom",
+   "title_it": "Red Hand of Doom",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": null,
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "RT",
+   "title_en": "Return to the Temple of Elemental Evil",
+   "title_it": "Return to the Temple of Elemental Evil",
+   "edition": "3.0",
+   "type": "adventure",
+   "setting": "Greyhawk",
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "RC",
+   "title_en": "Rules Compendium",
+   "title_it": "",
+   "edition": "3.5",
+   "type": "supplement",
+   "setting": null,
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Scourge of the Howling Horde",
+   "title_en": "Scourge of the Howling Horde",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": null,
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "SSL",
+   "title_en": "Shadowdale: The Scouring of the Land",
+   "title_it": "Shadowdale: The Scouring of the Land",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Forgotten Realms",
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "SL",
+   "title_en": "Shadows of the Last War",
+   "title_it": "",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Eberron",
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "SiS",
+   "title_en": "Sinister Spire, The",
+   "title_it": "",
+   "edition": "3.0",
+   "type": "adventure",
+   "setting": null,
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "SG",
+   "title_en": "Sons of Gruumsh",
+   "title_it": "",
+   "edition": "3.0",
+   "type": "adventure",
+   "setting": null,
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "SD",
+   "title_en": "Speaker in Dreams, The",
+   "title_it": "",
+   "edition": "3.0",
+   "type": "adventure",
+   "setting": null,
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Spectre of Sorrows",
+   "title_en": "Spectre of Sorrows",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Dragonlance",
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "StS",
+   "title_en": "Standing Stone, The",
+   "title_it": "",
+   "edition": "3.0",
+   "type": "adventure",
+   "setting": null,
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "SB",
+   "title_en": "Stronghold Builder's Guidebook",
+   "title_it": "Stronghold Builder's Guidebook",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Taladas: The Minotaurs",
+   "title_en": "Taladas: The Minotaurs",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Dragonlance",
+   "year": 2008,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "The Shackled City Adventure Path (Paizo)",
+   "title_en": "The Shackled City Adventure Path (Paizo)",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Greyhawk",
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "The Twilight Tomb",
+   "title_en": "The Twilight Tomb",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": null,
+   "year": 2007,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "TB",
+   "title_en": "Tome and Blood",
+   "title_it": "Tome and Blood",
+   "edition": "3.0",
+   "type": "supplement",
+   "setting": null,
+   "year": 2001,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Towers of High Sorcery",
+   "title_en": "Towers of High Sorcery",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Dragonlance",
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Van Richten's Arsenal",
+   "title_en": "Van Richten's Arsenal",
+   "title_it": null,
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Ravenloft",
+   "year": 2002,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "VGD",
+   "title_en": "Voyage of the Golden Dragon",
+   "title_it": "",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Eberron",
+   "year": 2006,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "War of the Lance",
+   "title_en": "War of the Lance",
+   "title_it": null,
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Dragonlance",
+   "year": 2004,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "WB",
+   "title_en": "Whispers of the Vampire's Blade",
+   "title_it": "",
+   "edition": "3.5",
+   "type": "adventure",
+   "setting": "Eberron",
+   "year": 2005,
+   "pdf": {
+    "it": null,
+    "en": null
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "voci": {},
+   "voci_totali": 0,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  }
+ ]
+}

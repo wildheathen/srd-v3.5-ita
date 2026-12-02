@@ -1,5 +1,4 @@
 using CrystalBall.Mcp.Data;
-using CrystalBall.Mcp.Http;
 using CrystalBall.Mcp.Tools;
 using Xunit;
 
@@ -45,8 +44,9 @@ public class ToolsTests
         Assert.Contains("Lingua: it", r);
         Assert.Contains("Manuale del Giocatore 3.5", r);
         Assert.Contains("pag. 266", r);
-        Assert.Contains("SRD italiano ufficiale", r);
-        Assert.DoesNotContain("p. 231", r); // la pagina inglese non si spaccia per italiana
+        Assert.Contains("testo ufficiale italiano", r);
+        Assert.DoesNotContain("999", r); // il campo storico non è una pagina verificata
+        Assert.Contains("Riferimento inglese: Player's Handbook v.3.5 (PH), p. 231", r); // la pagina inglese non si spaccia per italiana
     }
 
     [Fact]
@@ -76,10 +76,10 @@ public class ToolsTests
     [Fact]
     public void Leggi_pagina_per_numero_stampato_e_pdf()
     {
-        Assert.Contains("Forma di orso", DndTools.LeggiPagina(Store, "CW", 41));
-        Assert.Contains("Forma di orso", DndTools.LeggiPagina(Store, "cw", 40, numero: "pdf"));
-        Assert.Contains("Fireball", DndTools.LeggiPagina(Store, "PH", 231, lingua: "en"));
-        Assert.Contains("non trovata", DndTools.LeggiPagina(Store, "CW", 99));
+        Assert.Contains("Forma di orso", DndTools.LeggiPagina(Store, "CW", "41"));
+        Assert.Contains("Forma di orso", DndTools.LeggiPagina(Store, "cw", "40", numero: "pdf"));
+        Assert.Contains("Fireball", DndTools.LeggiPagina(Store, "PH", "231", lingua: "en"));
+        Assert.Contains("non trovata", DndTools.LeggiPagina(Store, "CW", "99"));
     }
 
     [Fact]
@@ -88,15 +88,5 @@ public class ToolsTests
         Assert.Contains("CW: Complete Warrior / Perfetto Combattente", DndTools.ElencaManuali(Store));
         var s = DndTools.StatoTraduzioni(Store, "spells");
         Assert.Contains("spells: 1/3 tradotte", s);
-    }
-
-    [Fact]
-    public void Limite_di_richieste_per_minuto()
-    {
-        var g = new AccessGuard(null, 2);
-        Assert.True(g.Allow("ip", 1));
-        Assert.True(g.Allow("ip", 1));
-        Assert.False(g.Allow("ip", 1));
-        Assert.True(g.Allow("ip", 2)); // minuto nuovo
     }
 }

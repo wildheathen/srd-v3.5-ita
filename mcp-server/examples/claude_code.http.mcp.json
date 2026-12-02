@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "crystal-ball-remoto": {
+      "type": "http",
+      "url": "https://IL-TUO-INDIRIZZO.ngrok-free.app/mcp",
+      "headers": {
+        "Authorization": "Bearer ${CB_HTTP_TOKEN}"
+      }
+    }
+  }
+}

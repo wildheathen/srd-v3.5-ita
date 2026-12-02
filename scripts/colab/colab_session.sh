@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Pilota la sessione Colab della prova (da WSL). Ogni sottocomando fa una cosa sola.
 #   bash colab_session.sh gpus            GPU permesse dal piano, saldo e consumo (non avvia nulla)
-#   bash colab_session.sh new [GPU]      crea la VM (default G4) e mostra consumo e GPU   <- costa unità
+#   bash colab_session.sh new [GPU|cpu]  crea la VM (default G4; cpu = senza GPU)          <- costa unità
 #   bash colab_session.sh push            carica script, input e pagine PNG sulla VM
 #   bash colab_session.sh setup           installazioni (in background) ; poi: log setup
-#   bash colab_session.sh job ocr|translate|embed   avvia un lavoro in background sulla VM
+#   bash colab_session.sh job ocr|translate|embed|wotc|mt   avvia un lavoro in background sulla VM
 #   bash colab_session.sh log NOME        ultime righe del log di un lavoro
 #   bash colab_session.sh fetch           scarica /content/out in colab-out/ (fuori da git)
 #   bash colab_session.sh stop            spegne la VM e mostra sessioni e saldo
@@ -24,9 +24,14 @@ bg() {  # $1 nome log, $2 comando shell da lanciare staccato sulla VM
 case "${1:-}" in
   gpus) /home/gonzo/.local/share/uv/tools/google-colab-cli/bin/python "$HERE/colab_gpus.py" ;;
   new)
-    $C new -s $S --gpu "${2:-G4}"
-    $C usage
-    echo '!nvidia-smi' | $C exec -s $S ;;
+    if [ "${2:-}" = cpu ]; then
+      $C new -s $S
+      $C usage
+    else
+      $C new -s $S --gpu "${2:-G4}"
+      $C usage
+      echo '!nvidia-smi' | $C exec -s $S
+    fi ;;
   push)
     tmp=$(mktemp -d)
     tar -C "$HERE" --exclude=__pycache__ -czf "$tmp/cb.tgz" .
@@ -51,6 +56,10 @@ case "${1:-}" in
       ocr) bg ocr "python /content/cb/ocr_bench.py ${*:3}" ;;
       translate) bg translate "python /content/cb/translate_bench.py ${*:3}" ;;
       embed) bg embed "python /content/cb/embed_bench.py ${*:3}" ;;
+      wotc)  # archivio WotC (VM CPU). Senza la cartella di progetto Drive non è montato: i file andrebbero persi
+        drive="/content/drive/MyDrive/Progetto MCP D&D"
+        bg wotc "test -d '$drive' || { echo 'Drive non montato: lanciare colab drivemount'; exit 1; }; python -u /content/cb/wotc_archive.py --out '$drive/web-archive/wotc-3e' ${*:3}" ;;
+      mt) bg mt "python /content/cb/translate_batch.py ${*:3}" ;;
       *) echo "lavoro sconosciuto: $2"; exit 2 ;;
     esac ;;
   log) printf 'print(open("/content/out/%s.log", errors="replace").read()[-4000:])\n' "$2" | $C exec -s $S ;;

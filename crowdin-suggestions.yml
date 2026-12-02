@@ -1,0 +1,5 @@
+# Suggerimenti di traduzione automatica (issue #32). Separato da crowdin.yml apposta: questi file non sono
+# traduzioni approvate. Si carica a mano, senza approvazione automatica, e solo con l'ok di Davide.
+files:
+  - source: /data/i18n/crowdin/en/*.json
+    translation: /data/crowdin-suggestions/%two_letters_code%/%original_file_name%
