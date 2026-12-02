@@ -24,6 +24,12 @@ Ultimo aggiornamento: 2026-12-02 22:35, ramo `feat/crystal-ball-mcp` (commit loc
 - **Magazine** (Dragon 251-363, Dungeon 51-200) in download da Davide in `G:\Manuali DnD\magazines`: da scompattare, tenere solo i numeri 3.0/3.5.
 - **Ricerca** di altri archivi 3.0/3.5 e analisi di orbitalflower.github.io e del "Web Compendium".
 
+## Archivio web WotC (ramo `feat/scraper-archivio-wotc`)
+
+- **Fatto (2026-12-02):** `scripts/colab/wotc_archive.py` con test (`tests/test_wotc_archive.py`), `new cpu` e `job wotc` in `colab_session.sh`. Prova dal PC su 5 snapshot veri: 5 riusciti. L'archivio intero **non** è stato scaricato.
+- **Da fare:** lanciare il giro sulla VM CPU `cb-scraper` (comandi e durata, circa 11-14 ore, in `scripts/colab/README.md`); a fine giro contare i `mancante` e i `modello: pagina intera`, poi `--pdf`.
+- **Da decidere:** scaricare anche gli ZIP (`link_zip`): web enhancement ed errata sono spesso ZIP, che `--pdf` non prende.
+
 ## Prossimi passi
 
 1. Portare nel repo il testo inglese (19 PDF digitali, 4.075 pagine, `data/text-en/`) — Davide ha dato l'ok, i PDF restano fuori.
