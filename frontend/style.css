@@ -1575,3 +1575,11 @@ abbr.abbr { text-decoration: underline dotted 1px; text-underline-offset: 3px; }
 .text-index .ti-depth-2 a { padding-left: 24px; }
 .text-index .ti-depth-3 a { padding-left: 36px; font-size: 13px; }
 .desc-html h2, .desc-html h3, .desc-html h4 { scroll-margin-top: 76px; }
+
+/* Avanzamento del caricamento */
+.loading-mb { font-variant-numeric: tabular-nums; color: var(--on-felt); }
+.loading-bar { display: block; width: min(260px, 70%); height: 6px; margin: 12px auto 0; border-radius: 3px; background: rgba(238, 243, 239, .15); overflow: hidden; }
+.loading-bar i { display: block; height: 100%; background: var(--brass); }
+
+/* Stato traduzioni: controlli da tastiera */
+.status-dashboard [role="button"]:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }

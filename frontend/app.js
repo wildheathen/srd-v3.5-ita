@@ -219,14 +219,14 @@ async function loadData(category, { quiet = false } = {}) {
 
   if (dataCache[cacheKey]) return dataCache[cacheKey];
 
-  if (!quiet) resultsList.innerHTML = `<div class="loading">${t('msg.loading')}</div>`;
+  if (!quiet) resultsList.innerHTML = `<div class="loading" role="status">${t('msg.loading')}</div>`;
 
   try {
     // Load base EN data (always cached under raw key)
     if (!dataCache[category + '_raw']) {
       const res = await fetch(`${DATA_BASE}/${category}.json`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      let data = await res.json();
+      let data = quiet ? await res.json() : await readJsonWithProgress(res);
       if (category === 'equipment') {
         data = data.map((item) => ({ ...item, category: item._category || '' }));
       }
@@ -248,6 +248,35 @@ async function loadData(category, { quiet = false } = {}) {
     if (!quiet) resultsList.innerHTML = `<div class="no-results">${t('msg.load_error', { category })}</div>`;
     return null;
   }
+}
+
+// Reads a large JSON showing how much has arrived (megabytes, and a bar when the size is known)
+async function readJsonWithProgress(res) {
+  if (!res.body || !res.body.getReader) return res.json();
+  const total = Number(res.headers.get('content-length')) || 0;
+  const reader = res.body.getReader();
+  const chunks = [];
+  let received = 0;
+  let last = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    received += value.length;
+    const now = Date.now();
+    if (now - last > 120) {
+      last = now;
+      const box = resultsList.querySelector('.loading');
+      if (box) {
+        const mb = (received / 1e6).toLocaleString(getCurrentLang(), { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+        // with compression the transferred size is not the decoded one: the bar only when it adds up
+        const pct = total && received <= total ? Math.round((received / total) * 100) : null;
+        box.innerHTML = `<span>${t('msg.loading')}</span> <span class="loading-mb">${mb} MB</span>`
+          + (pct !== null ? `<span class="loading-bar"><i style="width:${pct}%"></i></span>` : '');
+      }
+    }
+  }
+  return JSON.parse(await new Blob(chunks).text());
 }
 
 function clearAllDataCache() {
@@ -996,7 +1025,8 @@ function vsCreateRow(displayIdx, prepared, learned, q) {
     tagHtml = `<span class="row-tag abbr" data-tip="term:gs"><span class="sr-only">${t('meta.cr')} </span>${/^[\d/]{1,4}$/.test(cr) ? esc(cr) : '?'}</span>`;
   }
   const nameHtml = q ? highlightText(item.name, q) : esc(item.name);
-  const enNameHtml = item._name_en ? `<span class="name-en" lang="en">${q ? highlightText(item._name_en, q) : esc(item._name_en)}</span>` : '';
+  const sameName = item._name_en && item._name_en.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() === item.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const enNameHtml = item._name_en && !sameName ? `<span class="name-en" lang="en">${q ? highlightText(item._name_en, q) : esc(item._name_en)}</span>` : '';
   div.className = `result-item ${tagHtml ? 'has-tag' : ''} ${isPrepared ? 'is-prepared' : ''} ${isLearned ? 'is-learned' : ''}`.replace(/\s+/g, ' ').trim();
   div.dataset.dataIdx = entry.dataIdx;
   div.dataset.slug = item.slug || '';
@@ -1817,7 +1847,8 @@ function renderDetailTitle(item) {
   let html = `<header class="band${token ? ' has-token' : ''}">`;
   if (kind) html += `<p class="band-kind">${esc(kind)}</p>`;
   html += `<h2>${esc(item.name)}${renderSourceBadge(item)}</h2>`;
-  if (item._name_en) {
+  const fold = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (item._name_en && fold(item._name_en) !== fold(item.name)) {
     html += `<div class="detail-name-en" lang="en">${esc(item._name_en)}</div>`;
   }
   html += token + '</header>';
@@ -2028,7 +2059,7 @@ function renderStatusDashboard(data, langs, activeLang) {
     const catPct = catTotal > 0 ? ((catTranslated / catTotal) * 100).toFixed(1) : '0.0';
 
     html += `<div class="status-category" data-cat="${esc(catName)}">`;
-    html += `<div class="status-cat-header" onclick="this.parentElement.classList.toggle('open')">`;
+    html += `<div class="status-cat-header" role="button" tabindex="0" aria-expanded="false" data-toggle="parent">`;
     html += `<span>${esc(catName.toUpperCase())} — ${cat.total} ${t('status.entries')}</span>`;
     html += `<span class="cat-pct">${catPct}%</span>`;
     html += `</div>`;
@@ -2039,7 +2070,7 @@ function renderStatusDashboard(data, langs, activeLang) {
       const fillClass = f.percent >= 100 ? 'complete' : '';
       const hasIssues = f.issues && f.issues.length > 0;
       const fieldId = `status-${catName}-${fieldName}`.replace(/[^a-z0-9-]/g, '-');
-      html += `<div class="status-field-row${hasIssues ? ' has-issues' : ''}"${hasIssues ? ` onclick="document.getElementById('${fieldId}').classList.toggle('open')"` : ''}>`;
+      html += `<div class="status-field-row${hasIssues ? ' has-issues' : ''}"${hasIssues ? ` role="button" tabindex="0" aria-expanded="false" aria-controls="${fieldId}" data-toggle="${fieldId}"` : ''}>`;
       html += `<span class="field-name">${esc(fieldName)}</span>`;
       html += `<div class="field-bar"><div class="field-bar-fill ${fillClass}" style="width:${pct}%"></div></div>`;
       html += `<span class="field-stats">${f.translated}/${f.total} (${pct}%)</span>`;
@@ -2083,7 +2114,7 @@ function renderStatusDashboard(data, langs, activeLang) {
       const srcEntries = Object.entries(cat.by_source).sort((a, b) => b[1].total - a[1].total);
       html += `<div class="status-by-source">`;
       const bySourceLabel = (() => { const v = t('status.by_source'); return v && !v.includes('.') ? v : 'Per manuale'; })();
-      html += `<h4 class="source-breakdown-title" onclick="this.nextElementSibling.classList.toggle('open')">${bySourceLabel} <span class="toggle-arrow">▸</span></h4>`;
+      html += `<h4 class="source-breakdown-title" role="button" tabindex="0" aria-expanded="false" data-toggle="next">${bySourceLabel} <span class="toggle-arrow" aria-hidden="true">▸</span></h4>`;
       html += `<div class="source-breakdown-body">`;
       for (const [srcName, srcData] of srcEntries) {
         const sPct = srcData.percent;
@@ -2092,7 +2123,7 @@ function renderStatusDashboard(data, langs, activeLang) {
         const hasEntries = srcData.entries && srcData.entries.length > 0;
         const nDesc = hasEntries ? srcData.entries.filter(e => e.desc).length : 0;
         const nNoDesc = hasEntries ? srcData.entries.length - nDesc : 0;
-        html += `<div class="source-row${hasEntries ? ' clickable' : ''}"${hasEntries ? ` onclick="document.getElementById('${srcId}').classList.toggle('open')"` : ''}>`;
+        html += `<div class="source-row${hasEntries ? ' clickable' : ''}"${hasEntries ? ` role="button" tabindex="0" aria-expanded="false" aria-controls="${srcId}" data-toggle="${srcId}"` : ''}>`;
         html += `<span class="source-name">${esc(srcName)}</span>`;
         html += `<span class="source-count">${srcData.total}</span>`;
         html += `<div class="field-bar"><div class="field-bar-fill ${sFillClass}" style="width:${sPct}%"></div></div>`;
@@ -2159,7 +2190,28 @@ function renderStatusDashboard(data, langs, activeLang) {
   // Auto-open categories with <100%
   resultsList.querySelectorAll('.status-category').forEach((el) => {
     const pctText = el.querySelector('.cat-pct').textContent;
-    if (parseFloat(pctText) < 100) el.classList.add('open');
+    if (parseFloat(pctText) < 100) {
+      el.classList.add('open');
+      el.querySelector('.status-cat-header').setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  // Open/close with click, Enter or Space (controls with role="button" and data-toggle)
+  const dash = resultsList.querySelector('.status-dashboard');
+  const toggle = (ctl) => {
+    const v = ctl.dataset.toggle;
+    const target = v === 'parent' ? ctl.parentElement : v === 'next' ? ctl.nextElementSibling : document.getElementById(v);
+    if (!target) return;
+    const open = target.classList.toggle('open');
+    ctl.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  dash.addEventListener('click', (e) => {
+    const ctl = e.target.closest('[data-toggle]');
+    if (ctl && !e.target.closest('.export-csv-btn')) toggle(ctl);
+  });
+  dash.addEventListener('keydown', (e) => {
+    const ctl = e.target.closest('[data-toggle]');
+    if (ctl && e.target === ctl && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(ctl); }
   });
 
   // Language selector buttons
