@@ -7,6 +7,11 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 ## [Non rilasciato]
 
 ### Cambiato
+- Valori dei campi in italiano (#39), con le misure in metri:
+  - incantesimi: componenti, tempo di lancio, raggio, bersaglio/area/effetto, durata, tiro salvezza e resistenza agli incantesimi. Tradotti 19.048 valori su 20.010 (95,2%; prima 0). Per esempio Individuazione del Magico mostra «1 azione standard», «18 m», «Nessuno»;
+  - mostri: tipo e taglia («Gigante Grande») e il blocco statistiche. Le capacità speciali sono ancora in gran parte in inglese (dal 26% al 34% tradotto);
+  - un valore si traduce intero o resta in inglese, mai a metà. Copertura per campo in `docs/campi-brevi-copertura.md`, valori rimasti in `docs/campi-brevi-non-coperti.csv`;
+  - ogni valore dice da dove viene (`field_origin` nell'overlay): `official_it` dall'SRD italiano (2.730), `deterministic_from_en` dalle regole fisse, non ufficiale.
 - Nuovo aspetto dell'app, direzione «Carte sul tavolo» (variante colori pieni; regole in `DESIGN.md`):
   - panno verde e carte con la banda del colore della scuola o del tipo; sigla della scuola scritta nella riga; gettone con livello o GS;
   - tema scuro quando lo chiede il sistema;
@@ -21,7 +26,11 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Righe della lista virtuale da 56 px (carta da 52 più 4 di stacco), intestazioni da 40 (`VS_ROW_HEIGHT`, `VS_HEADER_HEIGHT`).
 - «GS» al posto di «CR» in italiano; stringhe che erano fisse in inglese («Skill Trick», «Yes/No», «(trained)», errore dello stato traduzioni) passate a i18n.
 
+### Corretto
+- Il filtro per tipo dei mostri e il blocco statistiche funzionano anche con i valori italiani («Gigante Grande», «Temp +11», «For 23»).
+
 ### Aggiunto
+- `scripts/translate_short_fields.py` (regole in `scripts/short_fields.py`): traduce i valori brevi negli overlay italiani; `--check` mostra solo i conteggi.
 - Bozze delle issue rimaste fuori dal restyling (`docs/issue-bozze/`): caratteri corrotti nei dati, doppioni nei filtri, link alle voci, indice delle Regole, uso offline, valori dei campi in inglese, rimandi tra incantesimi, filtri persi al cambio sezione, rilievi minori.
 - Il tasto Indietro del telefono ed Esc chiudono il dettaglio.
 - Preparati:

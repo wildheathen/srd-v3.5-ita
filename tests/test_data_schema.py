@@ -439,8 +439,8 @@ const ctx=vm.createContext({console,localStorage:{getItem(){return null},setItem
   document:{createElement:span},isFullTextSearch:()=>false,searchInput:null,highlightHtml:h=>h});
 vm.runInContext(fs.readFileSync(i18nPath,'utf8')+';currentLang='+JSON.stringify(lang)+';',ctx);
 const names=['esc','escAllowInline','renderFields','renderDesc','renderDetailTitle','renderSourceBadge',
-  'resolveSourceAbbr','renderSourceFooter','hasItalianText','hasTranslatedText','renderSpell','renderFeat','renderClass'];
-vm.runInContext(names.map(fn).join(';\n')+';this.r={spells:renderSpell,feats:renderFeat,classes:renderClass};',ctx);
+  'resolveSourceAbbr','renderSourceFooter','hasItalianText','hasTranslatedText','renderSpell','renderFeat','renderClass','renderMonster'];
+vm.runInContext(names.map(fn).join(';\n')+';this.r={spells:renderSpell,feats:renderFeat,classes:renderClass,monsters:renderMonster};',ctx);
 const items=JSON.parse(fs.readFileSync(dataPath,'utf8'));
 console.log(JSON.stringify(items.map(([c,b,o])=>{
   const [e]=ctx.applyOverlay([b],o?{[b.slug]:o}:null);return ctx.r[c](e);})));
