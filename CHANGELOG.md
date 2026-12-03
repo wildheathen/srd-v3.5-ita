@@ -25,6 +25,8 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Link diretti alle voci (#36): ogni voce ha un indirizzo con hash (`#/mostri/troll`, `#/incantesimi/fireball`; lo slug è quello inglese, uguale in ogni lingua).
   - L'app si apre sulla sezione e sulla voce dell'indirizzo, anche quando l'hash cambia (Indietro/Avanti, indirizzo scritto a mano); una voce inesistente apre solo la sezione.
   - Aprire una voce scrive l'indirizzo, cambiare sezione lo sostituisce: niente passi vuoti; Indietro chiude il dettaglio, un secondo Indietro esce.
+  - Cambiando sezione con un dettaglio aperto la cronologia torna sotto il dettaglio (e sotto i rimandi seguiti, #40) e viene riscritta: Indietro non riapre più un dettaglio della sezione di prima.
+  - Integrato con la #40: stessi nomi di sezione, stesso stato di cronologia (`cbDetail`, `depth`); all'avvio l'app usa `openEntry`.
   - Pulsante «Copia link» nella testata del dettaglio.
   - Test in `tests/test_routing.py`.
 - Rimandi cliccabili (#40): nelle descrizioni degli incantesimi i nomi in corsivo che coincidono esattamente con un incantesimo (italiano o inglese, senza distinguere maiuscole e accenti, mai a sé stessi, mai se il nome è ambiguo) sono link alla voce. Il clic usa `openEntry(categoria, slug)`, aggiunge una voce di cronologia con indirizzo `#/incantesimi/<slug>` e Indietro torna all'incantesimo di prima. Misurato sui dati: in italiano 356 rimandi risolti in 203 incantesimi, 267 a sé stessi (non linkati), 367 non risolti (soprattutto vecchi nomi italiani come «individuazione della magia»); in inglese 641 risolti, 705 a sé stessi, 278 non risolti. Test in `tests/test_spell_refs.py`.

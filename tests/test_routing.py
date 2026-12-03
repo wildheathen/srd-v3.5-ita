@@ -87,8 +87,9 @@ def test_app_keeps_history_hooks():
     """Il restyling fa chiudere il dettaglio con Indietro: lo stato cbDetail resta, ora insieme all'indirizzo."""
     js = (ROOT / 'frontend/app.js').read_text(encoding='utf-8')
     assert 'forgetDetailHistory' not in js
-    assert "addEventListener('popstate', applyRoute)" in js
-    assert re.search(r"pushState\(\{ cbDetail: true \}, '', h\)", js)
+    assert "history.pushState(state(detailDepth), '', h)" in js
+    assert "addEventListener('popstate'" in js and 'applyRoute();' in js
+    assert 'openEntry(route.tab, route.slug)' in js  # l'avvio usa la stessa openEntry dei rimandi (#40)
     assert "detail-copy" in js and 'copyDetailLink' in js
     for lang in ('it', 'en'):
         ui = json.loads((ROOT / f'frontend/i18n/{lang}.json').read_text(encoding='utf-8'))
