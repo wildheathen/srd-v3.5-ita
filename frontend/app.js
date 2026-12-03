@@ -548,6 +548,9 @@ function afterBuildFilters() {
     if (!sel.getAttribute('aria-label') && sel.options.length) sel.setAttribute('aria-label', sel.options[0].textContent);
   });
   filtersDiv.querySelectorAll('button').forEach((b) => { if (!b.getAttribute('type')) b.setAttribute('type', 'button'); });
+  // default from the settings: include the 3.0 edition
+  const show30 = filtersDiv.querySelector('#filter-show-30');
+  if (show30 && loadSettings().include30) show30.checked = true;
   filtersDiv.addEventListener('change', updateFilterCount);
   updateFilterCount();
 }
@@ -2356,6 +2359,7 @@ function updateStaticLabels() {
   const set = (id, fn) => { const el = document.getElementById(id); if (el) fn(el); };
   set('filters-toggle-text', (el) => { el.textContent = t('filters.toggle'); });
   set('search-label', (el) => { el.textContent = t('search.label'); });
+  set('settings-open', (el) => { el.setAttribute('aria-label', t('settings.title')); el.title = t('settings.title'); });
   set('search-clear', (el) => { el.setAttribute('aria-label', t('search.clear')); });
   set('panel-toggle-text', (el) => { el.textContent = t('tab.prepared'); });
   set('detail-empty', (el) => { el.textContent = t('detail.empty'); });
@@ -2555,6 +2559,124 @@ async function renderSidePanel() {
   bindPreparedEvents(el.querySelector('.sp-body'), renderSidePanel);
 }
 
+// ── Settings (crystalball_settings): theme, text size, tips, index, defaults ──
+// The side panel keeps its own key (crystalball_panel) and full-text search its own (crystalball_fulltext).
+
+const SETTINGS_KEY = 'crystalball_settings';
+const SETTINGS_DEFAULT = { theme: 'auto', text: 'normal', tips: true, toc: true, include30: false, motion: true };
+
+function loadSettings() {
+  try { return { ...SETTINGS_DEFAULT, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; }
+  catch { return { ...SETTINGS_DEFAULT }; }
+}
+
+function saveSettings(patch) {
+  const s = { ...loadSettings(), ...patch };
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
+  applySettings();
+  return s;
+}
+
+function applySettings() {
+  const s = loadSettings();
+  const root = document.documentElement;
+  const forced = new URLSearchParams(location.search).get('tema');
+  const theme = forced === 'light' || forced === 'dark' ? forced : s.theme;
+  if (theme === 'light' || theme === 'dark') root.dataset.theme = theme; else delete root.dataset.theme;
+  root.dataset.text = s.text;
+  root.classList.toggle('no-tips', !s.tips);
+  root.classList.toggle('no-toc', !s.toc);
+  root.classList.toggle('reduce-motion', !s.motion);
+  if (!s.tips && typeof hideTip === 'function') hideTip();
+  if (typeof refreshTextIndex === 'function') refreshTextIndex();
+}
+
+function renderSettings() {
+  const dlg = document.getElementById('settings');
+  if (!dlg) return;
+  const s = loadSettings();
+  const radio = (name, value, label) =>
+    `<label class="seg"><input type="radio" name="${name}" value="${value}" ${s[name] === value ? 'checked' : ''}><span>${label}</span></label>`;
+  const toggle = (id, on, label, hint) =>
+    `<label class="switch-row" for="${id}"><span class="switch-text"><span>${label}</span>${hint ? `<small>${hint}</small>` : ''}</span>`
+    + `<input type="checkbox" role="switch" id="${id}" ${on ? 'checked' : ''}><span class="switch" aria-hidden="true"></span></label>`;
+  const lang = getCurrentLang();
+  dlg.innerHTML = `<form method="dialog" class="settings-card">
+    <div class="settings-head">
+      <h2 id="settings-title">${t('settings.title')}</h2>
+      <button class="settings-close" value="close" aria-label="${t('settings.close')}" title="${t('settings.close')}"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="settings-body">
+      <fieldset><legend>${t('settings.theme')}</legend><div class="segmented">
+        ${radio('theme', 'auto', t('theme.auto'))}${radio('theme', 'light', t('theme.light'))}${radio('theme', 'dark', t('theme.dark'))}
+      </div></fieldset>
+      <fieldset><legend>${t('settings.text')}</legend><div class="segmented">
+        ${radio('text', 'small', t('text.small'))}${radio('text', 'normal', t('text.normal'))}${radio('text', 'large', t('text.large'))}
+      </div></fieldset>
+      <fieldset><legend>${t('settings.language')}</legend><div class="segmented">
+        <label class="seg"><input type="radio" name="lang" value="it" ${lang === 'it' ? 'checked' : ''}><span>Italiano</span></label>
+        <label class="seg"><input type="radio" name="lang" value="en" ${lang === 'en' ? 'checked' : ''}><span>English</span></label>
+      </div></fieldset>
+      <fieldset class="switches"><legend>${t('settings.display')}</legend>
+        ${toggle('set-tips', s.tips, t('settings.tips'), t('settings.tips_hint'))}
+        ${toggle('set-toc', s.toc, t('settings.toc'), t('settings.toc_hint'))}
+        ${toggle('set-panel', localStorage.getItem(PANEL_KEY) !== '0', t('settings.panel'), t('settings.panel_hint'))}
+        ${toggle('set-motion', !s.motion, t('settings.motion'), '')}
+      </fieldset>
+      <fieldset class="switches"><legend>${t('settings.defaults')}</legend>
+        ${toggle('set-include30', s.include30, t('settings.include30'), t('settings.include30_hint'))}
+        ${toggle('set-fulltext', localStorage.getItem('crystalball_fulltext') === '1', t('settings.fulltext'), '')}
+      </fieldset>
+      ${typeof renderLegend === 'function' ? `<details class="legend-box"><summary>${t('settings.legend')}</summary>${renderLegend()}</details>` : ''}
+      <p class="settings-note">${t('settings.note')}</p>
+      <button type="button" class="btn settings-reset">${t('settings.reset')}</button>
+    </div>
+  </form>`;
+
+  dlg.querySelectorAll('input[name=theme]').forEach((r) => r.addEventListener('change', () => saveSettings({ theme: r.value })));
+  dlg.querySelectorAll('input[name=text]').forEach((r) => r.addEventListener('change', () => saveSettings({ text: r.value })));
+  dlg.querySelectorAll('input[name=lang]').forEach((r) => r.addEventListener('change', () => {
+    const sel = document.getElementById('lang-switcher');
+    sel.value = r.value;
+    sel.dispatchEvent(new Event('change'));
+    setTimeout(renderSettings, 400);
+  }));
+  dlg.querySelector('#set-tips').addEventListener('change', (e) => saveSettings({ tips: e.target.checked }));
+  dlg.querySelector('#set-toc').addEventListener('change', (e) => saveSettings({ toc: e.target.checked }));
+  dlg.querySelector('#set-motion').addEventListener('change', (e) => saveSettings({ motion: !e.target.checked }));
+  dlg.querySelector('#set-include30').addEventListener('change', (e) => saveSettings({ include30: e.target.checked }));
+  dlg.querySelector('#set-panel').addEventListener('change', (e) => {
+    localStorage.setItem(PANEL_KEY, e.target.checked ? '1' : '0');
+    applyPanelState();
+  });
+  dlg.querySelector('#set-fulltext').addEventListener('change', (e) => {
+    localStorage.setItem('crystalball_fulltext', e.target.checked ? '1' : '0');
+    const cb = document.getElementById('search-fulltext');
+    if (cb && cb.checked !== e.target.checked) { cb.checked = e.target.checked; cb.dispatchEvent(new Event('change')); }
+  });
+  dlg.querySelector('.settings-reset').addEventListener('click', () => {
+    localStorage.removeItem(SETTINGS_KEY);
+    localStorage.removeItem(PANEL_KEY);
+    applySettings();
+    applyPanelState();
+    renderSettings();
+  });
+}
+
+function initSettings() {
+  applySettings();
+  const btn = document.getElementById('settings-open');
+  const dlg = document.getElementById('settings');
+  if (!btn || !dlg || typeof dlg.showModal !== 'function') return;
+  btn.addEventListener('click', () => {
+    setMoreOpen(false);
+    renderSettings();
+    dlg.showModal();
+  });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });  // click on the backdrop
+  dlg.addEventListener('close', () => btn.focus());
+}
+
 // ── Back button and Esc ──────────────────────────────────────────────────
 
 function initHistory() {
@@ -2576,6 +2698,7 @@ function initHistory() {
 async function initApp() {
   await loadI18n();
   await loadSources();
+  initSettings();
   updateTabLabels();
   updateStaticLabels();
   searchInput.placeholder = t('search.placeholder');
