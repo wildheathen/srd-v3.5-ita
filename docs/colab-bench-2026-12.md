@@ -9,7 +9,7 @@ Tappa 1 della issue #32. Script in `scripts/colab/`, risultati grezzi per pagina
 | L4 24 GB (asia-southeast1) | OCR | 2,73 unità/ora |
 | A100-SXM4 **40 GB** (forma Standard) | traduzione, embedding | ~9,6 unità/ora |
 
-- G4 e A100 non disponibili all'avvio (`Service Unavailable`): problema generale di Colab dal 20/11, vedi googlecolab/colabtools#6284. La CLI non declassa a una GPU minore, risponde 503; l'A100 è arrivata dopo ~30 minuti di tentativi ogni 2 minuti.
+- G4 e A100 non disponibili all'avvio (`Service Unavailable`): problema generale di Colab dal 20/11, segnalato da molti utenti. La CLI non declassa a una GPU minore, risponde 503; l'A100 è arrivata dopo ~30 minuti di tentativi ogni 2 minuti.
 - Saldo: 599,07 → 594,19 unità alla fine della prova (circa 5 unità, con le due macchine accese in parallelo per ~1 ora). L'A100 è rimasta accesa su richiesta, per tenerla prenotata.
 - `scripts/colab/colab_gpus.py` mostra le GPU permesse dal piano (G4, A100, L4, T4; H100 esclusa). "Permessa" non vuol dire "libera": la disponibilità si scopre solo chiedendo la macchina.
 

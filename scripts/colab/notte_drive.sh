@@ -6,6 +6,10 @@
 # ATTENZIONE: Colab chiude la VM se il kernel resta inattivo (~20 minuti): dal PC va tenuto attivo con
 # scripts/colab/keepalive.sh (un comando ogni 4 minuti). Vedi HANDOFF.md, incidente del 2026-12-03.
 set -u
+# Variabili (facoltative): TAG nome della VM per i log su Drive (log/<TAG>/), BOOKS sigle inglesi da leggere
+# separate da virgole (predefinito: tutte), PHB_IT=0 per saltare il Manuale del Giocatore italiano,
+# OCR_ONLY=1 per fermarsi dopo l'OCR (GPU piccole), WORKERS richieste in parallelo (predefinito 32).
+TAG=${TAG:-$(hostname)}; BOOKS=${BOOKS:-}; PHB_IT=${PHB_IT:-1}; OCR_ONLY=${OCR_ONLY:-0}; WORKERS=${WORKERS:-32}
 SKIP="CAr,CD,CAd,CW"
 EN=("D&D 3.5 - Complete Divine.pdf" "D&D 3.5 - Complete-Scoundrel.pdf" "D&D 3.5 - Complete-Warrior.pdf" "D&D 3.5 - Deities & Demigods.pdf"
     "D&D 3.5 - Dragon-Magic.pdf" "D&D 3.5 - Dungeon-Masters-Guide.pdf" "D&D 3.5 - Epic-Level-Handbook.pdf" "D&D 3.5 - Frostburn.pdf"
@@ -20,7 +24,7 @@ sync() {
   cp -ru /content/ocr-batch/en/. "$D/ocr/en/" 2>/dev/null
   cp -ru /content/ocr-batch/it/. "$D/ocr/it/" 2>/dev/null
   for x in mt_prova mt; do [ -d /content/out/$x ] && mkdir -p "$D/traduzioni/$x" && cp -ru /content/out/$x/. "$D/traduzioni/$x/"; done
-  cp -u /content/out/*.log "$D/traduzioni/" 2>/dev/null
+  mkdir -p "$D/log/$TAG"; cp -u /content/out/*.log "$D/log/$TAG/" 2>/dev/null
 }
 mkdir -p /content/pdf/en /content/pdf/it /content/ocr-batch/en /content/ocr-batch/it /content/out
 
@@ -45,12 +49,16 @@ log "installazioni finite"
 ( while true; do sleep 180; sync; done ) & SYNC_PID=$!
 
 cd /content/cb
-args=(); for i in "${!EN[@]}"; do [ -s "/content/pdf/en/${EN[$i]}" ] && args+=("${IDS[$i]}=/content/pdf/en/${EN[$i]}"); done
+args=(); for i in "${!EN[@]}"; do
+  [ -n "$BOOKS" ] && [[ ",$BOOKS," != *",${IDS[$i]},"* ]] && continue
+  [ -s "/content/pdf/en/${EN[$i]}" ] && args+=("${IDS[$i]}=/content/pdf/en/${EN[$i]}")
+done
 log "OCR inglese: ${#args[@]} manuali"
-python ocr_batch.py /content/ocr-batch/en "${args[@]}" --lang en --workers 32 >> /content/out/ocr_en.log 2>&1
+[ ${#args[@]} -gt 0 ] && python ocr_batch.py /content/ocr-batch/en "${args[@]}" --lang en --workers $WORKERS >> /content/out/ocr_en.log 2>&1
 sync
-[ -s "/content/pdf/it/$PHB" ] && { log "OCR Manuale del Giocatore italiano"; python ocr_batch.py /content/ocr-batch/it "PH=/content/pdf/it/$PHB" --lang it --workers 32 >> /content/out/ocr_it_phb.log 2>&1; }
+[ "$PHB_IT" = 1 ] && [ -s "/content/pdf/it/$PHB" ] && { log "OCR Manuale del Giocatore italiano"; python ocr_batch.py /content/ocr-batch/it "PH=/content/pdf/it/$PHB" --lang it --workers $WORKERS >> /content/out/ocr_it_phb.log 2>&1; }
 sync
+if [ "$OCR_ONLY" = 1 ]; then kill $SYNC_PID 2>/dev/null; log "OCR_FINITO (solo OCR)"; sync; exit 0; fi
 log "prova di traduzione (40 voci)"
 python translate_batch.py --limit 40 --out /content/out/mt_prova --skip-books "$SKIP" >> /content/out/mt.log 2>&1
 sync

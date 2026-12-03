@@ -494,6 +494,35 @@ class TestPdf:
         assert wa.run_pdfs([e], tmp_path, make_fetcher(net, delay=0), log=quiet)['ok'] == 1
 
 
+ZIP_URL = 'http://archive.wizards.com/dnd/files/Esempio.zip'
+ZIP_ID = 'https://web.archive.org/web/2016id_/' + ZIP_URL
+
+
+class TestZip:
+    def article(self, tmp_path):
+        e = entry(1)
+        body = f'<html><body><p><a href="{ZIP_URL}">zip</a> <a href="{ZIP_URL}">ancora</a></p></body></html>'.encode()
+        wa.run([e], tmp_path, make_fetcher(FakeNet({direct(e): [ok(body)]}), delay=0), log=quiet)
+        return e, tmp_path / 'rules-of-the-game'
+
+    def test_downloads_zip_once_and_resumes(self, tmp_path):
+        e, folder = self.article(tmp_path)
+        net = FakeNet({ZIP_ID: [(200, {'content-type': 'application/zip'}, b'PK\x03\x04dati')]})
+        stats = wa.run_attachments([e], tmp_path, make_fetcher(net, delay=0), 'zip', log=quiet)
+        assert stats['ok'] == 1
+        (item,) = json.loads((folder / 'dnd_rg_1.json').read_text(encoding='utf-8'))['zip']
+        assert item['stato'] == 'ok' and item['file'].endswith('.zip')
+        assert (folder / item['file']).read_bytes() == b'PK\x03\x04dati'
+        net2 = FakeNet()
+        assert wa.run_attachments([e], tmp_path, make_fetcher(net2, delay=0), 'zip', log=quiet)['saltati'] == 1
+        assert net2.calls == []
+
+    def test_an_html_page_instead_of_a_zip_is_missing(self, tmp_path):
+        e, folder = self.article(tmp_path)
+        stats = wa.run_attachments([e], tmp_path, make_fetcher(FakeNet({ZIP_ID: [ok()]}), delay=0), 'zip', log=quiet)
+        assert stats['mancanti'] == 1 and not list(folder.glob('*.zip'))
+
+
 class TestCliPasses:
     def test_pdf_pass_and_offline_reextraction(self, tmp_path):
         index = str(FIXTURES / 'index.html')

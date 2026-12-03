@@ -5,7 +5,7 @@ snapshot della Wayback Machine, in variante "id_" (l'originale, senza barra né 
 Gira su una VM Colab solo CPU e usa soltanto la libreria standard.
 
 Uso:
-  python wotc_archive.py --out <cartella> [--max N] [--delay 5] [--pdf]
+  python wotc_archive.py --out <cartella> [--max N] [--delay 5] [--pdf] [--zip]
   python wotc_archive.py --out <cartella> --riestrai      # rifà il testo dagli HTML, senza rete
 
 Nella cartella di uscita: manifest.json e una sottocartella per serie con <id>.html (grezzo) e
@@ -593,40 +593,57 @@ def run(entries, out, fetcher, limit=None, retry_missing=False, max_failures=5, 
     return work_through(jobs, len(entries) - len(todo), fetcher, limit, max_failures, log)
 
 
-# ── PDF collegati (secondo passaggio) ────────────────────────────────────
+# ── Allegati PDF e ZIP (secondo passaggio) ───────────────────────────────
+
+ATTACHMENTS = {"pdf": (".pdf", lambda body: b"%PDF" in body[:1024]),
+               "zip": (".zip", lambda body: body[:4] == b"PK")}
+
+
+def attachment_name(entry_id, url, ext=".pdf"):
+    base = urllib.parse.unquote(urllib.parse.urlsplit(url).path.rsplit("/", 1)[-1])[:-len(ext)]
+    base = re.sub(r"[^A-Za-z0-9._-]+", "_", base)[:60]
+    return f"{entry_id}__{base}-{hashlib.sha1(url.encode()).hexdigest()[:6]}{ext}"
+
 
 def pdf_name(entry_id, url):
-    base = urllib.parse.unquote(urllib.parse.urlsplit(url).path.rsplit("/", 1)[-1])[:-4]
-    base = re.sub(r"[^A-Za-z0-9._-]+", "_", base)[:60]
-    return f"{entry_id}__{base}-{hashlib.sha1(url.encode()).hexdigest()[:6]}.pdf"
+    return attachment_name(entry_id, url, ".pdf")
 
 
-def process_pdf(entry, url, out, fetcher):
+def process_attachment(entry, url, out, fetcher, kind="pdf"):
+    ext, valid = ATTACHMENTS[kind]
     meta_path = paths_for(entry, out)[1]
     r = fetch_snapshot(fetcher, f"https://web.archive.org/web/2016/{url}", url)
     item = {"url": url, "stato": "mancante"}
-    if r is not None and b"%PDF" in r.body[:1024]:
-        item.update(stato="ok", file=pdf_name(entry["id"], url), url_snapshot=r.url, byte=len(r.body))
+    if r is not None and valid(r.body):
+        item.update(stato="ok", file=attachment_name(entry["id"], url, ext), url_snapshot=r.url, byte=len(r.body))
         write_atomic(meta_path.with_name(item["file"]), r.body)
     meta = read_json(meta_path)
-    meta["pdf"] = [p for p in meta.get("pdf", []) if p["url"] != url] + [item]
+    meta[kind] = [p for p in meta.get(kind, []) if p["url"] != url] + [item]
     write_json(meta_path, meta)
     return item["stato"]
 
 
-def run_pdfs(entries, out, fetcher, limit=None, retry_missing=False, max_failures=5, log=print):
+def process_pdf(entry, url, out, fetcher):
+    return process_attachment(entry, url, out, fetcher, "pdf")
+
+
+def run_attachments(entries, out, fetcher, kind="pdf", limit=None, retry_missing=False, max_failures=5, log=print):
     jobs, skipped = [], 0
     for entry in entries:
         meta_path = paths_for(entry, out)[1]
         meta = read_json(meta_path) or {}
-        known = {p["url"]: p for p in meta.get("pdf", [])}
-        for url in meta.get("link_pdf", []):
+        known = {p["url"]: p for p in meta.get(kind, [])}
+        for url in dict.fromkeys(meta.get(f"link_{kind}", [])):
             item = known.get(url)
             if item and (meta_path.with_name(item["file"]).exists() if item["stato"] == "ok" else not retry_missing):
                 skipped += 1
                 continue
-            jobs.append((f"pdf di {entry['id']}", url, partial(process_pdf, entry, url, out, fetcher)))
+            jobs.append((f"{kind} di {entry['id']}", url, partial(process_attachment, entry, url, out, fetcher, kind)))
     return work_through(jobs, skipped, fetcher, limit, max_failures, log)
+
+
+def run_pdfs(entries, out, fetcher, **options):
+    return run_attachments(entries, out, fetcher, "pdf", **options)
 
 
 # ── Riga di comando ──────────────────────────────────────────────────────
@@ -667,6 +684,7 @@ def main(argv=None, transport=http_transport):
     ap.add_argument("--riprova-mancanti", action="store_true", help="ritenta anche le voci senza snapshot")
     ap.add_argument("--solo-manifest", action="store_true", help="scrive manifest.json e si ferma")
     ap.add_argument("--pdf", action="store_true", help="dopo gli articoli scarica i PDF che linkano")
+    ap.add_argument("--zip", action="store_true", help="dopo gli articoli scarica gli ZIP che linkano (non li apre)")
     ap.add_argument("--riestrai", action="store_true", help="rifà il testo dagli HTML salvati, senza rete")
     a = ap.parse_args(argv)
     out = Path(a.out)
@@ -693,6 +711,9 @@ def main(argv=None, transport=http_transport):
     if a.pdf and not stats["interrotto"]:
         stats = run_pdfs(entries, out, fetcher, **options)
         log_line(f"PDF: {stats}, richieste totali {fetcher.requests}")
+    if a.zip and not stats["interrotto"]:
+        stats = run_attachments(entries, out, fetcher, "zip", **options)
+        log_line(f"ZIP: {stats}, richieste totali {fetcher.requests}")
     return 2 if stats["interrotto"] else 0
 
 
