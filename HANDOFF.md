@@ -142,6 +142,14 @@ Attenzione: l'app non mostra ancora `it-machine` (tappa 7). Per i talenti mostra
 4. Ricerca semantica nel connettore (ONNX), creazione dell'eseguibile autonomo (vedi tappa 6), tappa 2 (modello dati), frontend.
 5. Revisione indipendente del codice del connettore.
 
+## Causa trovata: Colab chiude la GPU se il kernel resta inattivo (2026-12-03)
+
+- **Seconda A100 (`cb-big3`) persa alle ~00:39 del 03/12**, a lavoro in corso (vLLM attivo fino a 00:38:44, nessun errore nei log). Ultimo comando dal PC: 00:19. Anche la prima A100 si è chiusa ~20 minuti dopo l'ultimo comando (23:39). La L4, interrogata di continuo, non si è mai chiusa.
+- Il README della CLI: *"Sessions stay alive as long as the kernel is active"*. I lavori lanciati staccati (`subprocess.Popen`) non tengono attivo il kernel.
+- **Regola:** con una VM GPU accesa, dal PC gira sempre `scripts/colab/keepalive.sh SESSIONE CONFIG` (un comando ogni 4 minuti). Causa non confermata da Google, ma coerente con tutte e tre le macchine.
+- **rclone sulle VM non è mai stato usato**: con Drive montato `notte_rclone.sh` copia nella vecchia cartella ed esce prima di rclone. Per decisione di Davide il token di rclone non va più sulle VM: la nuova catena `scripts/colab/notte_drive.sh` usa solo Drive montato e riprende il lavoro già salvato.
+- **Salvato su Drive dalla notte** ("Progetto MCP D&D"): OCR italiano completo di CW, CD, CAr, CAd; OCR inglese di CD (204/204), CS (159/159), CW (126/162); archivio WotC completo (414 articoli + 23 PDF). Traduzione mai partita.
+
 ## Incidente: A100 persa (2026-12-03, tra 23:39 e 00:00)
 
 L'A100 `cb-big` è sparita tra le 23:39 (ultimo comando riuscito) e le 00:00:25 (gli eventi `session_terminated` con `reason: pruned` della CLI indicano quando la CLI se n'è accorta, non quando la macchina si è chiusa). Persi l'OCR dei manuali inglesi non ancora copiato su Drive (~7 manuali) e la traduzione non partita. Cause possibili, non distinguibili con i dati raccolti:

@@ -10,10 +10,8 @@ import argparse
 import base64
 import io
 import json
-import re
 import sys
 import time
-from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
@@ -24,6 +22,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import vllm_server  # noqa: E402
+from ocr_checks import flags_for, guess_printed  # noqa: E402
 
 MODEL = "datalab-to/chandra-ocr-2"
 
@@ -34,25 +33,6 @@ def render(pdf, i, long_edge=2400):
     zoom = long_edge / max(page.rect.width, page.rect.height)
     pix = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom))
     return Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-
-
-def repeated(md):
-    """Ripetizione anomala (il modello in loop). Le tabelle si escludono: celle uguali ('+2', '—') sono normali."""
-    text = re.sub(r"<table.*?</table>", " ", md, flags=re.S | re.I)
-    text = re.sub(r"(?m)^\|.*\|\s*$", " ", text)  # tabelle markdown
-    lines = Counter(l.strip() for l in text.splitlines() if len(l.strip()) > 12)
-    parts = Counter(p.strip() for p in re.split(r"[,;]", text) if len(p.strip()) > 15)
-    long_rep = max((c for l, c in lines.items() if len(l) > 25), default=0)
-    short_rep = max(lines.values(), default=0)
-    return long_rep >= 4 or short_rep >= 6 or max(parts.values(), default=0) >= 8
-
-
-def guess_printed(md):
-    lines = [l.strip(" #*_") for l in md.strip().splitlines() if l.strip()]
-    for l in lines[-3:] + lines[:2]:
-        if re.fullmatch(r"\d{1,3}", l):
-            return int(l)
-    return None
 
 
 def main():
@@ -87,8 +67,7 @@ def main():
             md = parse_markdown(raw)
         except Exception as e:
             err = repr(e)
-        flags = [f for f, c in [("troncata", fin == "length"), ("ripetizioni", repeated(md)),
-                                ("vuota", not md.strip()), ("errore", err)] if c]
+        flags = flags_for(md, fin, err)
         rec = {"book_id": book, "page_pdf": i, "page_printed": guess_printed(md), "language": a.lang,
                "model": MODEL, "engine": "vllm", "date": date.today().isoformat(),
                "stato": "problema" if flags else "letta", "flags": flags,
