@@ -606,6 +606,7 @@ main { position: relative; min-height: 0; }
   box-shadow: 0 3px 8px rgba(0, 0, 0, .3);
 }
 .token-n { font: 700 21px var(--f-cond); white-space: nowrap; }
+.token-n.long { font-size: 15px; }
 .token-l { margin-top: 2px; color: var(--brass-ink); font: 700 11px var(--f-cond); letter-spacing: .06em; text-transform: uppercase; }
 
 .fields-grid {

@@ -1665,7 +1665,7 @@ function renderSkill(s) {
   ];
   for (const [key, label] of sections) {
     if (s[key]) {
-      html += `<div class="desc-html"><h4>${esc(label)}</h4>${s[key]}</div>`;
+      html += `<div class="desc-html"><h4>${esc(label)}</h4>${closeHtml(s[key])}</div>`;
     }
   }
   if (s.desc_html) html += renderDesc(s.desc_html);
@@ -1688,7 +1688,7 @@ function renderClass(c) {
   }
   let html = renderDetailTitle(c) + renderFields(fields);
   if (c.table_html) {
-    html += `<div class="desc-html">${c.table_html}</div>`;
+    html += `<div class="desc-html">${closeHtml(c.table_html)}</div>`;
   }
   html += renderDesc(c.desc_html);
   html += renderSourceFooter(c);
@@ -1707,7 +1707,7 @@ function renderRace(r) {
   const inText = r.traits && r.traits.length && plain(r.desc_html).includes(plain(r.traits[0]).trim().slice(0, 30));
   if (r.traits && r.traits.length && !inText) {
     html += '<div class="desc-html"><ul>';
-    html += r.traits.map((tr) => `<li>${tr}</li>`).join('');
+    html += r.traits.map((tr) => `<li>${closeHtml(tr)}</li>`).join('');
     html += '</ul></div>';
   }
   html += renderDesc(r.desc_html);
@@ -1836,7 +1836,8 @@ function renderDetailTitle(item) {
     .filter(Boolean).join(' ') || item.type || '';
   let token = '';
   if (item.challenge_rating) {
-    token = `<div class="token abbr" data-tip="term:gs"><span class="token-n">${esc(String(item.challenge_rating))}</span><span class="token-l">${t('token.cr')}</span></div>`;
+    const long = String(item.challenge_rating).length > 3 ? ' long' : '';  // "Varies", "1/10"
+    token = `<div class="token abbr" data-tip="term:gs"><span class="token-n${long}">${esc(String(item.challenge_rating))}</span><span class="token-l">${t('token.cr')}</span></div>`;
   } else if (item.school && item.level) {
     const lv = [...new Set((String(item.level).match(/\d+/g) || []).map(Number))].sort((a, b) => a - b);
     if (lv.length) {
@@ -2313,10 +2314,29 @@ function renderFields(fields) {
   return rows ? `<div class="fields-grid">${rows}</div>` : '';
 }
 
+// Some texts have one </div> too many, or never close a <div> or a <table>: put in the card as they are, they
+// would close the card early (the citation ended up outside it) or swallow what follows. Only tags change, not words.
+function closeHtml(html) {
+  const open = [];
+  // some texts were cut in the middle of their last tag ("</", "</ta"): that half tag would eat the next one
+  const out = String(html || '').replace(/<\/?[a-z0-9]*\s*$/i, '').replace(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>/gi, (tag, end, name) => {
+    const n = name.toLowerCase();
+    if (!/^(div|section|article|aside|main|table)$/.test(n)) return tag;
+    if (!end) { open.push(n); return tag; }
+    // inside a table the browser ignores the end tag of what contains the table
+    const from = n === 'table' ? 0 : open.lastIndexOf('table') + 1;
+    const i = open.lastIndexOf(n);
+    if (i < from) return '';
+    return open.splice(i).slice(1).reverse().map((x) => `</${x}>`).join('') + tag;
+  });
+  return out + open.reverse().map((x) => `</${x}>`).join('');
+}
+
 function renderDesc(html) {
   if (!html) return '';
   const q = (isFullTextSearch() && searchInput) ? searchInput.value.trim() : '';
-  const highlighted = q ? highlightHtml(html, q) : html;
+  const text = closeHtml(html);
+  const highlighted = q ? highlightHtml(text, q) : text;
   return `<div class="desc-html">${highlighted}</div>`;
 }
 
@@ -2850,6 +2870,28 @@ function initSettings() {
   dlg.addEventListener('close', () => btn.focus());
 }
 
+// ── Opening a section or an entry from the address: #/<section>/<slug> ──
+// Read once at start (links, bookmarks, screenshots). Keeping the address up to date while browsing
+// is still to do (issue draft "link alle voci").
+async function openFromAddress() {
+  const m = location.hash.match(/^#\/([a-z-]+)(?:\/([^/?#]+))?/);
+  if (!m) return;
+  const [, tab, slug] = m;
+  const btn = document.querySelector(`.tab[data-tab="${tab}"]`);
+  if (!btn) return;
+  if (tab !== currentTab) {
+    btn.click();
+    if (tab === 'prepared' && deskMQ.matches) return;  // on the desktop the panel shows them
+  }
+  if (!slug) return;
+  const data = await loadData(tab, { quiet: true });
+  const item = data && data.find((d) => d.slug === decodeURIComponent(slug));
+  if (!item) return;
+  showDetail(item, tab);
+  const row = resultsList.querySelector(`.result-item[data-slug="${CSS.escape(item.slug)}"]`);
+  if (row) row.classList.add('selected');
+}
+
 // ── Back button and Esc ──────────────────────────────────────────────────
 
 function initHistory() {
@@ -2887,6 +2929,7 @@ async function initApp() {
   buildFilters();
   await renderResults();
   renderSidePanel();
+  await openFromAddress();
   updateContentHeight();
   window.addEventListener('resize', updateContentHeight);
 }

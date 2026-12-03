@@ -20,3 +20,7 @@ mcp-server/**/obj/
 
 # uscita degli script di pubblicazione
 artifacts/
+
+# Screenshot del giro di controllo (si rifanno con docs/design/verifica/_giro.sh)
+docs/design/verifica/light/
+docs/design/verifica/dark/

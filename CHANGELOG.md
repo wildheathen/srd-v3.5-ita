@@ -33,6 +33,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Desktop largo (da 1680 px): pannello laterale con i Preparati fissati e la scheda «Chiedi», anteprima non attiva della futura chat MCP. Sotto quella larghezza si apre a cassetto.
 - Su schermi larghi la carta di dettaglio va su due colonne: dati a sinistra, testo a destra.
 - Testo ancora in inglese segnalato con «Testo ancora in inglese» e `lang="en"`.
+- Link diretto a una sezione o a una voce: `#/<sezione>/<voce>`, per esempio `#/spells/fireball`. Vale all'apertura della pagina.
 
 ### Aggiunto
 - Mockup della direzione A: tre varianti in più (colori pieni, scure col bordo, icone delle scuole) e pannello laterale del desktop con i Preparati fissati e lo spazio per la futura chat MCP, mostrato a 2560×1080, 1920×1080 e 1440×900. L'idea della chat è in `docs/design/idee-future.md`.
@@ -77,6 +78,8 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - L'importazione da Crowdin (`scripts/crowdin_sync.py`) salta i testi uguali a una traduzione automatica non revisionata: così non diventano testo ufficiale senza etichetta. (#32)
 
 ### Corretto
+- Carta di 35 razze, 23 mostri e circa 660 classi: la citazione del manuale finiva fuori dalla carta o dentro il testo, e l'indice laterale non compariva. I testi con tag in più, mancanti o tagliati a metà ora vengono chiusi prima di essere mostrati; i dati non cambiano.
+- Gettone del GS: "Varies" e gli altri valori lunghi non escono più dal bordo.
 - Dashboard di catalogo: i 560 incantesimi dello *Spell Compendium* non risultano più di *Sunless Citadel*, i trucchi di abilità del *Complete Scoundrel* non risultano più di *CityScape*, e le voci con una sigla di manuale non riconosciuta compaiono sul loro manuale. Ogni voce conta per un solo manuale, anche se è stata ristampata in altri. (#32)
 - Dashboard di catalogo: le pagine italiane e inglesi non si sommano più (il *Perfetto Combattente* risultava completo con l'inglese a metà); un manuale con il solo registro delle pagine non risulta più "da leggere"; per il *Magic Item Compendium* il totale è quello del PDF da cui è stato letto. (#32)
 - Terza revisione (14 punti, tutti con un test che prima falliva) (#32):

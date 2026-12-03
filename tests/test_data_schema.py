@@ -438,7 +438,7 @@ const span=()=>({set textContent(v){this.h=String(v).replace(/&/g,'&amp;').repla
 const ctx=vm.createContext({console,localStorage:{getItem(){return null},setItem(){}},sourcesData,sourceBookMap,
   document:{createElement:span},isFullTextSearch:()=>false,searchInput:null,highlightHtml:h=>h});
 vm.runInContext(fs.readFileSync(i18nPath,'utf8')+';currentLang='+JSON.stringify(lang)+';',ctx);
-const names=['esc','escAllowInline','renderFields','renderDesc','renderDetailTitle','renderSourceBadge',
+const names=['esc','escAllowInline','renderFields','closeHtml','renderDesc','renderDetailTitle','renderSourceBadge',
   'resolveSourceAbbr','renderSourceFooter','hasItalianText','hasTranslatedText','renderSpell','renderFeat','renderClass'];
 vm.runInContext(names.map(fn).join(';\n')+';this.r={spells:renderSpell,feats:renderFeat,classes:renderClass};',ctx);
 const items=JSON.parse(fs.readFileSync(dataPath,'utf8'));
