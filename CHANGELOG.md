@@ -6,6 +6,10 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 
 ## [Non rilasciato]
 
+### Aggiunto
+- Manuali della campagna (#35): il master sceglie i manuali ammessi e le voci degli altri spariscono da tutte le schede con voci (incantesimi, talenti, abilità, classi, razze, equipaggiamento, mostri). Salvati in `localStorage` (`crystalball_campaign_books`, elenco di id di `data/sources.json`); barra «Manuali della campagna: N · cambia · disattiva» accanto al conteggio dei risultati, anche sul telefono; «disattiva» vale fino al ricaricamento. Funzioni `getCampaignBooks()` e `setCampaignBooks(ids)` per la pagina Impostazioni.
+- Filtro per manuale a scelta multipla in ogni scheda con voci: finestra con ricerca, manuali raggruppati (base, Complete, supplementi, Forgotten Realms, Eberron, altre ambientazioni, avventure, altri; tipo preso da `data/books-master.json`), numero di voci per manuale, «Tutti», «Nessuno» e «Salva come manuali della campagna». Sostituisce il menu a tendina «Tutti i manuali» degli incantesimi.
+
 ### Corretto
 - Filtri degli incantesimi e dei mostri (#35):
   - una sola voce per classe, nella lingua scelta: «Chierico» trova anche i livelli scritti «Cleric» (con l'overlay italiano da 751 a 1.087 incantesimi); classi base e di prestigio separate nel menu. Chiave unica in `data/class-names.json`, generata da `scripts/build_class_names.py` (`--check` per controllarla);

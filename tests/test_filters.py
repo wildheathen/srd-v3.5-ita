@@ -29,8 +29,8 @@ const read=f=>JSON.parse(fs.readFileSync(dataDir+'/'+f,'utf8'));
 const ctx=vm.createContext({console,localStorage:{getItem(){return null},setItem(){}}});
 vm.runInContext(fs.readFileSync(i18nPath,'utf8'),ctx);
 const names=['parseSpellLevels','buildClassAliases','classKey','classLabel','spellClassOptions','spellMatchesClass',
-  'slugifyName','sourceKey','crKey','crValue'];
-vm.runInContext('var classNames=null,classAliases=null,sourcesData=null,sourceSlugMap=null;'+names.map(fn).join(';\n'),ctx);
+  'slugifyName','itemBookKey','crKey','crValue'];
+vm.runInContext('var classNames=null,classAliases=null,sourcesData=null,sourceSlugMap=null,sourceBookMap=null;'+names.map(fn).join(';\n'),ctx);
 // come loadSources di app.js
 ctx.classNames=read('class-names.json');
 ctx.classAliases=ctx.buildClassAliases(ctx.classNames);
@@ -51,7 +51,7 @@ for(const lang of ['it','en']){
   const fixture={};for(const name of input.fixtureNames){const k=ctx.classKey(name);
     fixture[name]={key:k,slugs:input.fixture.filter(s=>ctx.spellMatchesClass(s,k,all)).map(s=>s.slug)};}
   out[lang]={opts,labels,matches,fixture,levels:data.map(s=>[s.slug,s.level||'']),
-    sources:[...new Set(data.map(ctx.sourceKey))]};
+    sources:[...new Set(data.map(ctx.itemBookKey))]};
 }
 const crs=[...new Set(read('monsters.json').map(m=>m.challenge_rating).filter(Boolean).map(ctx.crKey))];
 crs.sort((a,b)=>(ctx.crValue(a)-ctx.crValue(b))||a.localeCompare(b));
