@@ -18,7 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from provenance import OVERLAY_FIELDS, refresh_after_import  # noqa: E402
+from provenance import MAIN_TEXT, OVERLAY_FIELDS, mark_unverified, refresh_after_import  # noqa: E402
 
 # Campi non traducibili da conservare. La provenienza si azzera se Crowdin cambia il testo.
 METADATA_FIELDS = ["translation_source", "reviewed"] + OVERLAY_FIELDS
@@ -65,6 +65,11 @@ def is_machine_text(machine, slug, field, value):
     return bool(m) and " ".join(m.split()) == " ".join(value.split())
 
 
+def keep_order(new, old):
+    """Campi nell'ordine che avevano: così un import che non cambia niente non cambia il file."""
+    return {k: new[k] for k in [*old, *new] if k in new}
+
+
 def import_translations(lang_code):
     """
     Importa flat JSON da data/i18n/crowdin/{lang}/ 
@@ -87,10 +92,12 @@ def import_translations(lang_code):
             flat = json.load(f)
 
         # Carica array esistente (se presente) per preservare metadati
-        existing = {}
+        existing, end_of_file = {}, ""
         if os.path.exists(app_path):
             with open(app_path, encoding="utf-8") as f:
-                existing_list = json.load(f)
+                text = f.read()
+            existing_list = json.loads(text)
+            end_of_file = "\n" if text.endswith("\n") else ""
             for entry in existing_list:
                 if "slug" in entry:
                     existing[entry["slug"]] = entry
@@ -140,11 +147,17 @@ def import_translations(lang_code):
                     entry[field] = translations[field]
                     translated_count += 1
             refresh_after_import(entry, existing.get(slug), base.get(slug, {}), name)
+            if name in MAIN_TEXT:
+                short = [f for f in fields if f not in MAIN_TEXT[name]]
+                mark_unverified(entry, existing.get(slug), base.get(slug), short)
             if len(entry) > 1:  # ha almeno un campo oltre slug
-                new_entries.append(entry)
+                new_entries.append(keep_order(entry, existing.get(slug, {})))
 
-        with open(app_path, "w", encoding="utf-8") as f:
+        position = {slug: i for i, slug in enumerate(existing)}
+        new_entries.sort(key=lambda e: position.get(e["slug"], len(position)))
+        with open(app_path, "w", encoding="utf-8", newline="\n") as f:
             json.dump(new_entries, f, indent=2, ensure_ascii=False)
+            f.write(end_of_file)
         print(f"[{lang_code.upper()}] {name}.json: {len(new_entries)} entries, {translated_count} campi tradotti")
         if machine_skipped:
             print(f"  {machine_skipped} campi saltati: traduzione automatica non revisionata")

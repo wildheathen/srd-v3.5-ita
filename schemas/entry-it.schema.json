@@ -82,6 +82,15 @@
     "book_id": false,
     "page_printed_en": false,
     "page_pdf_en": false,
+    "unverified_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Campi brevi (nome, scuola, livello, manuale...) presi da Crowdin e non ancora controllati da una persona: Crowdin non dice quali traduzioni sono approvate. Assente non vuol dire verificato: i campi entrati prima del 2026-12-03 non hanno questa indicazione."
+    },
     "translated_fields": {
       "type": "array",
       "items": {

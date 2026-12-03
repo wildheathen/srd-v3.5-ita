@@ -27,7 +27,7 @@ MAIN_TEXT = {
 
 BASE_FIELDS = ["language", "text_origin", "book_id", "page_printed_en", "page_pdf_en"]
 TEXT_FIELDS = ["language", "text_origin", "translated_fields", "translated_from", "translation_model", "translation_date"]
-OVERLAY_FIELDS = TEXT_FIELDS + ["book_id_it", "page_printed_it", "page_pdf_it"]
+OVERLAY_FIELDS = TEXT_FIELDS + ["book_id_it", "page_printed_it", "page_pdf_it", "unverified_fields"]
 ALL_FIELDS = set(BASE_FIELDS) | set(OVERLAY_FIELDS)
 
 # Origini dichiarate da chi scrive il testo: non si possono ricavare dai dati, quindi non si cancellano.
@@ -116,6 +116,21 @@ def refresh_after_import(new, old, base, cat):
         new.pop(f, None)
     if base:
         set_text_provenance(new, base, cat)
+
+
+def mark_unverified(new, old, base, fields):
+    """Campi brevi (nome, scuola, livello, manuale...) cambiati da un import da Crowdin: sono da verificare.
+
+    I testi veri e propri non passano di qui: per loro c'è text_origin = unknown.
+    """
+    if not old or not base:
+        return
+    known = old.get("unverified_fields", [])
+    todo = [f for f in fields if new.get(f) and new[f] != base.get(f) and (f in known or new[f] != old.get(f))]
+    if todo:
+        new["unverified_fields"] = todo
+    else:
+        new.pop("unverified_fields", None)
 
 
 class BookCatalog:

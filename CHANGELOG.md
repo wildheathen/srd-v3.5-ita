@@ -28,6 +28,8 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Accesso a Drive con **rclone** e scope `drive.file` (il token vede solo i file creati da rclone, non il resto del Drive): remote `cbdrive`, cartella "Crystal Ball (rclone)"; copia dei manuali dal PC con `scripts/colab/rclone_copia_manuali.sh` (riprende da dove si era fermata).
 
 ### Modificato
+- Recuperate da Crowdin (`origin/l10n_master`) 1.693 traduzioni di campi brevi: 1.591 negli incantesimi (1.199 scuole, 235 livelli, 153 manuali, 4 nomi), 81 manuali dei talenti, 21 delle classi. Sono **da verificare**: ogni voce elenca i campi nel nuovo `unverified_fields`. Nessun testo è diventato ufficiale. (#32)
+- L'import da Crowdin segna in `unverified_fields` i campi brevi che cambia e scrive il file nell'ordine che aveva: senza novità il file resta identico. (#32)
 - L'import da Crowdin (`scripts/crowdin_sync.py`) conserva i campi di provenienza. Se Crowdin cambia il testo di una voce, la sua origine torna `unknown`. (#32)
 - I test richiedono `jsonschema` (aggiunto a `requirements.txt` e ai workflow di deploy e dei controlli). (#32)
 - Connettore MCP: la pagina italiana si mostra solo se dichiarata dai campi `book_id_it` e `page_printed_it`, mai per le traduzioni automatiche. Le voci dell'SRD non hanno pagina. Valgono per primi i campi dello schema versionato. (#32)

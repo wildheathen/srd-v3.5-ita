@@ -4,6 +4,36 @@ Stato del lavoro per chi riprende (persona o agente). Aggiornato a ogni passaggi
 
 Ultimo aggiornamento: 2026-12-02, ramo `feat/mcp-distribuzione` (commit locali, **niente push** senza l'ok di Davide).
 
+## Pendenze sui dati (2026-12-03, ramo `feat/pendenze-dati`, commit locali)
+
+### 1. Tappa 2: verifica dei 4 punti bloccanti
+
+Il testo della revisione non sta nella issue né nei commit: è nel messaggio delle 22:25 UTC del 2026-12-02 all'agente di `feat/modello-dati`.
+
+| Punto | Stato | Misura |
+|---|---|---|
+| 1. la CI non installa `jsonschema` | risolto | test completi con le sole librerie della CI (le altre bloccate): 393 superati |
+| 2. import Crowdin rotto senza file inglese | risolto | i 2 test falliscono col codice di prima, passano ora |
+| 3. testo inglese marcato italiano | **era risolto solo per le abilità**, ora anche per talenti e incantesimi | 117 talenti "italiani" mostravano le regole in inglese: il testo italiano c'era, l'app lo nascondeva. Corretta l'app, con test |
+| 4. `official_it` sul talento sbagliato | risolto | controllo indipendente (somiglianza con tutte le sezioni dell'SRD italiano): 118 ufficiali, 0 sospetti |
+
+Con il codice di prima di `8c87413` falliscono 18 test; con quello attuale nessuno. Limite noto: `summon-monster-ix` è `it` ma ha una nota di tabella in inglese.
+
+### 2. Traduzioni di Crowdin recuperate
+
+- Entrati **1.693 campi**, tutti in `unverified_fields`. Prima erano inglesi 1.692; **1 conflitto** vero. Persi: 0. Le chiavi vecchie di `listen` le ha separate `split_old_listen_keys`.
+- Conflitto: `classes/akodo-champion`, manuale. C'era "Perfetto Arcanista" (libro sbagliato: è *Oriental Adventures*), Crowdin ora dice "Cronache Orientali". Tenuto il nuovo, da verificare.
+- Scuole: una sola resa per scuola, uguale a quella già usata. Livelli: 235 su 235 hanno le stesse classi e gli stessi numeri dell'inglese.
+
+**Aspetta Davide: il nome italiano di 4 manuali.** Crowdin e `data/sources.json` non sono d'accordo, e nel repo non c'è una prova:
+
+| Manuale | Crowdin (ora nell'overlay) | Catalogo |
+|---|---|---|
+| Complete Mage (207 campi) | Perfetto Mago | Mago Completo |
+| Miniatures Handbook (45) | Manuale Delle Miniature | Manuale delle Miniature (così anche nel *Perfetto Arcanista* letto con l'OCR) |
+| Sandstorm (2, altri 62 in inglese) | Tempesta di sabbia | Sabbia e Polvere |
+| Oriental Adventures (1) | Cronache Orientali | Oriental Adventures (*Perfetto Sacerdote*, OCR p. 12: "Avventure Orientali") |
+
 ## Tappa 6, distribuzione (ramo `feat/mcp-distribuzione`)
 
 - **Fatto**: `mcp-server/README.md`, `docs/esporre-online.md`, `mcp-server/examples/`, `mcp-server/publish.ps1` e `publish.sh`; codice degli strumenti invariato; 12/12 test superati.
@@ -43,7 +73,7 @@ Ultimo aggiornamento: 2026-12-02, ramo `feat/mcp-distribuzione` (commit locali, 
 ## Stato a fine giornata (2026-12-02, 23:45) — da qui si riparte
 
 **Rami:** tutto il lavoro è in `feat/crystal-ball-mcp` (locale, nessun push). Uniti: distribuzione (tappa 6), scraper WotC, traduzione automatica (tappa 4), correzioni del connettore dopo la revisione (193 test .NET verdi), catena notturna. Test Python: 230 superati.
-**Da unire:** `feat/modello-dati` (tappa 2): la revisione ha chiesto correzioni (4 bloccanti); l'agente le stava facendo quando il PC è stato spento — riprendere da `git log feat/modello-dati` e rilanciare la revisione prima del merge.
+**Unito:** `feat/modello-dati` (tappa 2, merge `4252d93`); verifica dei 4 punti bloccanti in "Pendenze sui dati".
 
 **Notte (gira sulle VM Colab, senza il PC):**
 - **A100 `cb-big`** (`--config ~/.config/colab-cli/cb-big.json`): catena `scripts/colab/notte_a100.sh` → fine OCR dei manuali inglesi scansionati (+ PHB italiano) → prova di traduzione 40 voci → lotto completo (~8.950 voci, ~6 h, ~56 unità) → copie su Drive ogni 5 minuti in `Progetto MCP D&D/ocr/` e `traduzioni/`. **Funziona solo se Drive è montato sulla VM** (`drivemount`, lo fa Davide): log in `/content/out/notte.log` e su Drive `traduzioni/notte.log`. Colab chiude la VM quando resta ferma.
@@ -54,7 +84,7 @@ Ultimo aggiornamento: 2026-12-02, ramo `feat/mcp-distribuzione` (commit locali, 
 2. Prendere da Drive `ocr/` e `traduzioni/` → controllare la prova di traduzione (40 voci) e il riepilogo del lotto; `python scripts/mt_apply.py --dry-run` poi senza.
 3. Portare nel repo: OCR (`data/ocr/<libro>/`, ricalcolando i flag ripetizioni con il controllo corretto), testo inglese dei PDF digitali (`data/text-en/`, archivio da rifare: l'ultimo tar era incompleto), testo del Web Compendium.
 4. Riviste: la copia su Drive (`riviste/`, 196 file) è stata interrotta dallo spegnimento: rilanciare `cb-riviste-up.sh` (salta i file già presenti). Rifare anche *Random Encounters* (web enhancement) e verificare l'MD5 del Web Compendium su Drive.
-5. Recuperare le traduzioni Crowdin di `origin/l10n_master` (dopo il merge della tappa 2).
+5. ~~Recuperare le traduzioni Crowdin di `origin/l10n_master`~~ fatto il 2026-12-03 (vedi "Pendenze sui dati").
 6. Scraper WotC (versione ridotta, 414 articoli: Rules of the Game, Save My Game, Design & Development, web enhancement, errata/FAQ) avviato alle 23:44 sulla VM CPU `cb-scraper` (`--config ~/.config/colab-cli/cb-scraper.json`), scrive su Drive `web-archive/wotc-3e/`. Controllare il log e i `mancante`.
 7. PR #33 aperta (push autorizzato da Davide), contiene anche la tappa 2. Controllare il CI.
 8. **Drive con rclone (scope `drive.file`)**: rclone v1.76.0 in WSL (`~/.local/bin/rclone`, impronta verificata), login fatto da Davide il 2026-12-02 (remote `cbdrive`, configurazione in `~/.config/rclone/rclone.conf` di WSL: contiene il token, non va mai nel repo). Il token vede solo i file creati da rclone: la cartella di lavoro è **"Crystal Ball (rclone)"**; la vecchia "Progetto MCP D&D" per rclone è invisibile. Copia dei manuali dal PC avviata alle 23:53 con `scripts/colab/rclone_copia_manuali.sh` (interrotta dallo spegnimento: rilanciarla, salta i file già copiati; log in `%TEMP%\cb-rclone-up.log`).

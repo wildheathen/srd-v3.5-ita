@@ -334,6 +334,35 @@ def test_refresh_does_nothing_on_categories_without_provenance():
     assert new == {'slug': 'a', 'desc_html': IT_TEXT}
 
 
+# ── Campi brevi importati da Crowdin ─────────────────────────────────────
+
+SPELL = {'slug': 'a', 'name': 'Aid', 'school': 'Evocation', 'level': 'Cleric 3', 'manual_name': 'Complete Mage'}
+SHORT = ['name', 'school', 'level', 'manual_name']
+
+
+def mark(old, **new):
+    e = {**old, **new}
+    prov.mark_unverified(e, old, SPELL, SHORT)
+    return e.get('unverified_fields')
+
+
+def test_short_field_changed_by_crowdin_is_unverified():
+    assert mark(dict(SPELL), school='Invocazione') == ['school']
+
+
+def test_unchanged_or_still_english_fields_are_not_marked():
+    assert mark(dict(SPELL)) is None
+    assert mark(dict(SPELL, school='Invocazione')) is None
+    assert mark(dict(SPELL, school='Invocazione'), school='Evocation') is None
+
+
+def test_unverified_mark_is_kept_and_extended_by_later_imports():
+    old = dict(SPELL, school='Invocazione', unverified_fields=['school'])
+    assert mark(old) == ['school']
+    assert mark(old, level='Chierico 3') == ['school', 'level']
+    assert mark(old, school='Evocation') is None, 'tornato inglese, niente da verificare'
+
+
 # ── Casi al confine trovati nei dati veri ────────────────────────────────
 
 def test_book_name_with_broken_accent_is_recognised(repo):

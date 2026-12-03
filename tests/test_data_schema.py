@@ -445,6 +445,36 @@ def test_crowdin_import_of_new_text_resets_the_origin(crowdin_copy, monkeypatch)
     assert (e['language'], e['text_origin']) == ('it', 'unknown')
 
 
+def test_crowdin_import_marks_new_short_fields_as_unverified(crowdin_copy, monkeypatch):
+    """Crowdin non dice quali traduzioni sono approvate: entrano, ma la voce elenca cosa è da verificare."""
+    p = crowdin_copy / 'data/i18n/crowdin/it/spells.json'
+    flat = load(p)
+    flat['fireball.school'] = 'Scuola Nuova'
+    p.write_text(json.dumps(flat, ensure_ascii=False), encoding='utf-8')
+    module('crowdin_sync', crowdin_copy, monkeypatch).import_translations('it')
+    was = next(e for e in load(DATA / 'i18n/it/spells.json') if e['slug'] == 'fireball')
+    e = next(e for e in load(crowdin_copy / 'data/i18n/it/spells.json') if e['slug'] == 'fireball')
+    assert 'school' in e['unverified_fields'] and e['school'] == 'Scuola Nuova'
+    assert (e['language'], e['text_origin']) == (was['language'], was['text_origin']), 'il testo non è cambiato'
+
+
+def test_unverified_fields_are_short_fields_present_in_the_entry():
+    for cat in prov.CATEGORIES:
+        for e in load(DATA / f'i18n/it/{cat}.json'):
+            for f in e.get('unverified_fields', []):
+                assert e.get(f) and f not in prov.MAIN_TEXT[cat], (cat, e['slug'], f)
+
+
+@pytest.mark.parametrize('cat', ALL_CATEGORIES)
+def test_crowdin_import_without_changes_leaves_the_file_identical(crowdin_copy, monkeypatch, cat):
+    """Ordine di voci e campi, fine riga e fine file: un import senza novità non deve produrre differenze."""
+    p = crowdin_copy / f'data/i18n/it/{cat}.json'
+    before = p.read_bytes()
+    module('crowdin_sync', crowdin_copy, monkeypatch).import_translations('it')
+    assert p.read_bytes().replace(b'\r\n', b'\n') == before.replace(b'\r\n', b'\n')
+    assert b'\r' not in p.read_bytes()
+
+
 def old_crowdin_listen_keys(root):
     """Riporta crowdin/it/skills.json alla forma di prima della separazione (come su origin/l10n_master)."""
     p = root / 'data/i18n/crowdin/it/skills.json'
