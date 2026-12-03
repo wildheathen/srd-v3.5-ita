@@ -7,6 +7,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 ## [Non rilasciato]
 
 ### Aggiunto
+- Critica dell'interfaccia (`docs/design/critica-2026-12-03.md`), descrizione del prodotto per il design (`PRODUCT.md`) e tre direzioni visive proposte per il restyling (`docs/design/direzioni-2026-12-03.md`).
 - `scripts/fix_books.py`: corregge libro e pagina delle voci attribuite al manuale sbagliato, solo con una prova nel testo dei manuali letti. (#32)
 - `docs/crowdin-da-correggere.csv` (da `scripts/crowdin_dubbi.py`): 2.416 pagine "pag. N" e nomi di manuali da controllare su Crowdin, con il valore giusto dove c'è la prova. (#32)
 - *Faerun Update 1* (`FRUpd`) nel catalogo `data/sources.json`. (#32)

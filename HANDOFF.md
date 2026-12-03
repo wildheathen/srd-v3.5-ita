@@ -4,6 +4,14 @@ Stato del lavoro per chi riprende (persona o agente). Aggiornato a ogni passaggi
 
 Ultimo aggiornamento: 2026-12-03 sera, ramo `feat/crystal-ball-mcp` (commit locali, **niente push** senza l'ok di Davide).
 
+## Revamp grafico (ramo `feat/revamp-grafico`, 2026-12-03, commit locali)
+
+Restyling dell'app guidato dalla skill Impeccable. Passi: critica e brief (fatti), scelta della direzione (**aspetta Davide**), poi DESIGN.md e restyling di `index.html`, `frontend/style.css` e del markup generato da `frontend/app.js`, senza toccare dati, filtri, ricerca, virtual scrolling, i18n e `localStorage`.
+
+- Critica: `docs/design/critica-2026-12-03.md` (19/40, 22 rilievi; quelli sui dati e sui comportamenti nuovi sono segnati "no" o "decide Davide").
+- Prodotto: `PRODUCT.md`. Direzioni proposte: `docs/design/direzioni-2026-12-03.md` (A carte sul tavolo, B scheda del personaggio, C strumento moderno pulito).
+- Il motore di Impeccable si usa con `DO_NOT_TRACK=1` e `IMPECCABLE_NO_UPDATE_CHECK=1`; niente hook, login, upload, `npx`.
+
 ## Macchine Colab accese (2026-12-03, 19:50) — come riprendere se una si spegne
 
 Tutto il lavoro si salva su Drive "Il mio Drive/Progetto MCP D&D/" ogni 3 minuti (`ocr/en/`, `ocr/it/`, `traduzioni/`, `log/<VM>/`); una VM persa costa al massimo 3 minuti di pagine. Gli script in `/content/cb` sono quelli di `scripts/colab/` di questo ramo. Keep-alive dal PC (`keepalive.sh`, background) per `cb-big` e `cb-l4a`: Colab chiude le GPU con kernel inattivo (~20 min), vedi la sezione sotto.
