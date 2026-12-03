@@ -12,8 +12,8 @@ Pagine: numero stampato se il manuale lo mostra, altrimenti `pdf N` = file `pNNN
 |---|---|
 | Coppie accettate | 1073 |
 | Confermate dal glossario ufficiale | 998 |
-| Nuove (il termine inglese non c'è nel glossario) | 61 |
-| In conflitto con il glossario ufficiale | 14 |
+| Nuove (il termine inglese non c'è nel glossario) | 63 |
+| In conflitto con il glossario ufficiale | 12 |
 | Stesso termine inglese tradotto diversamente in due manuali | 0 |
 | Scartate per probabile errore di OCR | 12 |
 
@@ -57,11 +57,11 @@ Coppie prima di togliere gli errori di OCR e i doppioni; per i privilegi: etiche
 
 | Tipo | Coppie | Confermate | Nuove | Conflitti |
 |---|---|---|---|---|
-| incantesimo | 758 | 735 | 14 | 9 |
+| incantesimo | 758 | 735 | 15 | 8 |
 | talento | 181 | 175 | 3 | 3 |
 | classe di prestigio | 45 | 28 | 16 | 1 |
 | abilità | 42 | 42 | 0 | 0 |
-| privilegio di classe | 29 | 5 | 23 | 1 |
+| privilegio di classe | 29 | 5 | 24 | 0 |
 | classe base | 13 | 8 | 5 | 0 |
 | caratteristica | 5 | 5 | 0 | 0 |
 
@@ -77,13 +77,11 @@ Colonna **volte**: quante volte la forma del manuale e quella del glossario comp
 | Augment Familiar | **Aumentare famiglia** | Aumentare Famiglio | crowdin | 4 / 0 | incantesimo | CW | 116 | 116 | Sor/Wiz 2, Hexblade 1 = Lama iettatrice 1, Mag/Str 2; impronta 0.93, distacco 0.93; nome italiano 4 volte nel manuale |
 | Blade Storm | **Tempesta di Lame** | Tempesta di Frecce | crowdin | 4 / 5 | incantesimo | CAd | 144 | 156 | Ranger 3 = Ranger 3; impronta 1.00, distacco 0.89; nome italiano 4 volte nel manuale |
 | Blades of Fire | **Lame di Fuoco** | Lama di Fuoco | crowdin | 5 / 0 | incantesimo | CAr | 99 | 113 | Ranger 2, sorcerer/wizard 2, warmage 2 = Mago/stregone 2, mago combattente 2, ranger 2; impronta 1.00, distacco 1.00; nome italiano 5 volte nel manuale |
-| Heal | **Guarigione** | Guarire | crowdin | 97 / 43 | incantesimo | PH | 239 | 240 | Clr 6, Drd 7, Healing 6 = Chr 6, Drd 7, Guarigione 6; impronta 1.00, distacco 0.79; nome italiano 97 volte nel manuale |
 | Leomund's Hidden Lodge | **Dimora Nascosta di Leomund** | Dimora Nascosa di Leomund | crowdin | 3 / 0 | incantesimo | CAr | 113 | 103 | Bard 5, sorcerer/wizard 5 = Bardo 5, mago/stregone 5; impronta 0.93, distacco 0.70; nome italiano 3 volte nel manuale |
 | Obscure Object | **Occulta oggetto** | Occultare Oggetto | crowdin | 4 / 0 | incantesimo | PH | 258 | 264 | Brd 1, Clr 3, Sor/Wiz 2 = Brd 1, Chr 3, Mag/Str 2; impronta 0.93, distacco 0.93; nome italiano 4 volte nel manuale |
 | Tenser's Transformation | **Trasformazione di Tenser** | Trasformazione del Mago | srd_it | 4 / 0 | incantesimo | PH | 294 | 304 | Sor/Wiz 6 = Mag/Str 6; impronta 0.93, distacco 0.51; nome italiano 4 volte nel manuale |
 | Transmute Rock to Lava | **Trasmutare Roccia in Lava** | Tramutare Roccia in Lava | crowdin | 6 / 0 | incantesimo | CAr | 127 | 129 | Druid 9, sorcerer/wizard 9, wu jen 9 = Druido 9, mago/stregone 9, wu jen 9; impronta 0.97, distacco 0.97; nome italiano 6 volte nel manuale |
 | Ventriloquism | **Ventriloco** | Ventriloquio | crowdin | 2 / 1 | incantesimo | PH | 298 | 307 | Brd 1, Sor/Wiz 1 = Brd 1, Mag/Str 1; impronta 0.93, distacco 0.28; nome italiano 2 volte nel manuale |
-| Moment of Clarity | **Momento di chiarezza** | Momento di Purezza | crowdin | 4 / 0 | privilegio di classe | CD | 73 | 31 | classe Void Disciple = Discepolo del Vuoto; (SU), stessa sequenza di privilegi con cifre compatibili |
 | Draconic Heritage | **Retaggio Draconico** | Eredità Draconico | crowdin | 29 / 0 | talento | CAr | 77 | 83 | tipo DRAC; prerequisiti "Sorcerer level 1st." = "Stregone di 1° livello."; impronta 1.00, distacco 0.78; nome italiano 29 volte nel manuale |
 | Ironskin Chant | **Canto della Pelle Ferrea** | Canto della Pelle di Ferro | crowdin | 4 / 0 | talento | CAd | 113 | 113 | tipo BARD; prerequisiti "Bardic music, Concentration 12 ranks, Perform 12 ranks." = "Musica bardica, Concentrazione 12 gradi, Intrattenere 12 gra"; impronta 0.79, distacco 0.67; nome italiano 4 volte nel manuale |
 | Practiced Spellcaster | **Incantatore Esperto** | Incantatore Provetto | crowdin | 2 / 0 | talento | CAr | 82 | 77 | tipo -; prerequisiti "Spellcraft 4 ranks." = "Sapienza Magica 4 gradi."; impronta 1.00, distacco 0.81; nome italiano 2 volte nel manuale |

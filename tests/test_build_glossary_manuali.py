@@ -201,3 +201,10 @@ def test_glossario_generato_ben_formato():
     its = {g.key(r["IT"]) for r in rows}
     assert not its & {g.key("Mantello del caos"), g.key("Robustesza"), g.key("Occchi Infuocati")}
 
+
+def test_stesso_nome_altra_voce_non_e_conflitto():
+    official = {g.key("Moment of Clarity"): [{"Term": "Moment of Clarity", "Term (IT)": "Momento di Purezza",
+                                              "Description": "[Spells] Spell", "Origine": "crowdin"}]}
+    rows = [{"EN": "Moment of Clarity", "IT": "Momento di chiarezza", "tipo": "privilegio di classe", "libro": "CD"}]
+    conf, new, confl, internal = g.compare(rows, official, {})
+    assert not confl and len(new) == 1

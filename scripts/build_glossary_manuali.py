@@ -929,6 +929,7 @@ def build(root=ROOT, books=BOOKS, vocab=None):
 
 OFFICIAL_KIND = {"incantesimo": "[Spells]", "talento": "[Feats]", "abilità": "[Skills]", "caratteristica": "[", "classe base": "[Classes]",
                  "classe di prestigio": "[Classes]"}
+KNOWN_KINDS = ("[Spells]", "[Feats]", "[Skills]", "[Classes]")
 
 
 def compare(rows, official, overlay, texts=None):
@@ -950,11 +951,14 @@ def compare(rows, official, overlay, texts=None):
             new.append(r)
             continue
         same = [o for o in off if o["Description"].startswith(OFFICIAL_KIND.get(r["tipo"], "\0"))]
-        off = same or off
-        its = {key(o["Term (IT)"]) for o in off}
+        its = {key(o["Term (IT)"]) for o in (same or off)}
         if it_key in its or key(r["IT"]) in its:
             conf.append(r)
             continue
+        if not same and all(o["Description"].startswith(KNOWN_KINDS) for o in off):
+            new.append(r)  # stesso nome, altra voce (il privilegio Moment of Clarity non è l'incantesimo)
+            continue
+        off = same or off
         x = r | {"ufficiale": " / ".join(sorted({o["Term (IT)"] for o in off})),
                  "origine": " / ".join(sorted({o["Origine"] for o in off})),
                  "overlay": overlay.get(key(r["EN"]), "")}
