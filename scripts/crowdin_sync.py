@@ -65,6 +65,15 @@ def is_machine_text(machine, slug, field, value):
     return bool(m) and " ".join(m.split()) == " ".join(value.split())
 
 
+def like_base(value, base_value):
+    """Crowdin ha solo testi: i campi che in inglese sono un elenco (traits delle razze) tornano un elenco."""
+    if not isinstance(base_value, list):
+        return value
+    if value == "\n".join(base_value):  # non tradotto: alcune righe inglesi contengono un a capo
+        return list(base_value)
+    return [line.strip() for line in value.split("\n") if line.strip()]
+
+
 def keep_order(new, old):
     """Campi nell'ordine che avevano: così un import che non cambia niente non cambia il file."""
     return {k: new[k] for k in [*old, *new] if k in new}
@@ -144,7 +153,7 @@ def import_translations(lang_code):
                         if existing.get(slug, {}).get(field):
                             entry[field] = existing[slug][field]
                         continue
-                    entry[field] = translations[field]
+                    entry[field] = like_base(translations[field], base.get(slug, {}).get(field))
                     translated_count += 1
             refresh_after_import(entry, existing.get(slug), base.get(slug, {}), name)
             if name in MAIN_TEXT:

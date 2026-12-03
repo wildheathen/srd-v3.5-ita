@@ -649,7 +649,7 @@
     "spell_resistance": "No",
     "desc_html": "<p>\n      You fire a small orb of acid at the target. You must succeed on a ranged touch attack to hit your target. The orb\n      deals 1d3 points of acid damage.\n    </p>",
     "source": "PH",
-    "manual_name": "Magic of Faerun",
+    "manual_name": "Player's Handbook v.3.5",
     "reference": "p. 196",
     "edition": "3.5",
     "source_url": "https://dndtools.net/spells/players-handbook-v35--6/acid-splash--2373/",
@@ -657,7 +657,7 @@
     "description": "You fire a small orb of acid at the target.\nYou must succeed at a ranged touch attack to hit your target.\nIf you miss, there is no splash effect.\nThe spell deals 1d3 points of acid damage.",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "Mag",
+    "book_id": "PH",
     "page_printed_en": 196
   },
   {
@@ -3699,7 +3699,7 @@
     "spell_resistance": null,
     "desc_html": "<p>\n      This spell makes your eyes glow blue and allows you to see magical auras within 120 feet of you. The effect is\n      similar to that of a\n      <i>detect magic</i> spell, but <i>arcane sight</i> does not require concentration and discerns aura location and\n      power more quickly.\n    </p>\n<p>\n      You know the location and power of all magical auras within your sight. An aura’s power depends on a spell’s\n      functioning level or an item’s caster level, as noted in the description of the <i>detect magic</i> spell. If the\n      items or creatures bearing the auras are in line of sight, you can make Spellcraft skill checks to determine the\n      school of magic involved in each. (Make one check per aura; DC 15 + spell level, or 15 + one-half caster level for\n      a nonspell effect.)\n    </p>\n<p>\n      If you concentrate on a specific creature within 120 feet of you as a standard action, you can determine whether\n      it has any spellcasting or spell-like abilities, whether these are arcane or divine (spell-like abilities register\n      as arcane), and the strength of the most powerful spell or spell-like ability the creature currently has available\n      for use.\n    </p>\n<p><i>Arcane sight</i> can be made permanent with a <i>permanency</i> spell.</p>",
     "source": "PH",
-    "manual_name": "Tome and Blood: A Guidebook to Wizards and Sorcerers",
+    "manual_name": "Player's Handbook v.3.5",
     "reference": "p. 201",
     "edition": "3.5",
     "source_url": "https://dndtools.net/spells/players-handbook-v35--6/arcane-sight--2476/",
@@ -3707,7 +3707,7 @@
     "description": "This spell makes your eyes glow blue and allows you to see magical auras within 120 feet of you.\nThe effect is similar to that of a detect magic spell, but arcane sight does not require concentration and discerns aura location and power more quickly.\nYou know the location and power of all magical auras within your sight.\nAn aura's power depends on a spell's functioning level or an item's caster level, as noted in the description of the detect magic spell (page 219).\nIf the items or creatures bearing the auras are in line of sight, you can make Spellcraft skill checks to determine the school of magic involved in each.\n(Make one check per aura; DC 15 + spell level, or 15 + one-half caster level for a nonspell effect).\nIf you concentrate on a specific creature within 120 feet of you as a standard action, you can determine whether it has any spellcasting or spell-like abilities, whether these are arcane or divine (spell-like abilities register as arcane), and the strength of the most powerful spell or spell-like ability the creature currently has available for use.\nIn some cases, arcane sight may give a deceptively low reading--for example, when you use it on a spellcaster who has used up most of his or her daily spell allotment.\nArcane sight can be made permanent with a permanency spell.",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "TB",
+    "book_id": "PH",
     "page_printed_en": 201
   },
   {
@@ -8551,7 +8551,7 @@
     "spell_resistance": "Yes",
     "desc_html": "<p>\n      This spell withers a single plant of any size. An affected plant creature takes 1d6 points of damage per level\n      (maximum 15d6) and may attempt a Fortitude saving throw for half damage. A plant that isn’t a creature doesn’t\n      receive a save and immediately withers and dies.\n    </p>\n<p>This spell has no effect on the soil or surrounding plant life.</p>",
     "source": "PH",
-    "manual_name": "Masters of the Wild: A Guidebook to Barbarians, Druids, and Rangers",
+    "manual_name": "Player's Handbook v.3.5",
     "reference": "p. 206",
     "edition": "3.5",
     "source_url": "https://dndtools.net/spells/players-handbook-v35--6/blight--2714/",
@@ -8559,7 +8559,7 @@
     "description": "This spell has two versions.\nTo cast either version, you must touch a plant and breathe on it.\nBlight Area:When the spell is cast on a single normal plant, all normal plants in a 100-foot spread wither and die.\nFlowers wilt, leaves fall to the ground, and foliage withers.\nThe spell has no effect on the soil, so new growth can replace the dead plants.\nThis effect allows no saving throw.\nBlight Plant Creature:When cast on a single mobile or intelligent plant, such as a shambling mound or a treant, this spell deals 1d6 points of damage per level of the caster, to a maximum of 15d6.\nThe plant receives a Fortitude save for half damage.",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "MW",
+    "book_id": "PH",
     "page_printed_en": 206
   },
   {
@@ -15365,7 +15365,7 @@
     "spell_resistance": "Yes",
     "desc_html": "<p>\n      This spell allows you some degree of control over an undead creature. Assuming the subject is intelligent, it\n      perceives your words and actions in the most favorable way (treat its attitude as friendly). It will not attack\n      you while the spell lasts. You can try to give the subject orders, but you must win an opposed Charisma check to\n      convince it to do anything it wouldn’t ordinarily do. (Retries are not allowed.) An intelligent commanded undead\n      never obeys suicidal or obviously harmful orders, but it might be convinced that something very dangerous is worth\n      doing.\n    </p>\n<p>\n      A nonintelligent undead creature gets no saving throw against this spell. When you control a mindless being, you\n      can communicate only basic commands, such as “come here,” “go there,” “fight,” “stand still,” and so on.\n      Nonintelligent undead won’t resist suicidal or obviously harmful orders.\n    </p>\n<p>\n      Any act by you or your apparent allies that threatens the commanded undead (regardless of its Intelligence) breaks\n      the spell.\n    </p>\n<p>Your commands are not telepathic. The undead creature must be able to hear you.</p>\n<p><em>Material Component:</em> A shred of raw meat and a splinter of bone.</p>",
     "source": "PH",
-    "manual_name": "Tome and Blood: A Guidebook to Wizards and Sorcerers",
+    "manual_name": "Player's Handbook v.3.5",
     "reference": "p. 211",
     "edition": "3.5",
     "source_url": "https://dndtools.net/spells/players-handbook-v35--6/command-undead--2720/",
@@ -15373,7 +15373,7 @@
     "description": "This spell allows you some degree of control over an undead creature.\nAssuming the subject is intelligent, it perceives your words and actions in the most favorable way (treat its attitude as friendly).\nIt will not attack you while the spell lasts.\nYou can try to give the subject orders, but you must win an opposed Charisma check to convince it to do anything it wouldn't ordinarily do.\n(Retries are not allowed).\nAn intelligent commanded undead never obeys suicidal or obviously harmful orders, but it might be convinced that something very dangerous is worth doing (see charm person).\nA nonintelligent undead creature (such as a skeleton or zombie) gets no saving throw against this spell.\nWhen you control a mindless being, you can communicate only basic commands, such as come here, go there, fight, stand still, and so on.\nNonintelligent undead won't resist suicidal or obviously harmful orders.\nAny act by you or your apparent allies that threatens the commanded undead (regardless of its Intelligence) breaks the spell.\nYour commands are not telepathic.\nThe undead creature must be able to hear you.\nMaterial Component: A shred of raw meat and a splinter of bone.",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "TB",
+    "book_id": "PH",
     "page_printed_en": 211
   },
   {
@@ -23674,7 +23674,7 @@
     "spell_resistance": "Yes",
     "desc_html": "<p>\n      You create a shimmering emerald barrier that completely blocks extradimensional travel. Forms of movement barred\n      include\n      <i>astral projection, blink, dimension door, ethereal jaunt, etherealness, gate, maze, plane shift, shadow walk,\n        teleport,</i>\n      and similar spell-like or psionic abilities. Once\n      <i>dimensional lock</i> is in place, extradimensional travel into or out of the area is not possible.\n    </p>\n<p>\n      A <i>dimensional lock</i> does not interfere with the movement of creatures already in ethereal or astral form\n      when the spell is cast, nor does it block extradimensional perception or attack forms. Also, the spell does not\n      prevent summoned creatures from disappearing at the end of a summoning spell.\n    </p>",
     "source": "PH",
-    "manual_name": "Tome and Blood: A Guidebook to Wizards and Sorcerers",
+    "manual_name": "Player's Handbook v.3.5",
     "reference": "p. 221",
     "edition": "3.5",
     "source_url": "https://dndtools.net/spells/players-handbook-v35--6/dimensional-lock--2309/",
@@ -23682,7 +23682,7 @@
     "description": "You create a field that completely blocks bodily extradimensional travel.\nForms of movement barred include astral projection, blink,\ndimension door, ethereal jaunt, etherealness, gate,maze, phasing,\nplane shift, shadow walk, teleport, and similar spell-like or psionic abilities.\nThe dimensional lock does not interfere with the movement of creatures already in ethereal or astral form when the spell is cast, nor does it block extradimensional perception or attack forms such as a basilisk's gaze.\nDimensional lock does not prevent summoned creatures from disappearing at the end of the summoning spell.\nOnce the spell is in place, however, extradimensional travel into or out of the affected area is not possible.",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "TB",
+    "book_id": "PH",
     "page_printed_en": 221
   },
   {
@@ -27505,7 +27505,7 @@
     "spell_resistance": "Yes",
     "desc_html": "<p>\n      The transmuted creature becomes more poised, articulate, and personally forceful. The spell grants a +4\n      enhancement bonus to Charisma, adding the usual benefits to Charisma-based skill checks and other uses of the\n      Charisma modifier. Sorcerers and bards (and other spellcasters who rely on Charisma) affected by this spell do not\n      gain any additional bonus spells for the increased Charisma, but the save DCs for spells they cast while under\n      this spell’s effect do increase.\n    </p>\n<p><em>Arcane Material Component:</em> A few feathers or a pinch of droppings from an eagle.</p>",
     "source": "PH",
-    "manual_name": "Tome and Blood: A Guidebook to Wizards and Sorcerers",
+    "manual_name": "Player's Handbook v.3.5",
     "reference": "p. 225",
     "alt_name": "Eagle's Splendor*",
     "edition": "3.5",
@@ -27514,7 +27514,7 @@
     "description": "The transmuted creature becomes more poised, articulate, and personally forceful.\nThe spell grants an enhancement bonus to Charisma of 1d4+1 points, adding the usual benefits to Charisma-based skills.\nSorcerers and bards who receive eagle's splendor do not gain extra spells, but the save DCs for their spells increase.\nArcane Material Component: A few feathers or a pinch of dung from an eagle.",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "TB",
+    "book_id": "PH",
     "page_printed_en": 225
   },
   {
@@ -31774,7 +31774,7 @@
     "spell_resistance": "Yes",
     "desc_html": "<p>\n      You harness the power of unlife to grant yourself a limited ability to avoid death. While this spell is in effect,\n      you gain temporary hit points equal to 1d10 +1 per caster level (maximum +10).\n    </p>\n<p>\n<em>Material Component:</em> A small amount of alcohol or distilled spirits, which you use to trace certain sigils\n      on your body during casting. These sigils cannot be seen once the alcohol or spirits evaporate.\n    </p>",
     "source": "PH",
-    "manual_name": "Tome and Blood: A Guidebook to Wizards and Sorcerers",
+    "manual_name": "Player's Handbook v.3.5",
     "reference": "p. 229",
     "edition": "3.5",
     "source_url": "https://dndtools.net/spells/players-handbook-v35--6/false-life--2735/",
@@ -31782,7 +31782,7 @@
     "description": "You harness the power of unlife to grant yourself a limited ability to avoid death.\nWhile this spell is in effect, you gain temporary hit points equal to 1d10 +1 per caster level (maximum +10).\nMaterial Component: A small amount of alcohol or distilled spirits, which you use to trace certain sigils on your body during casting.\nThese sigils cannot be seen once the alcohol or spirits evaporate.",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "TB",
+    "book_id": "PH",
     "page_printed_en": 229
   },
   {
@@ -35982,7 +35982,7 @@
     "spell_resistance": "Yes",
     "desc_html": "<p>\n      The transmuted creature becomes smarter. The spell grants a +4 enhancement bonus to Intelligence, adding the usual\n      benefits to Intelligence-based skill checks and other uses of the Intelligence modifier. Wizards (and other\n      spellcasters who rely on Intelligence) affected by this spell do not gain any additional bonus spells for the\n      increased Intelligence, but the save DCs for spells they cast while under this spell’s effect do increase. This\n      spell doesn’t grant extra skill points.\n    </p>\n<p><em>Arcane Material Component:</em> A few hairs, or a pinch of dung, from a fox.</p>",
     "source": "PH",
-    "manual_name": "Tome and Blood: A Guidebook to Wizards and Sorcerers",
+    "manual_name": "Player's Handbook v.3.5",
     "reference": "p. 233",
     "edition": "3.5",
     "source_url": "https://dndtools.net/spells/players-handbook-v35--6/foxs-cunning--2817/",
@@ -35990,7 +35990,7 @@
     "description": "The transmuted creature becomes smarter.\nThe spell grants a +4 enhancement bonus to Intelligence, adding the usual benefits to Intelligence-based skill checks and other uses of the Intelligence modifier.\nWizards (and other spellcasters who rely on Intelligence) affected by this spell do not gain any additional bonus spells for the increased Intelligence, but the save DCs for spells they cast while under this spell's effect do increase.\nThis spell doesn't grant extra skill points.\nArcane Material Component: A few hairs, or a pinch of dung, from a fox.",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "TB",
+    "book_id": "PH",
     "page_printed_en": 233
   },
   {
@@ -51731,7 +51731,7 @@
     "spell_resistance": "Yes",
     "desc_html": "<p>\n      Any creature within the area that fails a Will save becomes drowsy and inattentive, taking a –5 penalty on Listen\n      and Spot checks and a –2 penalty on Will saves against <i>sleep</i> effects while the <i>lullaby</i> is in effect.\n      <i>Lullaby</i> lasts for as long as the caster concentrates, plus up to 1 round per caster level thereafter.\n    </p>",
     "source": "PH",
-    "manual_name": "Song and Silence: A Guidebook to Bards and Rogues",
+    "manual_name": "Player's Handbook v.3.5",
     "reference": "p. 249",
     "edition": "3.5",
     "source_url": "https://dndtools.net/spells/players-handbook-v35--6/lullaby--2562/",
@@ -51739,7 +51739,7 @@
     "description": "Any creature within the area that fails a Will save becomes drowsy and inattentive, taking a -5 penalty on Listen and Spot checks and a -2 penalty on Will saves against sleep effects while the lullaby is in effect.\nLullaby lasts for as long as the caster concentrates, plus up to 1 round per caster level thereafter.",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "SaS",
+    "book_id": "PH",
     "page_printed_en": 249
   },
   {
@@ -52348,7 +52348,7 @@
     "spell_resistance": "No",
     "desc_html": "<p>\n      This spell ensures privacy. Anyone looking into the area from outside sees only a dark, foggy mass. Darkvision\n      cannot penetrate it. No sounds, no matter how loud, can escape the area, so nobody can eavesdrop from outside.\n      Those inside can see out normally.\n    </p>\n<p>\n      Divination (scrying) spells cannot perceive anything within the area, and those within are immune to\n      <i>detect thoughts</i>. The ward prevents speech between those inside and those outside (because it blocks sound),\n      but it does not prevent other communication, such as a <i>sending</i> or <i>message</i> spell, or telepathic\n      communication, such as that between a wizard and her familiar.\n    </p>\n<p>The spell does not prevent creatures or objects from moving into and out of the area.</p>\n<p><i>Mage’s private sanctum</i> can be made permanent with a <i>permanency</i> spell.</p>\n<p>\n<em>Material Component:</em> A thin sheet of lead, a piece of opaque glass, a wad of cotton or cloth, and powdered\n      chrysolite.\n    </p>",
     "source": "PH",
-    "manual_name": "Tome and Blood: A Guidebook to Wizards and Sorcerers",
+    "manual_name": "Player's Handbook v.3.5",
     "reference": "p. 256",
     "alt_name": "Mordenkainen's Private Sanctum",
     "edition": "3.5",
@@ -52357,7 +52357,7 @@
     "description": "This spell ensures privacy.\nAnyone looking into the area from outside sees only a dark, foggy mass.\nDarkvision cannot penetrate it.\nNo sounds, no matter how loud, can escape the area, so nobody can eavesdrop from outside.\nThose inside can see out normally.\nDivination (scrying) spells cannot perceive anything within the area, and those within are immune to detect thoughts.\nThe ward prevents speech between those inside and those outside (because it blocks sound), but it does not prevent other communication, such as a sending or message spell, or telepathic communication, such as that between a wizard and her familiar.\nThe spell does not prevent creatures or objects from moving into and out of the area.\nMordenkainen's private sanctum can be made permanent with a permanency spell.\nMaterial Component: A thin sheet of lead, a piece of opaque glass, a wad of cotton or cloth, and powdered chrysolite.",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "TB",
+    "book_id": "PH",
     "page_printed_en": 256
   },
   {
@@ -59649,7 +59649,7 @@
     "spell_resistance": "Yes",
     "desc_html": "<p>\n      The transmuted creature becomes wiser. The spell grants a +4 enhancement bonus to Wisdom, adding the usual benefit\n      to Wisdom-related skills. Clerics, druids, paladins, and rangers (and other Wisdom-based spellcasters) who receive\n      <i>owl’s wisdom</i> do not gain any additional bonus spells for the increased Wisdom, but the save DCs for their\n      spells increase.\n    </p>\n<p><em>Arcane Material Component:</em> A few feathers, or a pinch of droppings, from an owl.</p>",
     "source": "PH",
-    "manual_name": "Tome and Blood: A Guidebook to Wizards and Sorcerers",
+    "manual_name": "Player's Handbook v.3.5",
     "reference": "p. 259",
     "edition": "3.5",
     "source_url": "https://dndtools.net/spells/players-handbook-v35--6/owls-wisdom--2848/",
@@ -59657,7 +59657,7 @@
     "description": "The transmuted creature becomes wiser.\nThe spell grants a +4 enhancement bonus to Wisdom, adding the usual benefit to Wisdom-related skills.\nClerics, druids, paladins, and rangers (and other Wisdom-based spellcasters) who receive owl's wisdom do not gain any additional bonus spells for the increased Wisdom, but the save DCs for their spells increase.\nArcane Material Component: A few feathers, or a pinch of droppings, from an owl.",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "TB",
+    "book_id": "PH",
     "page_printed_en": 259
   },
   {
@@ -64876,7 +64876,7 @@
     "spell_resistance": "Yes",
     "desc_html": "<p>\n      Each affected creature gains a +2 morale bonus to Strength and Constitution, a +1 morale bonus on Will saves, and\n      a –2 penalty to AC. The effect is otherwise identical with a barbarian’s rage except that the subjects aren’t\n      fatigued at the end of the rage.\n    </p>",
     "source": "PH",
-    "manual_name": "Deities and Demigods",
+    "manual_name": "Player's Handbook v.3.5",
     "reference": "p. 268",
     "edition": "3.5",
     "source_url": "https://dndtools.net/spells/players-handbook-v35--6/rage--2570/",
@@ -64884,7 +64884,7 @@
     "description": "You can put a creature into a screaming blood frenzy.\nIn this rage, the creature gains +4 to Strength, +4 to Constitution, and a +2 morale bonus on Will saves.\nUnlike a barbarian rage, no penalty to AC is suffered, and no fatigue period comes after the rage is over.",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "DD",
+    "book_id": "PH",
     "page_printed_en": 268
   },
   {
@@ -76494,7 +76494,7 @@
     "spell_resistance": "Yes",
     "desc_html": "<p>\n      This spell causes those within the area to turn on each other rather than attack their foes. Each affected\n      creature has a 50% chance to attack the nearest target each round. (Roll to determine each creature’s behavior\n      every round at the beginning of its turn.) A creature that does not attack its nearest neighbor is free to act\n      normally for that round.\n    </p>\n<p>\n      Creatures forced by a <i>song of discord</i> to attack their fellows employ all methods at their disposal,\n      choosing their deadliest spells and most advantageous combat tactics. They do not, however, harm targets that have\n      fallen unconscious.\n    </p>",
     "source": "PH",
-    "manual_name": "Song and Silence: A Guidebook to Bards and Rogues",
+    "manual_name": "Player's Handbook v.3.5",
     "reference": "p. 281",
     "edition": "3.5",
     "source_url": "https://dndtools.net/spells/players-handbook-v35--6/song-of-discord--2572/",
@@ -76502,7 +76502,7 @@
     "description": "This spell causes those within the area to turn on each other rather than attack their foes.\nEach affected creature has a 50% chance to attack the nearest target each round.\n(Roll to determine each creature's behavior every round at the beginning of its turn).\nA creature that does not attack its nearest neighbor is free to act normally for that round.\nCreatures forced by a song of discord to attack their fellows employ all methods at their disposal, choosing their deadliest spells and most advantageous combat tactics.\nThey do not, however, harm targets that have fallen unconscious.",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "SaS",
+    "book_id": "PH",
     "page_printed_en": 281
   },
   {
@@ -83202,7 +83202,7 @@
     "spell_resistance": "No",
     "desc_html": "<p>\n      This spell summons one handheld musical instrument of your choice. This instrument appears in your hands or at\n      your feet (your choice). The instrument is typical for its type. Only one instrument appears per casting, and it\n      will play only for you. You can’t summon an instrument too large to be held in two hands.\n    </p>",
     "source": "PH",
-    "manual_name": "Song and Silence: A Guidebook to Bards and Rogues",
+    "manual_name": "Player's Handbook v.3.5",
     "reference": "p. 285",
     "edition": "3.5",
     "source_url": "https://dndtools.net/spells/players-handbook-v35--6/summon-instrument--2440/",
@@ -83210,7 +83210,7 @@
     "description": "This spell summons one handheld musical instrument of your choice.\nThis instrument appears in your hands or at your feet (your choice).\nThe instrument is typical for its type.\nOnly one instrument appears per casting, and it will play only for you.\nYou can't summon an instrument too large to be held in two hands (such as a harp, piano, harpsichord, alphorn, or pipe organ).",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "SaS",
+    "book_id": "PH",
     "page_printed_en": 285
   },
   {
@@ -85442,7 +85442,7 @@
     "spell_resistance": "Yes",
     "desc_html": "<p>\n      By attuning yourself to a freestanding structure such you can create a damaging vibration within it. Once it\n      begins, the vibration deals 2d10 points of damage per round to the target structure. (Hardness has no effect on\n      the spell’s damage.) You can choose at the time of casting to limit the duration of the spell; otherwise it lasts\n      for 1 round/ level. If the spell is cast upon a target that is not freestanding the surrounding stone dissipates\n      the effect and no damage occurs.\n    </p>\n<p>\n<i>Sympathetic vibration</i> cannot affect creatures (including constructs). Since a structure is an unattended\n      object, it gets no saving throw to resist the effect.\n    </p>\n<p><em>Focus:</em> A tuning fork.</p>",
     "source": "PH",
-    "manual_name": "Song and Silence: A Guidebook to Bards and Rogues",
+    "manual_name": "Player's Handbook v.3.5",
     "reference": "p. 291",
     "edition": "3.5",
     "source_url": "https://dndtools.net/spells/players-handbook-v35--6/sympathetic-vibration--2654/",
@@ -85450,7 +85450,7 @@
     "description": "By attuning yourself to a freestanding structure such as a building, bridge, or dam, you can create a damaging vibration within it.\nOnce it begins, the vibration deals 2d10 points of damage per round to the target structure.\n(Hardness has no effect on the spell's damage).\nYou can choose at the time of casting to limit the duration of the spell; otherwise it lasts for 1 round/level.\nIf the spell is cast upon a target that is not freestanding the surrounding stone dissipates the effect and no damage occurs.\nSympathetic vibration cannot affect creatures (including constructs).\nSince a structure is an unattended object, it gets no saving throw to resist the effect.\nFocus: A tuning fork.",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "SaS",
+    "book_id": "PH",
     "page_printed_en": 291
   },
   {
@@ -87302,16 +87302,16 @@
     "spell_resistance": "Yes",
     "desc_html": "<p>\n      With a touch, you reduce the target’s mental faculties. Your successful melee touch attack applies a 1d6 penalty\n      to the target’s Intelligence, Wisdom, and Charisma scores. This penalty can’t reduce any of these scores below 1.\n    </p>\n<p>\n      This spell’s effect may make it impossible for the target to cast some or all of its spells, if the requisite\n      ability score drops below the minimum required to cast spells of that level.\n    </p>",
     "source": "PH",
-    "manual_name": "Player's Handbook II",
-    "reference": "p. 24",
+    "manual_name": "Player's Handbook v.3.5",
+    "reference": "p. 294",
     "edition": "3.5",
     "source_url": "https://dndtools.net/spells/players-handbook-v35--6/touch-of-idiocy--2581/",
     "short_description": "With a touch, you reduce the target's mental faculties.",
     "description": "With a touch, you reduce the target's mental faculties. Your successful melee touch attack applies a 1d6 penalty to the target's Intelligence, Wisdom, and Charisma scores. This penalty can't reduce any of these scores below 1.\nThis spell's effect may make it impossible for the target to cast some or all of its spells, if the requisite ability score drops below the minimum required to cast spells of that level.",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "PH2",
-    "page_printed_en": 24
+    "book_id": "PH",
+    "page_printed_en": 294
   },
   {
     "name": "Touch of Jorasco",
@@ -89338,7 +89338,7 @@
     "spell_resistance": "Yes",
     "desc_html": "<p>This spell functions like <i>circle of death</i>, except that it destroys undead creatures as noted above.</p>\n<p><em>Material Component:</em> The powder of a crushed diamond worth at least 500 gp.</p>",
     "source": "PH",
-    "manual_name": "Tome and Blood: A Guidebook to Wizards and Sorcerers",
+    "manual_name": "Player's Handbook v.3.5",
     "reference": "p. 297",
     "edition": "3.5",
     "source_url": "https://dndtools.net/spells/players-handbook-v35--6/undeath-to-death--2767/",
@@ -89346,7 +89346,7 @@
     "description": "Undeath to death snuffs out the animating forces of undead creatures, killing them instantly.\nThe spell slays 1d4 HD worth of undead creatures per caster level (maximum 20d4).\nCreatures with the fewest HD are affected first; among creatures with equal HD, those closest to the point of origin of the burst are affected first.\nMaterial Component: The powder of a crushed diamond worth at least 500 gp.",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "TB",
+    "book_id": "PH",
     "page_printed_en": 297
   },
   {
@@ -96104,7 +96104,7 @@
     "spell_resistance": "Yes",
     "desc_html": "<p>\n      By casting <i>zone of silence</i>, you manipulate sound waves in your immediate vicinity so that you and those\n      within the spell’s area can converse normally, yet no one outside can hear your voices or any other noises from\n      within, including language-dependent or sonic spell effects. This effect is centered on you and moves with you.\n      Anyone who enters the zone immediately becomes subject to its effects, but those who leave are no longer affected.\n      Note, however, that a successful Spot check to read lips can still reveal what’s said inside a\n      <i>zone of silence.</i>\n</p>",
     "source": "PH",
-    "manual_name": "Song and Silence: A Guidebook to Bards and Rogues",
+    "manual_name": "Player's Handbook v.3.5",
     "reference": "p. 303",
     "edition": "3.5",
     "source_url": "https://dndtools.net/spells/players-handbook-v35--6/zone-of-silence--2710/",
@@ -96112,7 +96112,7 @@
     "description": "By casting zone of silence, you manipulate sound waves in your immediate vicinity so that you and those within the spell's area can converse normally, yet no one outside can hear your voices or any other noises from within, including language-dependent or sonic spell effects (such as command or shout).\nThis effect is centered on you and moves with you.\nAnyone who enters the zone immediately becomes subject to its effects, but those who leave are no longer affected.\nNote, however, that a successful Spot check to read lips can still reveal what's said inside a zone of silence.",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "SaS",
+    "book_id": "PH",
     "page_printed_en": 303
   },
   {

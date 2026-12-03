@@ -12405,7 +12405,6 @@
     "school": "Trasmutazione",
     "level": "Bardo 2, Chierico 2, Mago 2, Stregone 2, Paladino 2",
     "manual_name": "Manuale del Giocatore 3.5",
-    "reference": "pag. 296",
     "desc_html": "<p>La creatura trasmutata diventa più posata, eloquente e carismatica. L'incantesimo conferisce un bonus di potenziamento di +4 al Carisma, aggiungendo i soliti benefici alle prove di abilità basate sul Carisma e ad altri usi del modificatore di Carisma.</p>\n<p><em>Componente Materiale Arcana:</em> Piume o sterco di aquila.</p>",
     "language": "it",
     "text_origin": "unknown"
@@ -23537,7 +23536,6 @@
     "school": "Abiurazione",
     "level": "Mago 5, Stregone 5",
     "manual_name": "Manuale del Giocatore 3.5",
-    "reference": "pag. 285",
     "desc_html": "<p>Questo incantesimo assicura la riservatezza. Chiunque guardi nell'area dall'esterno vede solo una massa scura e nebbiosa. La scurovisione non la può penetrare. Nessun suono, per quanto forte, può uscire dall'area, quindi nessuno può origliare dall'esterno. Chi è all'interno può vedere fuori normalmente.</p>\n<p>Gli incantesimi di divinazione (scrutamento) non possono percepire nulla all'interno dell'area, e chi vi si trova è immune a <i>individuazione dei pensieri</i>. La protezione impedisce la comunicazione verbale tra chi è dentro e chi è fuori (perché blocca il suono), ma non impedisce altre forme di comunicazione, come un incantesimo <i>invio</i> o <i>messaggio</i>, o la comunicazione telepatica.</p>\n<p>L'incantesimo non impedisce alle creature o agli oggetti di entrare e uscire dall'area.</p>",
     "language": "it",
     "text_origin": "unknown"

@@ -19,8 +19,6 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import migrate_provenance as mig  # noqa: E402
 import provenance as prov  # noqa: E402
 
-# libri letti ma assenti da sources.json (da aggiungere al catalogo)
-KNOWN_MISSING_BOOKS = {'FRUpd'}
 SCHEMAS = ['entry-en.schema.json', 'entry-it.schema.json', 'page.schema.json', 'ocr-progress.schema.json']
 ALL_CATEGORIES = prov.CATEGORIES + ['equipment']
 
@@ -224,7 +222,7 @@ def test_book_ids_exist_in_catalog():
         used.update(e['book_id'] for e in load(DATA / f'{cat}.json') if 'book_id' in e)
         used.update(e['book_id_it'] for e in load(DATA / f'i18n/it/{cat}.json') if 'book_id_it' in e)
     used.update(load(p)['book_id'] for p in page_files() + registry_files())
-    assert used - known <= KNOWN_MISSING_BOOKS
+    assert used <= known, used - known
 
 
 def test_fireball_pages_are_separate():
@@ -252,9 +250,31 @@ def test_crowdin_english_file_does_not_mix_listen_skill_and_trick():
 
 
 def test_text_of_another_feat_is_not_official():
-    """awesome-blow contiene il testo di 'Creare Costrutto'."""
+    """awesome-blow aveva il testo di 'Creare Costrutto', e Crowdin può ancora rimandarlo: mai con l'etichetta ufficiale."""
     feats = {e['slug']: e for e in load(DATA / 'i18n/it/feats.json')}
-    assert feats['awesome-blow']['text_origin'] == 'unknown'
+    wrong = 'costrutto' in feats['awesome-blow']['desc_html'].lower()
+    assert feats['awesome-blow']['text_origin'] == ('unknown' if wrong else 'official_it')
+
+
+SRD_BOOKS = {'PH', 'DMG', 'MM', 'SRD', 'XPH'}
+
+
+@pytest.mark.parametrize('cat', ['feats', 'classes', 'spells'])
+def test_srd_text_is_not_attributed_to_another_book(cat):
+    """Barbarian risultava di Eberron p. 33, Acrobatic di Song and Silence. Si corregge con scripts/fix_srd_books.py."""
+    bad = [(e['slug'], e['book_id']) for e in load(DATA / f'{cat}.json')
+           if e['text_origin'] == 'official_en' and e.get('source') in ('SRD', 'PH') and e['book_id'] not in SRD_BOOKS]
+    assert not bad, bad
+
+
+def test_book_and_page_of_known_srd_entries():
+    feats = {e['slug']: e for e in load(DATA / 'feats.json')}
+    classes = {e['slug']: e for e in load(DATA / 'classes.json')}
+    got = [(e['source_book'], e['source_page'], e['book_id'], e['page_printed_en'])
+           for e in (classes['barbarian'], classes['wizard'], feats['acrobatic'])]
+    book = "Player's Handbook v.3.5"
+    assert got == [(book, '24', 'PH', 24), (book, '55', 'PH', 55), (book, '89', 'PH', 89)]
+    assert 'page_printed_en' not in classes['archmage'], 'il DMG inglese non è stato letto: nessuna pagina inventata'
 
 
 def test_no_skill_showing_english_is_marked_italian():
@@ -473,6 +493,26 @@ def test_crowdin_import_without_changes_leaves_the_file_identical(crowdin_copy, 
     module('crowdin_sync', crowdin_copy, monkeypatch).import_translations('it')
     assert p.read_bytes().replace(b'\r\n', b'\n') == before.replace(b'\r\n', b'\n')
     assert b'\r' not in p.read_bytes()
+
+
+def test_overlay_fields_have_the_type_of_the_english_field(crowdin_copy, monkeypatch):
+    """I traits delle razze erano diventati un testo: renderRace li scorre come elenco e il dettaglio andava in errore."""
+    for root in (ROOT, crowdin_copy):
+        if root is crowdin_copy:
+            module('crowdin_sync', root, monkeypatch).import_translations('it')
+        for cat in ALL_CATEGORIES:
+            base = {e['slug']: e for e in load(DATA / f'{cat}.json')}
+            for e in load(root / f'data/i18n/it/{cat}.json'):
+                for f, v in e.items():
+                    if base[e['slug']].get(f) and f not in prov.ALL_FIELDS:
+                        assert isinstance(v, type(base[e['slug']][f])), (cat, e['slug'], f)
+
+
+def test_race_traits_have_as_many_lines_as_in_english():
+    base = {e['slug']: e for e in load(DATA / 'races.json')}
+    over = [e for e in load(DATA / 'i18n/it/races.json') if e.get('traits')]
+    assert len(over) == 23
+    assert all(len(e['traits']) == len(base[e['slug']]['traits']) and all(e['traits']) for e in over)
 
 
 def old_crowdin_listen_keys(root):
