@@ -255,5 +255,6 @@
   "settings.fulltext": "Also search the description",
   "settings.legend": "Abbreviations",
   "settings.note": "Settings are saved on this device.",
-  "settings.reset": "Reset settings"
+  "settings.reset": "Reset settings",
+  "prep.prepared_label_one": "prepared"
 }

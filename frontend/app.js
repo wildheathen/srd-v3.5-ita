@@ -499,19 +499,7 @@ function buildFilters() {
     filtersDiv.querySelector('#filter-class-type').addEventListener('change', renderResults);
     filtersDiv.querySelector('#filter-show-30').addEventListener('change', renderResults);
   } else if (currentTab === 'prepared') {
-    filtersDiv.innerHTML = `
-      <button id="clear-prepared" class="level-toggle danger" type="button">${t('btn.clear_prepared')}</button>
-      <span id="result-count"></span>
-    `;
-    filtersDiv.querySelector('#clear-prepared').addEventListener('click', () => {
-      if (confirm(t('msg.confirm_clear'))) {
-        const before = loadPrepared();
-        savePrepared({});
-        renderResults();
-        renderSidePanel();
-        showUndoToast(t('toast.cleared'), () => { savePrepared(before); renderResults(); renderSidePanel(); });
-      }
-    });
+    filtersDiv.innerHTML = `<span id="result-count"></span>`;
   } else if (currentTab === 'learned') {
     filtersDiv.innerHTML = `
       <button id="clear-learned" class="level-toggle danger" type="button">${t('btn.clear_learned')}</button>
@@ -1129,121 +1117,88 @@ function vsHandleClick(e) {
 
 // ── Prepared spells tab ──────────────────────────────────────────────────
 
-async function renderPreparedList() {
-  const prepared = loadPrepared();
-  let entries = Object.values(prepared);
+// ── Prepared spells: one component, two views ────────────────────────────
+// The Prepared tab (phone) and the side panel (desktop) are the same component with the same actions:
+// cast, slots, new day, edit (undo a use, prepared count, remove, clear all) and the undo message.
+// The side panel is only the compact view of it.
 
-  // Resolve names, school, level in current language
-  const spells = await loadData('spells');
+// Prepared entries with name, school and level in the current language, sorted and grouped by level.
+// quiet: load the spells without touching the results list (side panel).
+async function preparedModel({ quiet = false } = {}) {
+  const prepared = loadPrepared();
+  let spells = dataCache[`spells_${getCurrentLang()}`];
+  if (!spells && Object.keys(prepared).length) spells = await loadData('spells', { quiet });
   const spellMap = {};
   if (spells) spells.forEach((s) => { spellMap[s.slug] = s; });
-  // Remove stale entries that no longer match any spell (renamed slugs, etc.)
-  let cleaned = false;
-  const keys = Object.keys(prepared);
-  for (let i = keys.length - 1; i >= 0; i--) {
-    const key = keys[i];
-    const slug = prepared[key].slug || key;
-    if (!spellMap[slug] || !prepared[key].prepared) {
-      delete prepared[key];
-      cleaned = true;
+  // Remove stale entries (renamed slugs, etc.), only when the spells really loaded
+  if (spells && spells.length) {
+    let cleaned = false;
+    for (const key of Object.keys(prepared)) {
+      const slug = prepared[key].slug || key;
+      if (!spellMap[slug] || !prepared[key].prepared) { delete prepared[key]; cleaned = true; }
     }
+    if (cleaned) savePrepared(prepared);
   }
-  if (cleaned) {
-    savePrepared(prepared);
-    entries = Object.values(prepared);
-  }
-
-  const countEl = document.getElementById('result-count');
-  if (countEl) countEl.textContent = t('msg.prepared_count', { count: entries.length });
-
-  if (entries.length === 0) {
-    resultsList.innerHTML = `<div class="no-results">${t('msg.no_prepared')}</div>`;
-    detailPanel.classList.add('hidden');
-    return;
-  }
-
+  const entries = Object.values(prepared).filter((p) => p && p.prepared);
   entries.forEach((p) => {
     const sp = spellMap[p.slug];
-    if (sp) {
-      p.name = sp.name;
-      p._name_en = sp._name_en || '';
-      p.school = sp.school || '';
-      p.level = sp.level || '';
-    }
+    if (sp) { p.name = sp.name; p._name_en = sp._name_en || ''; p.school = sp.school || ''; p.level = sp.level || ''; }
   });
-
   // Sort by minimum spell level (ascending), then by name
-  entries.sort((a, b) => {
-    const aLvls = parseSpellLevels(a.level);
-    const bLvls = parseSpellLevels(b.level);
-    const aMin = aLvls.length ? Math.min(...aLvls.map(l => l.lvl)) : 99;
-    const bMin = bLvls.length ? Math.min(...bLvls.map(l => l.lvl)) : 99;
-    return aMin - bMin || a.name.localeCompare(b.name);
-  });
-
-  // Group entries by minimum spell level
-  const levelGroups = [];
-  let lastLevel = null;
+  const minLevel = (p) => { const l = parseSpellLevels(p.level); return l.length ? Math.min(...l.map((x) => x.lvl)) : 99; };
+  entries.sort((a, b) => minLevel(a) - minLevel(b) || String(a.name).localeCompare(String(b.name)));
+  const groups = [];
   for (const p of entries) {
     const lvl = getSpellSortLevel(p);
-    if (lvl !== lastLevel) {
-      levelGroups.push({ level: lvl, items: [] });
-      lastLevel = lvl;
-    }
-    levelGroups[levelGroups.length - 1].items.push(p);
+    if (!groups.length || groups[groups.length - 1].level !== lvl) groups.push({ level: lvl, items: [] });
+    groups[groups.length - 1].items.push(p);
   }
+  const total = entries.reduce((a, p) => a + p.prepared, 0);
+  const free = entries.reduce((a, p) => a + Math.max(0, p.prepared - p.used), 0);
+  return { entries, groups, total, free };
+}
 
-  const totals = entries.reduce((acc, p) => {
-    acc.total += p.prepared;
-    acc.free += Math.max(0, p.prepared - p.used);
-    return acc;
-  }, { total: 0, free: 0 });
-
+function renderPreparedView(model, compact) {
+  const { groups, total, free, entries } = model;
   let html = `<div class="prep-head">
-    <p class="prep-sub">${freeLabel('prep.free_total', totals.free, totals.total)}</p>
+    <p class="prep-sub">${freeLabel('prep.free_total', free, total)}</p>
     <div class="prep-actions">
-      <button type="button" class="btn on-felt prep-new-day"><svg class="icon" aria-hidden="true"><use href="#i-dawn"/></svg>${t('prep.new_day')}</button>
-      <button type="button" class="btn on-felt prep-edit-toggle" aria-pressed="${prepEditing}">${prepEditing ? t('prep.done') : t('prep.edit')}</button>
+      <button type="button" class="btn on-felt prep-new-day"${total ? '' : ' disabled'}><svg class="icon" aria-hidden="true"><use href="#i-dawn"/></svg>${t('prep.new_day')}</button>
+      <button type="button" class="btn on-felt prep-edit-toggle" aria-pressed="${prepEditing}"${entries.length ? '' : ' disabled'}>${prepEditing ? t('prep.done') : t('prep.edit')}</button>
+      ${prepEditing && entries.length ? `<button type="button" class="btn on-felt danger prep-clear">${t('btn.clear_prepared')}</button>` : ''}
     </div>
   </div>`;
-  for (const group of levelGroups) {
-    const label = group.level === -1
-      ? t('spell.no_level_header')
-      : t('spell.level_header', { level: group.level });
+  if (!entries.length) return html + `<p class="prep-empty">${t('msg.no_prepared')}</p>`;
+  for (const group of groups) {
+    const label = group.level === -1 ? t('spell.no_level_header') : t('spell.level_header', { level: group.level });
     const collapsed = prepCollapsedLevels.has(group.level);
     const gTotal = group.items.reduce((a, p) => a + p.prepared, 0);
     const gFree = group.items.reduce((a, p) => a + Math.max(0, p.prepared - p.used), 0);
-    html += `<section class="prep-group${collapsed ? ' collapsed' : ''}">`;
-    html += `<button type="button" class="level-group-header prep-group-header${collapsed ? ' collapsed' : ''}" data-prep-level="${group.level}" aria-expanded="${!collapsed}">`;
-    html += `<svg class="icon level-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="level-name">${esc(label)}</span><span class="level-count">${freeLabel('prep.level_free', gFree, gTotal)}</span>`;
-    html += `</button>`;
-    if (!collapsed) {
-      for (const p of group.items) {
-        html += renderPreparedItem(p, prepEditing);
-      }
-    }
+    html += `<section class="prep-group${collapsed ? ' collapsed' : ''}">`
+      + `<button type="button" class="level-group-header prep-group-header${collapsed ? ' collapsed' : ''}" data-prep-level="${group.level}" aria-expanded="${!collapsed}">`
+      + `<svg class="icon level-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="level-name">${esc(label)}</span><span class="level-count">${freeLabel('prep.level_free', gFree, gTotal)}</span></button>`;
+    if (!collapsed) html += group.items.map((p) => renderPreparedItem(p, prepEditing, compact)).join('');
     html += `</section>`;
   }
-  resultsList.innerHTML = html;
-  document.body.classList.toggle('prep-editing', prepEditing);
-  bindPreparedEvents(resultsList, renderPreparedList);
+  return html;
+}
 
-  // Event: toggle level group collapse
-  resultsList.querySelectorAll('.level-group-header[data-prep-level]').forEach((hdr) => {
-    hdr.addEventListener('click', () => {
-      const level = parseInt(hdr.dataset.prepLevel);
-      if (prepCollapsedLevels.has(level)) {
-        prepCollapsedLevels.delete(level);
-      } else {
-        prepCollapsedLevels.add(level);
-      }
-      renderPreparedList();
-    });
-  });
-  resultsList.querySelector('.prep-edit-toggle').addEventListener('click', () => {
-    prepEditing = !prepEditing;
-    renderPreparedList();
-  });
+async function renderPreparedList() {
+  const model = await preparedModel();
+  const countEl = document.getElementById('result-count');
+  if (countEl) countEl.textContent = t('msg.prepared_count', { count: model.entries.length });
+  if (currentTab !== 'prepared') return;
+  if (!model.entries.length) detailPanel.classList.add('hidden');
+  resultsList.innerHTML = `<div class="prep-view">${renderPreparedView(model, false)}</div>`;
+  bindPreparedView(resultsList);
+}
+
+// Everything that shows prepared spells, redrawn after a change in either view
+function refreshPrepared() {
+  if (currentTab === 'prepared') renderPreparedList();
+  renderSidePanel();
+  if (currentTab === 'spells') { vsLastRange = null; vsRenderVisible(); }
+  refreshDetailActions();
 }
 
 // "1 slot libero" / "2 slot liberi": the singular has its own key
@@ -1251,47 +1206,41 @@ function freeLabel(key, free, total) {
   return t(free === 1 ? key + '_one' : key, { free, total });
 }
 
-// One prepared spell: slots as pips (filled = free), "Cast", and the edit controls
-function renderPreparedItem(p, editing) {
+// One prepared spell: name (opens the card), slots as pips (filled = free) with the count, "Cast",
+// and in edit mode the controls
+function renderPreparedItem(p, editing, compact) {
   const free = Math.max(0, p.prepared - p.used);
   const allUsed = free === 0;
   const color = getSchoolColor(p.school) || TAB_COLORS.spells;
   const pips = Array.from({ length: Math.min(p.prepared, 9) }, (_, i) =>
     `<i class="pip${i < free ? '' : ' used'}"></i>`).join('') + (p.prepared > 9 ? '<span class="pip-more">+</span>' : '');
   const slug = esc(p.slug);
-  let html = `<div class="result-item prepared-item ${allUsed ? 'all-used' : ''}" data-slug="${slug}" style="--sc:${color}">
+  let html = `<div class="prepared-item ${allUsed ? 'all-used' : ''}${compact ? ' compact' : ''}" data-slug="${slug}" style="--sc:${color}">
     ${p.school ? `<span class="row-tag" title="${esc(p.school)}">${esc(schoolAbbr(p.school))}</span>` : '<span></span>'}
-    <button type="button" class="prep-info">
-      <span class="prep-name">${esc(p.name)}</span>${p._name_en ? `<span class="name-en" lang="en">${esc(p._name_en)}</span>` : ''}
+    <button type="button" class="prep-info" title="${esc(p.name)}">
+      <span class="prep-name">${esc(p.name)}</span>${p._name_en && !compact ? `<span class="name-en" lang="en">${esc(p._name_en)}</span>` : ''}
     </button>
-    <span class="pips" role="img" aria-label="${t('prep.slots_aria', { free, total: p.prepared })}">${pips}</span>
+    <span class="slots" role="img" aria-label="${t('prep.slots_aria', { free, total: p.prepared })}"><span class="pips">${pips}</span><span class="slot-count" aria-hidden="true">${free}/${p.prepared}</span></span>
     ${allUsed
       ? `<span class="prep-spent">${t('prep.spent')}</span>`
       : `<button type="button" class="cast-btn use-plus" data-slug="${slug}">${t('prep.cast')}</button>`}`;
   if (editing) {
     html += `<div class="prep-controls">
-        <button type="button" class="counter-btn use-minus" data-slug="${slug}" ${p.used ? '' : 'disabled'}><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>${t('btn.undo_use')}</button>
+        <button type="button" class="counter-btn use-minus" data-slug="${slug}" ${p.used ? '' : 'disabled'}><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg><span class="btn-label">${t('btn.undo_use')}</span></button>
         <span class="prep-adjust">
           <button type="button" class="counter-btn prep-minus" data-slug="${slug}" aria-label="${t('btn.less_prepared')}">−</button>
-          <span class="prep-usage">${p.prepared} ${t('prep.prepared_label')}</span>
+          <span class="prep-usage">${p.prepared} ${t(p.prepared === 1 ? 'prep.prepared_label_one' : 'prep.prepared_label')}</span>
           <button type="button" class="counter-btn prep-plus" data-slug="${slug}" aria-label="${t('btn.more_prepared')}">+</button>
         </span>
-        <button type="button" class="remove-btn" data-slug="${slug}"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>${t('btn.remove')}</button>
+        <button type="button" class="remove-btn" data-slug="${slug}"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span class="btn-label">${t('btn.remove')}</span></button>
       </div>`;
   }
   html += `</div>`;
   return html;
 }
 
-// Events shared by the Prepared tab and the side panel. rerender: function that redraws the caller.
-function bindPreparedEvents(root, rerender) {
-  const refreshAll = () => {
-    rerender();
-    if (rerender !== renderPreparedList && currentTab === 'prepared') renderPreparedList();
-    if (rerender !== renderSidePanel) renderSidePanel();
-    if (currentTab === 'spells') { vsLastRange = null; vsRenderVisible(); }
-    refreshDetailActions();
-  };
+// Events of one view of the component; every change redraws both views
+function bindPreparedView(root) {
   // the name as shown (current language), else the one saved when the spell was prepared
   const nameOf = (slug) => {
     const shown = root.querySelector(`[data-slug="${CSS.escape(slug)}"] .prep-name`);
@@ -1299,67 +1248,67 @@ function bindPreparedEvents(root, rerender) {
     const p = loadPrepared()[slug];
     return p ? p.name : slug;
   };
+  const on = (sel, fn) => root.querySelectorAll(sel).forEach((el) => el.addEventListener('click', () => fn(el)));
+  const withUndo = (message, before) => showUndoToast(message, () => { savePrepared(before); refreshPrepared(); });
 
-  root.querySelectorAll('.prep-info').forEach((el) => {
-    el.addEventListener('click', async () => {
-      const slug = el.closest('[data-slug]').dataset.slug;
-      const spells = await loadData('spells', { quiet: true });
-      if (!spells) return;
-      const spell = spells.find((s) => s.slug === slug);
-      if (spell) showDetail(spell, 'spells');
-    });
+  on('.prep-info', async (el) => {
+    const slug = el.closest('[data-slug]').dataset.slug;
+    const spells = await loadData('spells', { quiet: true });
+    const spell = spells && spells.find((s) => s.slug === slug);
+    if (spell) showDetail(spell, 'spells');
   });
-  root.querySelectorAll('.use-plus').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const before = loadPrepared();
-      updatePreparedCount(btn.dataset.slug, 'used', 1);
-      refreshAll();
-      showUndoToast(t('toast.cast', { name: nameOf(btn.dataset.slug) }), () => { savePrepared(before); refreshAll(); });
-    });
+  on('.use-plus', (btn) => {
+    const before = loadPrepared();
+    updatePreparedCount(btn.dataset.slug, 'used', 1);
+    refreshPrepared();
+    withUndo(t('toast.cast', { name: nameOf(btn.dataset.slug) }), before);
   });
-  root.querySelectorAll('.use-minus').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      updatePreparedCount(btn.dataset.slug, 'used', -1);
-      refreshAll();
-    });
-  });
-  root.querySelectorAll('.prep-plus').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      updatePreparedCount(btn.dataset.slug, 'prepared', 1);
-      refreshAll();
-    });
-  });
-  root.querySelectorAll('.prep-minus').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const before = loadPrepared();
-      const name = nameOf(btn.dataset.slug);
-      if (before[btn.dataset.slug] && before[btn.dataset.slug].prepared <= 1) {
-        removePrepared(btn.dataset.slug);
-        showUndoToast(t('toast.removed', { name }), () => { savePrepared(before); refreshAll(); });
-      } else {
-        updatePreparedCount(btn.dataset.slug, 'prepared', -1);
-      }
-      refreshAll();
-    });
-  });
-  root.querySelectorAll('.remove-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const before = loadPrepared();
-      const name = nameOf(btn.dataset.slug);
+  on('.use-minus', (btn) => { updatePreparedCount(btn.dataset.slug, 'used', -1); refreshPrepared(); });
+  on('.prep-plus', (btn) => { updatePreparedCount(btn.dataset.slug, 'prepared', 1); refreshPrepared(); });
+  on('.prep-minus', (btn) => {
+    const before = loadPrepared();
+    const name = nameOf(btn.dataset.slug);
+    if (before[btn.dataset.slug] && before[btn.dataset.slug].prepared <= 1) {
       removePrepared(btn.dataset.slug);
-      refreshAll();
-      showUndoToast(t('toast.removed', { name }), () => { savePrepared(before); refreshAll(); });
-    });
+      withUndo(t('toast.removed', { name }), before);
+    } else {
+      updatePreparedCount(btn.dataset.slug, 'prepared', -1);
+    }
+    refreshPrepared();
   });
-  root.querySelectorAll('.prep-new-day').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const before = loadPrepared();
-      const p = loadPrepared();
-      Object.values(p).forEach((e) => { e.used = 0; });
-      savePrepared(p);
-      refreshAll();
-      showUndoToast(t('toast.new_day'), () => { savePrepared(before); refreshAll(); });
-    });
+  on('.remove-btn', (btn) => {
+    const before = loadPrepared();
+    const name = nameOf(btn.dataset.slug);
+    removePrepared(btn.dataset.slug);
+    refreshPrepared();
+    withUndo(t('toast.removed', { name }), before);
+  });
+  on('.prep-new-day', () => {
+    const before = loadPrepared();
+    const p = loadPrepared();
+    Object.values(p).forEach((e) => { e.used = 0; });
+    savePrepared(p);
+    refreshPrepared();
+    withUndo(t('toast.new_day'), before);
+  });
+  on('.prep-clear', () => {
+    if (!confirm(t('msg.confirm_clear'))) return;
+    const before = loadPrepared();
+    savePrepared({});
+    prepEditing = false;
+    document.body.classList.remove('prep-editing');
+    refreshPrepared();
+    withUndo(t('toast.cleared'), before);
+  });
+  on('.prep-edit-toggle', () => {
+    prepEditing = !prepEditing;
+    document.body.classList.toggle('prep-editing', prepEditing);
+    refreshPrepared();
+  });
+  on('.level-group-header[data-prep-level]', (hdr) => {
+    const level = parseInt(hdr.dataset.prepLevel);
+    if (prepCollapsedLevels.has(level)) prepCollapsedLevels.delete(level); else prepCollapsedLevels.add(level);
+    refreshPrepared();
   });
 }
 
@@ -1523,10 +1472,7 @@ function refreshDetailActions() {
     box.innerHTML = `<button type="button" class="btn primary detail-prepare" title="${t('btn.add_prep')}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>${t('detail.prepare')}${n}</button>`;
     box.querySelector('.detail-prepare').addEventListener('click', () => {
       addPrepared(detailItem);
-      refreshDetailActions();
-      renderSidePanel();
-      if (currentTab === 'spells') { vsLastRange = null; vsRenderVisible(); }
-      if (currentTab === 'prepared') renderPreparedList();
+      refreshPrepared();
     });
   } else if (detailTab === 'feats') {
     const on = !!loadLearned()[detailItem.slug];
@@ -2480,58 +2426,32 @@ function initSidePanel() {
   }
   const scrim = document.getElementById('side-scrim');
   if (scrim) scrim.addEventListener('click', () => setDrawer(false));
-  const onChange = () => { setDrawer(false); renderSidePanel(); };
+  const onChange = () => { setDrawer(false); renderSidePanel(); preparedTabOnDesktop(); };
   wideMQ.addEventListener('change', onChange);
   deskMQ.addEventListener('change', onChange);
   applyPanelState();
+}
+
+// On the desktop the Prepared spells live in the side panel: the tab would be a copy of it.
+// Arriving on the desktop while on that tab, go to the spells and open the panel.
+function preparedTabOnDesktop() {
+  if (!deskMQ.matches || currentTab !== 'prepared') return;
+  document.querySelector('.tab[data-tab="spells"]').click();
+  if (wideMQ.matches) { localStorage.setItem(PANEL_KEY, '1'); applyPanelState(); } else setDrawer(true);
 }
 
 async function renderSidePanel() {
   const el = document.getElementById('side-panel');
   if (!el) return;
   if (!deskMQ.matches) { el.innerHTML = ''; return; }
-  const entries = Object.values(loadPrepared()).filter((p) => p && p.prepared);
-  // Names, school and level in the current language; never touches the results list
-  let spells = dataCache[`spells_${getCurrentLang()}`];
-  if (!spells && entries.length) spells = await loadData('spells', { quiet: true });
-  const map = {};
-  (spells || []).forEach((s) => { map[s.slug] = s; });
-  entries.forEach((p) => {
-    const sp = map[p.slug];
-    if (sp) { p.name = sp.name; p._name_en = sp._name_en || ''; p.school = sp.school || ''; p.level = sp.level || ''; }
-  });
-  entries.sort((a, b) => getSpellSortLevel(a) - getSpellSortLevel(b) || String(a.name).localeCompare(String(b.name)));
-  const total = entries.reduce((a, p) => a + p.prepared, 0);
-  const free = entries.reduce((a, p) => a + Math.max(0, p.prepared - p.used), 0);
-
+  const model = await preparedModel({ quiet: true });
+  const { total, free } = model;
   const count = document.getElementById('panel-toggle-count');
   if (count) count.textContent = total ? `${free}/${total}` : '';
 
   let body = '';
   if (panelTab === 'prep') {
-    body += `<div class="sp-bar"><span class="sp-pinned"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>${freeLabel('prep.free_total', free, total)}</span>`
-      + `<button type="button" class="btn on-felt prep-new-day"${total ? '' : ' disabled'}><svg class="icon" aria-hidden="true"><use href="#i-dawn"/></svg>${t('prep.new_day')}</button></div>`;
-    if (!entries.length) {
-      body += `<p class="sp-empty">${t('msg.no_prepared')}</p>`;
-    } else {
-      let last = null;
-      let open = false;
-      for (const p of entries) {
-        const lvl = getSpellSortLevel(p);
-        if (lvl !== last) {
-          if (open) body += '</section>';
-          const label = lvl === -1 ? t('spell.no_level_header') : t('spell.level_header', { level: lvl });
-          const group = entries.filter((e) => getSpellSortLevel(e) === lvl);
-          const gTotal = group.reduce((a, e) => a + e.prepared, 0);
-          const gFree = group.reduce((a, e) => a + Math.max(0, e.prepared - e.used), 0);
-          body += `<section class="sp-group"><h3 class="sp-group-h"><span>${esc(label)}</span><span>${freeLabel('prep.level_free', gFree, gTotal)}</span></h3>`;
-          open = true;
-          last = lvl;
-        }
-        body += renderPreparedItem(p, false);
-      }
-      if (open) body += '</section>';
-    }
+    body = `<div class="prep-view compact">${renderPreparedView(model, true)}</div>`;
   } else {
     body += `<div class="sp-chat"><h3 class="sp-chat-title">${t('panel.ask_title')}</h3><p class="sp-chat-text">${t('panel.ask_text')}</p>`
       + `<form class="chat-input" onsubmit="return false"><label class="sr-only" for="chat-q">${t('panel.ask_placeholder')}</label>`
@@ -2556,7 +2476,7 @@ async function renderSidePanel() {
     const toggle = document.getElementById('panel-toggle');
     if (toggle) toggle.focus();
   });
-  bindPreparedEvents(el.querySelector('.sp-body'), renderSidePanel);
+  bindPreparedView(el.querySelector('.sp-body'));
 }
 
 // ── Settings (crystalball_settings): theme, text size, tips, index, defaults ──

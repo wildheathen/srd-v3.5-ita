@@ -255,5 +255,6 @@
   "settings.fulltext": "Cerca anche nella descrizione",
   "settings.legend": "Legenda delle sigle",
   "settings.note": "Le impostazioni restano salvate su questo dispositivo.",
-  "settings.reset": "Ripristina le impostazioni"
+  "settings.reset": "Ripristina le impostazioni",
+  "prep.prepared_label_one": "preparato"
 }
