@@ -1466,6 +1466,9 @@ function showDetail(item, overrideTab) {
     });
   }
   splitCard(detailPanel.querySelector('.card'));
+  if (typeof decorateTables === 'function') {
+    decorateTables(detailPanel.querySelector('.card'), { label: t('table.label'), yes: t('common.yes'), no: t('common.no') });
+  }
   markAbilityTypes(detailPanel.querySelector('.card'));
   focusableAbbrs(detailPanel.querySelector('.card'));
   refreshTextIndex();
@@ -2319,14 +2322,17 @@ function renderFields(fields) {
 function closeHtml(html) {
   const open = [];
   // some texts were cut in the middle of their last tag ("</", "</ta"): that half tag would eat the next one
-  const out = String(html || '').replace(/<\/?[a-z0-9]*\s*$/i, '').replace(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>/gi, (tag, end, name) => {
+  const out = String(html || '').replace(/<(?:\/[a-z0-9]*|[a-z][a-z0-9]*)?\s*$/i, '').replace(/<(?:\/[a-z0-9]*|[a-z][a-z0-9]*)\s*(?=<)/gi, '').replace(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>/gi, (tag, end, name) => {
     const n = name.toLowerCase();
     if (!/^(div|section|article|aside|main|table)$/.test(n)) return tag;
     if (!end) { open.push(n); return tag; }
     // inside a table the browser ignores the end tag of what contains the table
     const from = n === 'table' ? 0 : open.lastIndexOf('table') + 1;
     const i = open.lastIndexOf(n);
-    if (i < from) return '';
+    if (i < from) {
+      // an extra end tag inside a table: the table was cut there, what follows is not part of it
+      return i < 0 && open.length ? open.splice(0).reverse().map((x) => `</${x}>`).join('') : '';
+    }
     return open.splice(i).slice(1).reverse().map((x) => `</${x}>`).join('') + tag;
   });
   return out + open.reverse().map((x) => `</${x}>`).join('');

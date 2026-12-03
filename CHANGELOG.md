@@ -18,6 +18,11 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
   - dettaglio a tutto schermo con testata fissa e ritorno alla lista;
   - le tabelle delle classi scorrono di lato invece di essere tagliate.
 - Il blocco statistiche dei mostri mostra in testa CA, PF, Iniziativa, Velocità, Temp, Rifl, Vol e Lotta, poi gli attacchi e le caratteristiche; il resto è ripiegato.
+- Tabelle dei testi nello stile delle carte (`frontend/tables.js`, solo a video, dati invariati):
+  - testata del colore della carta, anche doppia o senza `<th>`; righe alternate e bordi leggeri; note e titoli di gruppo distinti;
+  - numeri a destra, dadi e valori corti allineati;
+  - tabelle vicine larghe uguali; quelle con molte colonne si allargano e sul telefono scorrono dentro la cornice, con la prima colonna sempre in vista;
+  - segni «sì» e «no» al posto delle immagini mancanti nelle abilità di classe.
 - Righe della lista virtuale da 56 px (carta da 52 più 4 di stacco), intestazioni da 40 (`VS_ROW_HEIGHT`, `VS_HEADER_HEIGHT`).
 - «GS» al posto di «CR» in italiano; stringhe che erano fisse in inglese («Skill Trick», «Yes/No», «(trained)», errore dello stato traduzioni) passate a i18n.
 

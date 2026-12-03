@@ -47,6 +47,9 @@ def test_extra_and_missing_tags(tmp_path):
         '<p>a</': '<p>a', '<table><tr><td>1</td></tr></ta': '<table><tr><td>1</td></tr></table>',
         '<p>meno di 5: x < 5</p>': '<p>meno di 5: x < 5</p>',
         '<div><table><tr><td>1': '<div><table><tr><td>1</table></div>',
+        # tabella tagliata a metà: quello che segue non ne fa parte
+        '<table><tr><td>8</div><h3>t</h3><table></table>': '<table><tr><td>8</table><h3>t</h3><table></table>',
+        '<table><tr></tr></ta\n </div><p>a</p>': '<table><tr></tr></table><p>a</p>',
         # dentro una tabella il browser ignora il </div> del contenitore
         '<div><table><tr></div><td>1</td></tr></table></div>': '<div><table><tr><td>1</td></tr></table></div>',
     }

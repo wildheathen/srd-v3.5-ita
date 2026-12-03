@@ -18,6 +18,7 @@
   --ink-2: #4b5650;
   --tint: 14%;
   --tint-soft: 8%;
+  --tint-row: 9%;
   --mark-bg: #f6d98a;
   --mark-ink: #18201c;
   --note-bg: #fbe6c2;
@@ -52,6 +53,7 @@
   --ink-2: #a9b7af;
   --tint: 18%;
   --tint-soft: 10%;
+  --tint-row: 24%;
   --mark-bg: #7a5a12;
   --mark-ink: #fff3d6;
   --note-bg: #4a3510;
@@ -73,6 +75,7 @@
     --ink-2: #a9b7af;
     --tint: 18%;
     --tint-soft: 10%;
+  --tint-row: 24%;
     --mark-bg: #7a5a12;
     --mark-ink: #fff3d6;
     --note-bg: #4a3510;
@@ -674,24 +677,76 @@ details.english-text { border-top: 1px solid var(--line); }
 
 .desc-html { padding: 16px 20px 20px; font: var(--read-size)/1.62 var(--f-read); overflow-wrap: break-word; }
 .desc-html > * { max-width: 72ch; }
-.desc-html p + p, .desc-html p + ul, .desc-html ul + p, .desc-html p + table, .desc-html table + p { margin-top: .8em; }
+.desc-html p + p, .desc-html p + ul, .desc-html ul + p { margin-top: .8em; }
 .desc-html h2, .desc-html h3, .desc-html h4 { margin: 1.2em 0 .35em; font: 700 20px/1.2 var(--f-cond); letter-spacing: .02em; }
 .desc-html h4 { font-size: 18px; }
 .desc-html > :first-child { margin-top: 0; }
 .desc-html ul, .desc-html ol { padding-left: 1.3em; }
 .desc-html li + li { margin-top: .25em; }
 .desc-html a { color: inherit; text-underline-offset: 3px; }
-.desc-html table {
-  display: block;
-  max-width: 100%;
-  overflow-x: auto;
-  margin: .8em 0;
-  border-collapse: collapse;
-  font: 14px/1.35 var(--f-ui);
-  font-variant-numeric: tabular-nums;
+
+/* ── Tabelle (le parti le riconosce frontend/tables.js) ──
+   Larghe quanto il testo, così due tabelle vicine hanno gli stessi bordi; da 6 colonne in su si allargano,
+   e se ancora non ci stanno scorrono dentro la cornice. */
+.desc-html .tbl { width: min(100%, 72ch); margin: 1.1em 0; --tbl-alt: color-mix(in srgb, var(--sc) var(--tint-row), var(--card)); }
+.desc-html .tbl--wide { width: fit-content; min-width: min(100%, 72ch); max-width: 100%; }
+.desc-html > div:has(.tbl--wide) { max-width: none; }
+.desc-html > div:has(.tbl--wide) > :not(.tbl) { max-width: 72ch; }
+.tbl figcaption { margin-bottom: 6px; font: 700 16px/1.25 var(--f-cond); letter-spacing: .02em; }
+.tbl-box { position: relative; overflow: hidden; border: 1px solid color-mix(in srgb, var(--sc) 34%, var(--line)); border-radius: 10px; }
+.tbl-scroll { overflow-x: auto; scrollbar-color: var(--ink-2) transparent; }
+.tbl-scroll:focus-visible { outline: 3px solid var(--focus-card); outline-offset: -3px; }
+.tbl table { width: 100%; border-collapse: separate; border-spacing: 0; font: calc(var(--read-size) - 2px)/1.35 var(--f-ui); font-variant-numeric: tabular-nums lining-nums; }
+.tbl th, .tbl td { padding: 8px 12px; text-align: left; vertical-align: top; background: var(--card); }
+.tbl td p, .tbl th p { margin: 0; }
+.tbl tbody tr + tr > * { border-top: 1px solid color-mix(in srgb, var(--sc) 12%, var(--line)); }
+.tbl .tbl-alt > * { background: var(--tbl-alt); }
+.tbl tbody th { font-weight: 600; }
+
+/* testata del colore della carta */
+.tbl thead th, .tbl thead td { padding: 6px 12px; background: var(--sc); color: #fff; font: 600 calc(var(--read-size) - 2px)/1.2 var(--f-cond); letter-spacing: .02em; vertical-align: bottom; }
+.tbl thead tr:first-child > * { padding-top: 9px; }
+.tbl thead tr.tbl-last > * { padding-bottom: 9px; }
+.tbl thead a { color: #fff; }
+.tbl thead .tbl-title { font-size: calc(var(--read-size) - 1px); }
+/* testata doppia: il titolo del gruppo al centro, con un filo che copre le sue colonne */
+.tbl thead .tbl-group { position: relative; text-align: center; }
+.tbl thead .tbl-group::after { content: ''; position: absolute; right: 10px; bottom: 0; left: 10px; height: 1px; background: rgba(255, 255, 255, .55); }
+
+.tbl .tbl-sub > * { background: color-mix(in srgb, var(--sc) 20%, var(--card)); color: var(--ink); font: 600 calc(var(--read-size) - 2px)/1.25 var(--f-cond); letter-spacing: .02em; }
+.tbl .tbl-note > * { padding-block: 7px; color: var(--ink-2); font-size: max(13px, calc(var(--read-size) - 3.5px)); font-weight: 400; }
+/* note e titoli di gruppo: larghi quanto si vede, fermi mentre la tabella scorre */
+.tbl .tbl-line { display: block; position: sticky; left: 12px; width: fit-content; max-width: calc(var(--tbl-view, 100vw) - 24px); }
+.tbl .tbl-note + .tbl-note > * { padding-top: 0; border-top: 0; }
+
+.tbl .c-num { text-align: right; }
+.tbl .c-tok { text-align: center; }
+.tbl tbody .c-num, .tbl tbody .c-tok, .tbl tbody .c-seq { white-space: nowrap; }
+.tbl--words .c-num, .tbl--words .c-tok { width: 1%; }
+.tbl--wide th, .tbl--wide td, .tbl--wide thead th, .tbl--wide thead td { padding-inline: 9px; }
+.tbl--wide tbody td:not(.c-num, .c-tok, .c-seq) { min-width: 9ch; }
+
+/* la prima colonna resta in vista mentre si scorre */
+.tbl--pin .more-l tr > :first-child:not([colspan]), .tbl--pin .more-r tr > :first-child:not([colspan]),
+.tbl--pin .more-l tr > [colspan="1"]:first-child, .tbl--pin .more-r tr > [colspan="1"]:first-child { position: sticky; left: 0; z-index: 1; }
+.tbl--pin .more-l tr > :first-child:not([colspan]), .tbl--pin .more-l tr > [colspan="1"]:first-child { box-shadow: 1px 0 0 color-mix(in srgb, var(--sc) 34%, var(--line)), 6px 0 8px -4px rgba(0, 0, 0, .22); }
+/* ombra sul lato che nasconde altre colonne */
+.tbl-box::after { content: ''; position: absolute; inset: 0 0 0 auto; width: 26px; background: linear-gradient(to left, rgba(0, 0, 0, .2), transparent); opacity: 0; pointer-events: none; transition: opacity .2s var(--ease); }
+.tbl-box.more-r::after { opacity: 1; }
+
+.tbl-yn { display: inline-grid; place-items: center; }
+.tbl-yn .icon { width: 18px; height: 18px; stroke-width: 2.25; }
+.tbl-yn.no { color: var(--ink-2); }
+.tbl-yn.no .icon { width: 15px; height: 15px; stroke-width: 1.5; }
+
+/* tabelle usate solo per impaginare il testo */
+.desc-html .tbl-layout, .desc-html .tbl-layout > tbody, .desc-html .tbl-layout > tbody > tr, .desc-html .tbl-layout > tbody > tr > td { display: block; max-width: 72ch; padding: 0; }
+.desc-html .tbl-layout > tbody > tr + tr { margin-top: .35em; }
+
+@media (max-width: 959px) {
+  .tbl th, .tbl td, .tbl thead th, .tbl thead td { padding-inline: 10px; }
+  .tbl--pin tr > :first-child { min-width: 0; max-width: 38vw; }
 }
-.desc-html th, .desc-html td { padding: 5px 9px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
-.desc-html th { background: var(--card-2); font-weight: 600; }
 
 .source-footer { padding: 14px 20px 18px; background: var(--card-2); color: var(--ink-2); font-size: 14px; }
 .source-footer-line + .source-footer-line { margin-top: 2px; }
