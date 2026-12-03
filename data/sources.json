@@ -838,5 +838,11 @@
     "name_it": "Compendio degli Incantesimi",
     "abbreviation": "SpC",
     "abbreviation_it": "CdI"
+  },
+  "FRUpd": {
+    "name_en": "Faerun Update 1",
+    "name_it": "Faerun Update 1",
+    "abbreviation": "FRUpd",
+    "abbreviation_it": "FRUpd"
   }
 }

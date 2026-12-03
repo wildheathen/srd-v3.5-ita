@@ -266,7 +266,10 @@ public static partial class DndTools
     private static readonly Dictionary<string, string> ItemLabels = new()
     {
         ["_category"] = "Categoria dell'oggetto", ["Cost"] = "Costo", ["Dmg (S)"] = "Danni (taglia Piccola)", ["Dmg (M)"] = "Danni (taglia Media)",
-        ["Critical"] = "Critico", ["Range Increment"] = "Incremento di gittata", ["Weight"] = "Peso", ["Type"] = "Tipo di danno", ["Speed"] = "Velocità",
+        ["Critical"] = "Critico", ["Range Increment"] = "Incremento di gittata", ["Weight"] = "Peso", ["Type"] = "Tipo di danno", ["Speed (30 ft.)"] = "Velocità (base 9 m)", ["Speed (20 ft.)"] = "Velocità (base 6 m)",
+        ["Group"] = "Gruppo", ["Subgroup"] = "Sottogruppo", ["Notes"] = "Note", ["Armor/Shield Bonus"] = "Bonus di armatura o scudo",
+        ["Maximum Dex Bonus"] = "Bonus massimo di Destrezza", ["Armor Check Penalty"] = "Penalità di armatura alla prova",
+        ["Arcane Spell Failure Chance"] = "Probabilità di fallimento degli incantesimi arcani",
     };
 
     /// <summary>Campi propri di un oggetto: tutti, tranne quelli che ripetono il nome. Le cifre in coda al nome del campo sono note a piè di tabella.</summary>

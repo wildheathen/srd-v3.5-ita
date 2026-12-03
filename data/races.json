@@ -440,7 +440,7 @@
     "reach": "10",
     "traits": [],
     "desc_html": "<p>Half-ogres are taller than humans or half-orcs, but not as tall as pure-blood ogres. Their skin color ranges from dull yellow to dull brown. Their thick hides sport patches of dark, warty bumps, and they generally have dark hair.</p>\n<h3>Racial Traits</h3>\n<p><strong>Darkvision:</strong> Half-ogres have darkvision with a range of 60 feet. <br /><strong>Giant Blood:</strong> For all special abilities and effects, a half-ogre is considered a giant. Half-ogres can use giant weapons and magic items with racially specific giant powers as if they were giants.</p>\n    </div>\n\n    \n\n\n    </div>",
-    "source": "ShS",
+    "source": "SS",
     "source_book": "Savage Species",
     "source_page": "217",
     "source_url": "https://dndtools.net/races/savage-species--47/half-ogres--40/",
@@ -552,7 +552,8 @@
     "source_site": "dndtools.net",
     "language": "en",
     "text_origin": "official_en",
-    "book_id": "PH"
+    "book_id": "PH",
+    "page_printed_en": 12
   },
   {
     "name": "Illumian",
@@ -819,7 +820,7 @@
       "Automatic Languages: Common and Sylvan."
     ],
     "desc_html": "<p>Pixies are pranksters and greatly enjoy leading travelers astray, but some break out of this simple mentality and try to learn more about their world, seek great treasures, or avenge a particular insult to themselves, their people, or their homeland. With their natural ability to fly, sense thoughts, disrupt enemy magic, and become invisible, pixies are formidable creatures when angered. They are good choices for players who like to play mischievous characters and want some magic to carry out their plans.</p>\n\n\n\n\t<p>Despite their size, full-grown pixies can be very dangerous. Their magical powers and high number of skill points and feats are responsible for their total <span class=\"caps\">ECL</span> of 5, but their low Hit Dice are their greatest drawback. The class is built around scaling the spell-like abilities, and their natural invisibility isn&#39;t introduced until 4th level. At the highest level of the class are the most powerful spell-like abilities and spell resistance.</p>\n<h3>Racial Traits</h3>\n<ul>\n\n\t\t<li>As Small creatures, pixies gain a +1 size bonus to Armor Class, a +1 size bonus on attack rolls, and a +4 size bonus on Hide checks, but they must use smaller weapons than Medium-size creatures do, and their lifting and carrying limits are three-quarters of those of Medium-size characters.</li>\n\n\t</ul>\n\n\n\n\t<ul>\n\n\t\t<li>Low-Light Vision: Pixies can see twice as far as a human in starlight, moonlight, torchlight, and similar conditions of poor illumination. They retain the ability to distinguish color and detail under these conditions.</li>\n\n\t</ul>\n\n\n\n\t<ul>\n\n\t\t<li>Skills: +2 racial bonus on Listen, Search, and Spot checks.</li>\n\n\t</ul>\n\n\n\n\t<ul>\n\n\t\t<li>Automatic Languages: Common and Sylvan.</li>\n\n\t</ul>\n    </div>\n\n    \n\n\n    </div>",
-    "source": "ShS",
+    "source": "SS",
     "source_book": "Savage Species",
     "source_page": "190",
     "source_url": "https://dndtools.net/races/savage-species--47/pixie-sprite--22/",

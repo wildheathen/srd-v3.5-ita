@@ -28,6 +28,108 @@ Sul PC: scaricamento degli ZIP WotC (`wotc_archive.py --zip --filtra ...`, log i
 - **Limite**: una voce conta per un solo manuale. Per contare le ristampe in tutti i libri servirebbe un elenco di manuali per voce.
 - **Perché non `book_id` sempre**: nelle voci dell'SRD indica spesso una ristampa (barbaro in *Eberron Campaign Setting*, druido in *Sandstorm*) e toglieva a *Complete Arcane*, *Divine* e *Adventurer* incantesimi che il loro testo contiene.
 
+## Pendenze sui dati (2026-12-03, ramo `feat/pendenze-dati`, commit locali)
+
+### Aspetta Davide
+
+1. **Nome italiano di 4 manuali.** Crowdin e il catalogo `data/sources.json` non sono d'accordo, e nel repo non c'è una prova certa:
+
+   | Manuale | Crowdin (ora nell'overlay) | Catalogo |
+   |---|---|---|
+   | Complete Mage (207 campi) | Perfetto Mago | Mago Completo |
+   | Miniatures Handbook (45) | Manuale Delle Miniature | Manuale delle Miniature (così anche nel *Perfetto Arcanista* letto con l'OCR) |
+   | Sandstorm (2, altri 62 in inglese) | Tempesta di sabbia | Sabbia e Polvere |
+   | Oriental Adventures (1) | Cronache Orientali | Oriental Adventures (*Perfetto Sacerdote*, OCR `p012`: "Avventure Orientali") |
+
+2. **Correggere su Crowdin** (`docs/crowdin-da-correggere.csv`, 2416 righe): 930 nomi di un altro libro e 312 pagine sbagliate (con il valore giusto), 1174 pagine senza prova. Più il testo di `awesome-blow.desc_html`.
+3. **Titolo inglese di FRUpd**: nel catalogo c'è solo il nome del file, "Faerun Update 1".
+4. **Push**: tutto è in commit locali.
+
+### 1. Tappa 2: i 4 punti bloccanti
+
+Il testo della revisione non è nella issue né nei commit: è nel messaggio delle 22:25 UTC del 2026-12-02 all'agente di `feat/modello-dati`.
+
+| Punto | Stato | Misura |
+|---|---|---|
+| 1. la CI non installa `jsonschema` | risolto | test completi con le sole librerie della CI (le altre bloccate): 393 superati |
+| 2. import Crowdin rotto senza file inglese | risolto | i 2 test falliscono col codice di prima, passano ora |
+| 3. inglese marcato italiano | **era risolto solo per le abilità** | 117 talenti "italiani" mostravano le regole inglesi: corretta l'app. 10 incantesimi avevano tabelle inglesi: ora `mixed` |
+| 4. `official_it` sul talento sbagliato | risolto | controllo indipendente su tutte le sezioni dell'SRD italiano: 118 ufficiali, 0 sospetti |
+
+Con il codice di prima di `8c87413` falliscono 18 test.
+
+**Seconda revisione (Gemini 4 Neon, su `af1ddb66`): "non unire", 11 punti.** Tutti misurati prima di accettarli:
+
+| Punto | Esito |
+|---|---|
+| 1. libro e pagina falsi negli incantesimi | vero (225 misurati, più i 47 con testo dell'SRD): corretto |
+| 2. etichetta automatica persa | vero nel codice, 0 voci colpite oggi: corretto |
+| 3. `reviewed` resta vero se cambia il testo | vero nel codice, 0 voci colpite: corretto |
+| 4. l'app nasconde regole inglesi più complete | vero: ora stanno in un riquadro da aprire |
+| 5. export parziale cancella voci; file scritto a metà | vero: corretto |
+| 6. "Con" sembra italiano; tabelle inglesi | vero: corretto |
+| 7. pagina di un libro su un altro | vero nel codice: corretto |
+| 8. `language: it` su voce senza testo | vero nel codice: corretto |
+| 9. `listen` con chiavi vecchie e nuove insieme | **respinto**: `listen.benefit` non è più nel file inglese, quindi Crowdin toglie insieme tutte le chiavi vecchie |
+| 10. schemi | accettato per la voce italiana; **rinviato** per `page` e `ocr-progress`: quei file li sta scrivendo il coordinatore |
+| 11. test deboli | accettato in parte; `is_machine_text` un test ce l'ha (`test_machine_translation.py`) |
+
+**Terza revisione (Revisore Gemini, sui 6 commit fino a `869272e7`): nessuna provenienza falsata né dati persi, 14 difetti.** Tutti verificati e corretti, ognuno con un test che falliva sul codice e sui dati di `869272e7` (provato in un worktree temporaneo). I test deboli 11-14 sono stati provati anche rompendo il dato in una copia: il test vecchio passava, il nuovo fallisce.
+
+| Punto | Esito | Misura |
+|---|---|---|
+| 1. testo dichiarato automatico ma inglese marcato `it` | corretto | `language` misurato anche per le origini dichiarate |
+| 2. Crowdin: voce nuova senza `unverified_fields`; `table_html` come campo breve | corretto | `table_html` sta in `MAIN_TEXT`: 0 voci cambiano lingua o origine |
+| 3. `fix()` cancella tutti gli `unverified_fields`; KeyError senza `page_printed_it` | corretto | |
+| 4. `fix_reprints` sceglieva il libro della pagina, non il più simile | corretto | 15 incantesimi cambiano `book_id` |
+| 5. pagina di un altro libro su `book_id` | corretto | incantesimi: prima 18 pagine di un altro libro, ora 0; talenti 8 pagine corrette e 20 aggiunte, 1 classe, 2 abilità, 1 razza |
+| 6. citazione incoerente | corretto | prima 71 citazioni con la pagina di un altro libro letto e 25 con il titolo altrove; ora 1 (*Scent*: il titolo sta a p. 180 di due libri, non si sceglie) |
+| 7. un libro di una pagina; titoli in Title Case; `RotW` | corretto | |
+| 8. `source_book` tradotto sotto "EN" | corretto | un `source_book` non tradotto (2.205 talenti) si comporta come prima |
+| 9. riassunto inglese sopra gli incantesimi `mixed` | corretto come chiesto | 18 voci; 12 sono italiane oltre il 64% |
+| 10. riquadro "Testo inglese" vuoto | corretto | 0 casi oggi |
+| 11-14. test deboli | rafforzati | |
+
+Le correzioni successive a `869272e7` non hanno avuto un'altra revisione indipendente.
+
+### 2. Traduzioni di Crowdin
+
+- Entrati **1.693 campi**, tutti in `unverified_fields`: 1.591 incantesimi, 81 talenti, 21 classi. Persi: 0. Le chiavi vecchie di `listen` le ha separate `split_old_listen_keys`.
+- **1 conflitto** con una traduzione già presente: `classes/akodo-champion`, manuale. C'era "Perfetto Arcanista" (libro sbagliato), tenuto "Cronache Orientali", da verificare. Gli altri 1.692 erano ancora in inglese.
+- Scuole: una sola resa per scuola, uguale a quella già usata. Livelli: 235 su 235 con le stesse classi e gli stessi numeri dell'inglese.
+
+### 3. Pulizia dei dati
+
+- **Equipaggiamento**: 269 voci, si rigenera con `python scripts/parse_srd.py equipment`. 22 slug nuovi (es. `lock-good`) e 29 tolti: **su Crowdin vanno aggiornati**; finché arrivano le chiavi vecchie, l'import le ignora e tiene le traduzioni nuove.
+- **Libri**: `python scripts/fix_books.py --check`. Dopo un merge dei dati va rilanciato, **dopo** `migrate_provenance.py` (che calcola `text_origin` e il primo `book_id`), e di nuovo quando arrivano nuovi manuali in `data/text-en/`: più testi, più prove.
+
+**Regola generale sui campi del libro:**
+
+| Campo | Significato | Ci si può fidare? |
+|---|---|---|
+| `book_id` | il libro da cui viene **il testo** della voce | sì dove c'è la prova nei manuali letti; altrimenti è ancora quello ricavato dal nome |
+| `page_printed_en` | pagina di `book_id`, mai di un altro libro | come sopra; manca dove il testo c'è ma non si trova il titolo, o le pagine lette non hanno numero stampato (CD, CS, CW) |
+| `manual_name` / `source_book` + `reference` / `source_page` | **citazione** che l'app mostra: una stampa vera della voce, che può essere una ristampa | sì come coppia; può essere un libro diverso da `book_id` |
+| `source` | sigla del catalogo da cui la voce è entrata (per i *Complete* è il libro vero); il filtro per manuale degli incantesimi usa questo | le tre sigle sbagliate note sono corrette; alcuni valori non sono sigle (`dndtools`, `expanded-psionics-handbook`) |
+
+Se il testo sta in più libri vince quello a cui somiglia di più; a parità resta quello che c'è. Se il testo dell'SRD sta nel Player's Handbook, il libro è `PH`: delle 151 voci con `source` SRD e un `book_id` diverso da SRD, quelle davvero sbagliate erano 29 (più 18 incantesimi).
+
+Come la applica `scripts/fix_books.py` (dettagli nella sua docstring):
+- **prova del titolo**: il titolo della voce su quella pagina del libro letto, in maiuscolo o in Title Case, anche a rovescio ("Status, Greater" = "Greater Status"). Se il titolo sta su due pagine vicine (tabella dei talenti, intestazione di una classe) vale quella dove comincia il testo della voce, e almeno metà delle sue prime 6 sequenze di parole deve stare lì o sulla pagina dopo;
+- **pagina**: cambia solo se quella dichiarata non ha il titolo; si toglie solo con una prova contro (oltre l'ultima pagina, o è la pagina del titolo in un altro libro);
+- **libro**: da un libro non letto ci si sposta solo se il testo sta nel libro di `source` o in quello della citazione. Se il libro dichiarato ha il titolo ma non il testo, e l'altro non ha il titolo, il testo è di un'altra voce: non si sposta niente (*Improved Enlarge* ha il testo di *Enlarge Person*);
+- **citazione**: se il titolo non sta alla pagina citata e sta a quella pagina di un solo altro libro letto, cambia il nome del libro; se il libro citato è letto e il titolo sta su una sola pagina, cambia la pagina. La citazione italiana dell'overlay segue solo se era il nome inglese non tradotto;
+- la regola del libro più simile vale solo per gli incantesimi. Per talenti e classi cambia solo la pagina.
+
+- **Da guardare**: 1.336 incantesimi di libri non letti e 31 con il testo non ritrovato (gli altri 2.236 sono provati, 20 sono troppo corti; conteggi del 2026-12-03 mattina, non rifatti); `source_url` di `barbarian` e simili punta ancora alla pagina dndtools del libro vecchio.
+- **Da guardare dopo la terza revisione** (misurati, non corretti):
+  - *Improved Enlarge* e *Improved Reduce* (Savage Species, titolo a p. 67) hanno un testo che nel Savage Species non c'è e nel PH sì (0,88 e 0,91): per *Improved Enlarge* è quello di *Enlarge Person*, l'altro non l'ho controllato a mano. Va ripreso il testo giusto;
+  - *Lion's Roar*: a p. 92 del Tome of Battle c'è il titolo ma non il testo (somiglianza sotto 0,3): con ogni probabilità è la manovra omonima, quindi la citazione "Tome of Battle p. 92" è sbagliata (il libro ora è lo Spell Compendium, p. 133);
+  - *Scent*: titolo a p. 180 sia nel Book of Exalted Deeds sia nello Spell Compendium, citazione "Serpent Kingdoms p. 180" lasciata;
+  - 264 incantesimi hanno in `reference` (inglese) un "pag. N": sembrano pagine italiane, la migrazione non le usa;
+  - (misure fatte con il primo prototipo dello script, prima delle ultime regole sui titoli) 3 talenti somigliano di più a un altro libro letto (*Deft Strike* Draconomicon 0,85 contro Complete Adventurer 0,80; *Tactile Trapsmith* Complete Scoundrel 1,00 contro 0,74; *Sunder* 3.0 Psionics Handbook 0,66): la regola del libro più simile non è applicata ai talenti;
+  - 15 talenti citano un libro non letto con la pagina del titolo in un libro letto (es. *Daunting Presence*, Libris Mortis p. 25 = Miniatures Handbook p. 25): non corretti, la correzione della citazione vale solo per gli incantesimi.
+
 ## Tappa 6, distribuzione (ramo `feat/mcp-distribuzione`)
 
 - **Fatto**: `mcp-server/README.md`, `docs/esporre-online.md`, `mcp-server/examples/`, `mcp-server/publish.ps1` e `publish.sh`; codice degli strumenti invariato; 12/12 test superati.
@@ -46,8 +148,7 @@ Sul PC: scaricamento degli ZIP WotC (`wotc_archive.py --zip --filtra ...`, log i
 - **Per la traduzione automatica**: il connettore legge `data/i18n/it-machine/<categoria>.json`, stesso formato di `data/i18n/it/`.
 - **Problemi nei dati, non nel codice**:
   - `listen` usato da due abilità: già risolto su `feat/modello-dati`;
-  - colonne spostate nell'equipaggiamento (es. `bolts-5`: il peso sta in "Range Increment") e oggetti senza dati (es. `light-armor`);
-  - `barbarian`: testo dell'SRD ma `book_id` Eberron, p. 33; `acrobatic`: libro inglese *Song and Silence*, libro italiano *Manuale del Giocatore*;
+  - equipaggiamento, `barbarian` e `acrobatic`: corretti il 2026-12-03;
   - livelli italiani meno completi degli inglesi (es. `accelerated-movement` perde Ranger e Vigilante).
 - **Non provato**: ngrok vero (Host e `X-Forwarded-For` provati solo con richieste costruite a mano), eseguibile linux-x64 dopo le modifiche.
 
@@ -67,7 +168,7 @@ Sul PC: scaricamento degli ZIP WotC (`wotc_archive.py --zip --filtra ...`, log i
 ## Stato a fine giornata (2026-12-02, 23:45) — da qui si riparte
 
 **Rami:** tutto il lavoro è in `feat/crystal-ball-mcp` (locale, nessun push). Uniti: distribuzione (tappa 6), scraper WotC, traduzione automatica (tappa 4), correzioni del connettore dopo la revisione (193 test .NET verdi), catena notturna. Test Python: 230 superati.
-**Da unire:** `feat/modello-dati` (tappa 2): la revisione ha chiesto correzioni (4 bloccanti); l'agente le stava facendo quando il PC è stato spento — riprendere da `git log feat/modello-dati` e rilanciare la revisione prima del merge.
+**Unito:** `feat/modello-dati` (tappa 2, merge `4252d93`); verifica dei 4 punti bloccanti in "Pendenze sui dati".
 
 **Notte (gira sulle VM Colab, senza il PC):**
 - **A100 `cb-big`** (`--config ~/.config/colab-cli/cb-big.json`): catena `scripts/colab/notte_a100.sh` → fine OCR dei manuali inglesi scansionati (+ PHB italiano) → prova di traduzione 40 voci → lotto completo (~8.950 voci, ~6 h, ~56 unità) → copie su Drive ogni 5 minuti in `Progetto MCP D&D/ocr/` e `traduzioni/`. **Funziona solo se Drive è montato sulla VM** (`drivemount`, lo fa Davide): log in `/content/out/notte.log` e su Drive `traduzioni/notte.log`. Colab chiude la VM quando resta ferma.
@@ -78,7 +179,7 @@ Sul PC: scaricamento degli ZIP WotC (`wotc_archive.py --zip --filtra ...`, log i
 2. Prendere da Drive `ocr/` e `traduzioni/` → controllare la prova di traduzione (40 voci) e il riepilogo del lotto; `python scripts/mt_apply.py --dry-run` poi senza.
 3. Portare nel repo: OCR (`data/ocr/<libro>/`, ricalcolando i flag ripetizioni con il controllo corretto), testo inglese dei PDF digitali (`data/text-en/`, archivio da rifare: l'ultimo tar era incompleto), testo del Web Compendium.
 4. Riviste: la copia su Drive (`riviste/`, 196 file) è stata interrotta dallo spegnimento: rilanciare `cb-riviste-up.sh` (salta i file già presenti). Rifare anche *Random Encounters* (web enhancement) e verificare l'MD5 del Web Compendium su Drive.
-5. Recuperare le traduzioni Crowdin di `origin/l10n_master` (dopo il merge della tappa 2).
+5. ~~Recuperare le traduzioni Crowdin di `origin/l10n_master`~~ fatto il 2026-12-03 (vedi "Pendenze sui dati").
 6. Scraper WotC (versione ridotta, 414 articoli: Rules of the Game, Save My Game, Design & Development, web enhancement, errata/FAQ) avviato alle 23:44 sulla VM CPU `cb-scraper` (`--config ~/.config/colab-cli/cb-scraper.json`), scrive su Drive `web-archive/wotc-3e/`. Controllare il log e i `mancante`.
 7. PR #33 aperta (push autorizzato da Davide), contiene anche la tappa 2. Controllare il CI.
 8. **Drive con rclone (scope `drive.file`)**: rclone v1.76.0 in WSL (`~/.local/bin/rclone`, impronta verificata), login fatto da Davide il 2026-12-02 (remote `cbdrive`, configurazione in `~/.config/rclone/rclone.conf` di WSL: contiene il token, non va mai nel repo). Il token vede solo i file creati da rclone: la cartella di lavoro è **"Crystal Ball (rclone)"**; la vecchia "Progetto MCP D&D" per rclone è invisibile. Copia dei manuali dal PC avviata alle 23:53 con `scripts/colab/rclone_copia_manuali.sh` (interrotta dallo spegnimento: rilanciarla, salta i file già copiati; log in `%TEMP%\cb-rclone-up.log`).
@@ -102,12 +203,12 @@ Resta da fare:
 1. Connettore MCP: legge già i campi nuovi; può usare anche `language: mixed` e `translated_fields` (oggi riconosce i testi misti da solo).
 2. Pagine italiane dall'OCR: al momento vengono da 5clone, da confrontare con i manuali letti. Un valore già presente non viene sovrascritto dalla migrazione.
 3. `page_pdf_en` e `page_pdf_it` sono nello schema ma ancora vuoti.
-4. Aggiungere `FRUpd` a `data/sources.json` (è l'unico libro letto che manca).
+4. ~~Aggiungere `FRUpd` a `data/sources.json`~~ fatto il 2026-12-03.
 5. Decidere dove vanno i manuali inglesi letti con OCR: `data/ocr/CW` e `data/ocr-progress/CW.json` sono già dell'edizione italiana, quindi si sovrascriverebbero. Proposta: `data/text-en/`.
 6. Origine `community`: i file di Crowdin non dicono quali traduzioni sono approvate. Da decidere nella tappa 4.
-7. Equipaggiamento: rileggere la tabella "Goods and Services" con prezzo e gruppo. Le righe doppie tolte ("Good", "Military", ecc.) erano identiche solo perché questi dati mancano.
+7. ~~Equipaggiamento: rileggere la tabella "Goods and Services"~~ fatto il 2026-12-03.
 8. Crowdin: `origin/l10n_master` ha ancora le chiavi vecchie di `listen`. L'import le separa da solo (`split_old_listen_keys`), ma vanno aggiornate su Crowdin. Alla prima sincronizzazione controllare che `listen.*` e `listen-to-this.*` abbiano i testi giusti (il testo inglese di `listen.name` è cambiato).
-9. Correggere i 23 `traits` delle razze e i "pag. N" sbagliati su Crowdin.
+9. ~~Correggere i 23 `traits` delle razze~~ fatto il 2026-12-03. I "pag. N" su Crowdin: elenco pronto in `docs/crowdin-da-correggere.csv`.
 
 ## Agenti al lavoro (Paseo, worktree separati)
 
@@ -131,8 +232,7 @@ I profili Paseo adattati al progetto ("CB · …") sono in `~/.paseo/config.json
 
 ## Problemi nei dati trovati dalla revisione
 
-- `feats/awesome-blow`: l'overlay italiano contiene il testo di un altro talento (creazione di costrutti).
-- `feats/acrobatic`: due manuali diversi tra base (SRD) e overlay (Perfetto Avventuriero).
+- ~~`feats/awesome-blow`, `feats/acrobatic`~~ corretti il 2026-12-03 (su Crowdin restano da correggere).
 - ~1.391 incantesimi senza pagina, 1.856 mostri (complete-reference.com) senza manuale.
 ## Archivio web WotC (ramo `feat/scraper-archivio-wotc`)
 

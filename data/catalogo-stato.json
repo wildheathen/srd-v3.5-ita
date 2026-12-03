@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-03T19:18",
+ "generato": "2026-12-03T21:03",
  "riepilogo": {
   "lettura in corso": 3,
   "testo disponibile": 20,
@@ -79,9 +79,9 @@
    "voci": {
     "spells": 603,
     "feats": 1,
-    "skills": 47
+    "skills": 46
    },
-   "voci_totali": 651,
+   "voci_totali": 650,
    "voci_tradotte": 602,
    "stato": "lettura in corso"
   },
@@ -126,9 +126,9 @@
     }
    },
    "voci": {
-    "spells": 560
+    "spells": 562
    },
-   "voci_totali": 560,
+   "voci_totali": 562,
    "voci_tradotte": 0,
    "stato": "testo disponibile"
   },
@@ -243,11 +243,11 @@
     }
    },
    "voci": {
-    "spells": 144,
+    "spells": 145,
     "feats": 71,
     "classes": 21
    },
-   "voci_totali": 236,
+   "voci_totali": 237,
    "voci_tradotte": 2,
    "stato": "testo disponibile"
   },
@@ -1016,56 +1016,6 @@
    "stato": "PDF presente, da leggere"
   },
   {
-   "id": "ShS",
-   "title_en": "Shining South",
-   "title_it": "Shining South",
-   "edition": "3.5",
-   "type": "setting",
-   "setting": "Forgotten Realms",
-   "year": 2004,
-   "pdf": {
-    "it": [],
-    "en": [
-     {
-      "tipo": "testo_digitale",
-      "pagine": 194,
-      "file": "D&D 3.5 - Shining South.pdf"
-     }
-    ]
-   },
-   "pagine_lette": {
-    "it": {},
-    "en": {
-     "problema": 3,
-     "letta": 191
-    }
-   },
-   "lettura": {
-    "it": null,
-    "en": {
-     "lette": 191,
-     "problema": 3,
-     "totale": 194,
-     "stati": {
-      "problema": 3,
-      "letta": 191
-     },
-     "modi": {
-      "testo digitale": 194
-     }
-    }
-   },
-   "voci": {
-    "spells": 30,
-    "feats": 16,
-    "classes": 18,
-    "races": 2
-   },
-   "voci_totali": 66,
-   "voci_tradotte": 0,
-   "stato": "testo disponibile"
-  },
-  {
    "id": "SS",
    "title_en": "Savage Species",
    "title_it": "Specie Selvagge",
@@ -1108,9 +1058,59 @@
    "voci": {
     "spells": 10,
     "feats": 46,
-    "classes": 4
+    "classes": 11,
+    "races": 2
    },
-   "voci_totali": 60,
+   "voci_totali": 69,
+   "voci_tradotte": 0,
+   "stato": "testo disponibile"
+  },
+  {
+   "id": "ShS",
+   "title_en": "Shining South",
+   "title_it": "Shining South",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2004,
+   "pdf": {
+    "it": [],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 194,
+      "file": "D&D 3.5 - Shining South.pdf"
+     }
+    ]
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {
+     "problema": 3,
+     "letta": 191
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 191,
+     "problema": 3,
+     "totale": 194,
+     "stati": {
+      "problema": 3,
+      "letta": 191
+     },
+     "modi": {
+      "testo digitale": 194
+     }
+    }
+   },
+   "voci": {
+    "spells": 30,
+    "feats": 16,
+    "classes": 11
+   },
+   "voci_totali": 57,
    "voci_tradotte": 0,
    "stato": "testo disponibile"
   },
@@ -1155,11 +1155,11 @@
     }
    },
    "voci": {
-    "spells": 20,
+    "spells": 19,
     "feats": 16,
     "classes": 9
    },
-   "voci_totali": 45,
+   "voci_totali": 44,
    "voci_tradotte": 0,
    "stato": "testo disponibile"
   },
@@ -1467,8 +1467,8 @@
   },
   {
    "id": "FRUpd",
-   "title_en": "Faerun Update 1.pdf corretta_.pdf",
-   "title_it": null,
+   "title_en": "Faerun Update 1",
+   "title_it": "Faerun Update 1",
    "edition": null,
    "type": null,
    "setting": null,
@@ -1582,11 +1582,12 @@
     "feats": 110,
     "classes": 31,
     "races": 7,
+    "skills": 1,
     "monsters": 275,
-    "equipment": 276,
+    "equipment": 269,
     "rules": 19
    },
-   "voci_totali": 718,
+   "voci_totali": 712,
    "voci_tradotte": 417,
    "stato": "manca il PDF"
   },
@@ -2440,36 +2441,6 @@
    "stato": "manca il PDF"
   },
   {
-   "id": "Und",
-   "title_en": "Underdark",
-   "title_it": "Underdark",
-   "edition": "3.5",
-   "type": "setting",
-   "setting": "Forgotten Realms",
-   "year": 2003,
-   "pdf": {
-    "it": [],
-    "en": []
-   },
-   "pagine_lette": {
-    "it": {},
-    "en": {}
-   },
-   "lettura": {
-    "it": null,
-    "en": null
-   },
-   "voci": {
-    "spells": 14,
-    "feats": 17,
-    "classes": 12,
-    "races": 1
-   },
-   "voci_totali": 44,
-   "voci_tradotte": 0,
-   "stato": "manca il PDF"
-  },
-  {
    "id": "LE",
    "title_en": "Lost Empires of Faerun",
    "title_it": "Lost Empires of Faerun",
@@ -2493,6 +2464,36 @@
     "spells": 22,
     "feats": 16,
     "classes": 5
+   },
+   "voci_totali": 43,
+   "voci_tradotte": 0,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "Und",
+   "title_en": "Underdark",
+   "title_it": "Underdark",
+   "edition": "3.5",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2003,
+   "pdf": {
+    "it": [],
+    "en": []
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
+   },
+   "voci": {
+    "spells": 13,
+    "feats": 17,
+    "classes": 12,
+    "races": 1
    },
    "voci_totali": 43,
    "voci_tradotte": 0,
@@ -3096,35 +3097,6 @@
    "stato": "manca il PDF"
   },
   {
-   "id": "FRCS",
-   "title_en": "Forgotten Realms Campaign Setting",
-   "title_it": "Forgotten Realms Campaign Setting",
-   "edition": "3.0",
-   "type": "setting",
-   "setting": "Forgotten Realms",
-   "year": 2001,
-   "pdf": {
-    "it": [],
-    "en": []
-   },
-   "pagine_lette": {
-    "it": {},
-    "en": {}
-   },
-   "lettura": {
-    "it": null,
-    "en": null
-   },
-   "voci": {
-    "spells": 7,
-    "feats": 2,
-    "races": 1
-   },
-   "voci_totali": 10,
-   "voci_tradotte": 0,
-   "stato": "manca il PDF"
-  },
-  {
    "id": "MM",
    "title_en": "Monster Manual",
    "title_it": "Manuale dei Mostri",
@@ -3152,6 +3124,35 @@
    },
    "voci_totali": 10,
    "voci_tradotte": 2,
+   "stato": "manca il PDF"
+  },
+  {
+   "id": "FRCS",
+   "title_en": "Forgotten Realms Campaign Setting",
+   "title_it": "Forgotten Realms Campaign Setting",
+   "edition": "3.0",
+   "type": "setting",
+   "setting": "Forgotten Realms",
+   "year": 2001,
+   "pdf": {
+    "it": [],
+    "en": []
+   },
+   "pagine_lette": {
+    "it": {},
+    "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
+   },
+   "voci": {
+    "spells": 6,
+    "feats": 2,
+    "races": 1
+   },
+   "voci_totali": 9,
+   "voci_tradotte": 0,
    "stato": "manca il PDF"
   },
   {

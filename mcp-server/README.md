@@ -240,4 +240,4 @@ Un file anomalo non ferma il programma: viene saltato o letto in parte e il moti
 dotnet test mcp-server/CrystalBall.Mcp.Tests
 ```
 
-Alcuni test leggono i dati veri di `data/`. Per usare un'altra cartella impostare `CB_TEST_DATA_PATH`.
+Alcuni test leggono i dati veri di `data/`. Per usare un'altra cartella impostare `CB_TEST_DATA_PATH`. Se i dati non si trovano quei test falliscono; per saltarli apposta (per esempio con l'eseguibile copiato fuori dal repository) impostare `CB_SKIP_REAL_DATA=1`.

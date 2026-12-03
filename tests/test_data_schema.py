@@ -4,6 +4,7 @@ import fnmatch
 import importlib
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -19,8 +20,6 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import migrate_provenance as mig  # noqa: E402
 import provenance as prov  # noqa: E402
 
-# libri letti ma assenti da sources.json (da aggiungere al catalogo)
-KNOWN_MISSING_BOOKS = {'FRUpd'}
 SCHEMAS = ['entry-en.schema.json', 'entry-it.schema.json', 'page.schema.json', 'ocr-progress.schema.json']
 ALL_CATEGORIES = prov.CATEGORIES + ['equipment']
 
@@ -121,6 +120,8 @@ BAD_OVERLAYS = [
     ({'slug': 'a', 'language': 'it', 'text_origin': 'mixed', 'translated_fields': ['check']}, 'origine mista su italiano'),
     ({'slug': 'a', 'language': 'mixed', 'text_origin': 'mixed'}, 'misto senza elenco dei campi'),
     ({'slug': 'a', 'language': 'unknown', 'text_origin': 'official_it'}, 'lingua ignota ma ufficiale'),
+    ({'slug': 'a', 'language': 'it', 'text_origin': 'official_it', 'translation_source': 'ocr'}, 'ocr ma ufficiale'),
+    ({'slug': 'a', 'language': 'mixed', 'text_origin': 'machine_from_en', 'translated_fields': ['check']}, 'mista automatica senza modello'),
     ({'name': 'A'}, 'senza slug'),
 ]
 
@@ -128,6 +129,12 @@ BAD_OVERLAYS = [
 @pytest.mark.parametrize('bad,why', BAD_OVERLAYS, ids=[w for _, w in BAD_OVERLAYS])
 def test_overlay_schema_rejects(bad, why):
     assert errors(validator('entry-it.schema.json'), bad, why)
+
+
+def test_overlay_schema_accepts_partial_machine_translation():
+    ok = {'slug': 'a', 'language': 'mixed', 'text_origin': 'machine_from_en', 'translated_fields': ['check'],
+          'translated_from': 'en', 'translation_model': 'm', 'translation_date': '2026-12-02'}
+    assert not errors(validator('entry-it.schema.json'), ok, 'ok')
 
 
 def test_overlay_schema_accepts_complete_machine_translation():
@@ -211,8 +218,9 @@ def test_every_overlay_with_text_declares_language(cat):
     assert not missing, missing[:10]
 
 
-def test_ocr_spells_are_not_official():
-    bad = [e['slug'] for e in load(DATA / 'i18n/it/spells.json')
+@pytest.mark.parametrize('cat', prov.CATEGORIES)
+def test_ocr_text_is_not_official(cat):
+    bad = [e['slug'] for e in load(DATA / f'i18n/it/{cat}.json')
            if e.get('translation_source') == 'ocr' and e.get('text_origin') == 'official_it']
     assert not bad, bad[:10]
 
@@ -224,7 +232,7 @@ def test_book_ids_exist_in_catalog():
         used.update(e['book_id'] for e in load(DATA / f'{cat}.json') if 'book_id' in e)
         used.update(e['book_id_it'] for e in load(DATA / f'i18n/it/{cat}.json') if 'book_id_it' in e)
     used.update(load(p)['book_id'] for p in page_files() + registry_files())
-    assert used - known <= KNOWN_MISSING_BOOKS
+    assert used <= known, used - known
 
 
 def test_fireball_pages_are_separate():
@@ -251,10 +259,131 @@ def test_crowdin_english_file_does_not_mix_listen_skill_and_trick():
     assert 'listen.benefit' not in flat and 'listen-to-this.benefit' in flat
 
 
+def wrong_awesome_blow_text():
+    """Il testo sbagliato: nell'SRD italiano convertito sta sotto 'Colpo Terrificante' ma è quello di Creare Costrutto."""
+    html = (ROOT / 'sources/pdf-ita/05-talenti/talentielenco.html').read_text(encoding='utf-8')
+    for m in re.finditer(r'<h([1-6])[^>]*>[^<]*COLPO TERRIFICANTE[^<]*</h\1>', html, re.I):
+        section = html[m.end():html.find('<h', m.end())]
+        if 'costrutt' in section.lower():
+            return section
+    raise AssertionError("la sezione sbagliata non c'è più: aggiornare il test")
+
+
 def test_text_of_another_feat_is_not_official():
-    """awesome-blow contiene il testo di 'Creare Costrutto'."""
-    feats = {e['slug']: e for e in load(DATA / 'i18n/it/feats.json')}
-    assert feats['awesome-blow']['text_origin'] == 'unknown'
+    """awesome-blow aveva il testo di 'Creare Costrutto', e Crowdin può ancora rimandarlo: mai con l'etichetta ufficiale.
+
+    Si controllano il testo di oggi (è quello giusto) e la regola, con la prova vera dell'SRD italiano.
+    """
+    base = {e['slug']: e for e in load(DATA / 'feats.json')}
+    e = {x['slug']: x for x in load(DATA / 'i18n/it/feats.json')}['awesome-blow']
+    wrong = wrong_awesome_blow_text()
+    mine = prov.grams(e['desc_html'])
+    assert len(mine & prov.grams(wrong)) / len(mine) < 0.3, 'è tornato il testo di Creare Costrutto'
+    assert 'sottrarre 4 dal suo tiro per colpire' in prov.plain(e['desc_html'])
+
+    srd_it = prov.Corpus(ROOT / 'sources/pdf-ita')
+    titles = [e['name']] + mig.SRD_TITLES.get('awesome-blow', [])
+
+    def official(text):
+        return srd_it.has_entry(text, titles, majority=True)
+    assert official(prov.plain(e['desc_html'])) and e['text_origin'] == 'official_it'
+    regressed = {'slug': 'awesome-blow', 'name': e['name'], 'desc_html': wrong}
+    prov.set_text_provenance(regressed, base['awesome-blow'], 'feats', official)
+    assert regressed['language'] == 'it' and regressed['text_origin'] != 'official_it'
+
+
+SRD_BOOKS = {'PH', 'DMG', 'MM', 'SRD', 'XPH'}
+
+
+@pytest.mark.parametrize('cat', ['feats', 'classes', 'spells'])
+def test_srd_text_is_not_attributed_to_another_book(cat):
+    """Barbarian risultava di Eberron p. 33, Acrobatic di Song and Silence. Si corregge con scripts/fix_books.py."""
+    bad = [(e['slug'], e['book_id']) for e in load(DATA / f'{cat}.json')
+           if e['text_origin'] == 'official_en' and e.get('source') in ('SRD', 'PH') and e['book_id'] not in SRD_BOOKS]
+    assert not bad, bad
+
+
+
+
+def test_source_is_the_code_of_the_right_book():
+    """SC voleva dire Spell Compendium ma in catalogo è Sunless Citadel; Ci era Complete Scoundrel, ShS Savage Species,
+    RotW Races of the Wild (in catalogo RW). Ogni sigla deve stare nel catalogo; fuori dagli incantesimi deve essere
+    quella del libro della voce (o SRD per i testi dell'SRD)."""
+    sources = load(DATA / 'sources.json')
+    catalog = prov.BookCatalog(sources, load(DATA / 'book_name_map.json'))
+    wrong = {('SC', 'Spell Compendium'), ('Ci', 'Complete Scoundrel'), ('ShS', 'Savage Species')}
+    for cat in prov.CATEGORIES:
+        for e in load(DATA / f'{cat}.json'):
+            src, book = e.get('source'), e.get('source_book') or e.get('manual_name')
+            assert (src, book) not in wrong, (cat, e['slug'])
+            if not src or src.islower():  # 'dndtools', 'web', slug di dndtools ('stormwrack'): non sono sigle
+                continue
+            assert src in sources, (cat, e['slug'], src)
+            code = catalog.find(book) if book and cat != 'spells' else None
+            assert code in (None, src) or src == 'SRD', (cat, e['slug'], src, book)
+
+
+def test_book_id_is_the_book_the_text_comes_from():
+    """Accelerated Movement: il testo è quello di Complete Adventurer, lo Spell Compendium (p. 7) è una ristampa."""
+    e = next(e for e in load(DATA / 'spells.json') if e['slug'] == 'accelerated-movement')
+    assert (e['book_id'], e['page_printed_en']) == ('CAd', 142)
+    assert (e['manual_name'], e['reference']) == ('Spell Compendium', 'p. 7'), 'la citazione resta una coppia coerente'
+
+
+def test_book_page_and_citation_after_the_review_of_2026_12_03():
+    """Punti 4-6: book_id è il libro a cui il testo somiglia di più, la pagina è sua, la citazione è una stampa vera."""
+    spells = {e['slug']: e for e in load(DATA / 'spells.json')}
+    want = {  # (book_id, page_printed_en, manual_name, reference), verificati sul testo letto dei manuali
+        'blast-of-flame': ('MH', 34, 'Spell Compendium', 'p. 31'),
+        'fireburst-greater': ('MH', 36, 'Spell Compendium', 'p. 94'),
+        'winged-mount': ('CD', None, 'Spell Compendium', 'p. 240'),
+        'bolt-of-glory': ('CD', None, 'Spell Compendium', 'p. 35'),
+        'status-greater': ('BE', 100, 'Book of Exalted Deeds', 'p. 100'),
+        'animate-water': ('CAr', 96, 'Spell Compendium', 'p. 13'),
+        'animate-fire': ('OA', None, 'Spell Compendium', 'p. 12'),
+        'stone-to-flesh': ('PH', 284, "Player's Handbook v.3.5", 'p. 284'),
+        'stoneskin': ('PH', 285, "Player's Handbook v.3.5", 'p. 285'),
+    }
+    got = {s: (spells[s]['book_id'], spells[s].get('page_printed_en'), spells[s]['manual_name'],
+               spells[s].get('reference')) for s in want}
+    assert got == want
+    feats = {e['slug']: e for e in load(DATA / 'feats.json')}
+    got = [(feats[s]['page_printed_en'], feats[s]['source_page']) for s in ('improved-bull-rush', 'mounted-combat')]
+    assert got == [(95, '95'), (98, '98')]
+    upd = next(e for e in load(DATA / 'skills.json') if e['slug'] == 'use-psionic-device')
+    assert (upd['book_id'], upd['source'], 'page_printed_en' in upd) == ('SRD', 'SRD', False)
+
+
+def test_spell_pages_and_citations_agree_with_the_read_books():
+    """Con i manuali letti in data/text-en: la pagina di book_id non è quella del titolo in un altro libro, e la
+    citazione (manual_name, reference) non indica una pagina dove il titolo non c'è."""
+    import fix_books as fb
+    catalog = prov.BookCatalog(load(DATA / 'sources.json'), load(DATA / 'book_name_map.json'))
+    full = {p.name: fb.read_all(ROOT, p.name) for p in (DATA / 'text-en').iterdir() if p.is_dir()}
+    pages, citations = [], []
+    for e in load(DATA / 'spells.json'):
+        here = {b: fb.title_pages(e['name'], v) for b, v in full.items()}
+        n, book = e.get('page_printed_en'), e.get('book_id')
+        if n and n not in here.get(book, []) and [b for b, v in here.items() if b != book and n in v]:
+            pages.append((e['slug'], book, n))
+        n, book = mig.page_number(e.get('reference'), r'p\. \d+'), catalog.find(e.get('manual_name') or '')
+        if n and n not in here.get(book, []):
+            elsewhere = [p for p in here.get(book, []) if p]
+            others = [b for b, v in here.items() if b != book and n in v]
+            if elsewhere or len(others) == 1:
+                citations.append((e['slug'], e.get('manual_name'), n, others or elsewhere))
+    assert not pages, pages[:10]
+    assert not citations, citations[:10]
+
+
+def test_book_and_page_of_known_srd_entries():
+    feats = {e['slug']: e for e in load(DATA / 'feats.json')}
+    classes = {e['slug']: e for e in load(DATA / 'classes.json')}
+    got = [(e['source_book'], e['source_page'], e['book_id'], e['page_printed_en'])
+           for e in (classes['barbarian'], classes['wizard'], feats['acrobatic'])]
+    book = "Player's Handbook v.3.5"
+    assert got == [(book, '24', 'PH', 24), (book, '55', 'PH', 55), (book, '89', 'PH', 89)]
+    assert 'page_printed_en' not in classes['archmage'], 'il DMG inglese non è stato letto: nessuna pagina inventata'
 
 
 def test_no_skill_showing_english_is_marked_italian():
@@ -293,6 +422,124 @@ def test_frontend_merge_is_the_same_without_new_fields(cat, tmp_path):
                           str(DATA / f'i18n/it/{cat}.json'), json.dumps(sorted(prov.ALL_FIELDS))],
                          capture_output=True, text=True, check=True).stdout.split()
     assert out[0] == 'uguali' and int(out[1]) == len(load(DATA / f'{cat}.json'))
+
+
+NODE_RENDER = r"""
+const fs=require('fs'),vm=require('vm');
+const [,,appPath,i18nPath,sourcesPath,dataPath,lang]=process.argv;
+const src=fs.readFileSync(appPath,'utf8');
+const fn=n=>{const a=src.indexOf('function '+n+'(');if(a<0)throw new Error('manca '+n);
+  return src.slice(a,src.indexOf('}',src.slice(a).search(/^}/m)+a)+1)};
+const sourcesData=JSON.parse(fs.readFileSync(sourcesPath,'utf8'));
+const sourceBookMap={};  // come in loadSources di app.js
+for(const [k,v] of Object.entries(sourcesData)){const n=(v.name_en||'').toLowerCase();if(n)sourceBookMap[n]=k;}
+const span=()=>({set textContent(v){this.h=String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')},
+  get innerHTML(){return this.h}});
+const ctx=vm.createContext({console,localStorage:{getItem(){return null},setItem(){}},sourcesData,sourceBookMap,
+  document:{createElement:span},isFullTextSearch:()=>false,searchInput:null,highlightHtml:h=>h});
+vm.runInContext(fs.readFileSync(i18nPath,'utf8')+';currentLang='+JSON.stringify(lang)+';',ctx);
+const names=['esc','escAllowInline','renderFields','renderDesc','renderDetailTitle','renderSourceBadge',
+  'resolveSourceAbbr','renderSourceFooter','hasItalianText','hasTranslatedText','renderSpell','renderFeat','renderClass'];
+vm.runInContext(names.map(fn).join(';\n')+';this.r={spells:renderSpell,feats:renderFeat,classes:renderClass};',ctx);
+const items=JSON.parse(fs.readFileSync(dataPath,'utf8'));
+console.log(JSON.stringify(items.map(([c,b,o])=>{
+  const [e]=ctx.applyOverlay([b],o?{[b.slug]:o}:null);return ctx.r[c](e);})));
+"""
+
+
+def render(tmp_path, *items, lang='it'):
+    """Pannello di dettaglio dell'app vera: applyOverlay di frontend/i18n.js, poi renderSpell, renderFeat o renderClass
+    di frontend/app.js con renderFields e renderSourceFooter veri e il catalogo data/sources.json.
+
+    items: (categoria, voce inglese, voce dell'overlay o None).
+    """
+    js, data = tmp_path / 'r.js', tmp_path / 'e.json'
+    js.write_text(NODE_RENDER, encoding='utf-8')
+    data.write_text(json.dumps(items), encoding='utf-8')
+    out = subprocess.run(['node', str(js), str(ROOT / 'frontend/app.js'), str(ROOT / 'frontend/i18n.js'),
+                          str(DATA / 'sources.json'), str(data), lang],
+                         capture_output=True, encoding='utf-8', check=True).stdout
+    return json.loads(out)
+
+
+def field_html(label, value):
+    """Come renderFields: etichetta, poi il valore con l'HTML scappato tranne i/em/b/strong."""
+    v = str(value).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    v = re.sub(r'&lt;(/?(?:i|em|b|strong))&gt;', r'<\1>', v)
+    return f'<span class="field-label">{label}</span><div class="field-value">{v}</div>'
+
+
+def footer(html):
+    return re.findall(r'source-footer-lang">(\w+)</span> ([^<]*)</div>', html)
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='node non installato')
+def test_app_shows_the_italian_text_of_feats_and_not_the_english_fields(tmp_path):
+    """L'overlay ha solo desc_html: l'app mostrava benefit, normal e special inglesi al posto del testo italiano."""
+    base = {e['slug']: e for e in load(DATA / 'feats.json')}
+    feats = [e for e in load(DATA / 'i18n/it/feats.json') if e.get('language') == 'it']
+    assert len(feats) > 100
+    shown = render(tmp_path, *[('feats', base[e['slug']], e) for e in feats])
+    for e, html in zip(feats, shown):
+        main, _, english = html.partition('<details')
+        assert e['desc_html'] in main and 'detail.english_text' in english, e['slug']
+        for field in ('benefit', 'normal', 'special', 'prerequisites'):
+            assert f'>detail.feat.{field}<' not in main, (e['slug'], field)
+            # nessuna regola inglese si perde: sta nel riquadro a parte
+            value = base[e['slug']].get(field)
+            assert not value or field_html(f'detail.feat.{field}', value) in english, (e['slug'], field)
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='node non installato')
+def test_app_hides_the_english_summary_of_translated_spells(tmp_path):
+    """Punto 9: anche sopra un testo 'mixed' (italiano con una tabella inglese) il riassunto inglese non va."""
+    s = {'slug': 'x', 'desc_html': '<p>A ball of fire.</p>', 'short_description': 'A ball of fire.'}
+    it, mixed, en = render(tmp_path, *[('spells', s, {'slug': 'x', 'desc_html': '<p>Una palla di fuoco.</p>',
+                                                       'language': lang}) for lang in ('it', 'mixed', 'en')])
+    assert 'A ball of fire.' not in it and 'A ball of fire.' not in mixed and 'A ball of fire.' in en
+    base = {e['slug']: e for e in load(DATA / 'spells.json')}
+    mixed = [e for e in load(DATA / 'i18n/it/spells.json') if e.get('language') == 'mixed']
+    assert {'chill-metal', 'teleport', 'tree-stride'} <= {e['slug'] for e in mixed}
+    for e, html in zip(mixed, render(tmp_path, *[('spells', base[e['slug']], e) for e in mixed])):
+        assert base[e['slug']].get('short_description') and 'spell-summary' not in html, e['slug']
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='node non installato')
+def test_app_still_shows_english_feats_as_before(tmp_path):
+    f = {'slug': 'x', 'benefit': 'B', 'normal': 'N', 'special': 'S', 'prerequisites': 'P', 'desc_html': 'DESC'}
+    for lang in ('en', 'mixed'):
+        (html,) = render(tmp_path, ('feats', f, {'slug': 'x', 'language': lang}))
+        assert field_html('detail.feat.benefit', 'B') in html and 'DESC' not in html
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='node non installato')
+def test_app_does_not_show_an_empty_english_box(tmp_path):
+    """Punto 10: un talento italiano senza regole inglesi non ha il riquadro 'Testo inglese' vuoto."""
+    feat = {'slug': 'x', 'desc_html': 'x'}
+    (html,) = render(tmp_path, ('feats', feat, {'slug': 'x', 'desc_html': '<p>Testo</p>', 'language': 'it'}))
+    assert '<p>Testo</p>' in html and '<details' not in html
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='node non installato')
+def test_app_shows_the_english_and_the_italian_citation(tmp_path):
+    """Punto 8: l'overlay traduce source_book. Sotto "EN" deve restare il libro inglese, sotto "IT" quello italiano
+    con la sua pagina; un source_book non tradotto lascia il nome italiano al catalogo, come prima."""
+    def item(cat, slug):
+        base = next(e for e in load(DATA / f'{cat}.json') if e['slug'] == slug)
+        return cat, base, next((e for e in load(DATA / f'i18n/it/{cat}.json') if e['slug'] == slug), None)
+    got = [footer(h) for h in render(tmp_path, item('classes', 'barbarian'), item('feats', 'acrobatic'),
+                                     item('classes', 'abjurant-champion'), item('spells', 'fireball'))]
+    assert got == [
+        [('EN', "Player's Handbook v.3.5, p. 24"), ('IT', 'Manuale del Giocatore 3.5, pag. 24')],
+        [('EN', "Player's Handbook v.3.5, p. 89"), ('IT', 'Manuale del Giocatore 3.5, pag. 89')],
+        [('EN', 'Complete Mage, p. 50'), ('IT', 'Perfetto Mago, pag. 50')],
+        [('EN', "Player's Handbook v.3.5, p. 231"), ('IT', 'Manuale del Giocatore 3.5, pag. 266')],
+    ]
+    base = {'slug': 'x', 'source': 'dndtools', 'source_book': 'Complete Adventurer', 'source_page': '7'}
+    (same,) = render(tmp_path, ('feats', base, {'slug': 'x', 'source_book': 'Complete Adventurer'}))
+    assert footer(same) == [('EN', 'Complete Adventurer, p. 7'), ('IT', 'Perfetto Avventuriero')]
+    (en,) = render(tmp_path, item('classes', 'barbarian')[:2] + (None,), lang='en')
+    assert footer(en) == [('EN', "Player's Handbook v.3.5, p. 24")]
 
 
 def test_overlay_fields_never_replace_the_english_citation():
@@ -391,6 +638,85 @@ def test_crowdin_import_of_new_text_resets_the_origin(crowdin_copy, monkeypatch)
     module('crowdin_sync', crowdin_copy, monkeypatch).import_translations('it')
     e = next(x for x in load(crowdin_copy / 'data/i18n/it/feats.json') if x['slug'] == slug)
     assert (e['language'], e['text_origin']) == ('it', 'unknown')
+
+
+def test_crowdin_import_marks_new_short_fields_as_unverified(crowdin_copy, monkeypatch):
+    """Crowdin non dice quali traduzioni sono approvate: entrano, ma la voce elenca cosa è da verificare."""
+    p = crowdin_copy / 'data/i18n/crowdin/it/spells.json'
+    flat = load(p)
+    flat['fireball.school'] = 'Scuola Nuova'
+    p.write_text(json.dumps(flat, ensure_ascii=False), encoding='utf-8')
+    module('crowdin_sync', crowdin_copy, monkeypatch).import_translations('it')
+    was = next(e for e in load(DATA / 'i18n/it/spells.json') if e['slug'] == 'fireball')
+    e = next(e for e in load(crowdin_copy / 'data/i18n/it/spells.json') if e['slug'] == 'fireball')
+    assert 'school' in e['unverified_fields'] and e['school'] == 'Scuola Nuova'
+    assert (e['language'], e['text_origin']) == (was['language'], was['text_origin']), 'il testo non è cambiato'
+
+
+def test_unverified_fields_are_short_fields_present_in_the_entry():
+    for cat in prov.CATEGORIES:
+        for e in load(DATA / f'i18n/it/{cat}.json'):
+            for f in e.get('unverified_fields', []):
+                assert e.get(f) and f not in prov.MAIN_TEXT[cat], (cat, e['slug'], f)
+
+
+@pytest.mark.parametrize('cat', ALL_CATEGORIES)
+def test_crowdin_import_without_changes_leaves_the_file_identical(crowdin_copy, monkeypatch, cat):
+    """Ordine di voci e campi, fine riga e fine file: un import senza novità non deve produrre differenze."""
+    p = crowdin_copy / f'data/i18n/it/{cat}.json'
+    before = p.read_bytes()
+    module('crowdin_sync', crowdin_copy, monkeypatch).import_translations('it')
+    assert p.read_bytes().replace(b'\r\n', b'\n') == before.replace(b'\r\n', b'\n')
+    assert b'\r' not in p.read_bytes()
+
+
+def test_overlay_fields_have_the_type_of_the_english_field(crowdin_copy, monkeypatch):
+    """I traits delle razze erano diventati un testo: renderRace li scorre come elenco e il dettaglio andava in errore."""
+    for root in (ROOT, crowdin_copy):
+        if root is crowdin_copy:
+            module('crowdin_sync', root, monkeypatch).import_translations('it')
+        for cat in ALL_CATEGORIES:
+            base = {e['slug']: e for e in load(DATA / f'{cat}.json')}
+            for e in load(root / f'data/i18n/it/{cat}.json'):
+                for f, v in e.items():
+                    if base[e['slug']].get(f) and f not in prov.ALL_FIELDS:
+                        assert isinstance(v, type(base[e['slug']][f])), (cat, e['slug'], f)
+
+
+def test_crowdin_partial_export_loses_nothing(crowdin_copy, monkeypatch):
+    """Un export parziale non deve cancellare voci, testi e pagine; una chiave di una voce che non esiste si ignora."""
+    p = crowdin_copy / 'data/i18n/crowdin/it/spells.json'
+    flat = load(p)
+    want = load(crowdin_copy / 'data/i18n/it/spells.json')
+    partial = {k: v for k, v in flat.items() if not k.startswith('fireball.')}
+    partial.update({'aid.desc_html': None, 'voce-sparita.name': 'Nome'})
+    p.write_text(json.dumps(partial, ensure_ascii=False), encoding='utf-8')
+    module('crowdin_sync', crowdin_copy, monkeypatch).import_translations('it')
+    assert load(crowdin_copy / 'data/i18n/it/spells.json') == want
+
+
+def test_crowdin_import_keeps_texts_that_crowdin_does_not_have(crowdin_copy, monkeypatch):
+    """Il testo delle regole è troppo lungo per Crowdin: un testo italiano già presente non va cancellato."""
+    p = crowdin_copy / 'data/i18n/it/rules.json'
+    d = load(p)
+    d[0]['desc_html'] = '<p>Il testo della regola che non sta su Crowdin.</p>'
+    p.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')
+    module('crowdin_sync', crowdin_copy, monkeypatch).import_translations('it')
+    assert load(p)[0]['desc_html'] == d[0]['desc_html']
+
+
+def test_crowdin_import_that_fails_leaves_the_file_whole(crowdin_copy, monkeypatch):
+    sync = module('crowdin_sync', crowdin_copy, monkeypatch)
+    p = crowdin_copy / 'data/i18n/it/skills.json'  # la prima categoria importata
+    before = p.read_bytes()
+
+    def broken(*a, **k):
+        raise RuntimeError('interrotto')
+    monkeypatch.setattr(sync.json, 'dumps', broken)
+    monkeypatch.setattr(sync.json, 'dump', broken)
+    with pytest.raises(RuntimeError):
+        sync.import_translations('it')
+    assert p.read_bytes() == before
 
 
 def old_crowdin_listen_keys(root):

@@ -334,6 +334,93 @@ def test_refresh_does_nothing_on_categories_without_provenance():
     assert new == {'slug': 'a', 'desc_html': IT_TEXT}
 
 
+def skill_refresh(old, **new):
+    base = {'slug': 'a', 'check': EN_TEXT, 'action': EN_TEXT + ' z'}
+    e = {**old, **new}
+    prov.refresh_after_import(e, old, base, 'skills')
+    return e
+
+
+MACHINE = {'language': 'mixed', 'text_origin': 'machine_from_en', 'translated_fields': ['check'], 'translated_from': 'en',
+           'translation_model': 'm', 'translation_date': '2026-12-02'}
+
+
+def test_machine_label_survives_when_crowdin_changes_another_field():
+    """Se resta anche un solo campo tradotto in automatico, l'etichetta non si può perdere."""
+    e = skill_refresh({'slug': 'a', 'check': IT_TEXT, **MACHINE}, action=SRD_IT_TEXT)
+    assert (e['text_origin'], e['translation_model'], e['language']) == ('machine_from_en', 'm', 'it')
+    e = skill_refresh({'slug': 'a', 'check': IT_TEXT, **MACHINE}, action=EN_TEXT + ' z')
+    assert (e['text_origin'], e['language'], e['translated_fields']) == ('machine_from_en', 'mixed', ['check'])
+
+
+def test_changed_text_is_not_reviewed_any_more():
+    old = {'slug': 'a', 'desc_html': SRD_IT_TEXT, 'language': 'it', 'text_origin': 'unknown',
+           'translation_source': 'ocr', 'reviewed': True}
+    new = dict(old, desc_html=IT_TEXT)
+    prov.refresh_after_import(new, old, BASE, 'spells')
+    assert new['reviewed'] is False and 'translation_source' not in new
+    same = dict(old, name='Nome')
+    prov.refresh_after_import(same, old, BASE, 'spells')
+    assert same['reviewed'] is True and same['translation_source'] == 'ocr'
+
+
+def test_declared_entry_without_text_gets_no_language(repo):
+    e = {'slug': 'lost', 'name': 'Perduto', 'text_origin': 'machine_from_en'}
+    prov.set_text_provenance(e, {'slug': 'lost', 'desc_html': EN_TEXT}, 'spells')
+    assert 'language' not in e
+
+
+def test_page_of_one_book_is_never_put_on_another(repo):
+    p = repo / 'data/feats.json'
+    d = read(p)
+    d[0].update(book_id='PH')
+    dump(p, d)
+    mig.migrate(repo)
+    e = entry(repo, 'feats.json', 'bold')
+    assert e['book_id'] == 'PH' and 'page_printed_en' not in e, 'la pagina 33 è di PG'
+
+
+def test_english_ability_names_do_not_look_italian():
+    """'Con' è anche Constitution: 10 mostri inglesi risultavano misti."""
+    assert prov.text_language('Str 9, Dex 13, Con 10, poison DC 10 Con 11, Con 12 of the round') == 'en'
+
+
+def test_italian_text_with_an_english_table_is_mixed():
+    table = '<table><tr><td>Type of tree</td><td>oak, ash, yew, large pine, any other tree</td></tr></table>'
+    base = {'desc_html': EN_TEXT + table}
+    assert prov.overlay_language({'desc_html': IT_TEXT * 4 + table}, base, 'spells')[0] == 'mixed'
+    assert prov.overlay_language({'desc_html': IT_TEXT * 4}, base, 'spells')[0] == 'it'
+
+
+# ── Campi brevi importati da Crowdin ─────────────────────────────────────
+
+SPELL = {'slug': 'a', 'name': 'Aid', 'school': 'Evocation', 'level': 'Cleric 3', 'manual_name': 'Complete Mage'}
+SHORT = ['name', 'school', 'level', 'manual_name']
+
+
+def mark(old, **new):
+    e = {**old, **new}
+    prov.mark_unverified(e, old, SPELL, SHORT)
+    return e.get('unverified_fields')
+
+
+def test_short_field_changed_by_crowdin_is_unverified():
+    assert mark(dict(SPELL), school='Invocazione') == ['school']
+
+
+def test_unchanged_or_still_english_fields_are_not_marked():
+    assert mark(dict(SPELL)) is None
+    assert mark(dict(SPELL, school='Invocazione')) is None
+    assert mark(dict(SPELL, school='Invocazione'), school='Evocation') is None
+
+
+def test_unverified_mark_is_kept_and_extended_by_later_imports():
+    old = dict(SPELL, school='Invocazione', unverified_fields=['school'])
+    assert mark(old) == ['school']
+    assert mark(old, level='Chierico 3') == ['school', 'level']
+    assert mark(old, school='Evocation') is None, 'tornato inglese, niente da verificare'
+
+
 # ── Casi al confine trovati nei dati veri ────────────────────────────────
 
 def test_book_name_with_broken_accent_is_recognised(repo):
@@ -481,3 +568,58 @@ def test_short_text_without_known_words_is_unknown(repo):
     mig.migrate(repo)
     e = entry(repo, 'i18n/it/spells.json', 'fireball')
     assert (e['language'], e['text_origin']) == ('unknown', 'unknown')
+
+
+# ── Revisione del 2026-12-03 (punti 1 e 2) ───────────────────────────────
+
+def test_declared_machine_text_still_english_is_not_marked_italian():
+    """Punto 1: un testo dichiarato automatico ma uguale all'inglese è inglese, non 'it'."""
+    e = {'slug': 'x', 'desc_html': EN_TEXT, 'text_origin': 'machine_from_en'}
+    prov.set_text_provenance(e, {'slug': 'x', 'desc_html': EN_TEXT}, 'spells')
+    assert (e['language'], e['text_origin']) == ('en', 'machine_from_en')
+    e = {'slug': 'x', 'desc_html': IT_TEXT, 'text_origin': 'machine_from_en'}
+    prov.set_text_provenance(e, {'slug': 'x', 'desc_html': EN_TEXT}, 'spells')
+    assert e['language'] == 'it'
+
+
+def test_refresh_of_declared_skill_measures_the_language():
+    """Punto 1, voci con più campi: l'unico campo rimasto 'automatico' è inglese (il modello l'ha lasciato così)."""
+    still_english = EN_TEXT.replace('roar', 'roar and smoke')
+    e = skill_refresh({'slug': 'a', 'check': still_english, **MACHINE}, action=EN_TEXT + ' z')
+    assert (e['text_origin'], e['language']) == ('machine_from_en', 'en')
+
+
+def test_new_entry_from_crowdin_gets_its_short_fields_marked():
+    """Punto 2a: una voce che l'overlay non aveva entra da Crowdin con i campi brevi da verificare."""
+    e = dict(SPELL, school='Invocazione', level='Chierico 3')
+    prov.mark_unverified(e, None, SPELL, SHORT)
+    assert e['unverified_fields'] == ['school', 'level']
+
+
+def test_class_table_is_text_not_a_short_field():
+    """Punto 2b: table_html e desc_html_dndtools sono testi: se Crowdin li cambia la revisione non vale più."""
+    base = {'slug': 'a', 'desc_html': EN_TEXT, 'table_html': '<table><tr><td>Level</td></tr></table>',
+            'desc_html_dndtools': EN_TEXT}
+    for field in ('table_html', 'desc_html_dndtools'):
+        old = {'slug': 'a', 'desc_html': IT_TEXT, 'language': 'it', 'text_origin': 'official_it',
+               'translation_source': 'pdf', 'reviewed': True}
+        new = dict(old, **{field: '<table><tr><td>Livello della classe</td></tr></table>'})
+        prov.refresh_after_import(new, old, base, 'classes')
+        assert new['reviewed'] is False and 'translation_source' not in new, field
+        assert field in prov.text_fields('classes')
+
+
+def test_crowdin_import_does_not_mark_class_tables_as_short_fields(tmp_path, monkeypatch):
+    """Punto 2b, con l'import vero: una tabella tradotta non finisce in unverified_fields."""
+    import importlib
+    sync = importlib.import_module('crowdin_sync')
+    monkeypatch.setattr(sync, 'ROOT', str(tmp_path))
+    d = tmp_path / 'data'
+    dump(d / 'classes.json', [{'slug': 'a', 'name': 'Adept', 'desc_html': EN_TEXT, 'table_html': '<p>Level</p>'}])
+    dump(d / 'i18n/it/classes.json', [{'slug': 'a', 'name': 'Adepto', 'desc_html': IT_TEXT, 'reviewed': True}])
+    dump(d / 'i18n/crowdin/it/classes.json', {'a.name': 'Adepto', 'a.desc_html': IT_TEXT,
+                                               'a.table_html': '<p>Livello della classe</p>'})
+    sync.import_translations('it')
+    (e,) = read(d / 'i18n/it/classes.json')
+    assert e['table_html'] == '<p>Livello della classe</p>'
+    assert 'table_html' not in e.get('unverified_fields', []) and e['reviewed'] is False
