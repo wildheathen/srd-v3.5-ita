@@ -7,8 +7,9 @@ revisionate da una persona e quelle con il testo ufficiale nell'SRD italiano.
 Scrive: scripts/colab/inputs/mt_batch.jsonl, mt_terms.json   (ignorati da git, si rigenerano)
         docs/stima-traduzione-automatica.md                  stima del lavoro
 
-Uso: python scripts/mt_prepare.py [--include-mixed]
+Uso: python scripts/mt_prepare.py [--include-mixed] [--terms-only]
      --include-mixed: anche le voci il cui "italiano" è ancora in gran parte inglese
+     --terms-only: riscrive solo mt_terms.json (per esempio con un glossario nuovo durante un lotto già partito)
 """
 import argparse
 import csv
@@ -87,7 +88,7 @@ def load_terms():
     named = []
     for cat in ["spells", "feats", "classes", "races", "skills"]:
         it = {e["slug"]: e.get("name") for e in overlay(cat)}
-        named += [(e["name"], it.get(e["slug"])) for e in load(f"data/{cat}.json")]
+        named += [(e["name"], it.get(e["slug"]), mc.TIPI_CATEGORIA[cat]) for e in load(f"data/{cat}.json")]
     return mc.build_terms(rows, named)
 
 
@@ -206,10 +207,15 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--include-mixed", action="store_true")
+    ap.add_argument("--terms-only", action="store_true", help="riscrive solo mt_terms.json")
     a = ap.parse_args()
-    batch, excl = prepare(a.include_mixed)
     terms = load_terms()
     INPUTS.mkdir(exist_ok=True)
+    if a.terms_only:
+        (INPUTS / "mt_terms.json").write_text(json.dumps(terms, ensure_ascii=False, indent=0), encoding="utf-8")
+        print("termini", len(terms), "ambigui", sum(bool(t.get("ambiguo")) for t in terms.values()))
+        return
+    batch, excl = prepare(a.include_mixed)
     with open(INPUTS / "mt_batch.jsonl", "w", encoding="utf-8", newline="\n") as f:
         for e in batch:
             f.write(json.dumps(e, ensure_ascii=False) + "\n")

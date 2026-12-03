@@ -13,7 +13,7 @@ I PDF e le immagini delle pagine **non vanno mai nel repository**: le PNG stanno
 | `vllm_server.py` | VM | avvia/ferma un server vLLM compatibile OpenAI (la stessa interfaccia che userà il C#) |
 | `ocr_bench.py` | VM | Chandra OCR 2, LightOnOCR-3-4B, MinerU2.5-Pro sulle pagine → un `.json` e un `.md` per pagina |
 | `translate_bench.py` | VM (`--summary-only` anche su PC) | Qwen3.8-27B e Gemma-4-31B-it: chrF, termini, unità, tempo |
-| `translate_batch.py` | VM | traduzione automatica a lotti con Gemma-4-31B (ingresso da `scripts/mt_prepare.py`) |
+| `translate_batch.py` | VM | traduzione automatica a lotti con Gemma-4-31B (ingresso da `scripts/mt_prepare.py`); `--retry-flagged [tipi]` ritraduce solo i campi da rivedere |
 | `mt_units.py`, `mt_checks.py` | PC e VM | misure con segnaposto, scelta delle voci, termini, controlli |
 | `embed_bench.py` | VM | multilingual-e5, bge-m3, Qwen3-Embedding: recall@5/10 e MRR |
 | `wotc_archive.py` | VM CPU (o PC per prove piccole) | scarica l'archivio web WotC D&D 3e dalla Wayback Machine (vedi sotto) |

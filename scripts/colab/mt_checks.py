@@ -132,34 +132,88 @@ endurance leadership mobility toughness military common poor pack riding pot rop
 ladder mirror paper bell belt boots cloak gloves hat rations bread cheese meat horse mule dog club dagger sling net""".split())
 
 
+# Tipo del termine dalla descrizione del glossario (serve alla pre-sostituzione: negli elenchi di incantesimi
+# vale solo un nome di incantesimo, non l'abilità omonima)
+_TIPI_GLOSSARIO = [("[Spells]", "spell"), ("[Feats] Feat type", "altro"), ("[Feats]", "feat"), ("[Skills]", "skill"),
+                   ("[Classes]", "class"), ("[Monsters] Monster stat", "altro"), ("[Monsters] Monster", "monster"),
+                   ("[Monsters] Creature", "creature_type"), ("[Combat] Condition", "condition"),
+                   ("[Equipment] Equipment term", "altro"), ("[Equipment] Equipment", "equipment"),
+                   ("[Sourcebooks]", "book"), ("[Races]", "race")]
+TIPI_CATEGORIA = {"spells": "spell", "feats": "feat", "skills": "skill", "classes": "class", "races": "race",
+                  "monsters": "monster", "equipment": "equipment"}
+
+
+def glossary_type(description):
+    d = description or ""
+    return next((t for p, t in _TIPI_GLOSSARIO if d.startswith(p)), "altro")
+
+
 def build_terms(glossary_rows, named):
     """Termini EN -> IT. Il glossario ufficiale ha la precedenza; i nomi già tradotti nell'overlay lo completano.
 
-    named: elenco di (nome EN, nome IT). Ritorna {EN: {"it", "nome": bool}}.
+    named: elenco di (nome EN, nome IT) o (nome EN, nome IT, tipo).
+    Ritorna {EN: {"it", "nome": bool, "tipo": str}}; "ambiguo": True se lo stesso nome inglese indica anche una
+    cosa di un altro tipo con un'altra traduzione (Heal: l'abilità Guarire e l'incantesimo Guarigione).
+    Due traduzioni dello stesso tipo non sono ambiguità: vince la prima (il glossario ufficiale).
     """
-    terms, lower = {}, set()
+    terms, lower = {}, {}
+
+    def other_sense(en, it, tipo):
+        t = lower.get(en.lower())
+        if t and tipo != terms[t]["tipo"] and no_accents(terms[t]["it"]).lower() != no_accents(it).lower():
+            terms[t]["ambiguo"] = True
+
     for r in glossary_rows:
         en, it = r["Term"].strip(), r["Term (IT)"].strip()
-        if not en or not it or en.lower() == it.lower() or en.lower() in lower:
+        if not en or not it or en.lower() == it.lower():
             continue
-        lower.add(en.lower())
+        if en.lower() in lower:
+            other_sense(en, it, glossary_type(r.get("Description")))
+            continue
+        lower[en.lower()] = en
         nome = r.get("Description", "").startswith(
             ("[Spells]", "[Feats] Feat", "[Equipment] Equipment", "[Monsters] Monster", "[Classes] Class", "[Skills]"))
-        terms[en] = {"it": it, "nome": nome}
-    for en, it in named:
-        en, it = (en or "").strip(), (it or "").strip()
-        if en and it and en.lower() != it.lower() and en.lower() not in lower:
-            lower.add(en.lower())
-            terms[en] = {"it": it, "nome": True}
+        terms[en] = {"it": it, "nome": nome, "tipo": glossary_type(r.get("Description"))}
+    for item in named:
+        en, it = (item[0] or "").strip(), (item[1] or "").strip()
+        tipo = item[2] if len(item) > 2 else None
+        if not en or not it or en.lower() == it.lower():
+            continue
+        if en.lower() in lower:
+            if tipo:
+                other_sense(en, it, tipo)
+            continue
+        lower[en.lower()] = en
+        terms[en] = {"it": it, "nome": True, "tipo": tipo or "altro"}
     return terms
 
 
+# Forme rovesciate del glossario ("Dispel Magic, Greater"): nel testo si scrivono nell'ordine naturale
+_ROVESCIATO = re.compile(r"^(?P<head>.+), (?P<mod>Greater|Lesser|Mass|Improved|Major|Minor|Superior|Swift|Quickened|Communal)$")
+# dopo un nome di una parola sola, una parola con la maiuscola indica un nome proprio ("Mount Othrys"); queste no
+_DOPO_NOME = {"save", "saves", "check", "checks"}
+
+
 class TermIndex:
-    """Cerca i termini in un testo. Indice per prima parola: regge migliaia di termini."""
+    """Cerca i termini in un testo. Indice per prima parola: regge migliaia di termini.
+
+    Le forme rovesciate del glossario si cercano solo nell'ordine naturale ("greater dispel magic"): scritte
+    così nel testo sono quasi sempre due voci di un elenco ("<i>harm</i>, <i>mass bull's strength</i>").
+    """
 
     def __init__(self, terms):
-        self.terms, self.first = terms, {}
+        self.terms, self.first, self._pat = dict(terms), {}, {}
+        keys = []
         for en in terms:
+            m = _ROVESCIATO.match(en)
+            if m:
+                alias = f"{m.group('mod')} {m.group('head')}"
+                if alias.lower() not in {k.lower() for k in self.terms if k[:1].lower() == alias[:1].lower()}:
+                    self.terms[alias] = terms[en]
+                    keys.append(alias)
+                continue
+            keys.append(en)
+        for en in keys:
             w = re.findall(r"\w+", no_accents(en).lower())
             if w:
                 self.first.setdefault(w[0], []).append(en)
@@ -177,13 +231,17 @@ class TermIndex:
             for en in self.first.get(m.group(0).lower(), ()):
                 e = no_accents(en)
                 chunk = text[m.start():m.start() + len(e)]
-                if chunk.lower() != e.lower() or re.match(r"[\w]", text[m.start() + len(e):]):
-                    continue
+                if chunk.lower() != e.lower() or re.match(r"\w|-\w", text[m.start() + len(e):]) \
+                        or re.search(r"\w-$", text[:m.start()]):
+                    continue  # parola più lunga o composta col trattino ("Wolf-Spider")
                 if e.isupper() and len(e) <= 4 and chunk != e:
                     continue
                 if re.fullmatch(r"\w+", e) and not e.isupper() and (e.lower() in AMBIGUI or self.terms[en]["nome"]):
                     prev = text[:m.start()].rstrip(" ")
                     mid = bool(prev) and prev[-1] not in ".!?:;\n•(" and chunk[0].isupper()
+                    nxt = re.match(r"[ \t]+([A-Z]\w*)", text[m.start() + len(e):])
+                    if mid and nxt and nxt.group(1).lower() not in _DOPO_NOME:
+                        mid = False  # nome proprio: "Mount Othrys", "Greater Cronus"
                     if not mid and e.lower() not in italics:
                         continue
                 pos = m.start() + len(e)
@@ -191,6 +249,187 @@ class TermIndex:
                     found[en] = self.terms[en]["it"]
                 break
         return found
+
+    def pattern(self, en):
+        """Regex del termine inglese nell'HTML grezzo: spazi, &nbsp; e apostrofi in tutte le grafie."""
+        p = self._pat.get(en)
+        if p is None:
+            parts = []
+            for t in re.findall(r"\w+|\s+|.", en):
+                if t.isspace():
+                    parts.append(r"(?:\s|&nbsp;|&#160;)+")
+                elif t in "'’":
+                    parts.append(r"(?:['’?]|&#39;|&#8217;|&rsquo;|Â)")
+                else:
+                    parts.append(re.escape(t))
+            p = self._pat[en] = re.compile("".join(parts) + r"(?!\w)", re.I)
+        return p
+
+    def presubstitute(self, html):
+        """Scrive in italiano, nel testo inglese, i nomi ufficiali che si riconoscono senza dubbi.
+
+        Ritorna (html, sostituzioni). Vedi presubstitute() del modulo per le regole.
+        """
+        return presubstitute(html, self)
+
+
+# ------------------------------------------------------------------ sigle delle capacità
+
+# Sigle ufficiali dell'SRD italiano: "capacità straordinaria (Str)", "capacità soprannaturale (Sop)",
+# "capacità magica (Mag)" (sources/pdf-ita, Glossario). Solo dentro le parentesi, maiuscole esatte.
+SIGLE = {"Ex": "Str", "Su": "Sop", "Sp": "Mag"}
+_SIGLA = r"(?:Ex|Su|Sp)"
+_SIGLE_RE = re.compile(rf"\((\s*{_SIGLA}\s*(?:(?:,|/|\bor\b|\bo\b|\band\b|\be\b)\s*{_SIGLA}\s*)*)\)")
+
+
+def fix_abbreviations(html):
+    """(Ex) -> (Str), (Su) -> (Sop), (Sp) -> (Mag), anche "(Ex o Su)". Idempotente; tocca solo il testo, non i tag."""
+    def one(m):
+        inner = re.sub(rf"\b{_SIGLA}\b", lambda x: SIGLE[x.group(0)], m.group(1))
+        inner = re.sub(r"\bor\b", "o", re.sub(r"\band\b", "e", inner))
+        return f"({inner})"
+    return "".join(p if p.startswith("<") else _SIGLE_RE.sub(one, p) for p in re.split(r"(<[^>]*>)", html))
+
+
+# ------------------------------------------------------------------ pre-sostituzione dei nomi
+
+# Tipi di termine che si scrivono già in italiano nel sorgente. Le condizioni no: sono aggettivi e in italiano
+# cambiano con genere e numero ("stordito/storditi"); restano nell'elenco dei termini obbligatori del prompt.
+TIPI_PRESOSTITUZIONE = {"spell", "feat", "skill", "class", "monster", "creature_type"}
+# parole minuscole ammesse dentro un nome con le iniziali maiuscole ("Magic Circle against Evil")
+_PICCOLE = set("of the and or to from with against in on a an for by at into upon vs".split())
+# inizio di un elenco di incantesimi: "5th—", "5th Â", "At will—", "3/day—", "0 (5/day)—"
+_LIVELLO = re.compile(r"(?:\b\d+(?:st|nd|rd|th)\b(?:\s*level)?|\b0\b|\bat will\b|\b\d+/day\b|\bconstant\b)"
+                      r"[^—–:;.<]{0,20}?\s*(?:—|–|:|Â|&mdash;|&#8212;|&ndash;|&#8211;|-)\s*", re.I)
+_DOPO_ABILITA = re.compile(r"\s+(?:checks?|ranks?|skill)\b", re.I)
+_DOPO_INCANTESIMO = re.compile(r"\s+spells?\b", re.I)
+_BLOCCO_TAG = re.compile(r"</?(?:p|li|tr|td|th|h\d|div|table|ul|ol|caption|br|hr)\b", re.I)
+
+
+def _lower_it(it, en):
+    """Nome italiano in minuscolo, come nel testo dei manuali ("colpo infuocato"), tranne i nomi propri presi
+    dall'inglese ("freccia acida di Melf") e i numeri romani ("evoca mostri IX")."""
+    keep = {w.lower() for w in re.findall(r"([A-Za-z]+)['’]s\b", en)}  # "Melf's Acid Arrow": Melf è un nome proprio
+    return re.sub(r"[^\W\d_]+", lambda m: m.group(0) if m.group(0).lower() in keep or (m.group(0).isupper()
+                                                                                       and len(m.group(0)) > 1)
+                  else m.group(0).lower(), it)
+
+
+def _is_title(text):
+    words = re.findall(r"[^\W\d_]+", text)
+    big = [w for w in words if w.lower() not in _PICCOLE]
+    return bool(big) and all(w[0].isupper() for w in big) and not text.isupper()
+
+
+def _whole_item(node, s, e):
+    """Il nome occupa da solo una voce di un elenco (separatori , ; : — o i bordi del corsivo)."""
+    left = node[:s].rstrip()
+    right = re.sub(r"^[\s*†‡]+", "", node[e:])
+    left_ok = not left or left[-1] in ",;:—–" or left.endswith(("Â", "&mdash;", "&#8212;", "&ndash;", "&#8211;"))
+    right_ok = not right or right[0] in ",;.:)(" or right.startswith(("&nbsp;(", " ("))
+    return left_ok and right_ok
+
+
+def presubstitute(html, index):
+    """Scrive in italiano, nel testo inglese, i nomi ufficiali riconosciuti con sicurezza; il resto lo fa il modello.
+
+    Un nome del glossario (incantesimo, talento, abilità, classe, mostro, tipo di creatura) si sostituisce solo se:
+    - "corsivo": occupa da solo il corsivo o una voce di un elenco in corsivo ("<i>flame strike</i>",
+      "<i>heal, raise dead</i>"); solo incantesimi, o nomi di più parole;
+    - "elenco": è una voce di un elenco di incantesimi che inizia con "5th—", "At will—", "3/day—"; solo incantesimi;
+    - "maiuscole": è scritto con le iniziali maiuscole; un nome di una parola sola solo a metà frase, se non è una
+      parola comune (AMBIGUI) e non è seguito da un'altra maiuscola (nome proprio: "Mount Othrys");
+      un'abilità di una parola comune solo prima di check/ranks ("Hide checks");
+    - "spell": è seguito da "spell" ("a true seeing spell").
+    Mai: plurali e parole attaccate (il nome deve finire lì), termini ambigui (stesso nome inglese con due
+    traduzioni), sigle tutte maiuscole, termini il cui italiano ha numeri che l'inglese non ha
+    ("Manuale del Giocatore 3.5"). Il nome più lungo vince ("greater dispel magic" prima di "dispel magic").
+    Le sigle delle capacità tra parentesi diventano quelle italiane ("(Su)" -> "(Sop)").
+    Ritorna (html, [{"en", "it", "testo", "regola"}]).
+    """
+    parts = re.split(r"(<[^>]*>)", html)
+    out, subs, italic, tail = [], [], 0, "\n"
+    for part in parts:
+        if part.startswith("<"):
+            out.append(part)
+            m = re.match(r"<(/?)(i|em)\b", part, re.I)
+            if m:
+                italic = max(0, italic + (-1 if m.group(1) else 1))
+            if _BLOCCO_TAG.match(part):
+                tail = "\n"
+            continue
+        node = fix_abbreviations(part)
+        subs += [{"en": x, "it": SIGLE[x], "testo": m.group(0), "regola": "sigla", "corsivo": bool(italic),
+                  "contesto": part[max(0, m.start() - 60):m.end() + 40]}
+                 for m in _SIGLE_RE.finditer(part) for x in re.findall(_SIGLA, m.group(1))]
+        spans, pos = [], 0
+        for m in re.finditer(r"(?:(?!Â)\w)+", node):  # "Â" è un residuo di codifica al posto di apostrofi e trattini
+            if m.start() < pos:
+                continue
+            for en in index.first.get(no_accents(m.group(0)).lower(), ()):
+                mm = index.pattern(en).match(node, m.start())
+                if not mm:
+                    continue
+                pos = mm.end()  # il primo nome che combacia (il più lungo) prende il posto, anche se non si sostituisce
+                rule = _presub_rule(index.terms[en], en, node, mm, italic, tail)
+                if rule:
+                    text = mm.group(0)
+                    it = index.terms[en]["it"]
+                    lower = all(w.islower() or re.fullmatch(r"[IVXL]+", w) for w in re.findall(r"[^\W\d_]+", text.replace("Â", " ")))
+                    it = _lower_it(it, en) if lower else it
+                    spans.append((mm.start(), mm.end(), it))
+                    subs.append({"en": en, "it": it, "testo": text, "regola": rule, "corsivo": bool(italic),
+                                 "contesto": node[max(0, mm.start() - 60):mm.end() + 40]})
+                break
+        if spans:
+            buf, last = [], 0
+            for s, e, it in spans:
+                buf += [node[last:s], it]
+                last = e
+            node = "".join(buf) + node[last:]
+        out.append(node)
+        plain = unescape(part)
+        tail = (tail + plain)[-3:] if plain.strip() else tail + plain
+    return "".join(out), subs
+
+
+def _presub_rule(term, en, node, mm, italic, tail):
+    tipo = term.get("tipo") or ("nome" if term.get("nome") else "altro")
+    if tipo not in TIPI_PRESOSTITUZIONE | {"nome"} or term.get("ambiguo"):
+        return None
+    if en.isupper() or len(en) < 4 or re.findall(r"\d", term["it"]) != re.findall(r"\d", en):
+        return None
+    text = mm.group(0)
+    if re.match(r"-\w", node[mm.end():]) or re.search(r"\w-$", node[:mm.start()]):
+        return None  # parola composta col trattino: "Miska the Wolf-Spider"
+    if text.isupper() and len(text) > 3:
+        return None  # titoli tutti maiuscoli ("FLAME STRIKE"): rari, si lasciano al modello
+    single = re.fullmatch(r"\w+", en) is not None
+    spell = tipo == "spell" or (tipo == "nome" and not single)
+    if italic and _whole_item(node, mm.start(), mm.end()) and (spell or (not single and tipo != "creature_type")):
+        return "corsivo"
+    if spell and tipo != "nome" and _whole_item(node, mm.start(), mm.end()):
+        before = node[:mm.start()]
+        lv = list(_LIVELLO.finditer(before))
+        if lv and not re.search(r"\.\s", before[lv[-1].end():]):
+            return "elenco"
+    if _is_title(text):
+        if not single:
+            return "maiuscole"
+        prev = (tail + unescape(node[:mm.start()])).rstrip(" \t\xa0")
+        mid = bool(prev) and prev[-1] not in ".!?:;\n•(—–"
+        nxt = re.match(r"(?:\s|&nbsp;)+([A-Z]\w*)", node[mm.end():])
+        # dopo un'altra maiuscola è parte di un nome più lungo ("Undulating Displacement (Su)"): solo tipi e classi
+        # ("Large Outsider", "Arcane Hierophant") restano nomi da tradurre
+        in_name = re.search(r"[A-Z][a-z]+(?:\s|&nbsp;)+$", node[:mm.start()]) and tipo not in ("creature_type", "class")
+        if mid and not in_name and not (nxt and nxt.group(1).lower() not in _DOPO_NOME):
+            if en.lower() not in AMBIGUI:
+                return "maiuscole"
+            if tipo == "skill" and _DOPO_ABILITA.match(node, mm.end()):
+                return "maiuscole"
+    if spell and tipo != "nome" and (not single or en.lower() not in AMBIGUI) and _DOPO_INCANTESIMO.match(node, mm.end()):
+        return "spell"
+    return None
 
 
 def term_regex(it):
@@ -254,8 +493,11 @@ def check_field(en_html, it_ph, items, terms_given=None, finish="stop"):
     na, nb = numbers(prot), numbers(it_ph)
     if na - nb:
         add("numeri_mancanti", ", ".join(sorted((na - nb).elements())))
-    if nb - na:
-        add("numeri_in_piu", ", ".join(sorted((nb - na).elements())))
+    # numeri che vengono dal nome ufficiale di un termine ("Player's Handbook" = "Manuale del Giocatore 3.5")
+    from_terms = {x for en, it in (terms_given or {}).items() for x in numbers(it) - numbers(en)}
+    extra = Counter({k: v for k, v in (nb - na).items() if k not in from_terms})
+    if extra:
+        add("numeri_in_piu", ", ".join(sorted(extra.elements())))
     plain = strip_html(it_ph)
     for m in _UNIT_IT.finditer(plain):
         if m.group(0) not in strip_html(en_html):
@@ -275,6 +517,35 @@ def check_field(en_html, it_ph, items, terms_given=None, finish="stop"):
     for x in mt_units.leftover(en_html):
         add("misura_non_riconosciuta", x)
     return final, problems
+
+
+def stored_terms(field):
+    """Termini segnalati come mancanti in un campo già tradotto: {EN: IT}."""
+    return dict(p["dettaglio"].split(" = ", 1) for p in field.get("problemi") or []
+                if p["tipo"] == "termine_mancante" and " = " in p["dettaglio"])
+
+
+def residual_problems(field):
+    """Problemi di un campo già tradotto che restano dopo le correzioni senza ritraduzione (le sigle)."""
+    probs = field.get("problemi") or []
+    if not any(p["tipo"] == "termine_mancante" for p in probs):
+        return probs
+    low = no_accents(strip_html(fix_abbreviations(field.get("it") or "")))
+    terms = stored_terms(field)
+    return [p for p in probs if p["tipo"] != "termine_mancante" or " = " not in p["dettaglio"]
+            or not term_regex(terms[p["dettaglio"].split(" = ", 1)[0]]).search(low)]
+
+
+def recheck(field, en_text, index=None):
+    """Ricontrolla un campo di testo già tradotto con le regole attuali, dopo aver corretto le sigle.
+
+    en_text: inglese di partenza (come in mt_batch.jsonl). Senza index i termini sono quelli già segnalati
+    come mancanti. Ritorna (testo finale, problemi).
+    """
+    src = compact(en_text)
+    terms = index.find(mt_units.protect(src)[0], cap=400) if index is not None else stored_terms(field)
+    finish = "length" if any(p["tipo"] == "troncata" for p in field.get("problemi") or []) else "stop"
+    return check_field(src, fix_abbreviations(field["it_ph"]), field["misure"], terms, finish)
 
 
 def unit_warnings(items):
