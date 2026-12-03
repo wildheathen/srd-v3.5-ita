@@ -38,7 +38,11 @@ for i in $(seq 1 60); do [ -d "$D" ] && break; sleep 30; done
 log "copio i PDF e il lavoro già fatto da Drive"
 [ "$BOOKS" = NONE ] || for f in "${EN[@]}"; do cp -n "$D/pdf-en/archive-org/originali/$f" /content/pdf/en/ 2>/dev/null; done
 [ "$PHB_IT" = 1 ] && cp -n "$D/pdf/$PHB" /content/pdf/it/ 2>/dev/null
-cp -rn "$D/ocr/en/." /content/ocr-batch/en/ 2>/dev/null
+if [ -n "$BOOKS" ]; then  # solo i manuali da leggere: copiare tutte le pagine da Drive richiede ore
+  for b in ${BOOKS//,/ }; do [ -d "$D/ocr/en/$b" ] && mkdir -p /content/ocr-batch/en/$b && cp -rn "$D/ocr/en/$b/." /content/ocr-batch/en/$b/ 2>/dev/null; done
+else
+  cp -rn "$D/ocr/en/." /content/ocr-batch/en/ 2>/dev/null
+fi
 [ -d "$D/ocr/it/PH" ] && cp -rn "$D/ocr/it/PH" /content/ocr-batch/it/ 2>/dev/null
 for x in mt_prova mt; do [ -d "$D/traduzioni/$x" ] && mkdir -p /content/out/$x && cp -rn "$D/traduzioni/$x/." /content/out/$x/; done
 log "PDF inglesi: $(ls /content/pdf/en | wc -l)/11, PHB: $(ls /content/pdf/it | wc -l); pagine già fatte: $(find /content/ocr-batch -name 'p*.json' | wc -l)"

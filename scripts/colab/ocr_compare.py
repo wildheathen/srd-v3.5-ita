@@ -8,6 +8,8 @@ Italiano: pagine scansionate del Manuale del Giocatore; senza riferimento, si mi
   python ocr_compare.py run --engine oxr --url http://127.0.0.1:8080/v1 --out /content/ocrcmp      # solo modello, pagina intera
   python ocr_compare.py run --engine oxrfull --url http://127.0.0.1:8000 --out /content/ocrcmp      # catena completa (impaginazione + modello), come la demo
   python ocr_compare.py score --out /content/ocrcmp
+Tabelle: prepare-tables sceglie pagine con tabelle nei PDF digitali (riferimento: celle da PyMuPDF find_tables),
+poi run come sopra e score-tables: quanto testo delle celle finisce in una tabella, e quante celle sono separate giuste.
 Le parti senza rete e senza GPU (normalizzazione, punteggi, scelta delle pagine) sono provate in tests/.
 """
 import argparse
@@ -81,6 +83,63 @@ def find_markdown(obj):
         parts = [p for p in parts if p is not None]
         return "\n\n".join(parts) if parts else None
     return None
+
+
+class _TableParser:
+    """Tabelle HTML -> elenco di tabelle, ognuna elenco di righe di celle (testo)."""
+    def __init__(self):
+        from html.parser import HTMLParser
+        outer = self
+        self.tables, self._row, self._cell = [], None, None
+
+        class P(HTMLParser):
+            def handle_starttag(self, tag, attrs):
+                if tag == "table":
+                    outer.tables.append([])
+                elif tag == "tr" and outer.tables:
+                    outer._row = []
+                elif tag in ("td", "th") and outer._row is not None:
+                    outer._cell = []
+
+            def handle_endtag(self, tag):
+                if tag in ("td", "th") and outer._cell is not None:
+                    outer._row.append(" ".join(outer._cell).strip()); outer._cell = None
+                elif tag == "tr" and outer._row is not None and outer.tables:
+                    outer.tables[-1].append(outer._row); outer._row = None
+
+            def handle_data(self, data):
+                if outer._cell is not None:
+                    outer._cell.append(data)
+        self.parser = P()
+
+
+def parse_tables(text):
+    """Tabelle in un testo OCR: HTML (<table>) e markdown a barre (| a | b |)."""
+    tp = _TableParser()
+    tp.parser.feed(text or "")
+    tables = [t for t in tp.tables if t]
+    block = []
+    for line in (text or "").splitlines() + [""]:
+        if re.match(r"^\s*\|.*\|\s*$", line):
+            if not re.match(r"^\s*\|[\s:|-]+\|\s*$", line):  # riga separatrice |---|
+                block.append([c.strip() for c in line.strip().strip("|").split("|")])
+        elif block:
+            tables.append(block); block = []
+    return tables
+
+
+def table_scores(ref_tables, hyp_tables):
+    """contenuto: parole delle celle di riferimento ritrovate nelle celle delle tabelle lette (richiamo);
+    celle: unità di riferimento (una cella, o una riga dentro una cella fusa) uguali a una cella letta."""
+    ref_words = Counter(w for t in ref_tables for r in t for c in r for w in normalize(c or ""))
+    hyp_words = Counter(w for t in hyp_tables for r in t for c in r for w in normalize(c or ""))
+    contenuto = sum((ref_words & hyp_words).values()) / sum(ref_words.values()) if ref_words else None
+    units = [" ".join(normalize(u)) for t in ref_tables for r in t for c in r for u in (c or "").split("\n")]
+    units = [u for u in units if u]
+    hyp_cells = {" ".join(normalize(c)) for t in hyp_tables for r in t for c in r}
+    celle = sum(u in hyp_cells for u in units) / len(units) if units else None
+    return {"contenuto": None if contenuto is None else round(contenuto, 3),
+            "celle": None if celle is None else round(celle, 3), "tabelle_lette": len(hyp_tables)}
 
 
 def summarize(rows):
@@ -188,6 +247,52 @@ def run(out, engine, url, workers):
             vllm_server.stop(proc)
 
 
+def prepare_tables(out, k, seed):
+    import pymupdf
+    (out / "img").mkdir(parents=True, exist_ok=True)
+    pages = []
+    for book, pdf in EN_BOOKS.items():
+        doc = pymupdf.open(pdf)
+        found = []
+        for i in range(8, doc.page_count - 4):
+            for strat in ("lines", "text"):
+                try:
+                    tabs = [t for t in doc[i].find_tables(strategy=strat).tables if t.row_count >= 4 and t.col_count >= 3]
+                except Exception:
+                    tabs = []
+                if tabs:
+                    found.append((i, [t.extract() for t in tabs]))
+                    break
+        for i, tables in sorted(random.Random(seed).sample(found, min(k, len(found)))):
+            pid = f"{book}_p{i:03d}"
+            (out / "img" / f"{pid}.png").write_bytes(render(doc, i))
+            pages.append({"id": pid, "lingua": "en", "riferimento": doc[i].get_text(), "tabelle": tables})
+    (out / "pages.json").write_text(json.dumps(pages, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"preparate {len(pages)} pagine con tabelle", flush=True)
+
+
+def score_tables(out):
+    pages = json.loads((out / "pages.json").read_text(encoding="utf-8"))
+    engines = [d.name for d in out.iterdir() if d.is_dir() and d.name != "img"]
+    result = {}
+    for e in engines:
+        rows = []
+        for p in pages:
+            f = out / e / f"{p['id']}.json"
+            rec = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"errore": "mancante"}
+            raw = rec.get("testo") or ""
+            if e == "oxrfull" and isinstance(rec.get("risposta"), (dict, list)):
+                raw += "\n" + json.dumps(rec["risposta"], ensure_ascii=False)  # le tabelle possono stare solo nel JSON
+            rows.append({"id": p["id"], **table_scores(p["tabelle"], parse_tables(raw)), "errore": rec.get("errore")})
+        def mean(k):
+            xs = [r[k] for r in rows if r.get(k) is not None]
+            return round(sum(xs) / len(xs), 3) if xs else None
+        result[e] = {"media": {"pagine": len(rows), "contenuto_in_tabella": mean("contenuto"), "celle_giuste": mean("celle"),
+                               "pagine_senza_tabella": sum(r["tabelle_lette"] == 0 for r in rows)}, "pagine": rows}
+        print(e, result[e]["media"], flush=True)
+    (out / "score_tables.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def score(out):
     pages = json.loads((out / "pages.json").read_text(encoding="utf-8"))
     engines = [d.name for d in out.iterdir() if d.is_dir() and d.name != "img"]
@@ -219,7 +324,7 @@ def score(out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("phase", choices=["prepare", "run", "score"])
+    ap.add_argument("phase", choices=["prepare", "run", "score", "prepare-tables", "score-tables"])
     ap.add_argument("--out", default="/content/ocrcmp")
     ap.add_argument("--engine", choices=["chandra", "oxr", "oxrfull"])
     ap.add_argument("--url", default="http://127.0.0.1:8080/v1")
@@ -231,6 +336,10 @@ def main():
     out = Path(a.out)
     if a.phase == "prepare":
         prepare(out, a.k_en, a.k_it, a.seed)
+    elif a.phase == "prepare-tables":
+        prepare_tables(out, a.k_en, a.seed)
+    elif a.phase == "score-tables":
+        score_tables(out)
     elif a.phase == "run":
         run(out, a.engine, a.url, a.workers)
     else:

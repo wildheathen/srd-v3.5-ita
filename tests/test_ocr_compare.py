@@ -36,3 +36,23 @@ def test_find_markdown_in_risposte_di_forma_diversa():
 def test_summarize_conta_errori_e_ignora_i_vuoti():
     s = oc.summarize([{"f1": 1.0, "ordine": 0.5, "secondi": 2}, {"errore": "x", "secondi": 4}])
     assert s == {"pagine": 2, "f1_parole": 1.0, "ordine": 0.5, "secondi_medi": 3.0, "errori": 1}
+
+
+def test_parse_tables_html_e_markdown():
+    html = "<table><tr><th>Level</th><th>Bonus</th></tr><tr><td>1st</td><td>+1</td></tr></table>"
+    md = "testo\n| Level | Bonus |\n|---|---|\n| 1st | +1 |\n\nfine"
+    assert oc.parse_tables(html) == [[["Level", "Bonus"], ["1st", "+1"]]]
+    assert oc.parse_tables(md) == [[["Level", "Bonus"], ["1st", "+1"]]]
+    assert oc.parse_tables("solo testo, nessuna tabella") == []
+
+
+def test_table_scores_celle_fuse_e_testo_fuori_tabella():
+    ref = [[["Level", "Bonus"], ["1st\n2nd", "+1\n+2"]]]          # righe fuse da find_tables
+    good = [[["Level", "Bonus"], ["1st", "+1"], ["2nd", "+2"]]]
+    s = oc.table_scores(ref, good)
+    assert s == {"contenuto": 1.0, "celle": 1.0, "tabelle_lette": 1}
+    s = oc.table_scores(ref, [])                                    # tabella letta come prosa
+    assert s == {"contenuto": 0.0, "celle": 0.0, "tabelle_lette": 0}
+    merged = [[["Level Bonus"], ["1st +1 2nd +2"]]]                 # contenuto giusto, celle sbagliate
+    s = oc.table_scores(ref, merged)
+    assert s["contenuto"] == 1.0 and s["celle"] == 0.0
