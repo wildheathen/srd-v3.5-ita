@@ -13,6 +13,9 @@ let dataCache = {};
 let debounceTimer = null;
 let sourcesData = null;
 let sourceBookMap = null;   // reverse map: normalised source_book → abbreviation key
+let sourceSlugMap = null;   // slug of the English book name ("complete-mage") → abbreviation key (#35)
+let classNames = null;      // data/class-names.json: English key → {kind, it, aliases} (#35)
+let classAliases = null;    // any spelling in the data, lower case → English key
 
 // ── Virtual scroll state ────────────────────────────────────────────────
 const VS_ROW_HEIGHT = 56;  // px per result item: 52px card + 4px gap (see .result-item in style.css)
@@ -53,18 +56,6 @@ function vsFindRowAtY(scrollY) {
   return lo;
 }
 let vsRafPending = false;   // debounce rAF for scroll handler
-
-// Known spell domains (EN + IT) — everything NOT in this set is treated as a class
-const SPELL_DOMAINS = new Set([
-  // Standard D&D 3.5 domains
-  'Air', 'Animal', 'Chaos', 'Death', 'Destruction', 'Earth', 'Evil', 'Fire',
-  'Good', 'Healing', 'Knowledge', 'Law', 'Luck', 'Magic', 'Plant',
-  'Protection', 'Strength', 'Sun', 'Travel', 'Trickery', 'War', 'Water',
-  // IT domain names
-  'Aria', 'Animale', 'Caos', 'Morte', 'Distruzione', 'Terra', 'Male', 'Fuoco',
-  'Bene', 'Guarigione', 'Conoscenza', 'Legge', 'Fortuna', 'Magia', 'Vegetale',
-  'Protezione', 'Forza', 'Sole', 'Viaggio', 'Inganno', 'Guerra', 'Acqua',
-]);
 
 // School-of-magic color map (EN + IT names). Deep colours: white text on them is >= 4.5:1 (DESIGN.md).
 const SCHOOL_COLORS = {
@@ -370,21 +361,103 @@ function updateTabLabels() {
 
 // ── Spell level parsing helper ───────────────────────────────────────────
 
+// "Cleric 1, Chierico 2, Wu Jen 1 (acqua)" → [{cls, key, lvl}]; key is the same for every spelling (#35)
 function parseSpellLevels(levelStr) {
   if (!levelStr) return [];
   return levelStr.split(/[,;]/).map((part) => {
     const trimmed = part.trim();
-    const match = trimmed.match(/^(.+?)\s+(\d+)$/);
-    if (match) return { cls: match[1], lvl: parseInt(match[2]) };
+    const match = trimmed.match(/^(.+?)\s+(\d+)(?:\s*\([^)]*\))?$/);
+    if (match) return { cls: match[1], key: classKey(match[1]), lvl: parseInt(match[2]) };
     return null;
   }).filter(Boolean);
+}
+
+// ── Class and domain names (data/class-names.json, #35) ─────────────────
+
+function buildClassAliases(table) {
+  const map = {};
+  for (const [key, e] of Object.entries(table || {})) {
+    [key, e.it, ...(e.aliases || [])].forEach((n) => { if (n) map[n.toLowerCase()] = key; });
+  }
+  return map;
+}
+
+// Canonical English key of a class or domain as written in the data ("Chierico" → "Cleric")
+function classKey(name) {
+  const n = String(name).trim();
+  return (classAliases && classAliases[n.toLowerCase()]) || n;
+}
+
+// Name of a class or domain key in the current language
+function classLabel(key) {
+  const e = classNames && classNames[key];
+  const lang = getCurrentLang();
+  return (e && lang !== 'en' && e[lang]) || key;
+}
+
+// Class and domain keys used by the spells, by kind: {base, prestige, domain}, each sorted by label
+function spellClassOptions(data) {
+  const groups = { base: new Set(), prestige: new Set(), domain: new Set() };
+  data.forEach((s) => parseSpellLevels(s.level).forEach((l) => {
+    const kind = (classNames && classNames[l.key] && classNames[l.key].kind) || 'prestige';
+    (groups[kind] || groups.prestige).add(l.key);
+  }));
+  const out = {};
+  for (const [kind, set] of Object.entries(groups)) {
+    out[kind] = [...set].sort((a, b) => classLabel(a).localeCompare(classLabel(b)));
+  }
+  return out;
+}
+
+// Does the spell have this class/domain key at one of the selected levels?
+function spellMatchesClass(item, key, levels) {
+  const parsed = parseSpellLevels(item.level);
+  if (parsed.length === 0) return !key && levels.size === 10; // unknown level: only with no class and all levels
+  if (key) return parsed.some((l) => l.key === key && levels.has(l.lvl));
+  return parsed.some((l) => levels.has(l.lvl));
+}
+
+// ── Manual of a spell (#35) ──────────────────────────────────────────────
+
+function slugifyName(name) {
+  return String(name || '').toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+// Key of data/sources.json for the spell's source: the key itself, the slug of the English name
+// ("complete-mage" → "CM"), or else the book_id
+function sourceKey(item) {
+  const src = item.source;
+  if (!src || !sourcesData) return src || '';
+  if (sourcesData[src]) return src;
+  if (sourceSlugMap && sourceSlugMap[src]) return sourceSlugMap[src];
+  if (item.book_id && sourcesData[item.book_id]) return item.book_id;
+  return src;
+}
+
+// ── Challenge rating (#35) ───────────────────────────────────────────────
+
+// Same rating however it is written ("1/2" or the broken "Â1/2"); a lone dash, also the broken U+0097, becomes a dash
+function crKey(cr) {
+  const s = String(cr).trim();
+  const m = s.match(/\d+\s*\/\s*\d+|\d+(?:\.\d+)?/);
+  if (m) return m[0].replace(/\s+/g, '');
+  return /^[\u0097\u2013\u2014-]$/.test(s) ? '\u2014' : s;
+}
+
+// Number for sorting: 1/10 < 1/8 < … < 1/2 < 1 < 2; dash and "Varies" last
+function crValue(cr) {
+  const k = crKey(cr);
+  const f = k.match(/^(\d+)\/(\d+)$/);
+  if (f) return Number(f[1]) / Number(f[2]);
+  const n = Number(k);
+  return k !== '' && !isNaN(n) ? n : Infinity;
 }
 
 function getSpellSortLevel(item, filterCls) {
   const levels = parseSpellLevels(item.level);
   if (levels.length === 0) return -1;  // no level → sentinel
   if (filterCls) {
-    const match = levels.find(l => l.cls === filterCls);
+    const match = levels.find(l => l.key === filterCls);
     return match ? match.lvl : Math.min(...levels.map(l => l.lvl));
   }
   return Math.min(...levels.map(l => l.lvl));
@@ -574,43 +647,25 @@ async function populateSpellFilters() {
     schoolSel.innerHTML += `<option value="${esc(s)}">${esc(s)}</option>`;
   });
 
-  // Split classes and domains (anything NOT in SPELL_DOMAINS is a class)
-  const classSet = new Set();
-  const domainSet = new Set();
-  data.forEach((s) => {
-    parseSpellLevels(s.level).forEach((l) => {
-      if (SPELL_DOMAINS.has(l.cls)) {
-        domainSet.add(l.cls);
-      } else {
-        classSet.add(l.cls);
-      }
-    });
-  });
-
+  // Classes and domains: one option per key, label in the current language (#35)
+  const opts = spellClassOptions(data);
+  const optionsHtml = (keys) => keys.map((k) => `<option value="${esc(k)}">${esc(classLabel(k))}</option>`).join('');
   const classSel = document.getElementById('filter-class');
-  [...classSet].sort().forEach((c) => {
-    classSel.innerHTML += `<option value="${esc(c)}">${esc(c)}</option>`;
-  });
+  classSel.innerHTML += `<optgroup label="${esc(t('filter.group.base_classes'))}">${optionsHtml(opts.base)}</optgroup>`
+    + `<optgroup label="${esc(t('filter.group.prestige_classes'))}">${optionsHtml(opts.prestige)}</optgroup>`;
+  document.getElementById('filter-domain').innerHTML += optionsHtml(opts.domain);
 
-  const domainSel = document.getElementById('filter-domain');
-  [...domainSet].sort().forEach((d) => {
-    domainSel.innerHTML += `<option value="${esc(d)}">${esc(d)}</option>`;
-  });
-
-  // Sources (manuals)
-  const sourceSet = new Set(data.map((s) => s.source).filter(Boolean));
+  // Sources (manuals): one option per data/sources.json key
   const sourceSel = document.getElementById('filter-source');
-  if (sourceSel) {
+  if (sourceSel && sourcesData) {
     const lang = getCurrentLang();
-    [...sourceSet].sort().forEach((src) => {
-      const info = sourcesData[src];
-      const label = info
-        ? (lang === 'en' ? info.abbreviation : (info.abbreviation_it || info.abbreviation))
-        : src;
-      const fullName = info
-        ? (lang === 'en' ? info.name_en : (info.name_it || info.name_en))
-        : src;
-      sourceSel.innerHTML += `<option value="${esc(src)}" title="${esc(fullName)}">${esc(label)} — ${esc(fullName)}</option>`;
+    const keys = [...new Set(data.map(sourceKey).filter(Boolean))];
+    const label = (k) => { const i = sourcesData[k]; return i ? (lang === 'en' ? i.name_en : (i.name_it || i.name_en)) : k; };
+    keys.sort((x, y) => label(x).localeCompare(label(y)));
+    keys.forEach((k) => {
+      const info = sourcesData[k];
+      const abbr = info ? (lang === 'en' ? info.abbreviation : (info.abbreviation_it || info.abbreviation)) : '';
+      sourceSel.innerHTML += `<option value="${esc(k)}" title="${esc(label(k))}">${esc(label(k))}${abbr ? ` (${esc(abbr)})` : ''}</option>`;
     });
   }
 }
@@ -641,13 +696,9 @@ async function populateMonsterFilters() {
   if (!data) return;
 
   // CRs
-  const crs = [...new Set(data.map((m) => m.challenge_rating).filter(Boolean))];
-  crs.sort((a, b) => {
-    const na = parseFloat(a.replace('–', '-'));
-    const nb = parseFloat(b.replace('–', '-'));
-    if (!isNaN(na) && !isNaN(nb)) return na - nb;
-    return a.localeCompare(b);
-  });
+  // CRs as numbers: 1/10 … 1/2, 1, 2 …, then dash and "Varies" (#35)
+  const crs = [...new Set(data.map((m) => m.challenge_rating).filter(Boolean).map(crKey))];
+  crs.sort((a, b) => (crValue(a) - crValue(b)) || a.localeCompare(b));
   const crSel = document.getElementById('filter-cr');
   crs.forEach((cr) => {
     crSel.innerHTML += `<option value="${esc(cr)}">${t('meta.cr')} ${esc(cr)}</option>`;
@@ -783,26 +834,17 @@ async function renderResults() {
     if (school) filtered = filtered.filter((s) => s.school === school);
 
     const source = document.getElementById('filter-source')?.value;
-    if (source) filtered = filtered.filter((s) => s.source === source);
+    if (source) filtered = filtered.filter((s) => sourceKey(s) === source);
 
-    // Filter by class/domain + levels
-    filtered = filtered.filter((s) => {
-      const parsed = parseSpellLevels(s.level);
-      if (parsed.length === 0) return levels.size === 10; // show unknown-level if all selected
-      if (filterCls) {
-        // Must have this class/domain AND level in selected set
-        return parsed.some((l) => l.cls === filterCls && levels.has(l.lvl));
-      }
-      // Any class at a selected level
-      return parsed.some((l) => levels.has(l.lvl));
-    });
+    // Filter by class/domain + levels (keys: "Chierico" and "Cleric" are the same class, #35)
+    filtered = filtered.filter((s) => spellMatchesClass(s, filterCls, levels));
 
     // Sort by level (lowest first within the selected class/domain)
     filtered.sort((a, b) => {
       const aLevels = parseSpellLevels(a.level);
       const bLevels = parseSpellLevels(b.level);
-      const aMin = Math.min(...aLevels.map((l) => filterCls ? (l.cls === filterCls ? l.lvl : 99) : l.lvl));
-      const bMin = Math.min(...bLevels.map((l) => filterCls ? (l.cls === filterCls ? l.lvl : 99) : l.lvl));
+      const aMin = Math.min(...aLevels.map((l) => filterCls ? (l.key === filterCls ? l.lvl : 99) : l.lvl));
+      const bMin = Math.min(...bLevels.map((l) => filterCls ? (l.key === filterCls ? l.lvl : 99) : l.lvl));
       if (aMin !== bMin) return aMin - bMin;
       return a.name.localeCompare(b.name);
     });
@@ -815,7 +857,7 @@ async function renderResults() {
   } else if (currentTab === 'monsters') {
     const cr = document.getElementById('filter-cr')?.value;
     const mtype = document.getElementById('filter-mtype')?.value;
-    if (cr) filtered = filtered.filter((m) => m.challenge_rating === cr);
+    if (cr) filtered = filtered.filter((m) => m.challenge_rating && crKey(m.challenge_rating) === cr);
     if (mtype) filtered = filtered.filter((m) => m.type && m.type.replace(/\s*\(.*\)/, '').replace(/^(?:Fine|Diminutive|Tiny|Small|Medium(?:-Size)?|Large|Huge|Gargantuan|Colossal)\s+/i, '').trim() === mtype);
   } else if (currentTab === 'skills') {
     const cat = document.getElementById('filter-skill-category')?.value;
@@ -1978,6 +2020,18 @@ async function loadSources() {
         const n = (val.name_en || '').toLowerCase();
         if (n) sourceBookMap[n] = key;
       }
+      sourceSlugMap = {};
+      for (const [key, val] of Object.entries(sourcesData)) {
+        const sl = slugifyName(val.name_en);
+        if (sl && !(sl in sourceSlugMap)) sourceSlugMap[sl] = key;
+      }
+    }
+  } catch {}
+  try {
+    const res = await fetch(`${DATA_BASE}/class-names.json`);
+    if (res.ok) {
+      classNames = await res.json();
+      classAliases = buildClassAliases(classNames);
     }
   } catch {}
 }

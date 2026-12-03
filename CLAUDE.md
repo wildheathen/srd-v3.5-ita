@@ -176,6 +176,9 @@ python scripts/migrate_provenance.py --check   # solo conteggi; senza --check sc
 # ── Libro e pagina delle voci (idempotente; dopo migrate_provenance) ──
 python scripts/fix_books.py --check
 
+# ── Nomi di classi e domini per i filtri (data/class-names.json; dopo un cambio del livello degli incantesimi) ──
+python scripts/build_class_names.py --check
+
 # ── Import JSON → SQLite ──
 python scripts/import_to_db.py
 

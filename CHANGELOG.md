@@ -6,6 +6,14 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 
 ## [Non rilasciato]
 
+### Corretto
+- Filtri degli incantesimi e dei mostri (#35):
+  - una sola voce per classe, nella lingua scelta: «Chierico» trova anche i livelli scritti «Cleric» (con l'overlay italiano da 751 a 1.087 incantesimi); classi base e di prestigio separate nel menu. Chiave unica in `data/class-names.json`, generata da `scripts/build_class_names.py` (`--check` per controllarla);
+  - domini fuori dal menu delle classi: 53 domini con l'overlay italiano (7 con la chiave inglese dedotta, segnati `uncertain`);
+  - menu dei manuali con il nome del catalogo `data/sources.json` (italiano o inglese) e la sigla: nessuno slug;
+  - GS in ordine numerico (1/10, 1/8 … 1/2, 1, 2 …), «Varies» e il trattino in fondo; «Â1/2» va con 1/2;
+  - i livelli con una nota («Wu Jen 1 (acqua)») ora contano; con una classe scelta non compaiono più gli incantesimi senza livello.
+
 ### Cambiato
 - Nuovo aspetto dell'app, direzione «Carte sul tavolo» (variante colori pieni; regole in `DESIGN.md`):
   - panno verde e carte con la banda del colore della scuola o del tipo; sigla della scuola scritta nella riga; gettone con livello o GS;

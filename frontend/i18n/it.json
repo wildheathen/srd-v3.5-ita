@@ -16,6 +16,8 @@
   "filter.all_schools": "Tutte le scuole",
   "filter.all_classes": "Tutte le classi",
   "filter.all_domains": "Tutti i domini",
+  "filter.group.base_classes": "Classi base",
+  "filter.group.prestige_classes": "Classi di prestigio",
   "filter.all_types": "Tutti i tipi",
   "filter.all_categories": "Tutte le categorie",
   "filter.all_cr": "Tutti i GS",
