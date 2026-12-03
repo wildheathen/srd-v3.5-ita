@@ -4,6 +4,14 @@ Stato del lavoro per chi riprende (persona o agente). Aggiornato a ogni passaggi
 
 Ultimo aggiornamento: 2026-12-02, ramo `feat/mcp-distribuzione` (commit locali, **niente push** senza l'ok di Davide).
 
+## Dashboard di catalogo (ramo `feat/dashboard-aggiornata`, 2026-12-03, commit locale)
+
+- **Fatto**: `scripts/build_dashboard.py` legge i registri `<libro>.json` e `<libro>.en.json` insieme ai file pagina (per la stessa pagina vale lo stato del registro) e conta per lingua. Test in `tests/test_build_dashboard.py`.
+- **Dopo ogni nuovo import di pagine** (per esempio il resto di CW in inglese): `python scripts/build_dashboard.py` e commit di `catalogo.html` e `data/catalogo-stato.json`.
+- **Numeri alla generazione**: 190 manuali; italiano 735 pagine lette e 8 con problema (5 manuali, OCR); inglese 4.405 lette e 60 con problema (22 manuali; 3.976 pagine da testo digitale, 489 da OCR).
+- **Formato di `data/catalogo-stato.json`**: `pdf.it` e `pdf.en` sono elenchi; nuovi `lettura` per manuale e `totali`.
+- **Problema nei dati, non corretto**: le voci con `source: SC` (560 incantesimi) sono contate su *Sunless Citadel* invece che su *Spell Compendium* (`SpC`), che risulta a 0 voci. La dashboard raggruppa per `source`; il campo `book_id` della tappa 2 permetterebbe di correggerlo.
+
 ## Tappa 6, distribuzione (ramo `feat/mcp-distribuzione`)
 
 - **Fatto**: `mcp-server/README.md`, `docs/esporre-online.md`, `mcp-server/examples/`, `mcp-server/publish.ps1` e `publish.sh`; codice degli strumenti invariato; 12/12 test superati.

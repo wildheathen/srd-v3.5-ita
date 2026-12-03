@@ -1,9 +1,29 @@
 {
- "generato": "2026-12-02T22:35",
+ "generato": "2026-12-03T19:14",
  "riepilogo": {
-  "PDF presente, da leggere": 27,
-  "lettura in corso": 4,
+  "lettura in corso": 3,
+  "testo disponibile": 20,
+  "PDF presente, da leggere": 8,
   "manca il PDF": 159
+ },
+ "totali": {
+  "it": {
+   "manuali": 5,
+   "lette": 735,
+   "problema": 8,
+   "modi": {
+    "OCR": 743
+   }
+  },
+  "en": {
+   "manuali": 22,
+   "lette": 4405,
+   "problema": 60,
+   "modi": {
+    "testo digitale": 3976,
+    "OCR": 489
+   }
+  }
  },
  "manuali": [
   {
@@ -15,28 +35,54 @@
    "setting": null,
    "year": 2003,
    "pdf": {
-    "it": {
-     "tipo": "scansione_con_ocr",
-     "pagine": 328,
-     "file": "D&D.3.5e.-.ITA].-.Manuale.Base.I.v3.5.-.Manuale.del.Giocatore.(ocr).pdf"
-    },
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 322,
-     "file": "D&D 3.5 - Player's Handbook (Premium Edition).pdf"
-    }
+    "it": [
+     {
+      "tipo": "scansione_con_ocr",
+      "pagine": 328,
+      "file": "D&D.3.5e.-.ITA].-.Manuale.Base.I.v3.5.-.Manuale.del.Giocatore.(ocr).pdf"
+     }
+    ],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 322,
+      "file": "D&D 3.5 - Player's Handbook (Premium Edition).pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "letta": 322
+    }
+   },
+   "lettura": {
+    "it": {
+     "lette": 0,
+     "problema": 0,
+     "totale": 328,
+     "stati": {},
+     "modi": {}
+    },
+    "en": {
+     "lette": 322,
+     "problema": 0,
+     "totale": 322,
+     "stati": {
+      "letta": 322
+     },
+     "modi": {
+      "testo digitale": 322
+     }
+    }
    },
    "voci": {
     "spells": 603,
     "skills": 47
    },
    "voci_totali": 650,
-   "voci_tradotte": 603,
-   "stato": "PDF presente, da leggere"
+   "voci_tradotte": 602,
+   "stato": "lettura in corso"
   },
   {
    "id": "CAr",
@@ -47,22 +93,56 @@
    "setting": null,
    "year": 2004,
    "pdf": {
-    "it": {
-     "tipo": "scansione",
-     "pagine": 196,
-     "file": "[D&D 3.5 - Ita] Perfetto Arcanista - Guida Alla Magia Arcana Per Tutte Le Classi.pdf"
-    },
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 207,
-     "file": "D&D 3.5 - Complete Arcane.pdf"
-    }
+    "it": [
+     {
+      "tipo": "scansione",
+      "pagine": 196,
+      "file": "[D&D 3.5 - Ita] Perfetto Arcanista - Guida Alla Magia Arcana Per Tutte Le Classi.pdf"
+     }
+    ],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 207,
+      "file": "D&D 3.5 - Complete Arcane.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {
-     "letta": 1
+     "letta": 193,
+     "problema": 3
     },
-    "en": {}
+    "en": {
+     "problema": 2,
+     "letta": 205
+    }
+   },
+   "lettura": {
+    "it": {
+     "lette": 193,
+     "problema": 3,
+     "totale": 196,
+     "stati": {
+      "letta": 193,
+      "problema": 3
+     },
+     "modi": {
+      "OCR": 196
+     }
+    },
+    "en": {
+     "lette": 205,
+     "problema": 2,
+     "totale": 207,
+     "stati": {
+      "problema": 2,
+      "letta": 205
+     },
+     "modi": {
+      "testo digitale": 207
+     }
+    }
    },
    "voci": {
     "spells": 144,
@@ -70,7 +150,7 @@
    },
    "voci_totali": 165,
    "voci_tradotte": 2,
-   "stato": "lettura in corso"
+   "stato": "testo disponibile"
   },
   {
    "id": "BE",
@@ -81,16 +161,36 @@
    "setting": null,
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 198,
-     "file": "D&D 3.5 - Book of Exalted Deeds [OEF].pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 198,
+      "file": "D&D 3.5 - Book of Exalted Deeds [OEF].pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "problema": 2,
+     "letta": 196
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 196,
+     "problema": 2,
+     "totale": 198,
+     "stati": {
+      "problema": 2,
+      "letta": 196
+     },
+     "modi": {
+      "testo digitale": 198
+     }
+    }
    },
    "voci": {
     "spells": 119,
@@ -100,7 +200,7 @@
    },
    "voci_totali": 157,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "CD",
@@ -111,22 +211,56 @@
    "setting": null,
    "year": 2004,
    "pdf": {
-    "it": {
-     "tipo": "scansione",
-     "pagine": 192,
-     "file": "Perfetto Sacerdote.pdf"
-    },
-    "en": {
-     "tipo": "scansione",
-     "pagine": 204,
-     "file": "D&D 3.5 - Complete Divine.pdf"
-    }
+    "it": [
+     {
+      "tipo": "scansione",
+      "pagine": 192,
+      "file": "Perfetto Sacerdote.pdf"
+     }
+    ],
+    "en": [
+     {
+      "tipo": "scansione",
+      "pagine": 204,
+      "file": "D&D 3.5 - Complete Divine.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {
-     "letta": 1
+     "letta": 189,
+     "problema": 3
     },
-    "en": {}
+    "en": {
+     "letta": 203,
+     "problema": 1
+    }
+   },
+   "lettura": {
+    "it": {
+     "lette": 189,
+     "problema": 3,
+     "totale": 192,
+     "stati": {
+      "letta": 189,
+      "problema": 3
+     },
+     "modi": {
+      "OCR": 192
+     }
+    },
+    "en": {
+     "lette": 203,
+     "problema": 1,
+     "totale": 204,
+     "stati": {
+      "letta": 203,
+      "problema": 1
+     },
+     "modi": {
+      "OCR": 204
+     }
+    }
    },
    "voci": {
     "spells": 104,
@@ -134,7 +268,7 @@
    },
    "voci_totali": 130,
    "voci_tradotte": 0,
-   "stato": "lettura in corso"
+   "stato": "testo disponibile"
   },
   {
    "id": "PH2",
@@ -145,16 +279,28 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "scansione",
-     "pagine": 224,
-     "file": "D&D 3.5 - Players Handbook II.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "scansione",
+      "pagine": 224,
+      "file": "D&D 3.5 - Players Handbook II.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 0,
+     "problema": 0,
+     "totale": 224,
+     "stati": {},
+     "modi": {}
+    }
    },
    "voci": {
     "spells": 122,
@@ -174,22 +320,54 @@
    "setting": null,
    "year": 2005,
    "pdf": {
-    "it": {
-     "tipo": "scansione",
-     "pagine": 194,
-     "file": "[D&D 3.5 ITA] - Perfetto Avventuriero.pdf"
-    },
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 207,
-     "file": "D&D 3.5 - Complete Adventurer.pdf"
-    }
+    "it": [
+     {
+      "tipo": "scansione",
+      "pagine": 194,
+      "file": "[D&D 3.5 ITA] - Perfetto Avventuriero.pdf"
+     }
+    ],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 207,
+      "file": "D&D 3.5 - Complete Adventurer.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {
-     "letta": 1
+     "letta": 194
     },
-    "en": {}
+    "en": {
+     "problema": 2,
+     "letta": 205
+    }
+   },
+   "lettura": {
+    "it": {
+     "lette": 194,
+     "problema": 0,
+     "totale": 194,
+     "stati": {
+      "letta": 194
+     },
+     "modi": {
+      "OCR": 194
+     }
+    },
+    "en": {
+     "lette": 205,
+     "problema": 2,
+     "totale": 207,
+     "stati": {
+      "problema": 2,
+      "letta": 205
+     },
+     "modi": {
+      "testo digitale": 207
+     }
+    }
    },
    "voci": {
     "spells": 65,
@@ -197,7 +375,7 @@
    },
    "voci_totali": 89,
    "voci_tradotte": 0,
-   "stato": "lettura in corso"
+   "stato": "testo disponibile"
   },
   {
    "id": "Dr",
@@ -208,16 +386,36 @@
    "setting": null,
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 290,
-     "file": "D&D 3.5 - Draconomicon.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 290,
+      "file": "D&D 3.5 - Draconomicon.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "problema": 11,
+     "letta": 279
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 279,
+     "problema": 11,
+     "totale": 290,
+     "stati": {
+      "problema": 11,
+      "letta": 279
+     },
+     "modi": {
+      "testo digitale": 290
+     }
+    }
    },
    "voci": {
     "spells": 55,
@@ -225,7 +423,7 @@
    },
    "voci_totali": 73,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "CW",
@@ -236,22 +434,56 @@
    "setting": null,
    "year": 2003,
    "pdf": {
-    "it": {
-     "tipo": "scansione",
-     "pagine": 160,
-     "file": "Perfetto Combattente.pdf"
-    },
-    "en": {
-     "tipo": "scansione",
-     "pagine": 162,
-     "file": "D&D 3.5 - Complete-Warrior.pdf"
-    }
+    "it": [
+     {
+      "tipo": "scansione",
+      "pagine": 160,
+      "file": "Perfetto Combattente.pdf"
+     }
+    ],
+    "en": [
+     {
+      "tipo": "scansione",
+      "pagine": 162,
+      "file": "D&D 3.5 - Complete-Warrior.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {
-     "letta": 1
+     "letta": 159,
+     "problema": 1
     },
-    "en": {}
+    "en": {
+     "letta": 125,
+     "problema": 1
+    }
+   },
+   "lettura": {
+    "it": {
+     "lette": 159,
+     "problema": 1,
+     "totale": 160,
+     "stati": {
+      "letta": 159,
+      "problema": 1
+     },
+     "modi": {
+      "OCR": 160
+     }
+    },
+    "en": {
+     "lette": 125,
+     "problema": 1,
+     "totale": 162,
+     "stati": {
+      "letta": 125,
+      "problema": 1
+     },
+     "modi": {
+      "OCR": 126
+     }
+    }
    },
    "voci": {
     "spells": 7,
@@ -270,23 +502,43 @@
    "setting": null,
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 224,
-     "file": "D&D 3.5 - Unearthed-Arcana.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 224,
+      "file": "D&D 3.5 - Unearthed-Arcana.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "problema": 2,
+     "letta": 222
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 222,
+     "problema": 2,
+     "totale": 224,
+     "stati": {
+      "problema": 2,
+      "letta": 222
+     },
+     "modi": {
+      "testo digitale": 224
+     }
+    }
    },
    "voci": {
     "classes": 37
    },
    "voci_totali": 37,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "ShS",
@@ -297,16 +549,36 @@
    "setting": "Forgotten Realms",
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 194,
-     "file": "D&D 3.5 - Shining South.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 194,
+      "file": "D&D 3.5 - Shining South.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "problema": 3,
+     "letta": 191
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 191,
+     "problema": 3,
+     "totale": 194,
+     "stati": {
+      "problema": 3,
+      "letta": 191
+     },
+     "modi": {
+      "testo digitale": 194
+     }
+    }
    },
    "voci": {
     "classes": 18,
@@ -314,7 +586,7 @@
    },
    "voci_totali": 20,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "CP",
@@ -325,23 +597,43 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 160,
-     "file": "D&D 3.5 - Complete Psionic.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 160,
+      "file": "D&D 3.5 - Complete Psionic.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "problema": 3,
+     "letta": 157
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 157,
+     "problema": 3,
+     "totale": 160,
+     "stati": {
+      "problema": 3,
+      "letta": 157
+     },
+     "modi": {
+      "testo digitale": 160
+     }
+    }
    },
    "voci": {
     "classes": 16
    },
    "voci_totali": 16,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "MoI",
@@ -352,16 +644,36 @@
    "setting": null,
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 227,
-     "file": "D&D 3.5 - Magic of Incarnum.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 227,
+      "file": "D&D 3.5 - Magic of Incarnum.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "problema": 2,
+     "letta": 225
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 225,
+     "problema": 2,
+     "totale": 227,
+     "stati": {
+      "problema": 2,
+      "letta": 225
+     },
+     "modi": {
+      "testo digitale": 227
+     }
+    }
    },
    "voci": {
     "classes": 13,
@@ -369,7 +681,7 @@
    },
    "voci_totali": 14,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "CS",
@@ -380,23 +692,43 @@
    "setting": null,
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "scansione",
-     "pagine": 159,
-     "file": "D&D 3.5 - Complete-Scoundrel.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "scansione",
+      "pagine": 159,
+      "file": "D&D 3.5 - Complete-Scoundrel.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "letta": 158,
+     "problema": 1
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 158,
+     "problema": 1,
+     "totale": 159,
+     "stati": {
+      "letta": 158,
+      "problema": 1
+     },
+     "modi": {
+      "OCR": 159
+     }
+    }
    },
    "voci": {
     "classes": 13
    },
    "voci_totali": 13,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "ToB",
@@ -407,16 +739,36 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 159,
-     "file": "D&D 3.5 - Tome-Of-Battle-The-Book-Of-Nine-Sword.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 159,
+      "file": "D&D 3.5 - Tome-Of-Battle-The-Book-Of-Nine-Sword.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "problema": 3,
+     "letta": 156
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 156,
+     "problema": 3,
+     "totale": 159,
+     "stati": {
+      "problema": 3,
+      "letta": 156
+     },
+     "modi": {
+      "testo digitale": 159
+     }
+    }
    },
    "voci": {
     "classes": 11,
@@ -424,7 +776,7 @@
    },
    "voci_totali": 12,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "CC",
@@ -435,23 +787,43 @@
    "setting": null,
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 162,
-     "file": "D&D 3.5 - Complete Champion [OEF].pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 162,
+      "file": "D&D 3.5 - Complete Champion [OEF].pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "problema": 6,
+     "letta": 156
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 156,
+     "problema": 6,
+     "totale": 162,
+     "stati": {
+      "problema": 6,
+      "letta": 156
+     },
+     "modi": {
+      "testo digitale": 162
+     }
+    }
    },
    "voci": {
     "classes": 11
    },
    "voci_totali": 11,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "CM",
@@ -462,23 +834,43 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 158,
-     "file": "D&D 3.5 - Complete Mage [OEF].pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 158,
+      "file": "D&D 3.5 - Complete Mage [OEF].pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "problema": 2,
+     "letta": 156
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 156,
+     "problema": 2,
+     "totale": 158,
+     "stati": {
+      "problema": 2,
+      "letta": 156
+     },
+     "modi": {
+      "testo digitale": 158
+     }
+    }
    },
    "voci": {
     "classes": 11
    },
    "voci_totali": 11,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "Fr",
@@ -489,16 +881,28 @@
    "setting": null,
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "scansione",
-     "pagine": 237,
-     "file": "D&D 3.5 - Frostburn.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "scansione",
+      "pagine": 237,
+      "file": "D&D 3.5 - Frostburn.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 0,
+     "problema": 0,
+     "totale": 237,
+     "stati": {},
+     "modi": {}
+    }
    },
    "voci": {
     "classes": 10
@@ -516,23 +920,43 @@
    "setting": null,
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 194,
-     "file": "D&D 3.5 - Miniatures Handbook.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 194,
+      "file": "D&D 3.5 - Miniatures Handbook.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "problema": 4,
+     "letta": 190
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 190,
+     "problema": 4,
+     "totale": 194,
+     "stati": {
+      "problema": 4,
+      "letta": 190
+     },
+     "modi": {
+      "testo digitale": 194
+     }
+    }
    },
    "voci": {
     "classes": 9
    },
    "voci_totali": 9,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "DM",
@@ -543,16 +967,28 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "scansione",
-     "pagine": 159,
-     "file": "D&D 3.5 - Dragon-Magic.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "scansione",
+      "pagine": 159,
+      "file": "D&D 3.5 - Dragon-Magic.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 0,
+     "problema": 0,
+     "totale": 159,
+     "stati": {},
+     "modi": {}
+    }
    },
    "voci": {
     "classes": 8
@@ -570,16 +1006,28 @@
    "setting": null,
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "scansione",
-     "pagine": 162,
-     "file": "D&D 3.5 - Heroes of Battle.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "scansione",
+      "pagine": 162,
+      "file": "D&D 3.5 - Heroes of Battle.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 0,
+     "problema": 0,
+     "totale": 162,
+     "stati": {},
+     "modi": {}
+    }
    },
    "voci": {
     "classes": 4
@@ -597,23 +1045,43 @@
    "setting": null,
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 224,
-     "file": "D&D 3.5 - Savage Species.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 224,
+      "file": "D&D 3.5 - Savage Species.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "problema": 2,
+     "letta": 222
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 222,
+     "problema": 2,
+     "totale": 224,
+     "stati": {
+      "problema": 2,
+      "letta": 222
+     },
+     "modi": {
+      "testo digitale": 224
+     }
+    }
    },
    "voci": {
     "classes": 4
    },
    "voci_totali": 4,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "DMG",
@@ -624,16 +1092,28 @@
    "setting": null,
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "scansione",
-     "pagine": 322,
-     "file": "D&D 3.5 - Dungeon-Masters-Guide.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "scansione",
+      "pagine": 322,
+      "file": "D&D 3.5 - Dungeon-Masters-Guide.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 0,
+     "problema": 0,
+     "totale": 322,
+     "stati": {},
+     "modi": {}
+    }
    },
    "voci": {
     "spells": 1,
@@ -652,23 +1132,41 @@
    "setting": null,
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 226,
-     "file": "D&D 3.5 - Fiend Folio.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 226,
+      "file": "D&D 3.5 - Fiend Folio.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "letta": 226
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 226,
+     "problema": 0,
+     "totale": 226,
+     "stati": {
+      "letta": 226
+     },
+     "modi": {
+      "testo digitale": 226
+     }
+    }
    },
    "voci": {
     "monsters": 1
    },
    "voci_totali": 1,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "Mag",
@@ -679,16 +1177,28 @@
    "setting": "Forgotten Realms",
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "scansione",
-     "pagine": 193,
-     "file": "D&D 3.5 - Magic-of-Faerun.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "scansione",
+      "pagine": 193,
+      "file": "D&D 3.5 - Magic-of-Faerun.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 0,
+     "problema": 0,
+     "totale": 193,
+     "stati": {},
+     "modi": {}
+    }
    },
    "voci": {
     "classes": 1
@@ -706,16 +1216,28 @@
    "setting": null,
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "scansione",
-     "pagine": 237,
-     "file": "D&D 3.5 - Deities & Demigods.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "scansione",
+      "pagine": 237,
+      "file": "D&D 3.5 - Deities & Demigods.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 0,
+     "problema": 0,
+     "totale": 237,
+     "stati": {},
+     "modi": {}
+    }
    },
    "voci": {},
    "voci_totali": 0,
@@ -731,21 +1253,41 @@
    "setting": null,
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 65,
-     "file": "D&D 3.5 - Enemies-And-Allies.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 65,
+      "file": "D&D 3.5 - Enemies-And-Allies.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "problema": 2,
+     "letta": 63
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 63,
+     "problema": 2,
+     "totale": 65,
+     "stati": {
+      "problema": 2,
+      "letta": 63
+     },
+     "modi": {
+      "testo digitale": 65
+     }
+    }
    },
    "voci": {},
    "voci_totali": 0,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "EL",
@@ -756,16 +1298,28 @@
    "setting": null,
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "scansione",
-     "pagine": 322,
-     "file": "D&D 3.5 - Epic-Level-Handbook.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "scansione",
+      "pagine": 322,
+      "file": "D&D 3.5 - Epic-Level-Handbook.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 0,
+     "problema": 0,
+     "totale": 322,
+     "stati": {},
+     "modi": {}
+    }
    },
    "voci": {},
    "voci_totali": 0,
@@ -781,21 +1335,39 @@
    "setting": null,
    "year": null,
    "pdf": {
-    "it": {
-     "tipo": "scansione",
-     "pagine": 1,
-     "file": "Faerun Update 1.pdf corretta_.pdf"
-    },
-    "en": null
+    "it": [
+     {
+      "tipo": "scansione",
+      "pagine": 1,
+      "file": "Faerun Update 1.pdf corretta_.pdf"
+     }
+    ],
+    "en": []
    },
    "pagine_lette": {
-    "it": {},
+    "it": {
+     "problema": 1
+    },
     "en": {}
+   },
+   "lettura": {
+    "it": {
+     "lette": 0,
+     "problema": 1,
+     "totale": 1,
+     "stati": {
+      "problema": 1
+     },
+     "modi": {
+      "OCR": 1
+     }
+    },
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "lettura in corso"
   },
   {
    "id": "MIC",
@@ -806,21 +1378,46 @@
    "setting": null,
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "scansione_con_ocr",
-     "pagine": 290,
-     "file": "D&D 3.5 - Magic-Item-Compendium.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 302,
+      "file": "D&D - 3.5 - Magic Item Compendium.pdf"
+     },
+     {
+      "tipo": "scansione_con_ocr",
+      "pagine": 290,
+      "file": "D&D 3.5 - Magic-Item-Compendium.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "problema": 6,
+     "letta": 296
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 296,
+     "problema": 6,
+     "totale": 302,
+     "stati": {
+      "problema": 6,
+      "letta": 296
+     },
+     "modi": {
+      "testo digitale": 302
+     }
+    }
    },
    "voci": {},
    "voci_totali": 0,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "PsiHB",
@@ -831,21 +1428,41 @@
    "setting": null,
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 167,
-     "file": "D&D 3.5 - Psionics-Handbook.pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 167,
+      "file": "D&D 3.5 - Psionics-Handbook.pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "problema": 2,
+     "letta": 165
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 165,
+     "problema": 2,
+     "totale": 167,
+     "stati": {
+      "problema": 2,
+      "letta": 165
+     },
+     "modi": {
+      "testo digitale": 167
+     }
+    }
    },
    "voci": {},
    "voci_totali": 0,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "SpC",
@@ -856,21 +1473,41 @@
    "setting": null,
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": {
-     "tipo": "testo_digitale",
-     "pagine": 290,
-     "file": "D&D 3.5 - Spell Compendium (Premium Edition).pdf"
-    }
+    "it": [],
+    "en": [
+     {
+      "tipo": "testo_digitale",
+      "pagine": 290,
+      "file": "D&D 3.5 - Spell Compendium (Premium Edition).pdf"
+     }
+    ]
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "letta": 287,
+     "problema": 3
+    }
+   },
+   "lettura": {
+    "it": null,
+    "en": {
+     "lette": 287,
+     "problema": 3,
+     "totale": 290,
+     "stati": {
+      "letta": 287,
+      "problema": 3
+     },
+     "modi": {
+      "testo digitale": 290
+     }
+    }
    },
    "voci": {},
    "voci_totali": 0,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "SRD",
@@ -881,22 +1518,26 @@
    "setting": null,
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "feats": 110,
     "classes": 31,
     "races": 7,
     "monsters": 275,
-    "equipment": 288,
+    "equipment": 276,
     "rules": 19
    },
-   "voci_totali": 730,
+   "voci_totali": 718,
    "voci_tradotte": 417,
    "stato": "manca il PDF"
   },
@@ -909,12 +1550,16 @@
    "setting": null,
    "year": 2000,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "spells": 560
@@ -932,12 +1577,16 @@
    "setting": null,
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "spells": 72,
@@ -956,12 +1605,16 @@
    "setting": null,
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "spells": 48,
@@ -981,12 +1634,16 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 3,
@@ -1005,12 +1662,16 @@
    "setting": null,
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "spells": 27,
@@ -1030,12 +1691,16 @@
    "setting": null,
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "spells": 29,
@@ -1054,12 +1719,16 @@
    "setting": "Rokugan",
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 21,
@@ -1079,12 +1748,16 @@
    "setting": null,
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "spells": 22,
@@ -1103,12 +1776,16 @@
    "setting": "Forgotten Realms",
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 27
@@ -1126,12 +1803,16 @@
    "setting": null,
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "spells": 7,
@@ -1151,12 +1832,16 @@
    "setting": null,
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 17,
@@ -1175,12 +1860,16 @@
    "setting": null,
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 17,
@@ -1199,12 +1888,16 @@
    "setting": "Forgotten Realms",
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 19
@@ -1222,12 +1915,16 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 18
@@ -1245,12 +1942,16 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "spells": 17
@@ -1268,12 +1969,16 @@
    "setting": null,
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 16
@@ -1291,12 +1996,16 @@
    "setting": null,
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 13,
@@ -1315,12 +2024,16 @@
    "setting": "Forgotten Realms",
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 12,
@@ -1339,12 +2052,16 @@
    "setting": "Eberron",
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 12
@@ -1362,12 +2079,16 @@
    "setting": "Forgotten Realms",
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 11
@@ -1385,12 +2106,16 @@
    "setting": null,
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 10
@@ -1408,12 +2133,16 @@
    "setting": "Eberron",
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 9
@@ -1431,12 +2160,16 @@
    "setting": "Eberron",
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 8,
@@ -1455,12 +2188,16 @@
    "setting": "Eberron",
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 8
@@ -1478,12 +2215,16 @@
    "setting": "Forgotten Realms",
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 7
@@ -1501,12 +2242,16 @@
    "setting": null,
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 7
@@ -1524,12 +2269,16 @@
    "setting": null,
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 7
@@ -1547,12 +2296,16 @@
    "setting": "Dragonlance",
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 6
@@ -1570,12 +2323,16 @@
    "setting": null,
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 6
@@ -1593,12 +2350,16 @@
    "setting": null,
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "races": 3,
@@ -1617,12 +2378,16 @@
    "setting": null,
    "year": 2000,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "skills": 6
@@ -1640,12 +2405,16 @@
    "setting": null,
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 6
@@ -1663,12 +2432,16 @@
    "setting": "Forgotten Realms",
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 6
@@ -1686,12 +2459,16 @@
    "setting": null,
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 5
@@ -1709,12 +2486,16 @@
    "setting": "Eberron",
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 5
@@ -1732,12 +2513,16 @@
    "setting": "Eberron",
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 5
@@ -1755,12 +2540,16 @@
    "setting": "Forgotten Realms",
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 5
@@ -1778,12 +2567,16 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 5
@@ -1801,12 +2594,16 @@
    "setting": "Forgotten Realms",
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 4
@@ -1824,12 +2621,16 @@
    "setting": null,
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 4
@@ -1847,12 +2648,16 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 4
@@ -1870,12 +2675,16 @@
    "setting": null,
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 4
@@ -1893,12 +2702,16 @@
    "setting": null,
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 4
@@ -1916,12 +2729,16 @@
    "setting": null,
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 3
@@ -1939,12 +2756,16 @@
    "setting": "Eberron",
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 3
@@ -1962,12 +2783,16 @@
    "setting": "Eberron",
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 3
@@ -1985,12 +2810,16 @@
    "setting": null,
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 2,
@@ -2009,12 +2838,16 @@
    "setting": "Eberron",
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 3
@@ -2032,12 +2865,16 @@
    "setting": "Eberron",
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 3
@@ -2055,12 +2892,16 @@
    "setting": "Ravenloft",
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 2
@@ -2078,12 +2919,16 @@
    "setting": "Forgotten Realms",
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 2
@@ -2101,12 +2946,16 @@
    "setting": "Eberron",
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 2
@@ -2124,12 +2973,16 @@
    "setting": "Forgotten Realms",
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "races": 1
@@ -2147,12 +3000,16 @@
    "setting": "Forgotten Realms",
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 1
@@ -2170,12 +3027,16 @@
    "setting": null,
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 1
@@ -2193,12 +3054,16 @@
    "setting": null,
    "year": null,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {
     "classes": 1
@@ -2216,12 +3081,16 @@
    "setting": "Dragonlance",
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2237,12 +3106,16 @@
    "setting": "Eberron",
    "year": 2008,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2258,12 +3131,16 @@
    "setting": "Forgotten Realms",
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2279,12 +3156,16 @@
    "setting": null,
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2300,12 +3181,16 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2321,12 +3206,16 @@
    "setting": null,
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2342,12 +3231,16 @@
    "setting": "Dragonlance",
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2363,12 +3256,16 @@
    "setting": null,
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2384,12 +3281,16 @@
    "setting": "Ravenloft",
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2405,12 +3306,16 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2426,12 +3331,16 @@
    "setting": "Eberron",
    "year": 2008,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2447,12 +3356,16 @@
    "setting": "Forgotten Realms",
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2468,12 +3381,16 @@
    "setting": "Forgotten Realms",
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2489,12 +3406,16 @@
    "setting": "Greyhawk",
    "year": 2000,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2510,12 +3431,16 @@
    "setting": null,
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2531,12 +3456,16 @@
    "setting": "Ravenloft",
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2552,12 +3481,16 @@
    "setting": "Ravenloft",
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2573,12 +3506,16 @@
    "setting": "Dragonlance",
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2594,12 +3531,16 @@
    "setting": "Eberron",
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2615,12 +3556,16 @@
    "setting": "Forgotten Realms",
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2636,12 +3581,16 @@
    "setting": "Dragonlance",
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2657,12 +3606,16 @@
    "setting": "Dragonlance",
    "year": 2008,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2678,12 +3631,16 @@
    "setting": "Dragonlance",
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2699,12 +3656,16 @@
    "setting": null,
    "year": 2000,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2720,12 +3681,16 @@
    "setting": null,
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2741,12 +3706,16 @@
    "setting": null,
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2762,12 +3731,16 @@
    "setting": null,
    "year": 2000,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2783,12 +3756,16 @@
    "setting": null,
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2804,12 +3781,16 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2825,12 +3806,16 @@
    "setting": null,
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2846,12 +3831,16 @@
    "setting": "Eberron",
    "year": 2008,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2867,12 +3856,16 @@
    "setting": null,
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2888,12 +3881,16 @@
    "setting": null,
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2909,12 +3906,16 @@
    "setting": "Forgotten Realms",
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2930,12 +3931,16 @@
    "setting": "Greyhawk",
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2951,12 +3956,16 @@
    "setting": "Eberron",
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2972,12 +3981,16 @@
    "setting": "Forgotten Realms",
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -2993,12 +4006,16 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3014,12 +4031,16 @@
    "setting": null,
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3035,12 +4056,16 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3056,12 +4081,16 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3077,12 +4106,16 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3098,12 +4131,16 @@
    "setting": null,
    "year": 2000,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3119,12 +4156,16 @@
    "setting": "Eberron",
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3140,12 +4181,16 @@
    "setting": null,
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3161,12 +4206,16 @@
    "setting": "Ghostwalk",
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3182,12 +4231,16 @@
    "setting": "Forgotten Realms",
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3203,12 +4256,16 @@
    "setting": "Eberron",
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3224,12 +4281,16 @@
    "setting": null,
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3245,12 +4306,16 @@
    "setting": null,
    "year": 2000,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3266,12 +4331,16 @@
    "setting": "Ravenloft",
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3287,12 +4356,16 @@
    "setting": "Dragonlance",
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3308,12 +4381,16 @@
    "setting": "Dragonlance",
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3329,12 +4406,16 @@
    "setting": "Kingdoms of Kalamar",
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3350,12 +4431,16 @@
    "setting": "Kingdoms of Kalamar",
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3371,12 +4456,16 @@
    "setting": "Dragonlance",
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3392,12 +4481,16 @@
    "setting": "Ravenloft",
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3413,12 +4506,16 @@
    "setting": "Dragonlance",
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3434,12 +4531,16 @@
    "setting": "Greyhawk",
    "year": 2000,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3455,12 +4556,16 @@
    "setting": null,
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3476,12 +4581,16 @@
    "setting": "Forgotten Realms",
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3497,12 +4606,16 @@
    "setting": "Ravenloft",
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3518,12 +4631,16 @@
    "setting": "Forgotten Realms",
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3539,12 +4656,16 @@
    "setting": null,
    "year": 2000,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3560,12 +4681,16 @@
    "setting": null,
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3581,12 +4706,16 @@
    "setting": null,
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3602,12 +4731,16 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3623,12 +4756,16 @@
    "setting": null,
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3644,12 +4781,16 @@
    "setting": "Forgotten Realms",
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3665,12 +4806,16 @@
    "setting": "Forgotten Realms",
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3686,12 +4831,16 @@
    "setting": "Dragonlance",
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3707,12 +4856,16 @@
    "setting": "Dragonlance",
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3728,12 +4881,16 @@
    "setting": "Forgotten Realms",
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3749,12 +4906,16 @@
    "setting": "Ravenloft",
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3770,12 +4931,16 @@
    "setting": "Ravenloft",
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3791,12 +4956,16 @@
    "setting": "Ravenloft",
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3812,12 +4981,16 @@
    "setting": "Ravenloft",
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3833,12 +5006,16 @@
    "setting": "Ravenloft",
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3854,12 +5031,16 @@
    "setting": "Ravenloft",
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3875,12 +5056,16 @@
    "setting": "Ravenloft",
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3896,12 +5081,16 @@
    "setting": "Ravenloft",
    "year": 2003,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3917,12 +5106,16 @@
    "setting": null,
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3938,12 +5131,16 @@
    "setting": "Greyhawk",
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3959,12 +5156,16 @@
    "setting": null,
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -3980,12 +5181,16 @@
    "setting": null,
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -4001,12 +5206,16 @@
    "setting": "Forgotten Realms",
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -4022,12 +5231,16 @@
    "setting": "Eberron",
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -4043,12 +5256,16 @@
    "setting": null,
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -4064,12 +5281,16 @@
    "setting": null,
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -4085,12 +5306,16 @@
    "setting": null,
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -4106,12 +5331,16 @@
    "setting": "Dragonlance",
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -4127,12 +5356,16 @@
    "setting": null,
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -4148,12 +5381,16 @@
    "setting": null,
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -4169,12 +5406,16 @@
    "setting": "Dragonlance",
    "year": 2008,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -4190,12 +5431,16 @@
    "setting": "Greyhawk",
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -4211,12 +5456,16 @@
    "setting": null,
    "year": 2007,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -4232,12 +5481,16 @@
    "setting": null,
    "year": 2001,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -4253,12 +5506,16 @@
    "setting": "Dragonlance",
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -4274,12 +5531,16 @@
    "setting": "Ravenloft",
    "year": 2002,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -4295,12 +5556,16 @@
    "setting": "Eberron",
    "year": 2006,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -4316,12 +5581,16 @@
    "setting": "Dragonlance",
    "year": 2004,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,
@@ -4337,12 +5606,16 @@
    "setting": "Eberron",
    "year": 2005,
    "pdf": {
-    "it": null,
-    "en": null
+    "it": [],
+    "en": []
    },
    "pagine_lette": {
     "it": {},
     "en": {}
+   },
+   "lettura": {
+    "it": null,
+    "en": null
    },
    "voci": {},
    "voci_totali": 0,

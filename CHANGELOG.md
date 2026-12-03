@@ -28,6 +28,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Accesso a Drive con **rclone** e scope `drive.file` (il token vede solo i file creati da rclone, non il resto del Drive): remote `cbdrive`, cartella "Crystal Ball (rclone)"; copia dei manuali dal PC con `scripts/colab/rclone_copia_manuali.sh` (riprende da dove si era fermata).
 
 ### Modificato
+- Dashboard di catalogo: le pagine si contano per lingua rispetto alle pagine del PDF di quella lingua, con il modo di lettura (testo digitale o OCR) e le pagine con problema a parte. Un manuale ha il testo disponibile solo se è stata letta ogni lingua di cui c'è il PDF. Se in una lingua ci sono più PDF si vedono tutti. I dati rigenerati comprendono i testi inglesi e italiani arrivati il 2026-12-03. (#32)
 - L'import da Crowdin (`scripts/crowdin_sync.py`) conserva i campi di provenienza. Se Crowdin cambia il testo di una voce, la sua origine torna `unknown`. (#32)
 - I test richiedono `jsonschema` (aggiunto a `requirements.txt` e ai workflow di deploy e dei controlli). (#32)
 - Connettore MCP: la pagina italiana si mostra solo se dichiarata dai campi `book_id_it` e `page_printed_it`, mai per le traduzioni automatiche. Le voci dell'SRD non hanno pagina. Valgono per primi i campi dello schema versionato. (#32)
@@ -38,6 +39,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - L'importazione da Crowdin (`scripts/crowdin_sync.py`) salta i testi uguali a una traduzione automatica non revisionata: così non diventano testo ufficiale senza etichetta. (#32)
 
 ### Corretto
+- Dashboard di catalogo: le pagine italiane e inglesi non si sommano più (il *Perfetto Combattente* risultava completo con l'inglese a metà); un manuale con il solo registro delle pagine non risulta più "da leggere"; per il *Magic Item Compendium* il totale è quello del PDF da cui è stato letto. (#32)
 - Provenienza: 35 abilità tradotte solo in parte non risultano più italiane; `awesome-blow` non risulta più testo ufficiale (contiene quello di un altro talento). Un testo è ufficiale solo se sta sotto il titolo giusto nell'SRD. (#32)
 - Import da Crowdin: le chiavi vecchie di "Listen to This" non si mescolano più con l'abilità Ascoltare. (#32)
 - Connettore MCP, testi e provenienza (#32):
