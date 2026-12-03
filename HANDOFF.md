@@ -2,7 +2,33 @@
 
 Stato del lavoro per chi riprende (persona o agente). Aggiornato a ogni passaggio; la cronologia sta in `CHANGELOG.md`, gli obiettivi e le decisioni nella issue #32.
 
-Ultimo aggiornamento: 2026-12-03 sera, ramo `feat/crystal-ball-mcp` (commit locali, **niente push** senza l'ok di Davide).
+Ultimo aggiornamento: 2026-12-04 notte.
+
+## Punto della situazione (2026-12-04, notte)
+
+Ramo `feat/integrazione-dicembre`: unisce verso `master` i lavori finiti. Gli altri sono su rami propri.
+
+| Lavoro | Stato | Dove |
+|---|---|---|
+| #34 caratteri corrotti | finito, unito | `fix/issue-34-caratteri` |
+| #35 filtri e manuali della campagna | finito, unito; restano i punti 4 (scuole miste) e 6 (tipi di mostro strani) | `fix/issue-35-filtri` |
+| #36 link alle voci e #40 rimandi | finiti, uniti (#40 sta dentro #36) | `fix/issue-36-link` |
+| #39 valori in inglese | unito in gran parte; 110 incantesimi non hanno valori neanche in inglese | `fix/issue-39-valori-inglesi` |
+| #41 filtri persi | finito, unito | `fix/issue-41-filtri-persi` |
+| Glossario dai manuali | unito, spento: servono le scelte di Davide sui 12 conflitti (`docs/glossario-manuali-conflitti.md`) | `feat/glossario-manuali` |
+| Termini ufficiali nella traduzione | unito | `feat/mt-glossario` |
+| #38 offline e caricamento, compresa la cache delle etichette | in corso | `fix/issue-38-offline` |
+| Secondo giro del restyling, #42, tabelle più belle | in corso | `feat/revamp-grafico` |
+| #37 indice delle Regole | da iniziare, dopo il restyling | |
+| #44 nomi inglesi di 7 domini, #45 testo più scorrevole | aperte, da iniziare | |
+
+**Nell'unione**: #36 e #41 cambiavano entrambe il cambio di scheda. Ora c'è una sola funzione, `activateTab` (async): salva lo stato, aggiorna l'indirizzo, riempie i filtri, ripristina lo stato. Con un link diretto decide l'indirizzo quale voce è aperta. Chi unisce #38 e il restyling deve tenere questa versione.
+
+**Deciso da Davide**: con i manuali della campagna attivi le voci senza manuale (1.856 mostri) restano visibili e segnate «Senza manuale». Il loro manuale va trovato.
+
+**Da verificare**: sul telefono di Davide la pagina si è aperta larga come sul computer. La pagina pubblicata ha il `viewport` giusto; ipotesi non verificata: «Sito desktop» attivo in Chrome.
+
+**Macchine Colab**: A100 (`cb-big`) e G4 (`cb-g4`) ritraducono i testi con termini mancanti (399 e 424 voci, log `/content/out/mt_retry.log`); la L4 (`cb-l4a`) legge con l'OCR DD, poi DM. Alle 23:30 vLLM si era bloccato sulla G4 a metà lavoro (0 token/s, poi `Connection error`): la scheda era sana, è bastato rilanciare.
 
 ## Revamp grafico (ramo `feat/revamp-grafico`, 2026-12-03, commit locali)
 

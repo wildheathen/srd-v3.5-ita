@@ -76,6 +76,6 @@ def test_each_tab_keeps_search_filters_levels_and_scroll(tmp_path):
 
 def test_switching_tab_no_longer_clears_the_search_without_saving():
     src = (ROOT / 'frontend/app.js').read_text(encoding='utf-8')
-    body = src[src.index('async function switchTab('):src.index("document.querySelectorAll('.tab').forEach((btn)")]
+    body = src[src.index('async function activateTab('):src.index("document.querySelectorAll('.tab').forEach((btn)")]
     assert body.index('saveTabState()') < body.index("searchInput.value = ''")
     assert 'await buildFilters()' in body and 'restoreTabState(currentTab)' in body

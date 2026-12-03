@@ -786,8 +786,9 @@ function updateFilterCount() {
 }
 
 async function populateSpellFilters() {
+  const menu = document.getElementById('filter-school');
   const data = await loadData('spells');
-  if (!data) return;
+  if (!data || !menu || !menu.isConnected) return; // the section changed while the data were loading
 
   // Schools
   const schools = [...new Set(data.map((s) => s.school).filter(Boolean))].sort();
@@ -806,8 +807,9 @@ async function populateSpellFilters() {
 }
 
 async function populateFeatTypeFilter() {
+  const menu = document.getElementById('filter-type');
   const data = await loadData('feats');
-  if (!data) return;
+  if (!data || !menu || !menu.isConnected) return; // the section changed while the data were loading
   const types = [...new Set(data.map((f) => f.type).filter(Boolean))].sort();
   const sel = document.getElementById('filter-type');
   types.forEach((t) => {
@@ -816,8 +818,9 @@ async function populateFeatTypeFilter() {
 }
 
 async function populateEquipCategoryFilter() {
+  const menu = document.getElementById('filter-category');
   const data = await loadData('equipment');
-  if (!data) return;
+  if (!data || !menu || !menu.isConnected) return; // the section changed while the data were loading
   const cats = [...new Set(data.map((e) => e._category || e.category).filter(Boolean))].sort();
   const sel = document.getElementById('filter-category');
   cats.forEach((c) => {
@@ -827,8 +830,9 @@ async function populateEquipCategoryFilter() {
 }
 
 async function populateMonsterFilters() {
+  const menu = document.getElementById('filter-cr');
   const data = await loadData('monsters');
-  if (!data) return;
+  if (!data || !menu || !menu.isConnected) return; // the section changed while the data were loading
 
   // CRs
   // CRs as numbers: 1/10 … 1/2, 1, 2 …, then dash and "Varies" (#35)
@@ -854,8 +858,9 @@ async function populateMonsterFilters() {
 }
 
 async function populateSkillFilters() {
+  const menu = document.getElementById('filter-ability');
   const data = await loadData('skills');
-  if (!data) return;
+  if (!data || !menu || !menu.isConnected) return; // the section changed while the data were loading
   const abilities = [...new Set(data.map((s) => s.key_ability).filter(Boolean))].sort();
   const sel = document.getElementById('filter-ability');
   abilities.forEach((a) => {
