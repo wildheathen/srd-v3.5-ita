@@ -205,7 +205,7 @@ mark { background: var(--mark-bg); color: var(--mark-ink); border-radius: 3px; p
 }
 .fulltext-toggle input, .edition-toggle input { width: 18px; height: 18px; accent-color: var(--brass); }
 .fulltext-toggle:has(input:checked), .edition-toggle:has(input:checked) { border-color: var(--brass); }
-#result-count { margin-left: auto; color: var(--on-felt-2); font-size: 14px; }
+#result-count { order: 10; margin-left: auto; color: var(--on-felt-2); font-size: 14px; }
 
 #filters { display: none; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
 body.filters-open #filters { display: flex; }
@@ -564,6 +564,7 @@ main { position: relative; min-height: 0; }
 .fields-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-auto-flow: row dense;
   background: color-mix(in srgb, var(--sc) var(--tint-soft), var(--card));
   border-bottom: 1px solid var(--line);
 }
@@ -571,6 +572,9 @@ main { position: relative; min-height: 0; }
 .card-side > .field { border-bottom: 1px solid var(--line); }
 .field-label { display: block; color: var(--ink-2); font: 600 12px var(--f-cond); letter-spacing: .08em; text-transform: uppercase; }
 .field-value { margin-top: 2px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+/* testi lunghi (Beneficio, Normale, Speciale, abilità di classe…): tutta la larghezza, peso normale */
+.field--long { grid-column: 1 / -1; }
+.field--long .field-value { max-width: 72ch; font-weight: 400; font-size: 16px; line-height: 1.5; overflow-wrap: break-word; }
 
 .stats.combat {
   display: grid;
@@ -805,6 +809,9 @@ details.english-text { border-top: 1px solid var(--line); }
 
   #search-bar { padding: 8px 20px; }
   #filters select { max-width: 260px; }
+  /* i filtri continuano sulla stessa riga quando c'è posto (Talenti, Razze, Mostri…) */
+  #filters { width: auto; flex: 1 1 auto; }
+  body[data-tab="spells"] #filters { width: 100%; }
 
   main {
     display: grid;
@@ -815,7 +822,8 @@ details.english-text { border-top: 1px solid var(--line); }
   #detail-panel, .detail-empty { grid-column: 2; grid-row: 1; container-type: inline-size; }
   #detail-panel.hidden + .detail-empty { display: grid; place-items: center; padding: 2rem; color: var(--on-felt-2); font-size: 15px; }
   body[data-tab="translation-status"] main { grid-template-columns: minmax(0, 1fr); }
-  body[data-tab="translation-status"] .detail-empty { display: none; }
+  body[data-tab="translation-status"] #detail-panel,
+  body[data-tab="translation-status"] #detail-panel.hidden + .detail-empty { display: none; }
   body[data-tab="translation-status"] #results-list { padding: 16px 20px; border-right: 0; }
 
   .row-source { display: block; }
@@ -867,6 +875,7 @@ details.english-text { border-top: 1px solid var(--line); }
   body:not(.panel-pinned) .side-panel { display: none; }
   .side-scrim { display: none; }
   body.panel-pinned[data-tab="translation-status"] main { grid-template-columns: minmax(0, 1fr) minmax(380px, 440px); }
+  body.panel-pinned[data-tab="translation-status"] .side-panel { grid-column: 2; }
 }
 @media (min-width: 2200px) {
   body.panel-pinned main { grid-template-columns: minmax(420px, 500px) minmax(0, 1fr) minmax(420px, 500px); }
@@ -1426,3 +1435,7 @@ details.english-text { border-top: 1px solid var(--line); }
   font-size: 0.75rem;
   margin-top: 1rem;
 }
+
+/* Rimandi tra incantesimi (#40): il nome in corsivo resta com'è, sottolineato a puntini */
+.desc-html a.spell-ref { text-decoration: underline dotted; text-decoration-thickness: 2px; cursor: pointer; }
+.desc-html a.spell-ref:hover { text-decoration-style: solid; }

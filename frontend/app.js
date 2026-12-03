@@ -254,26 +254,83 @@ function clearAllDataCache() {
   dataCache = {};
 }
 
+// ── Routing: indirizzi con hash (#/mostri/troll) ─────────────────────────
+// Funziona su GitHub Pages senza server. Lo slug è quello inglese: non cambia con la lingua.
+const ROUTE_SECTIONS = {
+  spells: 'incantesimi', prepared: 'preparati', feats: 'talenti', learned: 'appresi', skills: 'abilita',
+  classes: 'classi', races: 'razze', equipment: 'equipaggiamento', monsters: 'mostri', rules: 'regole',
+  'translation-status': 'traduzioni',
+};
+const ROUTE_DEFAULT_TAB = 'spells';
+let applyingRoute = 0;      // > 0 mentre l'app segue l'indirizzo: non deve riscriverlo
+
+// '#/mostri/troll' → { tab: 'monsters', slug: 'troll' }. Hash vuoto o sezione ignota → sezione predefinita.
+// Hash che non è un percorso (es. '#main') → null: non è affare nostro.
+function parseHash(hash) {
+  const h = String(hash || '');
+  if (h !== '' && h !== '#' && !h.startsWith('#/')) return null;
+  const [name, rest] = h.replace(/^#\/?/, '').split('/');
+  const key = (name || '').toLowerCase();
+  const tab = Object.keys(ROUTE_SECTIONS).find((k) => ROUTE_SECTIONS[k] === key || k === key) || null;
+  if (!tab) return { tab: ROUTE_DEFAULT_TAB, slug: null };
+  let slug = null;
+  if (rest) { try { slug = decodeURIComponent(rest); } catch (e) { slug = null; } }
+  return { tab, slug: slug || null };
+}
+
+function buildHash(tab, slug) {
+  const name = ROUTE_SECTIONS[tab];
+  if (!name) return '';
+  return '#/' + name + (slug ? '/' + encodeURIComponent(slug) : '');
+}
+let unwindTo = null;        // indirizzo da scrivere appena la cronologia è tornata sotto il dettaglio
+function finishUnwind() {
+  if (unwindTo === null) return;
+  history.replaceState(null, '', unwindTo);
+  unwindTo = null;
+}
+// ── fine routing ─────────────────────────────────────────────────────────
+
 // ── Tab switching ────────────────────────────────────────────────────────
+
+// Cambiare sezione sostituisce l'indirizzo (replaceState): niente passo vuoto nella cronologia.
+function activateTab(tab) {
+  const btn = document.querySelector(`.tab[data-tab="${tab}"]`);
+  if (!btn) return false;
+  const prev = document.querySelector('.tab.active');
+  if (prev) {
+    prev.classList.remove('active');
+    prev.setAttribute('aria-selected', 'false');
+  }
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
+  currentTab = tab;
+  document.body.dataset.tab = currentTab;
+  searchInput.value = '';
+  searchClear.classList.add('hidden');
+  detailPanel.classList.add('hidden');
+  if (!applyingRoute) {
+    const st = history.state;
+    if (st && st.cbDetail) {
+      // go back to the entry below the detail (and its links) first, then rewrite it: no old detail left to reopen
+      unwindTo = buildHash(currentTab);
+      history.go(-(st.depth || 1));
+      setTimeout(finishUnwind, 600);
+    } else {
+      history.replaceState(null, '', buildHash(currentTab));
+    }
+  }
+  setMoreOpen(false);
+  syncBottomBar();
+  const hideSearch = currentTab === 'prepared' || currentTab === 'learned' || currentTab === 'translation-status';
+  searchInput.closest('.search-wrapper').style.display = hideSearch ? 'none' : '';
+  buildFilters();
+  return true;
+}
 
 document.querySelectorAll('.tab').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const prev = document.querySelector('.tab.active');
-    prev.classList.remove('active');
-    prev.setAttribute('aria-selected', 'false');
-    btn.classList.add('active');
-    btn.setAttribute('aria-selected', 'true');
-    currentTab = btn.dataset.tab;
-    document.body.dataset.tab = currentTab;
-    searchInput.value = '';
-    searchClear.classList.add('hidden');
-    detailPanel.classList.add('hidden');
-    forgetDetailHistory();
-    setMoreOpen(false);
-    syncBottomBar();
-    const hideSearch = currentTab === 'prepared' || currentTab === 'learned' || currentTab === 'translation-status';
-    searchInput.closest('.search-wrapper').style.display = hideSearch ? 'none' : '';
-    buildFilters();
+    activateTab(btn.dataset.tab);
     renderResults();
   });
 });
@@ -325,7 +382,12 @@ function initLangSwitcher() {
         if (item) showDetail(item, sourceTab);
       } else {
         item = vsFilteredData.find(d => d.slug === prevSlug);
-        if (item) {
+        // a linked entry may be hidden by a filter (e.g. 3.0): the detail stays
+        if (!item) {
+          const all = await loadData(currentTab);
+          item = all ? all.find(d => d.slug === prevSlug) : null;
+          if (item) showDetail(item);
+        } else {
           showDetail(item);
           // Scroll virtual list to bring the item into view
           const dataIdx = vsFilteredData.indexOf(item);
@@ -1455,8 +1517,9 @@ const TAB_LABEL_KEYS = {
 };
 let detailItem = null;      // item shown in the detail panel
 let detailTab = null;       // its section (spells, feats, ...)
+let detailDepth = 0;        // history entries added since the detail opened (1 + one per link followed)
 
-function showDetail(item, overrideTab) {
+function showDetail(item, overrideTab, { push = false, fromHistory = false } = {}) {
   const tab = overrideTab || currentTab;
   const wasHidden = detailPanel.classList.contains('hidden');
   detailItem = item;
@@ -1471,6 +1534,7 @@ function showDetail(item, overrideTab) {
       <button type="button" class="detail-back"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span>${esc(backLabel)}</span></button>
       <span class="detail-head-title">${esc(item.name)}</span>
       <span class="detail-actions"></span>
+      <button type="button" class="btn on-felt detail-copy" title="${t('detail.copy_link_title')}">${t('detail.copy_link')}</button>
       <button type="button" class="detail-close" aria-label="${t('detail.close')}" title="${t('detail.close')}"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <article class="card" style="--sc:${cardColor(item, tab)}">${renderDetail(item, tab)}</article>`;
@@ -1485,9 +1549,23 @@ function showDetail(item, overrideTab) {
   refreshDetailActions();
   detailPanel.querySelector('.detail-close').addEventListener('click', () => closeDetail());
   detailPanel.querySelector('.detail-back').addEventListener('click', () => closeDetail());
+  detailPanel.querySelector('.detail-copy').addEventListener('click', copyDetailLink);
   detailPanel.scrollTop = 0;
-  // The phone's Back button closes the detail instead of leaving the app
-  if (!(history.state && history.state.cbDetail)) history.pushState({ cbDetail: true }, '');
+  // The entry has its own address (#/mostri/troll); the phone's Back button closes the detail instead of leaving the app.
+  // A link to another entry (push) always adds a history entry: Back returns to the previous one. Picking another row
+  // while the detail is open replaces the current entry. Following the address (fromHistory) never writes it.
+  if (!fromHistory) {
+    const h = buildHash(tab, item.slug);
+    const inDetail = !!(history.state && history.state.cbDetail);
+    const state = (d) => ({ cbDetail: true, cat: tab, slug: item.slug, depth: d });
+    if (push || (!inDetail && location.hash !== h)) {
+      detailDepth = (inDetail ? history.state.depth || 1 : 0) + 1;
+      history.pushState(state(detailDepth), '', h);
+    } else if (inDetail) {
+      history.replaceState(state(detailDepth || 1), '', h);
+    }
+  }
+  linkDetailRefs();
   // On the phone the detail replaces the list: start at the top, focus the back button
   if (window.matchMedia('(max-width: 959px)').matches) {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1544,7 +1622,10 @@ function closeDetail({ viaHistory = false } = {}) {
   detailPanel.classList.add('hidden');
   detailItem = null;
   detailTab = null;
-  if (!viaHistory && history.state && history.state.cbDetail) history.back();
+  if (!viaHistory) {
+    if (history.state && history.state.cbDetail) history.go(-(history.state.depth || 1));
+    else if (wasOpen && parseHash(location.hash)?.slug) history.replaceState(null, '', buildHash(currentTab));
+  }
   if (!wasOpen) return;
   // After closing on the phone the list is visible again: vsRenderVisible may have been a no-op while hidden.
   vsLastRange = null;
@@ -1555,9 +1636,26 @@ function closeDetail({ viaHistory = false } = {}) {
   });
 }
 
-// Switching section leaves the detail closed: the history entry no longer opens anything
-function forgetDetailHistory() {
-  if (history.state && history.state.cbDetail) history.replaceState(null, '');
+// "Copia link": the address of the open entry, built from the page address without its hash
+function copyDetailLink() {
+  if (!detailItem) return;
+  const url = location.href.split('#')[0] + buildHash(detailTab, detailItem.slug);
+  const done = () => showUndoToast(t('toast.link_copied'));
+  const failed = () => showUndoToast(t('toast.link_failed', { url }));
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done, failed);
+    return;
+  }
+  const ta = document.createElement('textarea');
+  ta.value = url;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  ta.remove();
+  (ok ? done : failed)();
 }
 
 function renderDetail(item, tab) {
@@ -1696,7 +1794,10 @@ function renderRace(r) {
   if (r.ability_adjustments) fields.push([t('detail.race.ability_adj'), r.ability_adjustments]);
   if (r.level_adjustment) fields.push([t('detail.race.level_adj'), r.level_adjustment]);
   let html = renderDetailTitle(r) + renderFields(fields);
-  if (r.traits && r.traits.length) {
+  // the dndtools texts already list the traits under "Racial Traits": do not show them twice
+  const plain = (h) => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const inText = r.traits && r.traits.length && plain(r.desc_html).includes(plain(r.traits[0]).trim().slice(0, 30));
+  if (r.traits && r.traits.length && !inText) {
     html += '<div class="desc-html"><ul>';
     html += r.traits.map((tr) => `<li>${tr}</li>`).join('');
     html += '</ul></div>';
@@ -1710,15 +1811,12 @@ function renderEquipment(e) {
   let html = renderDetailTitle(e);
   const cat = e._category || e.category || '';
   const catLabel = cat === 'weapon' ? t('cat.weapon') : cat === 'armor' ? t('cat.armor') : cat === 'goods' ? t('cat.goods') : cat;
-  html += `<div class="field"><span class="field-label">${t('detail.equip.category')}</span><div class="field-value">${esc(catLabel)}</div></div>`;
 
   const skip = new Set(['name', 'slug', '_category', 'category', 'desc_html', 'source']);
   const entries = Object.entries(e).filter(([k]) => !skip.has(k) && !k.startsWith('_'));
-  for (const [key, val] of entries) {
-    if (val) {
-      html += `<div class="field"><span class="field-label">${esc(key)}</span><div class="field-value">${esc(String(val))}</div></div>`;
-    }
-  }
+  // the data keys are English column names: show the Italian label when there is one
+  const label = (key) => { const k = 'equip.' + key; const v = t(k); return v === k ? key : v; };
+  html += renderFields([[t('detail.equip.category'), catLabel], ...entries.filter(([, v]) => v).map(([k, v]) => [label(k), String(v)])]);
   return html;
 }
 
@@ -2272,12 +2370,14 @@ async function exportStatusCSV(catName, statusData) {
 
 // ── Render helpers ───────────────────────────────────────────────────────
 
+// Short values sit side by side; long ones (benefit, special, class skills...) take the whole width
 function renderFields(fields) {
   const rows = fields
     .filter(([, v]) => v)
-    .map(([label, value]) =>
-      `<div class="field"><span class="field-label">${esc(label)}</span><div class="field-value">${escAllowInline(String(value))}</div></div>`
-    )
+    .map(([label, value]) => {
+      const long = String(value).replace(/<[^>]+>/g, '').length > 48;
+      return `<div class="field${long ? ' field--long' : ''}"><span class="field-label">${esc(label)}</span><div class="field-value">${escAllowInline(String(value))}</div></div>`;
+    })
     .join('');
   return rows ? `<div class="fields-grid">${rows}</div>` : '';
 }
@@ -2287,6 +2387,86 @@ function renderDesc(html) {
   const q = (isFullTextSearch() && searchInput) ? searchInput.value.trim() : '';
   const highlighted = q ? highlightHtml(html, q) : html;
   return `<div class="desc-html">${highlighted}</div>`;
+}
+
+// ── Rimandi tra incantesimi (#40) ────────────────────────────────────────
+// I nomi in corsivo nelle descrizioni che coincidono esattamente con il nome di un incantesimo diventano link.
+
+// Nome per il confronto: senza maiuscole, accenti, punteggiatura finale e spazi doppi.
+function normRefName(s) {
+  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').replace(/^[\s.,;:!?"“”()]+|[\s.,;:!?"“”()]+$/g, '');
+}
+
+// Mappa nome normalizzato -> slug, dai nomi mostrati e da quelli inglesi (_name_en). Un nome che indica
+// due incantesimi diversi è ambiguo e non entra nella mappa.
+function buildRefMap(items) {
+  const map = new Map();
+  const ambiguous = new Set();
+  const add = (name, slug) => {
+    const k = normRefName(name);
+    if (!k) return;
+    if (map.has(k) && map.get(k) !== slug) ambiguous.add(k);
+    else map.set(k, slug);
+  };
+  for (const it of items) { add(it.name, it.slug); if (it._name_en) add(it._name_en, it.slug); }
+  ambiguous.forEach((k) => map.delete(k));
+  return map;
+}
+
+const REF_ITALIC_RE = /<i>([^<>]{3,60})<\/i>/g;
+
+// Trasforma in link i <i>nome</i> che corrispondono esattamente a un nome della mappa (mai a sé stessa).
+// Restituisce l'HTML nuovo; con stats = {linked, self, unresolved} conta anche i rimandi risolti, a sé stessa e non risolti.
+function linkSpellRefs(html, map, selfSlug, stats) {
+  if (!html || !map) return html;
+  return html.replace(REF_ITALIC_RE, (whole, name, offset, str) => {
+    // già dentro un link: non annidare
+    const before = str.slice(0, offset);
+    if (before.lastIndexOf('<a') > before.lastIndexOf('</a>')) return whole;
+    const slug = map.get(normRefName(name));
+    if (slug && slug === selfSlug) { if (stats) stats.self++; return whole; }
+    if (!slug) { if (stats) stats.unresolved++; return whole; }
+    if (stats) stats.linked++;
+    return `<a class="spell-ref" href="#/incantesimi/${esc(slug)}" data-ref-cat="spells" data-ref-slug="${esc(slug)}">${whole}</a>`;
+  });
+}
+
+// Indirizzo di una voce (stesso formato della #36): #/<categoria>/<slug>
+const ENTRY_HASH_CATS = ROUTE_SECTIONS;
+function entryHash(category, slug) {
+  return `#/${ENTRY_HASH_CATS[category] || category}/${slug}`;
+}
+
+// Apre una voce nel dettaglio, con una nuova voce di cronologia: Indietro torna a quella di prima.
+async function openEntry(category, slug) {
+  const data = await loadData(category, { quiet: true });
+  const item = data && data.find((d) => d.slug === slug);
+  if (!item) return false;
+  showDetail(item, category, { push: true });
+  return true;
+}
+
+let refMapCache = { lang: null, map: null };
+async function getRefMap() {
+  const lang = getCurrentLang();
+  if (refMapCache.lang === lang && refMapCache.map) return refMapCache.map;
+  const spells = await loadData('spells', { quiet: true });
+  if (!spells) return null;
+  refMapCache = { lang, map: buildRefMap(spells) };
+  return refMapCache.map;
+}
+
+// Dopo aver mostrato la carta di un incantesimo: i rimandi nelle descrizioni diventano link.
+async function linkDetailRefs() {
+  const item = detailItem;
+  if (!item || detailTab !== 'spells') return;
+  const map = await getRefMap();
+  if (!map || detailItem !== item) return; // nel frattempo si è aperta un'altra voce
+  detailPanel.querySelectorAll('.desc-html').forEach((d) => {
+    const linked = linkSpellRefs(d.innerHTML, map, item.slug);
+    if (linked !== d.innerHTML) d.innerHTML = linked;
+  });
 }
 
 function escAllowInline(str) {
@@ -2555,11 +2735,50 @@ async function renderSidePanel() {
 
 // ── Back button and Esc ──────────────────────────────────────────────────
 
-function initHistory() {
-  window.addEventListener('popstate', () => {
-    if (!detailPanel.classList.contains('hidden') && !(history.state && history.state.cbDetail)) {
-      closeDetail({ viaHistory: true });
+// Sections with no entries of their own: a slug in the address is ignored there
+const ROUTE_LIST_ONLY = new Set(['prepared', 'learned', 'translation-status']);
+
+async function findRouteItem(route) {
+  if (!route.slug || ROUTE_LIST_ONLY.has(route.tab)) return null;
+  const data = await loadData(route.tab, { quiet: true });
+  return (data && data.find((d) => d.slug === route.slug)) || null;
+}
+
+// The address changed (Back/Forward, edited by hand): open the section and the entry it names.
+async function applyRoute() {
+  const route = parseHash(location.hash);
+  if (!route) return;
+  applyingRoute++;
+  try {
+    if (route.tab !== currentTab) {
+      activateTab(route.tab);
+      await renderResults();
     }
+    const open = !detailPanel.classList.contains('hidden');
+    const item = await findRouteItem(route);
+    if (!item) {
+      if (open) closeDetail({ viaHistory: true });
+      if (route.slug) history.replaceState(null, '', buildHash(route.tab)); // unknown entry: the section only
+    } else if (!(open && detailTab === route.tab && detailPanel.dataset.activeSlug === item.slug)) {
+      detailDepth = history.state && history.state.cbDetail ? history.state.depth || 1 : 0;
+      showDetail(item, route.tab, { fromHistory: true });
+    }
+  } finally {
+    applyingRoute--;
+  }
+}
+
+function initHistory() {
+  // popstate also fires when the hash is edited by hand
+  window.addEventListener('popstate', () => {
+    if (unwindTo !== null) { finishUnwind(); return; }
+    applyRoute();
+  });
+  detailPanel.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a.spell-ref');
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openEntry(a.dataset.refCat, a.dataset.refSlug);
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
@@ -2584,9 +2803,17 @@ async function initApp() {
   initFiltersToggle();
   initSidePanel();
   initHistory();
+  // Opened on an address: start on that section, then on that entry
+  const route = parseHash(location.hash);
+  if (route && route.tab !== currentTab) { applyingRoute++; activateTab(route.tab); applyingRoute--; }
   buildFilters();
   await renderResults();
   renderSidePanel();
+  if (route && route.slug) {
+    // the section gets its own entry below the detail: Back closes the detail, a second Back leaves the app
+    history.replaceState(null, '', buildHash(route.tab));
+    if (!ROUTE_LIST_ONLY.has(route.tab)) await openEntry(route.tab, route.slug);
+  }
   updateContentHeight();
   window.addEventListener('resize', updateContentHeight);
 }
