@@ -10,7 +10,9 @@ Ultimo aggiornamento: 2026-12-02, ramo `feat/mcp-distribuzione` (commit locali, 
 - **Dopo ogni nuovo import di pagine** (per esempio il resto di CW in inglese): `python scripts/build_dashboard.py` e commit di `catalogo.html` e `data/catalogo-stato.json`.
 - **Numeri alla generazione**: 190 manuali; italiano 735 pagine lette e 8 con problema (5 manuali, OCR); inglese 4.405 lette e 60 con problema (22 manuali; 3.976 pagine da testo digitale, 489 da OCR).
 - **Formato di `data/catalogo-stato.json`**: `pdf.it` e `pdf.en` sono elenchi; nuovi `lettura` per manuale e `totali`.
-- **Problema nei dati, non corretto**: le voci con `source: SC` (560 incantesimi) sono contate su *Sunless Citadel* invece che su *Spell Compendium* (`SpC`), che risulta a 0 voci. La dashboard raggruppa per `source`; il campo `book_id` della tappa 2 permetterebbe di correggerlo.
+- **Manuale di una voce** (deciso da Davide il 2026-12-03): conta `source`; vale `book_id` solo se `source` non è una sigla di `data/sources.json`, oppure è `SC` o `Ci`. *Spell Compendium* ha 560 voci, *Sunless Citadel* nessuna.
+- **Limite**: una voce conta per un solo manuale. Per contare le ristampe in tutti i libri servirebbe un elenco di manuali per voce.
+- **Perché non `book_id` sempre**: nelle voci dell'SRD indica spesso una ristampa (barbaro in *Eberron Campaign Setting*, druido in *Sandstorm*) e toglieva a *Complete Arcane*, *Divine* e *Adventurer* incantesimi che il loro testo contiene.
 
 ## Tappa 6, distribuzione (ramo `feat/mcp-distribuzione`)
 

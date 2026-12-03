@@ -10,6 +10,9 @@ del registro; le pagine che hanno solo il file contano con lo stato del file.
 
 Uscita: data/catalogo-stato.json e catalogo.html (pagina statica, si apre anche senza server).
 
+Le voci si contano sul manuale indicato da source; vale book_id solo se source non è affidabile (vedi voce_book).
+Limite: una voce conta per un solo manuale; per contare le ristampe servirebbe un elenco di manuali per voce.
+
 Uso: python scripts/build_dashboard.py
 """
 import html
@@ -23,6 +26,9 @@ DATA = ROOT / "data"
 CATS = ["spells", "feats", "classes", "races", "skills", "monsters", "equipment", "rules"]
 LANGS = {"it": "ocr", "en": "text-en"}  # lingua -> cartella dei file pagina
 LETTE = ("letta", "rivista_auto", "verificata")  # stati di una pagina con un testo utilizzabile
+# sigle di sources.json usate nei dati per un altro libro: SC = Spell Compendium (non Sunless Citadel),
+# Ci = trucchi di abilità del Complete Scoundrel (non CityScape)
+SIGLE_AMBIGUE = ("SC", "Ci")
 
 
 def load(p, default=None):
@@ -32,6 +38,15 @@ def load(p, default=None):
 
 def text_of(o):
     return (o.get("desc_html") or o.get("benefit") or "").strip()
+
+
+def voce_book(e, sources):
+    """Manuale su cui contare una voce. book_id non sostituisce una sigla buona: nelle ristampe e nei testi
+    dell'SRD indica un altro libro rispetto a quello del testo."""
+    src = e.get("source")
+    if e.get("book_id") and (src not in sources or src in SIGLE_AMBIGUE):
+        return e["book_id"]
+    return src or "?"
 
 
 def read_json(p):
@@ -145,11 +160,11 @@ def main():
         base = load(f"{cat}.json", [])
         ov = {o["slug"]: o for o in load(f"i18n/it/{cat}.json", []) if "slug" in o}
         for e in base:
-            src = e.get("source") or "?"
-            voci[src][cat] += 1
+            k = voce_book(e, sources)
+            voci[k][cat] += 1
             o = ov.get(e.get("slug"))
             if o and text_of(o) and text_of(o) != text_of(e):
-                tradotte[src][cat] += 1
+                tradotte[k][cat] += 1
 
     rows = []
     for b in books.values():

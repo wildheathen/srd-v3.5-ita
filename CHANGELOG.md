@@ -39,6 +39,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - L'importazione da Crowdin (`scripts/crowdin_sync.py`) salta i testi uguali a una traduzione automatica non revisionata: così non diventano testo ufficiale senza etichetta. (#32)
 
 ### Corretto
+- Dashboard di catalogo: i 560 incantesimi dello *Spell Compendium* non risultano più di *Sunless Citadel*, i trucchi di abilità del *Complete Scoundrel* non risultano più di *CityScape*, e le voci con una sigla di manuale non riconosciuta compaiono sul loro manuale. Ogni voce conta per un solo manuale, anche se è stata ristampata in altri. (#32)
 - Dashboard di catalogo: le pagine italiane e inglesi non si sommano più (il *Perfetto Combattente* risultava completo con l'inglese a metà); un manuale con il solo registro delle pagine non risulta più "da leggere"; per il *Magic Item Compendium* il totale è quello del PDF da cui è stato letto. (#32)
 - Provenienza: 35 abilità tradotte solo in parte non risultano più italiane; `awesome-blow` non risulta più testo ufficiale (contiene quello di un altro talento). Un testo è ufficiale solo se sta sotto il titolo giusto nell'SRD. (#32)
 - Import da Crowdin: le chiavi vecchie di "Listen to This" non si mescolano più con l'abilità Ascoltare. (#32)

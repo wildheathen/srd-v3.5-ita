@@ -161,3 +161,31 @@ def test_libro_letto_ma_assente_dai_cataloghi_non_sparisce(repo):
 def test_catalogo_html_corrisponde_al_json_nel_repository():
     stato = json.loads((ROOT / "data" / "catalogo-stato.json").read_text(encoding="utf-8"))
     assert (ROOT / "catalogo.html").read_text(encoding="utf-8") == build_dashboard.render(stato)
+
+
+SIGLE = ("SC", "SpC", "Ci", "CS", "SRD", "ECS", "CAr")
+
+
+def voci_per_manuale(repo, categoria, *entries, overlay=()):
+    """Genera con le sole voci date e restituisce {manuale: voci} per i manuali che ne hanno."""
+    repo.catalog()
+    repo.raw("sources.json", json.dumps({k: {"name_en": k} for k in SIGLE}))
+    repo.raw(f"{categoria}.json", json.dumps(list(entries)))
+    repo.raw(f"i18n/it/{categoria}.json", json.dumps(list(overlay)))
+    return {k: r for k, r in repo.build().items() if r["voci_totali"]}
+
+
+@pytest.mark.parametrize("categoria, source, book_id, atteso", [
+    ("spells", "SC", "SpC", "SpC"),            # SC in sources.json è Sunless Citadel, qui vuol dire Spell Compendium
+    ("skills", "Ci", "CS", "CS"),              # trucchi di abilità del Complete Scoundrel marcati CityScape
+    ("feats", "complete-mage", "CS", "CS"),    # sigla assente da sources.json
+    ("skills", None, "CS", "CS"),              # source mancante
+    ("classes", "SRD", "ECS", "SRD"),          # testo dell'SRD con book_id di una ristampa
+    ("spells", "CAr", "SpC", "CAr"),           # incantesimo ristampato: resta sul manuale di source
+    ("spells", "SC", None, "SC"),              # senza book_id resta source
+])
+def test_book_id_solo_quando_source_non_e_affidabile(repo, categoria, source, book_id, atteso):
+    voce = {"slug": "x", "name": "X", "desc_html": "text", "source": source, "book_id": book_id}
+    rows = voci_per_manuale(repo, categoria, voce, overlay=[{"slug": "x", "desc_html": "testo"}])
+    assert list(rows) == [atteso]
+    assert (rows[atteso]["voci"], rows[atteso]["voci_tradotte"]) == ({categoria: 1}, 1)
