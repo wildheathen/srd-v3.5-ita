@@ -223,7 +223,7 @@ const detailPieces = {};    // url → promise of a piece of whole entries
 
 function loadSplitManifest() {
   if (!splitManifestPromise) {
-    splitManifestPromise = fetch(`${DATA_BASE}/index/manifest.json`)
+    splitManifestPromise = fetch(versioned(`${DATA_BASE}/index/manifest.json`))
       .then((res) => (res.ok ? res.json() : null))
       .catch(() => { splitManifestPromise = null; return null; });
   }
@@ -236,7 +236,7 @@ async function isSplit(category) {
 }
 
 async function fetchJson(url) {
-  const res = await fetch(url);
+  const res = await fetch(versioned(url));
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }
@@ -1803,7 +1803,7 @@ function renderEquipment(e) {
   const skip = new Set(['name', 'slug', '_category', 'category', 'desc_html', 'source']);
   const entries = Object.entries(e).filter(([k]) => !skip.has(k) && !k.startsWith('_'));
   // the data keys are English column names: show the Italian label when there is one
-  const label = (key) => { const k = 'equip.' + key; const v = t(k); return v === k ? key : v; };
+  const label = (key) => (hasText('equip.' + key) ? t('equip.' + key) : key);
   html += renderFields([[t('detail.equip.category'), catLabel], ...entries.filter(([, v]) => v).map(([k, v]) => [label(k), String(v)])]);
   return html;
 }
@@ -2055,7 +2055,7 @@ function renderSourceFooter(item) {
 
 async function loadSources() {
   try {
-    const res = await fetch(`${DATA_BASE}/sources.json`);
+    const res = await fetch(versioned(`${DATA_BASE}/sources.json`));
     if (res.ok) {
       sourcesData = await res.json();
       // Build reverse map: normalised source_book name → abbreviation key
@@ -2076,8 +2076,7 @@ async function renderTranslationStatus(selectedLang) {
 
   try {
     // Fetch index to discover available languages (cache-bust)
-    const cb = `v=${Date.now()}`;
-    const indexRes = await fetch(`${DATA_BASE}/translation-status-index.json?${cb}`);
+    const indexRes = await fetch(versioned(`${DATA_BASE}/translation-status-index.json`, { fresh: true }));
     let langs = [];
     if (indexRes.ok) {
       const index = await indexRes.json();
@@ -2089,9 +2088,9 @@ async function renderTranslationStatus(selectedLang) {
 
     // Fetch per-language status (cache-bust)
     const statusUrl = langs.length > 0
-      ? `${DATA_BASE}/translation-status-${lang}.json?${cb}`
-      : `${DATA_BASE}/translation-status.json?${cb}`;
-    const res = await fetch(statusUrl);
+      ? `${DATA_BASE}/translation-status-${lang}.json`
+      : `${DATA_BASE}/translation-status.json`;
+    const res = await fetch(versioned(statusUrl, { fresh: true }));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     renderStatusDashboard(data, langs, lang);
@@ -2111,13 +2110,13 @@ function renderStatusDashboard(data, langs, activeLang) {
   if (langs && langs.length > 1) {
     html += `<div class="status-lang-selector">`;
     langs.forEach((lng) => {
-      const label = t(`lang.${lng}`) || lng.toUpperCase();
+      const label = hasText(`lang.${lng}`) ? t(`lang.${lng}`) : lng.toUpperCase();
       const active = lng === activeLang ? ' active' : '';
       html += `<button class="status-lang-btn${active}" data-status-lang="${lng}">${esc(label)}</button>`;
     });
     html += `</div>`;
   } else if (langs && langs.length === 1) {
-    const label = t(`lang.${langs[0]}`) || langs[0].toUpperCase();
+    const label = hasText(`lang.${langs[0]}`) ? t(`lang.${langs[0]}`) : langs[0].toUpperCase();
     html += `<div class="status-lang-label">${esc(label)}</div>`;
   }
 
@@ -2303,10 +2302,9 @@ async function exportStatusCSV(catName, statusData) {
   };
 
   try {
-    const cb = `v=${Date.now()}`;
     const [enRes, itRes] = await Promise.all([
-      fetch(`${DATA_BASE}/${catName}.json?${cb}`),
-      fetch(`${DATA_BASE}/i18n/it/${catName}.json?${cb}`),
+      fetch(versioned(`${DATA_BASE}/${catName}.json`, { fresh: true })),
+      fetch(versioned(`${DATA_BASE}/i18n/it/${catName}.json`, { fresh: true })),
     ]);
     if (!enRes.ok) throw new Error(`Cannot load ${catName}.json`);
     const enData = await enRes.json();
@@ -2532,7 +2530,15 @@ function registerServiceWorker() {
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
   const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (hadController) showToast(t('sw.updated'), { label: t('sw.reload'), run: () => location.reload() }, 30000);
+    // data loaded before this worker took over (always so at the first visit): ask it to keep them for offline use
+    navigator.serviceWorker.controller?.postMessage({ type: 'save',
+      urls: performance.getEntriesByType('resource').map((e) => e.name).filter((u) => u.includes('/data/')) });
+  });
+  // the worker answers with its version: a page already of that release has nothing to reload
+  navigator.serviceWorker.addEventListener('message', (event) => {
+    if (hadController && event.data?.type === 'version' && event.data.app !== CB_APP_VERSION) {
+      showToast(t('sw.updated'), { label: t('sw.reload'), run: () => location.reload() }, 30000);
+    }
   });
   navigator.serviceWorker.register('sw.js').catch((err) => console.warn('service worker:', err));
 }

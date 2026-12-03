@@ -7,8 +7,9 @@ Per ogni sezione grande (incantesimi, talenti, classi, mostri, regole) scrive, s
 - ``index/<lingua>/<sezione>.json``: gli stessi campi presi dall'overlay della lingua (nome tradotto, scuola, tipo...);
 - ``detail/<sezione>/<k>.json`` e ``detail/<lingua>/<sezione>/<k>.json``: le voci intere, base e overlay,
   divise in pezzi di circa ``SHARD_BYTES`` byte (voci consecutive, nell'ordine del file);
-- ``index/manifest.json``: le sezioni divise, il numero di pezzi e ``version``, un'impronta dei dati che il
-  service worker usa per sapere quando buttare i dati salvati per l'uso offline.
+- ``index/manifest.json``: le sezioni divise, il numero di pezzi e ``version``, un'impronta dei file dei dati
+  pubblicati (sezioni, overlay, catalogo, indice e pezzi) che il service worker usa come nome della cache dei
+  dati: se resta uguale, i dati salvati per l'uso offline sono identici a quelli sul server.
 
 I file interi ``<sezione>.json`` e ``i18n/<lingua>/<sezione>.json`` restano: li usa la ricerca nella descrizione
 e l'esportazione CSV dello Stato traduzioni. L'app, se ``index/manifest.json`` manca (copia locale senza build),
@@ -47,7 +48,9 @@ def load(path):
 
 def dump(obj, path):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    raw = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    path.write_bytes(raw)
+    return raw
 
 
 def entry_size(e):
@@ -75,8 +78,9 @@ def languages(data_dir):
     return sorted(p.name for p in root.iterdir() if p.is_dir()) if root.exists() else []
 
 
-def data_version(data_dir):
-    """Impronta dei dati letti dall'app (sezioni, overlay, catalogo): cambia solo se cambiano i dati."""
+def data_version(data_dir, generated=()):
+    """Impronta dei dati letti dall'app (sezioni, overlay, catalogo) e dei file generati (nome, byte):
+    cambia solo se cambia un file che l'app può leggere, anche solo il formato dell'indice."""
     data_dir = Path(data_dir)
     h = hashlib.sha256()
     files = [data_dir / f'{n}.json' for n in VERSION_FILES]
@@ -85,13 +89,21 @@ def data_version(data_dir):
         if f.exists():
             h.update(f.relative_to(data_dir).as_posix().encode('utf-8') + b'\0')
             h.update(f.read_bytes())
+    for name, raw in sorted(generated):
+        h.update(name.encode('utf-8') + b'\0')
+        h.update(raw)
     return h.hexdigest()[:12]
 
 
 def build(data_dir, out_dir, limit=SHARD_BYTES):
     data_dir, out_dir = Path(data_dir), Path(out_dir)
     langs = languages(data_dir)
-    manifest = {'version': data_version(data_dir), 'split': {}}
+    split = {}
+    generated = []
+
+    def write(obj, rel):
+        generated.append((rel, dump(obj, out_dir / rel)))
+
     for cat, extra in SPLIT.items():
         base_path = data_dir / f'{cat}.json'
         if not base_path.exists():
@@ -102,23 +114,24 @@ def build(data_dir, out_dir, limit=SHARD_BYTES):
         shard_of = {e['slug']: k for e, k in zip(base, ks)}
         n = (max(ks) + 1) if ks else 0
 
-        dump([{**pick(e, fields), '_k': k} for e, k in zip(base, ks)], out_dir / 'index' / f'{cat}.json')
+        write([{**pick(e, fields), '_k': k} for e, k in zip(base, ks)], f'index/{cat}.json')
         shards = [[] for _ in range(n)]
         for e, k in zip(base, ks):
             shards[k].append(e)
         for k, part in enumerate(shards):
-            dump(part, out_dir / 'detail' / cat / f'{k}.json')
+            write(part, f'detail/{cat}/{k}.json')
 
         for lang in langs:
             ov_path = data_dir / 'i18n' / lang / f'{cat}.json'
             overlay = [o for o in (load(ov_path) if ov_path.exists() else []) if o.get('slug') in shard_of]
-            dump([p for p in (pick(o, fields) for o in overlay) if len(p) > 1], out_dir / 'index' / lang / f'{cat}.json')
+            write([p for p in (pick(o, fields) for o in overlay) if len(p) > 1], f'index/{lang}/{cat}.json')
             ov_shards = [[] for _ in range(n)]
             for o in overlay:
                 ov_shards[shard_of[o['slug']]].append(o)
             for k, part in enumerate(ov_shards):
-                dump(part, out_dir / 'detail' / lang / cat / f'{k}.json')
-        manifest['split'][cat] = {'shards': n}
+                write(part, f'detail/{lang}/{cat}/{k}.json')
+        split[cat] = {'shards': n}
+    manifest = {'version': data_version(data_dir, generated), 'split': split}
     dump(manifest, out_dir / 'index' / 'manifest.json')
     return manifest
 

@@ -263,6 +263,7 @@ python -m pytest tests/ -v
 **Test disponibili:**
 - `test_json_schema.py` — Validazione schema JSON per tutte le categorie (campi obbligatori, no duplicati, no nomi vuoti, conteggi minimi)
 - `test_provenance.py` — Regole della provenienza e della migrazione, su dati di prova
+- `test_build_site.py` — Sito costruito, indice leggero, versione su ogni file, service worker, testi mancanti
 - `test_data_schema.py` — Dati veri contro `schemas/`, frontend e Crowdin invariati
 - `test_fix_books.py` — Libro e pagina cambiano solo con una prova nel testo
 - `test_equipment.py` — Equipaggiamento: valori nella colonna giusta, nessun titolo di gruppo
@@ -292,6 +293,9 @@ GitHub Actions workflow (`.github/workflows/deploy.yml`):
 - Step: test pytest → genera report traduzioni → `python scripts/build_site.py --out _site` → deploy GitHub Pages
 - `build_site.py`: `index.html` con `?v=<commit>`, `frontend/`, icone, manifest, `catalogo.html`, `data/*.json`, `data/i18n/`, e in più `data/index/` (indice leggero delle sezioni grandi) e `data/detail/` (testo intero a pezzi), generati da `scripts/build_index.py` e mai committati; `sw.js` con la versione dell'app e quella dei dati
 - Senza `data/index/manifest.json` (copia locale non costruita) l'app carica i file interi; «Cerca nella descrizione» carica sempre il file intero della sezione
+
+- Ogni file dell'app e dei dati si chiede con la versione del rilascio: nel JS sempre `fetch(versioned(url))` (`frontend/i18n.js`), in `index.html` la aggiunge `build_site.py`. Un `fetch` senza `versioned()` fa fallire `tests/test_build_site.py`
+- `t(key)` non mostra mai la chiave: testo inglese, poi un'etichetta leggibile. Per sapere se un testo esiste usare `hasText(key)`, non `t(key) === key`
 
 ## Sistema i18n (multi-lingua)
 

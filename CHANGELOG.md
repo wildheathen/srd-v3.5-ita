@@ -13,6 +13,13 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
   - quando un deploy cambia l'app compare «È disponibile una nuova versione» con «Ricarica»; un deploy che non tocca i dati non fa riscaricare i dati salvati.
 - `scripts/build_site.py`: costruisce il sito come il deploy (che ora lo usa), anche in locale.
 
+### Corretto
+- Bottoni con le chiavi al posto del testo («filters.toggle») dopo un deploy (#38): il browser usava l'app nuova con i testi vecchi, rimasti nella sua copia.
+  - Ogni file dell'app e dei dati si chiede con la versione del rilascio (`?v=<commit>`): testi, dati, overlay, indice, icone e manifest;
+  - il service worker non dà mai a una pagina i file di un altro rilascio, se la rete c'è;
+  - se manca un testo nella lingua scelta compare quello inglese, altrimenti un'etichetta leggibile; mai la chiave. Un avviso in console dice quale testo manca.
+- Prima visita (#38): anche i dati già caricati prima che il service worker fosse attivo si salvano per l'uso senza rete.
+
 ### Cambiato
 - Caricamento più leggero (#38). Misure in locale, italiano, file non compressi:
   - ogni file di dati arriva una volta sola: prima Incantesimi, Talenti, Abilità, Mostri ed Equipaggiamento scaricavano due volte base e overlay;

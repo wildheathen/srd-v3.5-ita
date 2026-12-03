@@ -1,6 +1,8 @@
 """Costruisce il sito per GitHub Pages in una cartella (di solito _site), come il passo "Build site" del deploy.
 
-- index.html con ``?v=<commit>`` dopo style.css, i18n.js e app.js (cache-busting);
+- index.html con ``?v=<commit>`` su ogni file locale (CSS, JS, icone, manifest) e con ``window.CB_VERSION = '<commit>'``, che
+  i18n.js aggiunge a ogni altro file chiesto (testi dell'interfaccia, dati, overlay, indice): mai file di due
+  deploy insieme (GitHub Pages fa tenere al browser una copia per 10 minuti);
 - frontend, catalogo.html, i dati dell'app e gli overlay, il manifest dell'app (manifest.webmanifest) e le icone;
 - indice leggero e testo a pezzi delle sezioni grandi (scripts/build_index.py);
 - sw.js con la versione dell'app (il commit) e quella dei dati (impronta dei file): quando cambia una delle due il
@@ -9,6 +11,7 @@
 Prova in locale: python scripts/build_site.py --out _site && python -m http.server -d _site 8000
 """
 import argparse
+import json
 import re
 import shutil
 import subprocess
@@ -21,7 +24,6 @@ import build_index  # noqa: E402
 
 DATA_FILES = ['spells', 'feats', 'races', 'equipment', 'classes', 'monsters', 'rules', 'skills', 'sources',
               'translation-status']
-BUSTED = ['style.css', 'i18n.js', 'app.js']
 
 
 def commit_sha(root):
@@ -33,8 +35,10 @@ def commit_sha(root):
 
 
 def cache_bust(html, version):
-    for name in BUSTED:
-        html = html.replace(f'{name}"', f'{name}?v={version}"')
+    html = re.sub(r'((?:href|src)="(?!https?:|//|data:|#)[^"?#]+)"', rf'\g<1>?v={version}"', html)
+    html, n = re.subn(r"window\.CB_VERSION = '[^']*'", f"window.CB_VERSION = '{version}'", html)
+    if n != 1:
+        raise SystemExit("index.html: manca window.CB_VERSION = '...' (versione dell'app per i file chiesti)")
     return html
 
 
@@ -54,9 +58,13 @@ def build(out, root=ROOT, version=None):
         shutil.copy(f, out / 'frontend' / 'i18n' / f.name)
     if (root / 'frontend' / 'icons').exists():
         shutil.copytree(root / 'frontend' / 'icons', out / 'frontend' / 'icons')
-    for name in ['catalogo.html', 'manifest.webmanifest']:
-        if (root / name).exists():
-            shutil.copy(root / name, out / name)
+    if (root / 'catalogo.html').exists():
+        shutil.copy(root / 'catalogo.html', out / 'catalogo.html')
+    if (root / 'manifest.webmanifest').exists():
+        app = json.loads((root / 'manifest.webmanifest').read_text(encoding='utf-8'))
+        for icon in app['icons']:
+            icon['src'] += f'?v={version}'
+        (out / 'manifest.webmanifest').write_text(json.dumps(app, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
     data = root / 'data'
     for name in DATA_FILES:
