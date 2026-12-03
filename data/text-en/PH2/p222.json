@@ -1,0 +1,17 @@
+{
+ "book_id": "PH2",
+ "page_pdf": 222,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 11.7,
+ "output_tokens": 571,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "# GET YOUR HANDS ON A FIGHT\n\n![Three Dungeons & Dragons books: Fiend Folio, Monster Manual II, and Monster Manual III.](cc8f0d79b52d0fcbcad89abf7ad0b6fc_2_img.webp)Three Dungeons & Dragons books are displayed against a dark, textured background. From left to right, they are 'Fiend Folio', 'Monster Manual II', and 'Monster Manual III'. Each book cover features the 'Dungeons & Dragons' logo at the top. 'Fiend Folio' has a dark cover with a fiery red and orange scene at the bottom. 'Monster Manual II' has a green cover with a central image of a monster's eye surrounded by thorns. 'Monster Manual III' has a brown cover with a large, detailed image of a monster's skull and open mouth.\n\nEncounter a menagerie of monsters ready to invade your **D&D®** game. *Fiend Folio*, *Monster Manual II*, and *Monster Manual III* come packed with hundreds of creatures ready to challenge heroes of any level.\n\nLook for them at your favorite hobby shop or bookstore.\n\n![Dungeons & Dragons logo.](cc8f0d79b52d0fcbcad89abf7ad0b6fc_5_img.webp)The Dungeons & Dragons logo, featuring a sword icon and the text 'DUNGEONS & DRAGONS'.\n\n[wizards.com/dnd](http://wizards.com/dnd)\n\nAll trademarks are property of Wizards of the Coast, Inc. © 2005 Wizards.",
+ "raw_output": "<div data-bbox=\"162 74 875 214\" data-label=\"Section-Header\"><h1>GET YOUR HANDS<br/>ON A FIGHT</h1></div><div data-bbox=\"70 288 969 654\" data-label=\"Image\"><img alt=\"Three Dungeons &amp; Dragons books: Fiend Folio, Monster Manual II, and Monster Manual III.\"/>Three Dungeons &amp; Dragons books are displayed against a dark, textured background. From left to right, they are 'Fiend Folio', 'Monster Manual II', and 'Monster Manual III'. Each book cover features the 'Dungeons &amp; Dragons' logo at the top. 'Fiend Folio' has a dark cover with a fiery red and orange scene at the bottom. 'Monster Manual II' has a green cover with a central image of a monster's eye surrounded by thorns. 'Monster Manual III' has a brown cover with a large, detailed image of a monster's skull and open mouth.</div><div data-bbox=\"175 728 854 778\" data-label=\"Text\"><p>Encounter a menagerie of monsters ready to invade your <b>D&amp;D®</b> game. <i>Fiend Folio</i>, <i>Monster Manual II</i>, and <i>Monster Manual III</i> come packed with hundreds of creatures ready to challenge heroes of any level.</p></div><div data-bbox=\"260 788 766 808\" data-label=\"Text\"><p>Look for them at your favorite hobby shop or bookstore.</p></div><div data-bbox=\"35 914 188 944\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons logo.\"/>The Dungeons &amp; Dragons logo, featuring a sword icon and the text 'DUNGEONS &amp; DRAGONS'.</div><div data-bbox=\"729 912 994 934\" data-label=\"Text\"><p><img alt=\"Wizards of the Coast logo\" data-bbox=\"735 915 775 935\"/> <a href=\"http://wizards.com/dnd\">wizards.com/dnd</a></p></div><div data-bbox=\"663 936 994 947\" data-label=\"Text\"><p><small>All trademarks are property of Wizards of the Coast, Inc. © 2005 Wizards.</small></p></div>"
+}

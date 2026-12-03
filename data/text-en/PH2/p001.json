@@ -1,0 +1,17 @@
+{
+ "book_id": "PH2",
+ "page_pdf": 1,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 21.6,
+ "output_tokens": 229,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons logo featuring a sword and the text 'DUNGEONS & DRAGONS®' in red and gold.](1549cae9e07ffebb3e7ef34fb041e857_1_img.webp)The logo for Dungeons & Dragons is centered at the top. It consists of a horizontal sword with a black handle and a silver blade, set against a brown, textured background that looks like a metal plate with rivets. The words \"DUNGEONS\" and \"DRAGONS®\" are written in a stylized, red, serif font with gold outlines, positioned above and below the sword respectively.\n\n# PLAYERS HANDBOOK II\n\nDavid Noonan",
+ "raw_output": "<div data-bbox=\"192 185 738 299\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons logo featuring a sword and the text 'DUNGEONS &amp; DRAGONS®' in red and gold.\"/>The logo for Dungeons &amp; Dragons is centered at the top. It consists of a horizontal sword with a black handle and a silver blade, set against a brown, textured background that looks like a metal plate with rivets. The words \"DUNGEONS\" and \"DRAGONS®\" are written in a stylized, red, serif font with gold outlines, positioned above and below the sword respectively.</div><div data-bbox=\"228 354 714 480\" data-label=\"Section-Header\"><h1>PLAYERS<br/>HANDBOOK II</h1></div><div data-bbox=\"385 781 552 802\" data-label=\"Text\"><p>David Noonan</p></div>"
+}

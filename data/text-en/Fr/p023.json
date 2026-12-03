@@ -1,0 +1,17 @@
+{
+ "book_id": "Fr",
+ "page_pdf": 23,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 24.7,
+ "output_tokens": 386,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![A detailed fantasy illustration of a battle scene in a snowy landscape. A large, muscular warrior with a long white beard and a horned helmet, wearing dark armor, is the central figure. He is surrounded by several large, white-wolf-like creatures with blue eyes and sharp teeth. In the foreground, a warrior in light-colored armor is being struck by a glowing yellow energy blast from a creature below. To the right, another warrior in dark armor with a sword and shield is engaged in combat. In the background, a large crowd of small, pale, humanoid creatures is visible. The scene is set in a snowy, mountainous environment with a dark, overcast sky.](a54be080fc858b25056de2f7a77d2844_1_img.webp)A detailed fantasy illustration of a battle scene in a snowy landscape. A large, muscular warrior with a long white beard and a horned helmet, wearing dark armor, is the central figure. He is surrounded by several large, white-wolf-like creatures with blue eyes and sharp teeth. In the foreground, a warrior in light-colored armor is being struck by a glowing yellow energy blast from a creature below. To the right, another warrior in dark armor with a sword and shield is engaged in combat. In the background, a large crowd of small, pale, humanoid creatures is visible. The scene is set in a snowy, mountainous environment with a dark, overcast sky.\n\n*Frostfell mountains*\n\nHandwritten signature or mark in the bottom right corner.",
+ "raw_output": "<div data-bbox=\"0 0 1000 1000\" data-label=\"Image\"><img alt=\"A detailed fantasy illustration of a battle scene in a snowy landscape. A large, muscular warrior with a long white beard and a horned helmet, wearing dark armor, is the central figure. He is surrounded by several large, white-wolf-like creatures with blue eyes and sharp teeth. In the foreground, a warrior in light-colored armor is being struck by a glowing yellow energy blast from a creature below. To the right, another warrior in dark armor with a sword and shield is engaged in combat. In the background, a large crowd of small, pale, humanoid creatures is visible. The scene is set in a snowy, mountainous environment with a dark, overcast sky.\"/>A detailed fantasy illustration of a battle scene in a snowy landscape. A large, muscular warrior with a long white beard and a horned helmet, wearing dark armor, is the central figure. He is surrounded by several large, white-wolf-like creatures with blue eyes and sharp teeth. In the foreground, a warrior in light-colored armor is being struck by a glowing yellow energy blast from a creature below. To the right, another warrior in dark armor with a sword and shield is engaged in combat. In the background, a large crowd of small, pale, humanoid creatures is visible. The scene is set in a snowy, mountainous environment with a dark, overcast sky.</div><div data-bbox=\"402 958 522 976\" data-label=\"Caption\"><p><i>Frostfell mountains</i></p></div><div data-bbox=\"840 920 995 995\" data-label=\"Text\"><p>Handwritten signature or mark in the bottom right corner.</p></div>"
+}

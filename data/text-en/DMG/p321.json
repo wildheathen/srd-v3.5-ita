@@ -1,0 +1,17 @@
+{
+ "book_id": "DMG",
+ "page_pdf": 321,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 12.3,
+ "output_tokens": 724,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "# Realms of inspiration await discovery\n\nby Monte Cook, Skip Williams, and  \nJonathan Tweet\n\nWeave exciting tales of heroism filled with magic and monsters. Within these pages, you'll discover the tools and options you need to create detailed worlds and dynamic adventures for your players to experience in the DUNGEONS & DRAGONS® roleplaying game.\n\n![d20 system logo](7277baac0f3cd6ed80c2c614c99e4170_4_img.webp)The logo for the d20 system, featuring the text 'd20' in a stylized font above the word 'system' in a smaller, sans-serif font, all enclosed within a square border.\n\n![Wizard's Guild logo](7277baac0f3cd6ed80c2c614c99e4170_5_img.webp)The logo for the Wizard's Guild, featuring a stylized 'W' with a star above it, and the words 'Wizard's Guild' in a script font.\n\nVisit our website at [www.wizards.com/dnd](http://www.wizards.com/dnd)\n\nISBN 0-7869-2689-1\n\n![ISBN barcode](7277baac0f3cd6ed80c2c614c99e4170_8_img.webp)A standard 1D barcode representing the ISBN number 0-7869-2689-1.\n\n9 780786 928897\n\nU.S. \\$29.95 177520000 Printed in the U.S.A.\n\n52995\n\n![EAN barcode](7277baac0f3cd6ed80c2c614c99e4170_12_img.webp)A standard 1D barcode representing the EAN number 52995.\n\nEAN",
+ "raw_output": "<div data-bbox=\"306 134 674 250\" data-label=\"Section-Header\"><h1>Realms of<br/>inspiration<br/>await discovery</h1></div><div data-bbox=\"253 262 722 317\" data-label=\"Text\"><p>by Monte Cook, Skip Williams, and<br/>Jonathan Tweet</p></div><div data-bbox=\"252 427 728 553\" data-label=\"Text\"><p>Weave exciting tales of heroism filled with magic and monsters. Within these pages, you'll discover the tools and options you need to create detailed worlds and dynamic adventures for your players to experience in the DUNGEONS &amp; DRAGONS® roleplaying game.</p></div><div data-bbox=\"408 771 472 812\" data-label=\"Image\"><img alt=\"d20 system logo\"/>The logo for the d20 system, featuring the text 'd20' in a stylized font above the word 'system' in a smaller, sans-serif font, all enclosed within a square border.</div><div data-bbox=\"494 774 572 812\" data-label=\"Image\"><img alt=\"Wizard's Guild logo\"/>The logo for the Wizard's Guild, featuring a stylized 'W' with a star above it, and the words 'Wizard's Guild' in a script font.</div><div data-bbox=\"317 818 663 834\" data-label=\"Text\"><p>Visit our website at <a href=\"http://www.wizards.com/dnd\">www.wizards.com/dnd</a></p></div><div data-bbox=\"740 899 843 909\" data-label=\"Text\"><p>ISBN 0-7869-2689-1</p></div><div data-bbox=\"738 909 875 958\" data-label=\"Image\"><img alt=\"ISBN barcode\"/>A standard 1D barcode representing the ISBN number 0-7869-2689-1.</div><div data-bbox=\"729 950 875 962\" data-label=\"Text\"><p>9 780786 928897</p></div><div data-bbox=\"729 961 971 972\" data-label=\"Text\"><p>U.S. $29.95 177520000 Printed in the U.S.A.</p></div><div data-bbox=\"885 909 957 920\" data-label=\"Text\"><p>52995</p></div><div data-bbox=\"885 920 957 958\" data-label=\"Image\"><img alt=\"EAN barcode\"/>A standard 1D barcode representing the EAN number 52995.</div><div data-bbox=\"963 918 981 950\" data-label=\"Text\"><p>EAN</p></div>"
+}

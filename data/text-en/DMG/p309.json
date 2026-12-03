@@ -1,0 +1,17 @@
+{
+ "book_id": "DMG",
+ "page_pdf": 309,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 17.4,
+ "output_tokens": 687,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "## Space and Reach\n\n![Diagram of Gargantuan [long] space and reach on a grid.](97877a42bc460794fe09b71a278c8c00_2_img.webp)A diagram showing a Gargantuan creature's space and reach on a grid. The creature is represented by a central white square with the letter 'G'. The space it occupies is a 4x4 square of dark grey grid squares. The reach is an additional 2x2 square of light grey grid squares, making a total of 6 squares. The entire area is enclosed within a larger, stepped hexagonal boundary.\n\n### Gargantuan [long]\n\nSpace: 4 squares [20 feet]\n\nReach: 3 squares [15 feet]\n\nWith reach weapon: 6 squares  \n[30 feet]\n\n![Diagram of Gargantuan [tall] space and reach on a grid.](97877a42bc460794fe09b71a278c8c00_7_img.webp)A diagram showing a Gargantuan creature's space and reach on a grid. The creature is represented by a central white square with the letter 'G'. The space it occupies is a 4x4 square of dark grey grid squares. The reach is an additional 4x4 square of light grey grid squares, making a total of 8 squares. The entire area is enclosed within a larger, stepped hexagonal boundary.\n\n### Gargantuan [tall]\n\nSpace: 4 squares [20 feet]\n\nReach: 4 squares [20 feet]\n\nWith reach weapon: 8 squares [40 feet]",
+ "raw_output": "<div data-bbox=\"111 112 283 174\" data-label=\"Section-Header\"><h2>Space and Reach</h2></div><div data-bbox=\"284 141 625 393\" data-label=\"Image\"><img alt=\"Diagram of Gargantuan [long] space and reach on a grid.\"/>A diagram showing a Gargantuan creature's space and reach on a grid. The creature is represented by a central white square with the letter 'G'. The space it occupies is a 4x4 square of dark grey grid squares. The reach is an additional 2x2 square of light grey grid squares, making a total of 6 squares. The entire area is enclosed within a larger, stepped hexagonal boundary.</div><div data-bbox=\"598 365 774 389\" data-label=\"Section-Header\"><h3>Gargantuan [long]</h3></div><div data-bbox=\"598 387 768 405\" data-label=\"Text\"><p>Space: 4 squares [20 feet]</p></div><div data-bbox=\"598 402 766 421\" data-label=\"Text\"><p>Reach: 3 squares [15 feet]</p></div><div data-bbox=\"598 418 798 451\" data-label=\"Text\"><p>With reach weapon: 6 squares<br/>[30 feet]</p></div><div data-bbox=\"247 509 666 822\" data-label=\"Image\"><img alt=\"Diagram of Gargantuan [tall] space and reach on a grid.\"/>A diagram showing a Gargantuan creature's space and reach on a grid. The creature is represented by a central white square with the letter 'G'. The space it occupies is a 4x4 square of dark grey grid squares. The reach is an additional 4x4 square of light grey grid squares, making a total of 8 squares. The entire area is enclosed within a larger, stepped hexagonal boundary.</div><div data-bbox=\"664 740 831 763\" data-label=\"Section-Header\"><h3>Gargantuan [tall]</h3></div><div data-bbox=\"661 763 832 780\" data-label=\"Text\"><p>Space: 4 squares [20 feet]</p></div><div data-bbox=\"659 778 832 797\" data-label=\"Text\"><p>Reach: 4 squares [20 feet]</p></div><div data-bbox=\"575 794 832 812\" data-label=\"Text\"><p>With reach weapon: 8 squares [40 feet]</p></div><div data-bbox=\"907 925 983 953\" data-label=\"Page-Footer\"><p>309</p></div>"
+}

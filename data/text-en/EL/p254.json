@@ -1,0 +1,17 @@
+{
+ "book_id": "EL",
+ "page_pdf": 254,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 12.2,
+ "output_tokens": 428,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "# Commerce Quarter, Union\n\n![A detailed isometric map of the Commerce Quarter in the Union, showing various buildings, streets, and landmarks. The map is set on a parchment-like background with a torn edge. Buildings are primarily red-roofed structures, some with domes. Streets include Sentinel Avenue, Outlands Path, Central Plaza, Market Way, Arcane Lane, and Guild Street. Key landmarks include Kharlin's Outland Imports, Order of the Shield Headquarters, Sentinel Section House, Mael's Pastries and Pints, Planar Cartographic Society Headquarters, and Thargas Manor. A scale bar at the bottom left indicates distances of 12.5, 25, and 50 feet.](51c4a4fa640d8bc82bdcfc809e7e3b09_2_img.webp)\n\nKharlin's Outland Imports\n\nSentinel Avenue\n\nOutlands Path\n\nCentral Plaza\n\nMarket Way\n\nArcane Lane\n\nGuild Street\n\nOrder of the Shield Headquarters\n\nSentinel Section House\n\nMael's Pastries and Pints\n\nPlanar Cartographic Society Headquarters\n\nThargas Manor\n\nScale in Feet\n\n0 12.5 25 50",
+ "raw_output": "<div data-bbox=\"48 162 85 442\" data-label=\"Section-Header\"><h1>Commerce Quarter, Union</h1></div><div data-bbox=\"35 115 865 880\" data-label=\"Image\"><img alt=\"A detailed isometric map of the Commerce Quarter in the Union, showing various buildings, streets, and landmarks. The map is set on a parchment-like background with a torn edge. Buildings are primarily red-roofed structures, some with domes. Streets include Sentinel Avenue, Outlands Path, Central Plaza, Market Way, Arcane Lane, and Guild Street. Key landmarks include Kharlin's Outland Imports, Order of the Shield Headquarters, Sentinel Section House, Mael's Pastries and Pints, Planar Cartographic Society Headquarters, and Thargas Manor. A scale bar at the bottom left indicates distances of 12.5, 25, and 50 feet.\"/><p>Kharlin's Outland Imports</p><p>Sentinel Avenue</p><p>Outlands Path</p><p>Central Plaza</p><p>Market Way</p><p>Arcane Lane</p><p>Guild Street</p><p>Order of the Shield Headquarters</p><p>Sentinel Section House</p><p>Mael's Pastries and Pints</p><p>Planar Cartographic Society Headquarters</p><p>Thargas Manor</p><p>Scale in Feet</p><p>0 12.5 25 50</p></div><div data-bbox=\"930 205 995 300\" data-label=\"Page-Footer\"><p>CHAPTER 6:<br/>AN EPIC<br/>SETTING</p></div><div data-bbox=\"925 915 995 965\" data-label=\"Page-Footer\"><p>255</p></div>"
+}

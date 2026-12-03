@@ -1,27 +1,27 @@
 {
- "generato": "2026-12-03T21:03",
+ "generato": "2026-12-03T22:43",
  "riepilogo": {
-  "lettura in corso": 3,
-  "testo disponibile": 20,
-  "PDF presente, da leggere": 8,
+  "testo disponibile": 28,
+  "PDF presente, da leggere": 1,
+  "lettura in corso": 2,
   "manca il PDF": 159
  },
  "totali": {
   "it": {
-   "manuali": 5,
-   "lette": 735,
-   "problema": 8,
+   "manuali": 6,
+   "lette": 1051,
+   "problema": 20,
    "modi": {
-    "OCR": 743
+    "OCR": 1071
    }
   },
   "en": {
-   "manuali": 22,
-   "lette": 4405,
-   "problema": 60,
+   "manuali": 29,
+   "lette": 5963,
+   "problema": 112,
    "modi": {
     "testo digitale": 3976,
-    "OCR": 489
+    "OCR": 2099
    }
   }
  },
@@ -51,18 +51,26 @@
     ]
    },
    "pagine_lette": {
-    "it": {},
+    "it": {
+     "letta": 316,
+     "problema": 12
+    },
     "en": {
      "letta": 322
     }
    },
    "lettura": {
     "it": {
-     "lette": 0,
-     "problema": 0,
+     "lette": 316,
+     "problema": 12,
      "totale": 328,
-     "stati": {},
-     "modi": {}
+     "stati": {
+      "letta": 316,
+      "problema": 12
+     },
+     "modi": {
+      "OCR": 328
+     }
     },
     "en": {
      "lette": 322,
@@ -83,7 +91,7 @@
    },
    "voci_totali": 650,
    "voci_tradotte": 602,
-   "stato": "lettura in corso"
+   "stato": "testo disponibile"
   },
   {
    "id": "SpC",
@@ -271,16 +279,24 @@
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "letta": 219,
+     "problema": 5
+    }
    },
    "lettura": {
     "it": null,
     "en": {
-     "lette": 0,
-     "problema": 0,
+     "lette": 219,
+     "problema": 5,
      "totale": 224,
-     "stati": {},
-     "modi": {}
+     "stati": {
+      "letta": 219,
+      "problema": 5
+     },
+     "modi": {
+      "OCR": 224
+     }
     }
    },
    "voci": {
@@ -291,7 +307,7 @@
    },
    "voci_totali": 233,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "BE",
@@ -599,16 +615,24 @@
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "letta": 234,
+     "problema": 3
+    }
    },
    "lettura": {
     "it": null,
     "en": {
-     "lette": 0,
-     "problema": 0,
+     "lette": 234,
+     "problema": 3,
      "totale": 237,
-     "stati": {},
-     "modi": {}
+     "stati": {
+      "letta": 234,
+      "problema": 3
+     },
+     "modi": {
+      "OCR": 237
+     }
     }
    },
    "voci": {
@@ -618,7 +642,7 @@
    },
    "voci_totali": 138,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "Dr",
@@ -699,8 +723,8 @@
      "problema": 1
     },
     "en": {
-     "letta": 125,
-     "problema": 1
+     "letta": 160,
+     "problema": 2
     }
    },
    "lettura": {
@@ -717,15 +741,15 @@
      }
     },
     "en": {
-     "lette": 125,
-     "problema": 1,
+     "lette": 160,
+     "problema": 2,
      "totale": 162,
      "stati": {
-      "letta": 125,
-      "problema": 1
+      "letta": 160,
+      "problema": 2
      },
      "modi": {
-      "OCR": 126
+      "OCR": 162
      }
     }
    },
@@ -736,7 +760,7 @@
    },
    "voci_totali": 133,
    "voci_tradotte": 0,
-   "stato": "lettura in corso"
+   "stato": "testo disponibile"
   },
   {
    "id": "UA",
@@ -905,16 +929,24 @@
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "letta": 319,
+     "problema": 3
+    }
    },
    "lettura": {
     "it": null,
     "en": {
-     "lette": 0,
-     "problema": 0,
+     "lette": 319,
+     "problema": 3,
      "totale": 322,
-     "stati": {},
-     "modi": {}
+     "stati": {
+      "letta": 319,
+      "problema": 3
+     },
+     "modi": {
+      "OCR": 322
+     }
     }
    },
    "voci": {
@@ -923,7 +955,7 @@
    },
    "voci_totali": 110,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "CC",
@@ -1183,16 +1215,24 @@
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "letta": 159,
+     "problema": 3
+    }
    },
    "lettura": {
     "it": null,
     "en": {
-     "lette": 0,
-     "problema": 0,
+     "lette": 159,
+     "problema": 3,
      "totale": 162,
-     "stati": {},
-     "modi": {}
+     "stati": {
+      "letta": 159,
+      "problema": 3
+     },
+     "modi": {
+      "OCR": 162
+     }
     }
    },
    "voci": {
@@ -1202,7 +1242,7 @@
    },
    "voci_totali": 43,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "Mag",
@@ -1224,16 +1264,24 @@
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "letta": 182,
+     "problema": 11
+    }
    },
    "lettura": {
     "it": null,
     "en": {
-     "lette": 0,
-     "problema": 0,
+     "lette": 182,
+     "problema": 11,
      "totale": 193,
-     "stati": {},
-     "modi": {}
+     "stati": {
+      "letta": 182,
+      "problema": 11
+     },
+     "modi": {
+      "OCR": 193
+     }
     }
    },
    "voci": {
@@ -1243,7 +1291,7 @@
    },
    "voci_totali": 42,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "PsiHB",
@@ -1313,16 +1361,24 @@
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "letta": 296,
+     "problema": 26
+    }
    },
    "lettura": {
     "it": null,
     "en": {
-     "lette": 0,
-     "problema": 0,
+     "lette": 296,
+     "problema": 26,
      "totale": 322,
-     "stati": {},
-     "modi": {}
+     "stati": {
+      "letta": 296,
+      "problema": 26
+     },
+     "modi": {
+      "OCR": 322
+     }
     }
    },
    "voci": {
@@ -1332,7 +1388,7 @@
    },
    "voci_totali": 14,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "DD",
@@ -1354,16 +1410,22 @@
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "letta": 114
+    }
    },
    "lettura": {
     "it": null,
     "en": {
-     "lette": 0,
+     "lette": 114,
      "problema": 0,
      "totale": 237,
-     "stati": {},
-     "modi": {}
+     "stati": {
+      "letta": 114
+     },
+     "modi": {
+      "OCR": 114
+     }
     }
    },
    "voci": {
@@ -1371,7 +1433,7 @@
    },
    "voci_totali": 7,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "lettura in corso"
   },
   {
    "id": "EA",

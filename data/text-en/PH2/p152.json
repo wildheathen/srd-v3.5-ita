@@ -1,0 +1,17 @@
+{
+ "book_id": "PH2",
+ "page_pdf": 152,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 8.1,
+ "output_tokens": 325,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![A fantasy painting of three adventurers on a cliff edge looking over a valley towards distant mountains.](ab19b3c97e70f7069426e2bf37055f74_1_img.webp)A detailed fantasy painting depicting three adventurers on a dark, rocky cliff edge. In the center, a warrior in dark plate armor stands with a sword on their back, looking out over a vast valley. To their left, another figure in dark armor is crouched, looking down. In the foreground, a woman with long dark hair and a brown tunic is running towards the right, carrying a bow. The background features a wide valley with a misty atmosphere, leading to a range of majestic, snow-capped mountains under a cloudy sky. The cliffs on either side are rugged, with some stone structures and small windows visible. The overall style is reminiscent of classic fantasy art, with a focus on dramatic lighting and detailed character design.\n\n*Adventure awaits just over that hill*\n\nCopyright © 2011  \nFantasy Art by [unreadable]\n\n1000",
+ "raw_output": "<div data-bbox=\"0 0 1000 1000\" data-label=\"Image\"><img alt=\"A fantasy painting of three adventurers on a cliff edge looking over a valley towards distant mountains.\"/>A detailed fantasy painting depicting three adventurers on a dark, rocky cliff edge. In the center, a warrior in dark plate armor stands with a sword on their back, looking out over a vast valley. To their left, another figure in dark armor is crouched, looking down. In the foreground, a woman with long dark hair and a brown tunic is running towards the right, carrying a bow. The background features a wide valley with a misty atmosphere, leading to a range of majestic, snow-capped mountains under a cloudy sky. The cliffs on either side are rugged, with some stone structures and small windows visible. The overall style is reminiscent of classic fantasy art, with a focus on dramatic lighting and detailed character design.</div><div data-bbox=\"265 932 488 949\" data-label=\"Text\"><p><i>Adventure awaits just over that hill</i></p></div><div data-bbox=\"40 955 220 985\" data-label=\"Text\"><p>Copyright © 2011<br/>Fantasy Art by [unreadable]</p></div><div data-bbox=\"795 950 845 965\" data-label=\"Text\"><p>1000</p></div>"
+}
