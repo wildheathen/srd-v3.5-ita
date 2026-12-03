@@ -1,0 +1,17 @@
+{
+ "book_id": "HB",
+ "page_pdf": 29,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 24.8,
+ "output_tokens": 440,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Battle map of Shaura Valley showing various factions and terrain.](fcc4d35dc2bca9050b6095767eb9856b_2_img.webp)\n\nA tactical battle map of Shaura Valley. The map features a grid with distance markers (50, 100, 150, 200) and a compass rose. The Shaura River flows from the top right towards the bottom left. Key locations include the Village of Riverton, Ruins, and Castle Dallarak. Various factions are positioned: Hobgoblin Supply Train, Goblin Supply Train, Worg Riders, Hobgoblin HQ, Giant Mercenaries, Hobgoblin Thunder Horde, Hobgoblin Flame Horde, Hobgoblin Fist Horde, Hobgoblin Skull Horde, Elf Rangers [hidden], Dwarf Mercenaries, Human 1st INF, Elf 1st INF, Human 2nd INF, Human 3rd INF, Human 4th INF, Human 1st Heavy CAV, Human 2nd Heavy CAV, and Human HQ. A legend in the bottom left corner defines symbols for Improvised Fortification and Catapults. The map also shows Forest areas and a Cliff.\n\n## BATTLE OF SHAURA VALLEY\n\nDAWN, DAY I\n\nSCALE: ONE SQUARE EQUALS 200 FEET",
+ "raw_output": "<div data-bbox=\"918 214 978 298\" data-label=\"Page-Header\"><p>CHAPTER 2<br/>BUILDING<br/>ADVENTURES</p></div><div data-bbox=\"50 90 830 750\" data-label=\"Figure\"><img alt=\"Battle map of Shaura Valley showing various factions and terrain.\"/><p>A tactical battle map of Shaura Valley. The map features a grid with distance markers (50, 100, 150, 200) and a compass rose. The Shaura River flows from the top right towards the bottom left. Key locations include the Village of Riverton, Ruins, and Castle Dallarak. Various factions are positioned: Hobgoblin Supply Train, Goblin Supply Train, Worg Riders, Hobgoblin HQ, Giant Mercenaries, Hobgoblin Thunder Horde, Hobgoblin Flame Horde, Hobgoblin Fist Horde, Hobgoblin Skull Horde, Elf Rangers [hidden], Dwarf Mercenaries, Human 1st INF, Elf 1st INF, Human 2nd INF, Human 3rd INF, Human 4th INF, Human 1st Heavy CAV, Human 2nd Heavy CAV, and Human HQ. A legend in the bottom left corner defines symbols for Improvised Fortification and Catapults. The map also shows Forest areas and a Cliff.</p></div><div data-bbox=\"438 787 814 832\" data-label=\"Section-Header\"><h2>BATTLE OF SHAURA VALLEY</h2><p>DAWN, DAY I</p></div><div data-bbox=\"490 850 761 864\" data-label=\"Text\"><p>SCALE: ONE SQUARE EQUALS 200 FEET</p></div><div data-bbox=\"928 923 975 947\" data-label=\"Page-Footer\"><p>29</p></div>"
+}

@@ -1,0 +1,17 @@
+{
+ "book_id": "Fr",
+ "page_pdf": 228,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 8.8,
+ "output_tokens": 376,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "### **Razor Drifts**\n\n**Razor Ice:** Slows movement; 1d4 slashing damage and 1d6 cold damage per square to creatures whose movement is impeded.\n\n**D&D Miniatures:** Difficult terrain;\n\n5 damage per square.\n\n### **Ice Palace**\n\n**Clear Ice Walls:** Provide line of sight but not line of effect.",
+ "raw_output": "<div data-bbox=\"638 205 665 304\" data-label=\"Section-Header\"><h3><b>Razor Drifts</b></h3></div><div data-bbox=\"564 141 637 369\" data-label=\"Text\"><p><b>Razor Ice:</b> Slows movement; 1d4 slashing damage and 1d6 cold damage per square to creatures whose movement is impeded.</p></div><div data-bbox=\"517 159 542 352\" data-label=\"Text\"><p><b>D&amp;D Miniatures:</b> Difficult terrain;</p></div><div data-bbox=\"492 198 516 312\" data-label=\"Text\"><p>5 damage per square.</p></div><div data-bbox=\"643 716 670 792\" data-label=\"Section-Header\"><h3><b>Ice Palace</b></h3></div><div data-bbox=\"592 675 642 834\" data-label=\"Text\"><p><b>Clear Ice Walls:</b> Provide line of sight but not line of effect.</p></div><div data-bbox=\"40 189 58 321\" data-label=\"Page-Footer\"><p>©2004 Wizards of the Coast, Inc.</p></div><div data-bbox=\"43 693 61 824\" data-label=\"Page-Footer\"><p>©2004 Wizards of the Coast, Inc.</p></div>"
+}

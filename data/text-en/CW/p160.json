@@ -1,0 +1,17 @@
+{
+ "book_id": "CW",
+ "page_pdf": 160,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 32.8,
+ "output_tokens": 531,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Wizard's Circle logo](3e4f9cca48776e518cc8ddd0ff525749_1_img.webp)\n\nAll miniatures are property of Wizards of the Coast, Inc. ©2003 Wizards. Illustration by Wayne Reynolds.\n\n![A dynamic illustration of a fantasy battle scene in a forest. On the left, a wizard in a green robe and brown tunic casts a fireball from his right hand while holding a sword in his left. In the center, a female warrior in chainmail armor and a grey tunic swings a battle-axe. On the right, a large, dark, multi-headed monster with a long, flame-tipped tail lunges forward. A muscular, bald warrior in a red robe is crouching, blocking the monster's attack. The scene is set in a dense, green forest with ferns in the foreground.](3e4f9cca48776e518cc8ddd0ff525749_3_img.webp)\n\n![Cover of the Dungeons & Dragons Miniatures Handbook, showing a miniature of a battle scene.](3e4f9cca48776e518cc8ddd0ff525749_4_img.webp)\n\n## SMARTER\n\nWade into combat knowing what it takes to survive—anytime, anywhere. With expanded rules for head-to-head skirmishing and mass battles, the *Miniatures Handbook* is reinforced with new base classes, feats, spells, prestige classes, and monsters—so you can really put up a fight.\n\n**Pick one up and charge right in.**\n\n**DUNGEONS & DRAGONS**  \nPLAY MORE **3.5**",
+ "raw_output": "<div data-bbox=\"47 44 129 83\" data-label=\"Image\"><img alt=\"Wizard's Circle logo\"/></div><div data-bbox=\"47 87 62 336\" data-label=\"Text\"><p>All miniatures are property of Wizards of the Coast, Inc. ©2003 Wizards. Illustration by Wayne Reynolds.</p></div><div data-bbox=\"0 0 1000 695\" data-label=\"Image\"><img alt=\"A dynamic illustration of a fantasy battle scene in a forest. On the left, a wizard in a green robe and brown tunic casts a fireball from his right hand while holding a sword in his left. In the center, a female warrior in chainmail armor and a grey tunic swings a battle-axe. On the right, a large, dark, multi-headed monster with a long, flame-tipped tail lunges forward. A muscular, bald warrior in a red robe is crouching, blocking the monster's attack. The scene is set in a dense, green forest with ferns in the foreground.\"/></div><div data-bbox=\"438 639 588 783\" data-label=\"Image\"><img alt=\"Cover of the Dungeons &amp; Dragons Miniatures Handbook, showing a miniature of a battle scene.\"/></div><div data-bbox=\"418 793 608 823\" data-label=\"Section-Header\"><h2>SMARTER</h2></div><div data-bbox=\"50 889 614 941\" data-label=\"Text\"><p>Wade into combat knowing what it takes to survive—anytime, anywhere. With expanded rules for head-to-head skirmishing and mass battles, the <i>Miniatures Handbook</i> is reinforced with new base classes, feats, spells, prestige classes, and monsters—so you can really put up a fight.</p></div><div data-bbox=\"50 944 357 965\" data-label=\"Text\"><p><b>Pick one up and charge right in.</b></p></div><div data-bbox=\"644 887 971 963\" data-label=\"Text\"><p><b>DUNGEONS &amp; DRAGONS</b><br/>PLAY MORE <b>3.5</b></p></div>"
+}

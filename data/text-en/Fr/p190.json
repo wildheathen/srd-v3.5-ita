@@ -1,0 +1,17 @@
+{
+ "book_id": "Fr",
+ "page_pdf": 190,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 12.7,
+ "output_tokens": 579,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "# Icerazer Palace\n\nGround Floor\n\nThe floor plan of Icerazer Palace Ground Floor is a complex, symmetrical layout. At the center is a circular fountain (Room 6) with a decorative pattern. Surrounding the fountain are several rooms: Room 14 to the right, Room 15 below it, Room 18 and Room 17 to the bottom right, Room 20 and Room 19 below Room 18, Room 21 to the left of Room 19, Room 4 to the left of Room 1, Room 13 to the top right, Room 12 and Room 11 to the top center, Room 8 to the top left, Room 9 to the left of Room 11, Room 10 to the left of Room 9, Room 2 to the top left, Room 2 to the bottom left, Room 3 to the top left, Room 3 to the bottom left, Room 3 to the bottom right, and Room 3 to the top right. The outermost sections feature curved walkways with five segments each, each marked with a '5'. Windows are indicated by small rectangles along the walls. Stairs are shown as small lines within the rooms. The entire plan is overlaid on a grid.\n\n![Legend for window symbol.](59985c45ce0dc4f9d013c7385e6e5736_5_img.webp)\n\nA legend showing a window symbol, which is a rectangle with three horizontal lines inside, followed by the word \"window\".\n\nOne Square Equals 5 feet",
+ "raw_output": "<div data-bbox=\"21 211 78 294\" data-label=\"Page-Header\"><p>CHAPTER 7<br/>ADVENTURE<br/>SITES</p></div><div data-bbox=\"362 125 729 167\" data-label=\"Section-Header\"><h1>Icerazer Palace</h1></div><div data-bbox=\"457 168 627 193\" data-label=\"Text\"><p>Ground Floor</p></div><div data-bbox=\"183 260 856 752\" data-label=\"Diagram\"><img alt=\"Floor plan of Icerazer Palace Ground Floor showing numbered rooms and a central fountain.\"/><p>The floor plan of Icerazer Palace Ground Floor is a complex, symmetrical layout. At the center is a circular fountain (Room 6) with a decorative pattern. Surrounding the fountain are several rooms: Room 14 to the right, Room 15 below it, Room 18 and Room 17 to the bottom right, Room 20 and Room 19 below Room 18, Room 21 to the left of Room 19, Room 4 to the left of Room 1, Room 13 to the top right, Room 12 and Room 11 to the top center, Room 8 to the top left, Room 9 to the left of Room 11, Room 10 to the left of Room 9, Room 2 to the top left, Room 2 to the bottom left, Room 3 to the top left, Room 3 to the bottom left, Room 3 to the bottom right, and Room 3 to the top right. The outermost sections feature curved walkways with five segments each, each marked with a '5'. Windows are indicated by small rectangles along the walls. Stairs are shown as small lines within the rooms. The entire plan is overlaid on a grid.</p></div><div data-bbox=\"460 801 596 823\" data-label=\"Image\"><img alt=\"Legend for window symbol.\"/><p>A legend showing a window symbol, which is a rectangle with three horizontal lines inside, followed by the word \"window\".</p></div><div data-bbox=\"424 840 632 861\" data-label=\"Text\"><p>One Square Equals 5 feet</p></div><div data-bbox=\"10 924 75 950\" data-label=\"Page-Footer\"><p>190</p></div>"
+}

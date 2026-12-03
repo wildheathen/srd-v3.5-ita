@@ -1,0 +1,17 @@
+{
+ "book_id": "DMG",
+ "page_pdf": 310,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 14.2,
+ "output_tokens": 557,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "# Space and Reach\n\n## Colossal\n\nSpace: 6 squares [30 feet]  \nReach: 4 squares [20 feet]  \nWith reach weapon: 8 squares [40 feet]\n\nA diagram showing a creature's space and reach on a grid. The creature is represented by a central white square labeled 'C'. The space it occupies is a 6x6 square of dark grey squares. The reach is a 4x4 square of light grey squares, extending from the center. The entire area is enclosed within a larger, stepped hexagonal boundary representing the grid's extent.\n\nA diagram showing a creature's space and reach on a grid. The creature is represented by a central white square labeled 'C'. The space it occupies is a 6x6 square of dark grey squares. The reach is a 6x6 square of light grey squares, extending from the center. The entire area is enclosed within a larger, stepped hexagonal boundary representing the grid's extent.\n\n## Colossal [tall]\n\nSpace: 6 squares [30 feet]  \nReach: 6 squares [30 feet]  \nWith reach weapon: 12 squares [60 feet]",
+ "raw_output": "<div data-bbox=\"185 116 355 175\" data-label=\"Section-Header\"><h1>Space and Reach</h1></div><div data-bbox=\"355 241 440 261\" data-label=\"Section-Header\"><h2>Colossal</h2></div><div data-bbox=\"210 260 441 302\" data-label=\"Text\"><p>Space: 6 squares [30 feet]<br/>Reach: 4 squares [20 feet]<br/>With reach weapon: 8 squares [40 feet]</p></div><div data-bbox=\"453 106 875 420\" data-label=\"Diagram\"><img alt=\"Diagram of a Colossal creature's space and reach on a grid.\"/><p>A diagram showing a creature's space and reach on a grid. The creature is represented by a central white square labeled 'C'. The space it occupies is a 6x6 square of dark grey squares. The reach is a 4x4 square of light grey squares, extending from the center. The entire area is enclosed within a larger, stepped hexagonal boundary representing the grid's extent.</p></div><div data-bbox=\"161 415 729 840\" data-label=\"Diagram\"><img alt=\"Diagram of a Colossal [tall] creature's space and reach on a grid.\"/><p>A diagram showing a creature's space and reach on a grid. The creature is represented by a central white square labeled 'C'. The space it occupies is a 6x6 square of dark grey squares. The reach is a 6x6 square of light grey squares, extending from the center. The entire area is enclosed within a larger, stepped hexagonal boundary representing the grid's extent.</p></div><div data-bbox=\"694 756 830 777\" data-label=\"Section-Header\"><h2>Colossal [tall]</h2></div><div data-bbox=\"644 776 831 836\" data-label=\"Text\"><p>Space: 6 squares [30 feet]<br/>Reach: 6 squares [30 feet]<br/>With reach weapon: 12 squares [60 feet]</p></div><div data-bbox=\"26 927 97 954\" data-label=\"Page-Footer\"><p>310</p></div>"
+}

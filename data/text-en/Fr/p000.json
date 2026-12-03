@@ -1,0 +1,17 @@
+{
+ "book_id": "Fr",
+ "page_pdf": 0,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 28.3,
+ "output_tokens": 462,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons logo featuring a sword and the word 'Supplement'.](44248f18c8882e360275032fb3351cce_1_img.webp)The logo for Dungeons & Dragons is centered at the top. It consists of a golden, shield-like banner with a sword embedded in it. The word \"DUNGEONS\" is written in a stylized, red, serif font above the sword, and \"DRAGONS\" is written below it in the same style. To the right of the word \"DRAGONS\", the word \"Supplement\" is written in a smaller, plain, serif font. The entire logo is set against a dark green, textured background.\n\n# FROSTBURN\n\nMastering the Perils of Ice and Snow\n\n![Illustration of a knight on a horse fighting a large, white-skinned, horned creature in a snowy landscape.](44248f18c8882e360275032fb3351cce_4_img.webp)A detailed illustration depicting a fantasy battle scene in a snowy, mountainous environment. On the left, a knight in full plate armor, including a helmet with a small plume, is mounted on a dark horse. The knight is holding a long spear or lance. On the right, a large, white-skinned, horned creature, possibly a giant or a specialized monster, is engaged in combat. The creature has long, white hair and is wearing a purple tunic. It is holding a large, curved scythe. The background shows snow-covered mountains and a hazy, cold atmosphere.\n\nWolfgang Baur, James Jacobs, George Strayton",
+ "raw_output": "<div data-bbox=\"168 86 791 214\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons logo featuring a sword and the word 'Supplement'.\"/>The logo for Dungeons &amp; Dragons is centered at the top. It consists of a golden, shield-like banner with a sword embedded in it. The word \"DUNGEONS\" is written in a stylized, red, serif font above the sword, and \"DRAGONS\" is written below it in the same style. To the right of the word \"DRAGONS\", the word \"Supplement\" is written in a smaller, plain, serif font. The entire logo is set against a dark green, textured background.</div><div data-bbox=\"205 239 758 314\" data-label=\"Section-Header\"><h1>FROSTBURN</h1></div><div data-bbox=\"278 314 682 338\" data-label=\"Text\"><p>Mastering the Perils of Ice and Snow</p></div><div data-bbox=\"0 371 921 841\" data-label=\"Image\"><img alt=\"Illustration of a knight on a horse fighting a large, white-skinned, horned creature in a snowy landscape.\"/>A detailed illustration depicting a fantasy battle scene in a snowy, mountainous environment. On the left, a knight in full plate armor, including a helmet with a small plume, is mounted on a dark horse. The knight is holding a long spear or lance. On the right, a large, white-skinned, horned creature, possibly a giant or a specialized monster, is engaged in combat. The creature has long, white hair and is wearing a purple tunic. It is holding a large, curved scythe. The background shows snow-covered mountains and a hazy, cold atmosphere.</div><div data-bbox=\"157 885 801 915\" data-label=\"Text\"><p>Wolfgang Baur, James Jacobs, George Strayton</p></div>"
+}

@@ -1,0 +1,17 @@
+{
+ "book_id": "Mag",
+ "page_pdf": 0,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 24.9,
+ "output_tokens": 358,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "DUNGEONS & DRAGONS®\n\nCAMPAIGN ACCESSORY\n\nFORGOTTEN REALMS®\n\n# MAGIC OF FAERÛN\n\n![A dramatic painting of a magical duel in a cavernous setting. A central figure, a muscular man with a beard and a crown, is engulfed in a massive, bright, vertical column of fire and smoke. To the left, an older man with a long white beard and a red and gold robe stands ready with a sword. To the right, a warrior in plate armor with a sword on his back reaches out towards the central figure. In the background, another figure in a dark robe is visible. The setting is a large, arched cavern with a warm, orange glow from the fire.](65bf074fd9b9c987c5add75bbbee46c4_5_img.webp)\n\nSean K Reynolds, Duane Maxwell, Angel McCoy",
+ "raw_output": "<div data-bbox=\"321 25 514 43\" data-label=\"Text\"><p>DUNGEONS &amp; DRAGONS®</p></div><div data-bbox=\"580 25 779 43\" data-label=\"Text\"><p>CAMPAIGN ACCESSORY</p></div><div data-bbox=\"321 48 771 100\" data-label=\"Text\"><p>FORGOTTEN REALMS®</p></div><div data-bbox=\"284 128 817 260\" data-label=\"Section-Header\"><h1>MAGIC OF<br/>FAERÛN</h1></div><div data-bbox=\"0 309 1000 834\" data-label=\"Image\"><img alt=\"A dramatic painting of a magical duel in a cavernous setting. A central figure, a muscular man with a beard and a crown, is engulfed in a massive, bright, vertical column of fire and smoke. To the left, an older man with a long white beard and a red and gold robe stands ready with a sword. To the right, a warrior in plate armor with a sword on his back reaches out towards the central figure. In the background, another figure in a dark robe is visible. The setting is a large, arched cavern with a warm, orange glow from the fire.\"/></div><div data-bbox=\"281 897 827 922\" data-label=\"Text\"><p>Sean K Reynolds, Duane Maxwell, Angel McCoy</p></div>"
+}

@@ -1,0 +1,17 @@
+{
+ "book_id": "HB",
+ "page_pdf": 30,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 25.6,
+ "output_tokens": 523,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Battle of Shaura Valley map showing various factions and terrain.](379393cb1553b9acecbf0082513bf37f_2_img.webp)\n\nA detailed tactical map of the Battle of Shaura Valley. The map features a grid system with distance markers at 50, 100, 150, and 200 feet. The Shaura River flows from the top right towards the bottom left, passing through the center of the map. Key locations include the Ruins of Riverton, a Destroyed Bridge, and Castle Dallarak. Various factions are positioned across the map: Hobgoblins (Supply Train, Flame Horde, Skull Horde, Fist Horde, Thunder Horde, and HQ) and Humans (1st, 2nd, 3rd, 4th Infantry, and Heavy Cavalry). Dwarven Mercenaries are also present. A Worg Riders [hidden] group is located in the bottom forest. Catapults are marked with a specific icon. A legend in the bottom left corner defines the catapult icon. A compass rose in the bottom right indicates North. The map is titled 'BATTLE OF SHAURA VALLEY DUSK, DAY 2' and includes a scale: 'SCALE: ONE SQUARE EQUALS 200 FEET'.\n\n= Catapults\n\n# BATTLE OF SHAURA VALLEY DUSK, DAY 2\n\nSCALE: ONE SQUARE EQUALS 200 FEET",
+ "raw_output": "<div data-bbox=\"28 208 85 292\" data-label=\"Page-Header\"><p>CHAPTER 2<br/>BUILDING<br/>ADVENTURES</p></div><div data-bbox=\"115 65 975 920\" data-label=\"Figure\"><img alt=\"Battle of Shaura Valley map showing various factions and terrain.\"/><p>A detailed tactical map of the Battle of Shaura Valley. The map features a grid system with distance markers at 50, 100, 150, and 200 feet. The Shaura River flows from the top right towards the bottom left, passing through the center of the map. Key locations include the Ruins of Riverton, a Destroyed Bridge, and Castle Dallarak. Various factions are positioned across the map: Hobgoblins (Supply Train, Flame Horde, Skull Horde, Fist Horde, Thunder Horde, and HQ) and Humans (1st, 2nd, 3rd, 4th Infantry, and Heavy Cavalry). Dwarven Mercenaries are also present. A Worg Riders [hidden] group is located in the bottom forest. Catapults are marked with a specific icon. A legend in the bottom left corner defines the catapult icon. A compass rose in the bottom right indicates North. The map is titled 'BATTLE OF SHAURA VALLEY DUSK, DAY 2' and includes a scale: 'SCALE: ONE SQUARE EQUALS 200 FEET'.</p></div><div data-bbox=\"195 675 395 740\" data-label=\"Text\"><p><img alt=\"Catapult icon\" data-bbox=\"220 690 285 725\"/> = Catapults</p></div><div data-bbox=\"545 780 925 825\" data-label=\"Section-Header\"><h1>BATTLE OF SHAURA VALLEY<br/>DUSK, DAY 2</h1></div><div data-bbox=\"595 850 870 865\" data-label=\"Text\"><p>SCALE: ONE SQUARE EQUALS 200 FEET</p></div><div data-bbox=\"25 915 85 955\" data-label=\"Page-Footer\"><p>30</p></div>"
+}

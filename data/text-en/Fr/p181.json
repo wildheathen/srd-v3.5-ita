@@ -1,0 +1,17 @@
+{
+ "book_id": "Fr",
+ "page_pdf": 181,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 8.9,
+ "output_tokens": 272,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![A detailed painting of a fantastical city built on a massive, jagged iceberg floating in a sea of blue water. The city features intricate architecture with white stone walls, numerous spires, domes, and balconies. Several tall, thin spires reach towards the sky, some with small windows. A large, rounded dome is visible on the left side. The iceberg is surrounded by a thick layer of white ice and snow. The sky is a soft, pastel blend of blue, purple, and green, suggesting a clear day. In the bottom right corner, a small wooden boat is visible on the water. The artist's signature 'DANA KNUTSON 04' is in the bottom right corner, and the title 'Icerazer City' is in the bottom left corner.](634dbdd07602c31f672f35df8fb6ba2e_1_img.webp)\n\n*Icerazer City*\n\nDANA KNUTSON 04",
+ "raw_output": "<div data-bbox=\"0 0 1000 1000\" data-label=\"Image\"><img alt=\"A detailed painting of a fantastical city built on a massive, jagged iceberg floating in a sea of blue water. The city features intricate architecture with white stone walls, numerous spires, domes, and balconies. Several tall, thin spires reach towards the sky, some with small windows. A large, rounded dome is visible on the left side. The iceberg is surrounded by a thick layer of white ice and snow. The sky is a soft, pastel blend of blue, purple, and green, suggesting a clear day. In the bottom right corner, a small wooden boat is visible on the water. The artist's signature 'DANA KNUTSON 04' is in the bottom right corner, and the title 'Icerazer City' is in the bottom left corner.\"/></div><div data-bbox=\"275 963 361 981\" data-label=\"Caption\"><p><i>Icerazer City</i></p></div><div data-bbox=\"828 985 948 998\" data-label=\"Text\"><p>DANA KNUTSON 04</p></div>"
+}
