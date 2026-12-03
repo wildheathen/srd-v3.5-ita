@@ -18,6 +18,7 @@ Restyling dell'app guidato dalla skill Impeccable. Passi: critica e brief (fatti
   - Rilevatore di Impeccable: restano tre avvisi. Due sono falsi positivi (il contrasto delle righe, il cui fondo sta in uno pseudo-elemento, e il grigio su colore a 5,8:1); il terzo è solo un consiglio sulla spaziatura.
   - **In attesa di Davide:** prova dell'app e push.
   - Da fare dopo, fuori dal restyling: dati (codifica «Â-», doppioni nei filtri), routing con link alle voci, indice delle pagine di Regole, uso offline.
+- Bozze delle issue (non pubblicate) in `docs/issue-bozze/` (9 file, uno per argomento). **In attesa:** sì di Davide, poi le pubblica il coordinatore.
 - Il motore di Impeccable si usa con `DO_NOT_TRACK=1` e `IMPECCABLE_NO_UPDATE_CHECK=1`; niente hook, login, upload, `npx`.
 
 ## Macchine Colab accese (2026-12-03, 19:50) — come riprendere se una si spegne
