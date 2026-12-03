@@ -1,0 +1,17 @@
+{
+ "book_id": "EL",
+ "page_pdf": 277,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 18.4,
+ "output_tokens": 758,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Inset map of the Magma-Filled Chamber showing the Ruined Tower, Lava Falls, and Obsidian Outcropping.](fc47b09c088d025095221badcde83715_2_img.webp)\n\nMagma-Filled Chamber\n\nRuined Tower\n\nLava Falls\n\nObsidian Outcropping\n\n2nd Floor\n\n7\n\n8\n\n9\n\n10\n\n11\n\nGround Level\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n5th Floor\n\n18\n\n4th Floor\n\n16\n\n17\n\n3rd Floor\n\n12\n\n13\n\n14\n\n15\n\n# Kerleth's Tower\n\n0 7.5 15 30  \nScale in Feet",
+ "raw_output": "<div data-bbox=\"0 203 65 294\" data-label=\"Page-Header\">\n<p>CHAPTER 6:<br/>AN EPIC<br/>SETTING</p>\n</div>\n<div data-bbox=\"680 696 940 857\" data-label=\"Image\">\n<img alt=\"Inset map of the Magma-Filled Chamber showing the Ruined Tower, Lava Falls, and Obsidian Outcropping.\"/>\n<p>Magma-Filled Chamber</p>\n<p>Ruined Tower</p>\n<p>Lava Falls</p>\n<p>Obsidian Outcropping</p>\n</div>\n<div data-bbox=\"604 410 921 641\" data-label=\"Diagram\">\n<img alt=\"Floor plan of the 2nd Floor showing rooms 7, 8, 9, 10, and 11.\"/>\n<p>2nd Floor</p>\n<p>7</p>\n<p>8</p>\n<p>9</p>\n<p>10</p>\n<p>11</p>\n</div>\n<div data-bbox=\"488 122 921 353\" data-label=\"Diagram\">\n<img alt=\"Floor plan of the Ground Level showing rooms 1, 2, 3, 4, 5, and 6.\"/>\n<p>Ground Level</p>\n<p>1</p>\n<p>2</p>\n<p>3</p>\n<p>4</p>\n<p>5</p>\n<p>6</p>\n</div>\n<div data-bbox=\"504 658 671 781\" data-label=\"Diagram\">\n<img alt=\"Floor plan of the 5th Floor showing room 18.\"/>\n<p>5th Floor</p>\n<p>18</p>\n</div>\n<div data-bbox=\"285 421 454 701\" data-label=\"Diagram\">\n<img alt=\"Floor plan of the 4th Floor showing rooms 16 and 17.\"/>\n<p>4th Floor</p>\n<p>16</p>\n<p>17</p>\n</div>\n<div data-bbox=\"141 122 458 410\" data-label=\"Diagram\">\n<img alt=\"Floor plan of the 3rd Floor showing rooms 12, 13, 14, and 15.\"/>\n<p>3rd Floor</p>\n<p>12</p>\n<p>13</p>\n<p>14</p>\n<p>15</p>\n</div>\n<div data-bbox=\"253 699 288 868\" data-label=\"Section-Header\">\n<h1>Kerleth's Tower</h1>\n</div>\n<div data-bbox=\"171 730 238 823\" data-label=\"Text\">\n<p>0 7.5 15 30<br/>Scale in Feet</p>\n</div>\n<div data-bbox=\"0 918 62 944\" data-label=\"Page-Footer\">\n<p>278</p>\n</div>"
+}

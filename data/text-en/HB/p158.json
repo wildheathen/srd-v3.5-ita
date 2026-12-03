@@ -1,0 +1,17 @@
+{
+ "book_id": "HB",
+ "page_pdf": 158,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 11.8,
+ "output_tokens": 513,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Wizard's Guild logo](3f8a38158458f060e6243290b0096357_1_img.webp)\n\nAll trademarks are property of Wizards of the Coast, Inc. ©2003 Wizards. Illustration by Wayne Reynolds.\n\n![A dynamic illustration of a fantasy battle scene. On the left, a wizard in a green robe and brown tunic casts a fireball from his right hand while holding a sword in his left. In the center, a warrior in chainmail armor swings a mace. On the right, a large, dark, horned monster with a long tail and a muscular man in brown robes are engaged in combat. The scene is set in a dark, wooded area with ferns in the foreground.](3f8a38158458f060e6243290b0096357_3_img.webp)\n\n![The cover of the Dungeons & Dragons Miniatures Handbook, showing a miniature battle scene.](3f8a38158458f060e6243290b0096357_4_img.webp)\n\n## SMARTER\n\nWade into combat knowing what it takes to survive—anytime, anywhere. With expanded rules for head-to-head skirmishing and mass battles, the *Miniatures Handbook* is reinforced with new base classes, feats, spells, prestige classes, and monsters—so you can really put up a fight.\n\n**Pick one up and charge right in.**\n\n**DUNGEONS  \n&  \nDRAGONS**  \nPLAY MORE **35**",
+ "raw_output": "<div data-bbox=\"46 23 128 62\" data-label=\"Image\"><img alt=\"Wizard's Guild logo\"/></div>\n<div data-bbox=\"46 67 58 321\" data-label=\"Text\"><p>All trademarks are property of Wizards of the Coast, Inc. ©2003 Wizards. Illustration by Wayne Reynolds.</p></div>\n<div data-bbox=\"0 0 1000 692\" data-label=\"Image\"><img alt=\"A dynamic illustration of a fantasy battle scene. On the left, a wizard in a green robe and brown tunic casts a fireball from his right hand while holding a sword in his left. In the center, a warrior in chainmail armor swings a mace. On the right, a large, dark, horned monster with a long tail and a muscular man in brown robes are engaged in combat. The scene is set in a dark, wooded area with ferns in the foreground.\"/></div>\n<div data-bbox=\"434 632 585 779\" data-label=\"Image\"><img alt=\"The cover of the Dungeons &amp; Dragons Miniatures Handbook, showing a miniature battle scene.\"/></div>\n<div data-bbox=\"413 790 604 820\" data-label=\"Section-Header\"><h2>SMARTER</h2></div>\n<div data-bbox=\"44 887 610 939\" data-label=\"Text\"><p>Wade into combat knowing what it takes to survive—anytime, anywhere. With expanded rules for head-to-head skirmishing and mass battles, the <i>Miniatures Handbook</i> is reinforced with new base classes, feats, spells, prestige classes, and monsters—so you can really put up a fight.</p></div>\n<div data-bbox=\"44 941 351 963\" data-label=\"Text\"><p><b>Pick one up and charge right in.</b></p></div>\n<div data-bbox=\"640 888 968 967\" data-label=\"Text\"><p><b>DUNGEONS<br/>&amp;<br/>DRAGONS</b><br/>PLAY MORE <b>35</b></p></div>"
+}

@@ -389,7 +389,8 @@ def test_service_worker_never_mixes_two_releases(tmp_path):
                                   check=True).stdout)
     # prima visita: i dati chiesti prima che il service worker fosse attivo si salvano su richiesta della pagina
     assert r['firstVisitMissing']
-    assert r['saved'] == ['data/index/manifest.json', 'data/index/spells.json', 'data/sources.json']
+    assert r['saved'] == ['data/books-master.json', 'data/class-names.json', 'data/index/manifest.json',
+                          'data/index/spells.json', 'data/sources.json']
     # la pagina sa così se è di un altro rilascio (avviso «Ricarica»)
     assert r['told'] == [{'type': 'version', 'app': 'v1'}]
     # stessa versione: dalla copia, senza rete

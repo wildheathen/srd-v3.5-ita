@@ -36,7 +36,8 @@ def text_fields(cat):
 
 BASE_FIELDS = ["language", "text_origin", "book_id", "page_printed_en", "page_pdf_en"]
 TEXT_FIELDS = ["language", "text_origin", "translated_fields", "translated_from", "translation_model", "translation_date"]
-OVERLAY_FIELDS = TEXT_FIELDS + ["book_id_it", "page_printed_it", "page_pdf_it", "unverified_fields"]
+OVERLAY_FIELDS = TEXT_FIELDS + ["book_id_it", "page_printed_it", "page_pdf_it", "unverified_fields",
+                              "field_origin"]
 ALL_FIELDS = set(BASE_FIELDS) | set(OVERLAY_FIELDS)
 
 # Origini dichiarate da chi scrive il testo: non si possono ricavare dai dati, quindi non si cancellano.

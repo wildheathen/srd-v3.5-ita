@@ -1,0 +1,17 @@
+{
+ "book_id": "Fr",
+ "page_pdf": 225,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 5.7,
+ "output_tokens": 197,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![A map of a frozen lake with a grid overlay. The map shows a dark, irregularly shaped area representing the lake, surrounded by light blue ice. A grid of blue lines divides the map into a 6x6 grid. Small white triangles are placed at the intersections of the grid lines within the lake area. The map is titled 'Ebony Lake' at the top right and 'Crevasse' at the bottom right.](ce88c45b40f1a8c5bceb58fa0c03ac34_1_img.webp)\n\n**Ebony Lake**\n\n**Crevasse**",
+ "raw_output": "<div data-bbox=\"0 0 1000 1000\" data-label=\"Image\"><img alt=\"A map of a frozen lake with a grid overlay. The map shows a dark, irregularly shaped area representing the lake, surrounded by light blue ice. A grid of blue lines divides the map into a 6x6 grid. Small white triangles are placed at the intersections of the grid lines within the lake area. The map is titled 'Ebony Lake' at the top right and 'Crevasse' at the bottom right.\"/></div><div data-bbox=\"925 45 965 145\" data-label=\"Caption\"><p><b>Ebony Lake</b></p></div><div data-bbox=\"925 565 965 635\" data-label=\"Caption\"><p><b>Crevasse</b></p></div>"
+}

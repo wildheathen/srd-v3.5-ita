@@ -1,0 +1,17 @@
+{
+ "book_id": "DMG",
+ "page_pdf": 306,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 6.2,
+ "output_tokens": 135,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "30-Foot Cone Template 2\n\n©2003 Wizards of the Coast, Inc. Permission granted to photocopy this page for personal use.",
+ "raw_output": "<div data-bbox=\"552 279 601 591\" data-label=\"Section-Header\"><p>30-Foot Cone Template 2</p></div><div data-bbox=\"264 832 811 851\" data-label=\"Text\"><p>©2003 Wizards of the Coast, Inc. Permission granted to photocopy this page for personal use.</p></div><div data-bbox=\"25 925 97 955\" data-label=\"Page-Footer\"><p>306</p></div>"
+}

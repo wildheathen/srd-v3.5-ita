@@ -14,6 +14,9 @@ import html
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fix_mojibake import repair_obj  # noqa: E402  caratteri corrotti delle fonti (issue #34)
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
 SOURCE = ROOT / 'sources' / 'contrib' / 'complete-reference.com' / 'all-classes.json'
@@ -80,7 +83,7 @@ def merge_classes(apply=False):
 
     # Load new
     with open(SOURCE, 'r', encoding='utf-8') as f:
-        raw = json.load(f)
+        raw = repair_obj(json.load(f))
     new_classes = flatten_nested(raw)
 
     # Load book name map

@@ -14,6 +14,9 @@ import html
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fix_mojibake import repair_obj  # noqa: E402  caratteri corrotti delle fonti (issue #34)
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
 SOURCE_DIR = ROOT / 'sources' / 'contrib' / 'complete-reference.com'
@@ -84,7 +87,7 @@ def merge_monsters(apply=False):
     for part in range(1, 5):
         fpath = SOURCE_DIR / f'monsters-part{part}.json'
         with open(fpath, 'r', encoding='utf-8') as f:
-            raw = json.load(f)
+            raw = repair_obj(json.load(f))
         items = flatten_nested(raw)
         all_new.extend(items)
         print(f'Part {part}: {len(items)} monsters')

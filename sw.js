@@ -31,7 +31,7 @@ const V = DEV ? '' : `?v=${APP_VERSION}`;
 // Senza questi l'app non parte: se uno manca l'installazione fallisce e resta il service worker di prima
 const CORE = ['index.html', 'frontend/style.css' + V, 'frontend/i18n.js' + V, 'frontend/app.js' + V, 'frontend/i18n/it.json' + V, 'frontend/i18n/en.json' + V];
 // Utili ma non indispensabili (in una copia locale senza build alcuni non ci sono)
-const EXTRA = ['manifest.webmanifest' + V, 'frontend/icons/icon.svg' + V, 'frontend/icons/icon-192.png' + V, 'frontend/icons/icon-512.png' + V, 'data/sources.json' + V, 'data/index/manifest.json' + V];
+const EXTRA = ['manifest.webmanifest' + V, 'frontend/icons/icon.svg' + V, 'frontend/icons/icon-192.png' + V, 'frontend/icons/icon-512.png' + V, 'data/sources.json' + V, 'data/class-names.json' + V, 'data/books-master.json' + V, 'data/index/manifest.json' + V];
 
 const SCOPE = self.registration.scope;
 

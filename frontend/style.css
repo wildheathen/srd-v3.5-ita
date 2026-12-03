@@ -1435,3 +1435,76 @@ details.english-text { border-top: 1px solid var(--line); }
   font-size: 0.75rem;
   margin-top: 1rem;
 }
+
+/* Rimandi tra incantesimi (#40): il nome in corsivo resta com'è, sottolineato a puntini */
+.desc-html a.spell-ref { text-decoration: underline dotted; text-decoration-thickness: 2px; cursor: pointer; }
+.desc-html a.spell-ref:hover { text-decoration-style: solid; }
+/* ── Manuali: filtro a scelta multipla e manuali della campagna (#35) ── */
+
+.books-btn {
+  height: 44px;
+  max-width: 100%;
+  padding: 0 34px 0 12px;
+  border-radius: 10px;
+  background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b5650' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center / 18px;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.books-btn.active { box-shadow: inset 0 0 0 2px var(--brass); }
+.campaign-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 0 4px 0 12px;
+  border-radius: 10px;
+  background: var(--brass);
+  color: #18201c;
+  font-size: 15px;
+  font-weight: 600;
+}
+.campaign-bar button { min-height: 44px; padding: 0 10px; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.campaign-bar button:focus-visible { outline: 2px solid #18201c; outline-offset: -4px; }
+.campaign-bar.off { background: transparent; border: 1px dashed var(--felt-edge); color: var(--on-felt-2); }
+.campaign-bar.off button:focus-visible { outline-color: var(--on-felt); }
+
+.book-picker {
+  margin: auto;
+  width: min(640px, calc(100vw - 24px));
+  max-height: min(88vh, 900px);
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  --focus: var(--focus-card);
+}
+.book-picker::backdrop { background: rgba(7, 26, 21, .6); }
+.book-picker-form { display: flex; flex-direction: column; gap: 10px; max-height: min(88vh, 900px); padding: 18px; box-sizing: border-box; }
+.book-picker h2 { margin: 0; font: 700 21px var(--f-cond); }
+.book-hint { margin: 0; color: var(--ink-2); font-size: 14px; }
+.book-search { height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--ink); font: inherit; }
+.book-tools, .book-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.book-tools button, .book-actions button { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); font-weight: 600; }
+.book-tools button:hover, .book-actions button:hover { background: var(--card-2); }
+.book-sel-n { margin-left: auto; color: var(--ink-2); font-size: 14px; font-variant-numeric: tabular-nums; }
+.book-picker-form > * { flex: none; }
+.book-picker-form > .book-list { flex: 1 1 auto; min-height: 120px; overflow: auto; border-block: 1px solid var(--line); overscroll-behavior: contain; }
+.book-group { margin: 0; padding: 4px 0 8px; border: 0; }
+.book-group legend { padding: 10px 0 4px; color: var(--ink-2); font: 600 13px var(--f-cond); letter-spacing: .08em; text-transform: uppercase; }
+.book-item { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 6px; border-radius: 8px; cursor: pointer; }
+.book-item:hover { background: var(--card-2); }
+.book-item[hidden], .book-group[hidden] { display: none; }
+.book-item input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--brass); }
+.book-name { flex: 1; min-width: 0; }
+.book-abbr, .book-count { color: var(--ink-2); font-size: 13px; }
+.book-count { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+.book-actions { justify-content: flex-end; }
+.book-actions .primary { border-color: var(--brass); background: var(--brass); color: #18201c; }
+.book-actions .primary:hover { background: var(--brass); filter: brightness(1.05); }
+.book-actions .danger { margin-right: auto; color: var(--danger); }
+@media (prefers-color-scheme: dark) { .book-actions .danger { color: var(--danger-on-felt); } }
+/* Entry whose manual is not known (#35) */
+.source-badge.source-unknown { border: 1px dashed currentColor; }

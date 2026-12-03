@@ -117,6 +117,7 @@ Serve per le traduzioni IT incrementali senza toccare le tabelle principali.
 - Il parser legge i file HTML dalla root del repo (non da una sottocartella separata)
 - Il frontend legge i JSON statici da `data/` (non richiede backend)
 - Gli incantesimi preparati sono salvati in `localStorage` (chiave `crystalball_prepared`)
+- I manuali della campagna sono salvati in `localStorage` (chiave `crystalball_campaign_books`, id di `data/sources.json`); `getCampaignBooks()` / `setCampaignBooks(ids)` in `frontend/app.js`. Il manuale di una voce lo dà `itemBookKey(item)`
 
 ## Frontend
 
@@ -182,6 +183,12 @@ python scripts/fix_books.py --check
 # ── Sito come nel deploy (indice leggero, pezzi, sw.js con le versioni) ──
 python scripts/build_site.py --out _site     # poi: python -m http.server -d _site 8000
 python scripts/build_icons.py                # rigenera frontend/icons/
+# ── Nomi di classi e domini per i filtri (data/class-names.json; dopo un cambio del livello degli incantesimi) ──
+python scripts/build_class_names.py --check
+# ── Valori brevi dei campi in italiano (idempotente; regole in short_fields.py) ──
+python scripts/translate_short_fields.py --check
+# ── Caratteri corrotti (mojibake: "Â-", "FaerÃ»n"; idempotente, dopo ogni import) ──
+python scripts/fix_mojibake.py --check
 
 # ── Import JSON → SQLite ──
 python scripts/import_to_db.py
@@ -266,6 +273,8 @@ python -m pytest tests/ -v
 - `test_build_site.py` — Sito costruito, indice leggero, versione su ogni file, service worker, testi mancanti
 - `test_data_schema.py` — Dati veri contro `schemas/`, frontend e Crowdin invariati
 - `test_fix_books.py` — Libro e pagina cambiano solo con una prova nel testo
+- `test_short_fields.py` — Valori brevi in italiano: regole, controlli sui valori ufficiali, dati aggiornati, carte dell'app
+- `test_mojibake.py` — Nessun carattere corrotto nei JSON; riparazione e import non lo reintroducono
 - `test_equipment.py` — Equipaggiamento: valori nella colonna giusta, nessun titolo di gruppo
 - `test_i18n_overlay.py` — Integrita overlay traduzioni (slug validi, no orfani, merge corretto, fallback EN)
 

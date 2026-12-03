@@ -56,3 +56,7 @@ def test_table_scores_celle_fuse_e_testo_fuori_tabella():
     merged = [[["Level Bonus"], ["1st +1 2nd +2"]]]                 # contenuto giusto, celle sbagliate
     s = oc.table_scores(ref, merged)
     assert s["contenuto"] == 1.0 and s["celle"] == 0.0
+
+
+def test_normalize_scioglie_le_legature_dei_pdf():
+    assert oc.normalize("bene\ufb01t \ufb02ight") == ["benefit", "flight"]

@@ -435,13 +435,13 @@ const sourceBookMap={};  // come in loadSources di app.js
 for(const [k,v] of Object.entries(sourcesData)){const n=(v.name_en||'').toLowerCase();if(n)sourceBookMap[n]=k;}
 const span=()=>({set textContent(v){this.h=String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')},
   get innerHTML(){return this.h}});
-const ctx=vm.createContext({console,localStorage:{getItem(){return null},setItem(){}},sourcesData,sourceBookMap,
+const ctx=vm.createContext({console,localStorage:{getItem(){return null},setItem(){}},sourcesData,sourceBookMap,sourceSlugMap:{},
   document:{createElement:span},isFullTextSearch:()=>false,searchInput:null,highlightHtml:h=>h});
 vm.runInContext(fs.readFileSync(i18nPath,'utf8')+';currentLang='+JSON.stringify(lang)+';'
   +'uiStrings=new Proxy({},{get:(_,k)=>k,has:()=>true});',ctx);  // etichette = chiavi, per cercarle nell'HTML
-const names=['esc','escAllowInline','renderFields','renderDesc','renderDetailTitle','renderSourceBadge',
-  'resolveSourceAbbr','renderSourceFooter','hasItalianText','hasTranslatedText','renderSpell','renderFeat','renderClass'];
-vm.runInContext(names.map(fn).join(';\n')+';this.r={spells:renderSpell,feats:renderFeat,classes:renderClass};',ctx);
+const names=['esc','escAllowInline','renderFields','renderDesc','renderDetailTitle','itemBookKey','hasUnknownBook','renderSourceBadge',
+  'resolveSourceAbbr','renderSourceFooter','hasItalianText','hasTranslatedText','renderSpell','renderFeat','renderClass','renderMonster'];
+vm.runInContext(names.map(fn).join(';\n')+';this.r={spells:renderSpell,feats:renderFeat,classes:renderClass,monsters:renderMonster};',ctx);
 const items=JSON.parse(fs.readFileSync(dataPath,'utf8'));
 console.log(JSON.stringify(items.map(([c,b,o])=>{
   const [e]=ctx.applyOverlay([b],o?{[b.slug]:o}:null);return ctx.r[c](e);})));

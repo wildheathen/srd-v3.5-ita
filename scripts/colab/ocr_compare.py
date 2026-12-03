@@ -20,6 +20,7 @@ import random
 import re
 import sys
 import time
+import unicodedata
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
@@ -40,6 +41,7 @@ PROMPT_OXR = "Recognize the whole page content of the image."
 
 def normalize(text):
     """Testo confrontabile: niente markup, immagini, sillabazione a fine riga; minuscolo; solo parole."""
+    text = unicodedata.normalize("NFKC", text or "")              # legature dei PDF: "ﬁ" -> "fi"
     t = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", text)          # immagini markdown
     t = re.sub(r"<[^>]+>", " ", t)                           # tag HTML (tabelle comprese)
     t = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", t)             # judg-\nment -> judgment

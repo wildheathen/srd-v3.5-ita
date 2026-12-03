@@ -1,0 +1,17 @@
+{
+ "book_id": "Fr",
+ "page_pdf": 197,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 13.3,
+ "output_tokens": 473,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "# Under Icerazer Palace\n\nCHAPTER 7  \nADVENTURE  \nSITES\n\n![A map of the Under Icerazer Palace area, featuring a grid, stalactites, and numbered locations.](d3bda44e801d1f73236650d160265177_3_img.webp)\n\nThe map shows a central area with a grid pattern. A teal-colored irregular shape in the center contains a circle with a 'C' and the number 32. Surrounding this central area are numerous black stalactite icons. To the right of the central area is a hexagonal structure with lines pointing to it from numbers 26, 27, 28, 29, and 30. The map is divided into several numbered regions: 31 is located below the central area; 33 is a large region at the bottom; 34 and 36 are on the left side; 35 is at the bottom left; 37 is on the right side; 39 is at the top right; and 40 and 41 are at the top left. The background is dark green, and the grid lines are light gray.\n\nstalactite\n\nOne Square Equals 20 feet",
+ "raw_output": "<div data-bbox=\"218 112 752 154\" data-label=\"Section-Header\"><h1>Under Icerazer Palace</h1></div><div data-bbox=\"930 215 985 298\" data-label=\"Text\"><p>CHAPTER 7<br/>ADVENTURE<br/>SITES</p></div><div data-bbox=\"98 180 840 750\" data-label=\"Figure\"><img alt=\"A map of the Under Icerazer Palace area, featuring a grid, stalactites, and numbered locations.\"/><p>The map shows a central area with a grid pattern. A teal-colored irregular shape in the center contains a circle with a 'C' and the number 32. Surrounding this central area are numerous black stalactite icons. To the right of the central area is a hexagonal structure with lines pointing to it from numbers 26, 27, 28, 29, and 30. The map is divided into several numbered regions: 31 is located below the central area; 33 is a large region at the bottom; 34 and 36 are on the left side; 35 is at the bottom left; 37 is on the right side; 39 is at the top right; and 40 and 41 are at the top left. The background is dark green, and the grid lines are light gray.</p></div><div data-bbox=\"408 782 518 804\" data-label=\"Text\"><p><img alt=\"Stalactite icon\" data-bbox=\"412 785 448 802\"/> stalactite</p></div><div data-bbox=\"360 828 578 848\" data-label=\"Text\"><p>One Square Equals 20 feet</p></div><div data-bbox=\"935 925 995 965\" data-label=\"Page-Footer\"><p>197</p></div>"
+}

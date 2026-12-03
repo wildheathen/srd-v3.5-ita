@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_index  # noqa: E402
 
 DATA_FILES = ['spells', 'feats', 'races', 'equipment', 'classes', 'monsters', 'rules', 'skills', 'sources',
-              'translation-status']
+              'class-names', 'books-master', 'translation-status']
 
 
 def commit_sha(root):

@@ -34,12 +34,13 @@ SPLIT = {
     'monsters': ['type', 'challenge_rating'],
     'rules': [],
 }
-COMMON = ['slug', 'name', 'source', 'source_book', 'edition']
+COMMON = ['slug', 'name', 'source', 'source_book', 'book_id', 'edition']
 SHARD_BYTES = 150_000
 
 # File dei dati che entrano nell'impronta: le sezioni, gli overlay e il catalogo dei manuali.
 # Lo stato delle traduzioni ha la data di generazione e l'app lo chiede sempre alla rete.
-VERSION_FILES = ['spells', 'feats', 'skills', 'classes', 'races', 'equipment', 'monsters', 'rules', 'sources']
+VERSION_FILES = ['spells', 'feats', 'skills', 'classes', 'races', 'equipment', 'monsters', 'rules', 'sources',
+                 'class-names', 'books-master']
 
 
 def load(path):

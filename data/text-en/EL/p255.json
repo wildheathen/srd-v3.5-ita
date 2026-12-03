@@ -1,0 +1,17 @@
+{
+ "book_id": "EL",
+ "page_pdf": 255,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 16.2,
+ "output_tokens": 496,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "# Planar Cartographic Society, Union\n\nCHAPTER 6:  \nAN EPIC  \nSETTING\n\nThe floor plan is a complex, symmetrical layout with a central vertical axis. At the top is a small room with a door. Below it is a large central room (1) with a large rug. To the left and right of room 1 are two smaller rooms (2 and 3) with doors leading to outer rooms (2a, 2b and 3a, 3b). Below room 1 are rooms 4 and 5, which lead to rooms 4a and 5a. Below these is a large room (7) with a central vertical corridor. At the bottom is a large room (8) with two rugs, flanked by rooms (9) containing vertical bars. A scale bar at the bottom right indicates 0, 12.5, 25, and 50 feet.\n\n0 12.5 25 50  \nScale in Feet",
+ "raw_output": "<div data-bbox=\"152 114 451 173\" data-label=\"Section-Header\"><h1>Planar Cartographic Society, Union</h1></div><div data-bbox=\"10 205 70 295\" data-label=\"Text\"><p>CHAPTER 6:<br/>AN EPIC<br/>SETTING</p></div><div data-bbox=\"175 125 915 865\" data-label=\"Diagram\"><img alt=\"Floor plan of the Planar Cartographic Society, Union, showing various rooms and corridors. Rooms are numbered 1 through 9, with sub-labels like 2a, 2b, 3a, 3b, 4a, 5a, 7, and 9. Room 1 contains a large rug. Room 8 contains two smaller rugs. Room 9 contains several vertical bars. A scale bar at the bottom right indicates 0, 12.5, 25, and 50 feet.\"/><p>The floor plan is a complex, symmetrical layout with a central vertical axis. At the top is a small room with a door. Below it is a large central room (1) with a large rug. To the left and right of room 1 are two smaller rooms (2 and 3) with doors leading to outer rooms (2a, 2b and 3a, 3b). Below room 1 are rooms 4 and 5, which lead to rooms 4a and 5a. Below these is a large room (7) with a central vertical corridor. At the bottom is a large room (8) with two rugs, flanked by rooms (9) containing vertical bars. A scale bar at the bottom right indicates 0, 12.5, 25, and 50 feet.</p></div><div data-bbox=\"745 800 900 850\" data-label=\"Text\"><p>0 12.5 25 50<br/>Scale in Feet</p></div><div data-bbox=\"0 900 75 960\" data-label=\"Page-Footer\"><p>256</p></div>"
+}

@@ -13,6 +13,9 @@ let dataCache = {};
 let debounceTimer = null;
 let sourcesData = null;
 let sourceBookMap = null;   // reverse map: normalised source_book → abbreviation key
+let sourceSlugMap = null;   // slug of the English book name ("complete-mage") → abbreviation key (#35)
+let classNames = null;      // data/class-names.json: English key → {kind, it, aliases} (#35)
+let classAliases = null;    // any spelling in the data, lower case → English key
 
 // ── Virtual scroll state ────────────────────────────────────────────────
 const VS_ROW_HEIGHT = 56;  // px per result item: 52px card + 4px gap (see .result-item in style.css)
@@ -54,18 +57,6 @@ function vsFindRowAtY(scrollY) {
 }
 let vsRafPending = false;   // debounce rAF for scroll handler
 
-// Known spell domains (EN + IT) — everything NOT in this set is treated as a class
-const SPELL_DOMAINS = new Set([
-  // Standard D&D 3.5 domains
-  'Air', 'Animal', 'Chaos', 'Death', 'Destruction', 'Earth', 'Evil', 'Fire',
-  'Good', 'Healing', 'Knowledge', 'Law', 'Luck', 'Magic', 'Plant',
-  'Protection', 'Strength', 'Sun', 'Travel', 'Trickery', 'War', 'Water',
-  // IT domain names
-  'Aria', 'Animale', 'Caos', 'Morte', 'Distruzione', 'Terra', 'Male', 'Fuoco',
-  'Bene', 'Guarigione', 'Conoscenza', 'Legge', 'Fortuna', 'Magia', 'Vegetale',
-  'Protezione', 'Forza', 'Sole', 'Viaggio', 'Inganno', 'Guerra', 'Acqua',
-]);
-
 // School-of-magic color map (EN + IT names). Deep colours: white text on them is >= 4.5:1 (DESIGN.md).
 const SCHOOL_COLORS = {
   'abjuration': '#2456a6', 'abiurazione': '#2456a6',
@@ -105,11 +96,15 @@ const TAB_COLORS = {
   classes: '#6d4c2f', races: '#8a5a12', equipment: '#4a5450', monsters: '#6d4c2f', rules: '#0e6f86',
 };
 
+// Creature type without size and subtypes: "Large Giant (Fire)" -> "Giant", "Gigante Grande (Fuoco)" -> "Gigante"
+function monsterBaseType(type) {
+  const SIZE = /\b(?:fine|diminutive|tiny|small|medium(?:-size)?|large|huge|gargantuan|colossal|piccolissim[oa]|minuscol[oa]|minut[oa]|piccol[oa]|medi[oa]|grande|enorme|mastodontic[oa]|colossale)\b/gi;
+  return String(type || '').replace(/\s*\(.*\)/, '').replace(SIZE, '').replace(/\s+/g, ' ').trim();
+}
+
 function getMonsterTypeColor(type) {
   if (!type) return '';
-  const SIZE = /\b(?:fine|diminutive|tiny|small|medium(?:-size)?|large|huge|gargantuan|colossal|piccolissim[oa]|minuscol[oa]|minut[oa]|piccol[oa]|medi[oa]|grande|enorme|mastodontic[oa]|colossale)\b/g;
-  const base = type.toLowerCase().replace(/\s*\(.*\)/, '').replace(/,.*$/, '').replace(SIZE, '').replace(/\s+/g, ' ').trim();
-  return MONSTER_TYPE_COLORS[base] || '';
+  return MONSTER_TYPE_COLORS[monsterBaseType(type).toLowerCase().replace(/,.*$/, '').trim()] || '';
 }
 
 // Colour of the card band / row tag for an item
@@ -320,29 +315,174 @@ function clearAllDataCache() {
   dataCache = {};
 }
 
+// ── Routing: indirizzi con hash (#/mostri/troll) ─────────────────────────
+// Funziona su GitHub Pages senza server. Lo slug è quello inglese: non cambia con la lingua.
+const ROUTE_SECTIONS = {
+  spells: 'incantesimi', prepared: 'preparati', feats: 'talenti', learned: 'appresi', skills: 'abilita',
+  classes: 'classi', races: 'razze', equipment: 'equipaggiamento', monsters: 'mostri', rules: 'regole',
+  'translation-status': 'traduzioni',
+};
+const ROUTE_DEFAULT_TAB = 'spells';
+let applyingRoute = 0;      // > 0 mentre l'app segue l'indirizzo: non deve riscriverlo
+
+// '#/mostri/troll' → { tab: 'monsters', slug: 'troll' }. Hash vuoto o sezione ignota → sezione predefinita.
+// Hash che non è un percorso (es. '#main') → null: non è affare nostro.
+function parseHash(hash) {
+  const h = String(hash || '');
+  if (h !== '' && h !== '#' && !h.startsWith('#/')) return null;
+  const [name, rest] = h.replace(/^#\/?/, '').split('/');
+  const key = (name || '').toLowerCase();
+  const tab = Object.keys(ROUTE_SECTIONS).find((k) => ROUTE_SECTIONS[k] === key || k === key) || null;
+  if (!tab) return { tab: ROUTE_DEFAULT_TAB, slug: null };
+  let slug = null;
+  if (rest) { try { slug = decodeURIComponent(rest); } catch (e) { slug = null; } }
+  return { tab, slug: slug || null };
+}
+
+function buildHash(tab, slug) {
+  const name = ROUTE_SECTIONS[tab];
+  if (!name) return '';
+  return '#/' + name + (slug ? '/' + encodeURIComponent(slug) : '');
+}
+let unwindTo = null;        // indirizzo da scrivere appena la cronologia è tornata sotto il dettaglio
+function finishUnwind() {
+  if (unwindTo === null) return;
+  history.replaceState(null, '', unwindTo);
+  unwindTo = null;
+}
+// ── fine routing ─────────────────────────────────────────────────────────
+
 // ── Tab switching ────────────────────────────────────────────────────────
 
-document.querySelectorAll('.tab').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const prev = document.querySelector('.tab.active');
+// Each section keeps its own state (search text, filters, collapsed levels, scroll position, open entry)
+// while the user visits another one. It is also kept in sessionStorage: it survives a reload or a browser
+// that drops the page in the background, but not a closed tab, so nobody finds yesterday's filters on
+// opening the app (localStorage would do that).
+const TAB_STATE_KEY = 'crystalball_tabstate';
+let tabStates = {};
+try { tabStates = JSON.parse(sessionStorage.getItem(TAB_STATE_KEY)) || {}; } catch (e) { tabStates = {}; }
+let tabSwitchSeq = 0;       // a newer switch makes an older, still waiting one give up
+
+function filterControlKey(el) {
+  return el.id || (el.closest('#filter-levels') ? 'lv' + el.value : '');
+}
+
+function captureTabState() {
+  const controls = {};
+  filtersDiv.querySelectorAll('select, input[type=checkbox]').forEach((el) => {
+    const key = filterControlKey(el);
+    if (key) controls[key] = el.tagName === 'SELECT' ? el.value : el.checked;
+  });
+  const hasList = !!resultsList.querySelector('.vs-spacer');
+  return {
+    q: searchInput.value,
+    controls,
+    collapsed: [...vsCollapsedLevels],
+    scroll: hasList ? resultsList.scrollTop : (tabStates[currentTab] || {}).scroll || 0,
+    detail: detailPanel.classList.contains('hidden') ? null : (detailPanel.dataset.activeSlug || null),
+  };
+}
+
+function saveTabState() {
+  tabStates[currentTab] = captureTabState();
+  try { sessionStorage.setItem(TAB_STATE_KEY, JSON.stringify(tabStates)); } catch (e) { /* private mode, full */ }
+}
+
+// Puts search text and filters back. A select value that no longer exists (other language) stays on "All".
+// Call it after buildFilters() has resolved: the menus are filled by then.
+function restoreTabState(tab) {
+  const st = tabStates[tab];
+  if (!st) return;
+  searchInput.value = st.q || '';
+  searchClear.classList.toggle('hidden', !searchInput.value);
+  filtersDiv.querySelectorAll('select, input[type=checkbox]').forEach((el) => {
+    const key = filterControlKey(el);
+    if (!key || !(key in (st.controls || {}))) return;
+    const v = st.controls[key];
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else {
+      el.checked = !!v;
+    }
+  });
+  updateFilterCount();
+}
+
+// After the list is drawn: closed level groups, scroll position, open entry
+function restoreTabView(tab, { detail = true } = {}) {
+  const st = tabStates[tab];
+  if (!st || tab !== currentTab) return;
+  if (vsFilteredData.length && resultsList.querySelector('.vs-spacer')) {
+    if (st.collapsed && st.collapsed.length && tab === 'spells') {
+      vsCollapsedLevels = new Set(st.collapsed);
+      vsRebuildDisplayMap();
+    }
+  }
+  resultsList.scrollTop = st.scroll || 0;
+  vsLastRange = null;
+  if (vsDisplayMap.length && resultsList.querySelector('.vs-spacer')) vsRenderVisible();
+  if (detail && st.detail) {
+    const item = vsFilteredData.find((d) => d.slug === st.detail);
+    if (item) {
+      showDetail(item);
+      const row = resultsList.querySelector(`[data-data-idx="${vsFilteredData.indexOf(item)}"]`);
+      if (row) row.classList.add('selected');
+    }
+  }
+}
+
+// Changing section replaces the address (replaceState): no empty step in the history.
+// save: remember the state of the section being left; detail: reopen the entry that was open in the new one.
+async function activateTab(tab, { save = true, detail = true } = {}) {
+  const btn = document.querySelector(`.tab[data-tab="${tab}"]`);
+  if (!btn) return false;
+  const seq = ++tabSwitchSeq;
+  if (save) saveTabState();
+  const prev = document.querySelector('.tab.active');
+  if (prev) {
     prev.classList.remove('active');
     prev.setAttribute('aria-selected', 'false');
-    btn.classList.add('active');
-    btn.setAttribute('aria-selected', 'true');
-    currentTab = btn.dataset.tab;
-    document.body.dataset.tab = currentTab;
-    searchInput.value = '';
-    searchClear.classList.add('hidden');
-    detailPanel.classList.add('hidden');
-    detailSeq++;
-    forgetDetailHistory();
-    setMoreOpen(false);
-    syncBottomBar();
-    const hideSearch = currentTab === 'prepared' || currentTab === 'learned' || currentTab === 'translation-status';
-    searchInput.closest('.search-wrapper').style.display = hideSearch ? 'none' : '';
-    buildFilters();
-    renderResults();
-  });
+  }
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
+  currentTab = tab;
+  document.body.dataset.tab = currentTab;
+  searchInput.value = '';
+  searchClear.classList.add('hidden');
+  detailPanel.classList.add('hidden');
+  detailSeq++;
+  detailItem = null;
+  detailTab = null;
+  if (!applyingRoute) {
+    const st = history.state;
+    if (unwindTo !== null) {
+      unwindTo = buildHash(currentTab); // still going back from the previous switch: only the address changes
+    } else if (st && st.cbDetail) {
+      // go back to the entry below the detail (and its links) first, then rewrite it: no old detail left to reopen
+      unwindTo = buildHash(currentTab);
+      history.go(-(st.depth || 1));
+      setTimeout(finishUnwind, 600);
+    } else {
+      history.replaceState(null, '', buildHash(currentTab));
+    }
+  }
+  setMoreOpen(false);
+  syncBottomBar();
+  const hideSearch = currentTab === 'prepared' || currentTab === 'learned' || currentTab === 'translation-status';
+  searchInput.closest('.search-wrapper').style.display = hideSearch ? 'none' : '';
+  await buildFilters();
+  if (seq !== tabSwitchSeq) return true;
+  restoreTabState(currentTab);
+  await renderResults();
+  // the reopened entry adds a history step: not before the old ones are gone
+  while (unwindTo !== null) await new Promise((r) => setTimeout(r, 20));
+  if (seq !== tabSwitchSeq) return true;
+  restoreTabView(currentTab, { detail });
+  return true;
+}
+
+document.querySelectorAll('.tab').forEach((btn) => {
+  btn.addEventListener('click', () => { activateTab(btn.dataset.tab); });
 });
 
 // ── Search ───────────────────────────────────────────────────────────────
@@ -378,7 +518,9 @@ function initLangSwitcher() {
     searchInput.placeholder = t('search.placeholder');
     const ftLabel = document.getElementById('fulltext-text');
     if (ftLabel) ftLabel.textContent = t('search.fulltext');
-    buildFilters();
+    saveTabState();
+    await buildFilters();
+    restoreTabState(currentTab);   // values missing in the new language fall back to "All"
     await renderResults();
     renderSidePanel();
     // Re-select same item after language switch
@@ -392,7 +534,12 @@ function initLangSwitcher() {
         if (item) showDetail(item, sourceTab);
       } else {
         item = vsFilteredData.find(d => d.slug === prevSlug);
-        if (item) {
+        // a linked entry may be hidden by a filter (e.g. 3.0): the detail stays
+        if (!item) {
+          const all = await loadData(currentTab);
+          item = all ? all.find(d => d.slug === prevSlug) : null;
+          if (item) showDetail(item);
+        } else {
           showDetail(item);
           // Scroll virtual list to bring the item into view
           const dataIdx = vsFilteredData.indexOf(item);
@@ -437,21 +584,92 @@ function updateTabLabels() {
 
 // ── Spell level parsing helper ───────────────────────────────────────────
 
+// "Cleric 1, Chierico 2, Wu Jen 1 (acqua)" → [{cls, key, lvl}]; key is the same for every spelling (#35)
 function parseSpellLevels(levelStr) {
   if (!levelStr) return [];
   return levelStr.split(/[,;]/).map((part) => {
     const trimmed = part.trim();
-    const match = trimmed.match(/^(.+?)\s+(\d+)$/);
-    if (match) return { cls: match[1], lvl: parseInt(match[2]) };
+    const match = trimmed.match(/^(.+?)\s+(\d+)(?:\s*\([^)]*\))?$/);
+    if (match) return { cls: match[1], key: classKey(match[1]), lvl: parseInt(match[2]) };
     return null;
   }).filter(Boolean);
+}
+
+// ── Class and domain names (data/class-names.json, #35) ─────────────────
+
+function buildClassAliases(table) {
+  const map = {};
+  for (const [key, e] of Object.entries(table || {})) {
+    [key, e.it, ...(e.aliases || [])].forEach((n) => { if (n) map[n.toLowerCase()] = key; });
+  }
+  return map;
+}
+
+// Canonical English key of a class or domain as written in the data ("Chierico" → "Cleric")
+function classKey(name) {
+  const n = String(name).trim();
+  return (classAliases && classAliases[n.toLowerCase()]) || n;
+}
+
+// Name of a class or domain key in the current language
+function classLabel(key) {
+  const e = classNames && classNames[key];
+  const lang = getCurrentLang();
+  return (e && lang !== 'en' && e[lang]) || key;
+}
+
+// Class and domain keys used by the spells, by kind: {base, prestige, domain}, each sorted by label
+function spellClassOptions(data) {
+  const groups = { base: new Set(), prestige: new Set(), domain: new Set() };
+  data.forEach((s) => parseSpellLevels(s.level).forEach((l) => {
+    const kind = (classNames && classNames[l.key] && classNames[l.key].kind) || 'prestige';
+    (groups[kind] || groups.prestige).add(l.key);
+  }));
+  const out = {};
+  for (const [kind, set] of Object.entries(groups)) {
+    out[kind] = [...set].sort((a, b) => classLabel(a).localeCompare(classLabel(b)));
+  }
+  return out;
+}
+
+// Does the spell have this class/domain key at one of the selected levels?
+function spellMatchesClass(item, key, levels) {
+  const parsed = parseSpellLevels(item.level);
+  if (parsed.length === 0) return !key && levels.size === 10; // unknown level: only with no class and all levels
+  if (key) return parsed.some((l) => l.key === key && levels.has(l.lvl));
+  return parsed.some((l) => levels.has(l.lvl));
+}
+
+// ── Manual of a spell (#35) ──────────────────────────────────────────────
+
+function slugifyName(name) {
+  return String(name || '').toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+// ── Challenge rating (#35) ───────────────────────────────────────────────
+
+// Same rating however it is written ("1/2" or the broken "Â1/2"); a lone dash, also the broken U+0097, becomes a dash
+function crKey(cr) {
+  const s = String(cr).trim();
+  const m = s.match(/\d+\s*\/\s*\d+|\d+(?:\.\d+)?/);
+  if (m) return m[0].replace(/\s+/g, '');
+  return /^[\u0097\u2013\u2014-]$/.test(s) ? '\u2014' : s;
+}
+
+// Number for sorting: 1/10 < 1/8 < … < 1/2 < 1 < 2; dash and "Varies" last
+function crValue(cr) {
+  const k = crKey(cr);
+  const f = k.match(/^(\d+)\/(\d+)$/);
+  if (f) return Number(f[1]) / Number(f[2]);
+  const n = Number(k);
+  return k !== '' && !isNaN(n) ? n : Infinity;
 }
 
 function getSpellSortLevel(item, filterCls) {
   const levels = parseSpellLevels(item.level);
   if (levels.length === 0) return -1;  // no level → sentinel
   if (filterCls) {
-    const match = levels.find(l => l.cls === filterCls);
+    const match = levels.find(l => l.key === filterCls);
     return match ? match.lvl : Math.min(...levels.map(l => l.lvl));
   }
   return Math.min(...levels.map(l => l.lvl));
@@ -459,15 +677,16 @@ function getSpellSortLevel(item, filterCls) {
 
 // ── Filters ──────────────────────────────────────────────────────────────
 
+// Returns a promise that resolves when the menus are filled (the populate* functions are asynchronous)
 function buildFilters() {
   filtersDiv.innerHTML = '';
+  let ready = null;
 
   if (currentTab === 'spells') {
     filtersDiv.innerHTML = `
       <select id="filter-school"><option value="">${t('filter.all_schools')}</option></select>
       <select id="filter-class"><option value="">${t('filter.all_classes')}</option></select>
       <select id="filter-domain"><option value="">${t('filter.all_domains')}</option></select>
-      <select id="filter-source"><option value="">${t('filter.all_sources')}</option></select>
       <div class="level-checkboxes" id="filter-levels">
         <span class="level-label">${t('filter.level_label')}</span>
         ${[0,1,2,3,4,5,6,7,8,9].map((n) =>
@@ -481,7 +700,7 @@ function buildFilters() {
       </label>
       <span id="result-count"></span>
     `;
-    populateSpellFilters();
+    ready = populateSpellFilters();
     filtersDiv.querySelector('#filter-show-30').addEventListener('change', renderResults);
     filtersDiv.querySelector('#filter-school').addEventListener('change', renderResults);
     filtersDiv.querySelector('#filter-class').addEventListener('change', () => {
@@ -496,7 +715,6 @@ function buildFilters() {
       }
       renderResults();
     });
-    filtersDiv.querySelector('#filter-source').addEventListener('change', renderResults);
     filtersDiv.querySelectorAll('#filter-levels input').forEach((cb) =>
       cb.addEventListener('change', renderResults)
     );
@@ -514,7 +732,7 @@ function buildFilters() {
       <label class="edition-toggle"><input type="checkbox" id="filter-show-30"> ${t('filter.show_3.0')}</label>
       <span id="result-count"></span>
     `;
-    populateFeatTypeFilter();
+    ready = populateFeatTypeFilter();
     filtersDiv.querySelector('select').addEventListener('change', renderResults);
     filtersDiv.querySelector('#filter-show-30').addEventListener('change', renderResults);
   } else if (currentTab === 'equipment') {
@@ -522,7 +740,7 @@ function buildFilters() {
       <select id="filter-category"><option value="">${t('filter.all_categories')}</option></select>
       <span id="result-count"></span>
     `;
-    populateEquipCategoryFilter();
+    ready = populateEquipCategoryFilter();
     filtersDiv.querySelector('select').addEventListener('change', renderResults);
   } else if (currentTab === 'monsters') {
     filtersDiv.innerHTML = `
@@ -531,7 +749,7 @@ function buildFilters() {
       <label class="edition-toggle"><input type="checkbox" id="filter-show-30"> ${t('filter.show_3.0')}</label>
       <span id="result-count"></span>
     `;
-    populateMonsterFilters();
+    ready = populateMonsterFilters();
     filtersDiv.querySelectorAll('select').forEach((s) =>
       s.addEventListener('change', renderResults)
     );
@@ -548,7 +766,7 @@ function buildFilters() {
       <label class="edition-toggle"><input type="checkbox" id="filter-show-30"> ${t('filter.show_3.0')}</label>
       <span id="result-count"></span>
     `;
-    populateSkillFilters();
+    ready = populateSkillFilters();
     filtersDiv.querySelector('#filter-skill-category').addEventListener('change', renderResults);
     filtersDiv.querySelector('#filter-ability').addEventListener('change', renderResults);
     filtersDiv.querySelector('#filter-trained').addEventListener('change', renderResults);
@@ -600,10 +818,12 @@ function buildFilters() {
     filtersDiv.innerHTML = '<span id="result-count"></span>';
   }
   afterBuildFilters();
+  return Promise.resolve(ready);
 }
 
 // The result count stays visible next to the "Filters" button, also when the filters are folded away
 function afterBuildFilters() {
+  mountBookFilter();
   const bar = document.getElementById('search-bar');
   bar.querySelectorAll(':scope > #result-count').forEach((el) => el.remove());
   const count = filtersDiv.querySelector('#result-count');
@@ -617,6 +837,7 @@ function afterBuildFilters() {
   filtersDiv.querySelectorAll('button').forEach((b) => { if (!b.getAttribute('type')) b.setAttribute('type', 'button'); });
   filtersDiv.addEventListener('change', updateFilterCount);
   updateFilterCount();
+  renderCampaignBar();
 }
 
 // Number of active filters, shown on the "Filters" button
@@ -626,13 +847,15 @@ function updateFilterCount() {
   const levels = filtersDiv.querySelectorAll('#filter-levels input');
   if (levels.length && [...levels].some((cb) => !cb.checked)) n++;
   filtersDiv.querySelectorAll('input[type=checkbox]:not(#filter-levels input)').forEach((cb) => { if (cb.checked) n++; });
+  if (bookFilterByTab[currentTab] && bookFilterByTab[currentTab].size) n++;
   const badge = document.getElementById('filters-n');
   if (badge) { badge.textContent = String(n); badge.hidden = n === 0; }
 }
 
 async function populateSpellFilters() {
+  const menu = document.getElementById('filter-school');
   const data = await loadData('spells');
-  if (!data) return;
+  if (!data || !menu || !menu.isConnected) return; // the section changed while the data were loading
 
   // Schools
   const schools = [...new Set(data.map((s) => s.school).filter(Boolean))].sort();
@@ -641,50 +864,19 @@ async function populateSpellFilters() {
     schoolSel.innerHTML += `<option value="${esc(s)}">${esc(s)}</option>`;
   });
 
-  // Split classes and domains (anything NOT in SPELL_DOMAINS is a class)
-  const classSet = new Set();
-  const domainSet = new Set();
-  data.forEach((s) => {
-    parseSpellLevels(s.level).forEach((l) => {
-      if (SPELL_DOMAINS.has(l.cls)) {
-        domainSet.add(l.cls);
-      } else {
-        classSet.add(l.cls);
-      }
-    });
-  });
-
+  // Classes and domains: one option per key, label in the current language (#35)
+  const opts = spellClassOptions(data);
+  const optionsHtml = (keys) => keys.map((k) => `<option value="${esc(k)}">${esc(classLabel(k))}</option>`).join('');
   const classSel = document.getElementById('filter-class');
-  [...classSet].sort().forEach((c) => {
-    classSel.innerHTML += `<option value="${esc(c)}">${esc(c)}</option>`;
-  });
-
-  const domainSel = document.getElementById('filter-domain');
-  [...domainSet].sort().forEach((d) => {
-    domainSel.innerHTML += `<option value="${esc(d)}">${esc(d)}</option>`;
-  });
-
-  // Sources (manuals)
-  const sourceSet = new Set(data.map((s) => s.source).filter(Boolean));
-  const sourceSel = document.getElementById('filter-source');
-  if (sourceSel) {
-    const lang = getCurrentLang();
-    [...sourceSet].sort().forEach((src) => {
-      const info = sourcesData[src];
-      const label = info
-        ? (lang === 'en' ? info.abbreviation : (info.abbreviation_it || info.abbreviation))
-        : src;
-      const fullName = info
-        ? (lang === 'en' ? info.name_en : (info.name_it || info.name_en))
-        : src;
-      sourceSel.innerHTML += `<option value="${esc(src)}" title="${esc(fullName)}">${esc(label)} — ${esc(fullName)}</option>`;
-    });
-  }
+  classSel.innerHTML += `<optgroup label="${esc(t('filter.group.base_classes'))}">${optionsHtml(opts.base)}</optgroup>`
+    + `<optgroup label="${esc(t('filter.group.prestige_classes'))}">${optionsHtml(opts.prestige)}</optgroup>`;
+  document.getElementById('filter-domain').innerHTML += optionsHtml(opts.domain);
 }
 
 async function populateFeatTypeFilter() {
+  const menu = document.getElementById('filter-type');
   const data = await loadData('feats');
-  if (!data) return;
+  if (!data || !menu || !menu.isConnected) return; // the section changed while the data were loading
   const types = [...new Set(data.map((f) => f.type).filter(Boolean))].sort();
   const sel = document.getElementById('filter-type');
   types.forEach((t) => {
@@ -693,8 +885,9 @@ async function populateFeatTypeFilter() {
 }
 
 async function populateEquipCategoryFilter() {
+  const menu = document.getElementById('filter-category');
   const data = await loadData('equipment');
-  if (!data) return;
+  if (!data || !menu || !menu.isConnected) return; // the section changed while the data were loading
   const cats = [...new Set(data.map((e) => e._category || e.category).filter(Boolean))].sort();
   const sel = document.getElementById('filter-category');
   cats.forEach((c) => {
@@ -704,28 +897,24 @@ async function populateEquipCategoryFilter() {
 }
 
 async function populateMonsterFilters() {
+  const menu = document.getElementById('filter-cr');
   const data = await loadData('monsters');
-  if (!data) return;
+  if (!data || !menu || !menu.isConnected) return; // the section changed while the data were loading
 
   // CRs
-  const crs = [...new Set(data.map((m) => m.challenge_rating).filter(Boolean))];
-  crs.sort((a, b) => {
-    const na = parseFloat(a.replace('–', '-'));
-    const nb = parseFloat(b.replace('–', '-'));
-    if (!isNaN(na) && !isNaN(nb)) return na - nb;
-    return a.localeCompare(b);
-  });
+  // CRs as numbers: 1/10 … 1/2, 1, 2 …, then dash and "Varies" (#35)
+  const crs = [...new Set(data.map((m) => m.challenge_rating).filter(Boolean).map(crKey))];
+  crs.sort((a, b) => (crValue(a) - crValue(b)) || a.localeCompare(b));
   const crSel = document.getElementById('filter-cr');
   crs.forEach((cr) => {
     crSel.innerHTML += `<option value="${esc(cr)}">${t('meta.cr')} ${esc(cr)}</option>`;
   });
 
   // Types — extract base creature type, stripping size prefix and subtypes
-  const SIZES = /^(?:Fine|Diminutive|Tiny|Small|Medium(?:-Size)?|Large|Huge|Gargantuan|Colossal)\s+/i;
   const types = new Set();
   data.forEach((m) => {
     if (m.type) {
-      const base = m.type.replace(/\s*\(.*\)/, '').replace(SIZES, '').trim();
+      const base = monsterBaseType(m.type);
       if (base) types.add(base);
     }
   });
@@ -736,8 +925,9 @@ async function populateMonsterFilters() {
 }
 
 async function populateSkillFilters() {
+  const menu = document.getElementById('filter-ability');
   const data = await loadData('skills');
-  if (!data) return;
+  if (!data || !menu || !menu.isConnected) return; // the section changed while the data were loading
   const abilities = [...new Set(data.map((s) => s.key_ability).filter(Boolean))].sort();
   const sel = document.getElementById('filter-ability');
   abilities.forEach((a) => {
@@ -784,19 +974,19 @@ function isFullTextSearch() {
 async function renderResults() {
   // Special handling for prepared tab
   if (currentTab === 'prepared') {
-    renderPreparedList();
+    await renderPreparedList();
     return;
   }
 
   // Special handling for learned feats tab
   if (currentTab === 'learned') {
-    renderLearnedList();
+    await renderLearnedList();
     return;
   }
 
   // Special handling for translation status tab
   if (currentTab === 'translation-status') {
-    renderTranslationStatus();
+    await renderTranslationStatus();
     return;
   }
 
@@ -806,8 +996,11 @@ async function renderResults() {
   const tab = currentTab;
   const data = await loadData(tab, { full: !!(q && fullText) });
   if (!data || tab !== currentTab) return;  // another section was opened while this one was loading
+  // the whole text took a while and the search changed: the newer call draws the list
+  if (q !== searchInput.value.trim().toLowerCase() || fullText !== isFullTextSearch()) return;
 
   let filtered = data;
+  if (BOOK_TABS.has(currentTab)) filtered = applyBookFilters(filtered); // campaign books and "Manuals" filter (#35)
 
   // Text search
   if (q) {
@@ -851,27 +1044,15 @@ async function renderResults() {
 
     if (school) filtered = filtered.filter((s) => s.school === school);
 
-    const source = document.getElementById('filter-source')?.value;
-    if (source) filtered = filtered.filter((s) => s.source === source);
-
-    // Filter by class/domain + levels
-    filtered = filtered.filter((s) => {
-      const parsed = parseSpellLevels(s.level);
-      if (parsed.length === 0) return levels.size === 10; // show unknown-level if all selected
-      if (filterCls) {
-        // Must have this class/domain AND level in selected set
-        return parsed.some((l) => l.cls === filterCls && levels.has(l.lvl));
-      }
-      // Any class at a selected level
-      return parsed.some((l) => levels.has(l.lvl));
-    });
+    // Filter by class/domain + levels (keys: "Chierico" and "Cleric" are the same class, #35)
+    filtered = filtered.filter((s) => spellMatchesClass(s, filterCls, levels));
 
     // Sort by level (lowest first within the selected class/domain)
     filtered.sort((a, b) => {
       const aLevels = parseSpellLevels(a.level);
       const bLevels = parseSpellLevels(b.level);
-      const aMin = Math.min(...aLevels.map((l) => filterCls ? (l.cls === filterCls ? l.lvl : 99) : l.lvl));
-      const bMin = Math.min(...bLevels.map((l) => filterCls ? (l.cls === filterCls ? l.lvl : 99) : l.lvl));
+      const aMin = Math.min(...aLevels.map((l) => filterCls ? (l.key === filterCls ? l.lvl : 99) : l.lvl));
+      const bMin = Math.min(...bLevels.map((l) => filterCls ? (l.key === filterCls ? l.lvl : 99) : l.lvl));
       if (aMin !== bMin) return aMin - bMin;
       return a.name.localeCompare(b.name);
     });
@@ -884,8 +1065,8 @@ async function renderResults() {
   } else if (currentTab === 'monsters') {
     const cr = document.getElementById('filter-cr')?.value;
     const mtype = document.getElementById('filter-mtype')?.value;
-    if (cr) filtered = filtered.filter((m) => m.challenge_rating === cr);
-    if (mtype) filtered = filtered.filter((m) => m.type && m.type.replace(/\s*\(.*\)/, '').replace(/^(?:Fine|Diminutive|Tiny|Small|Medium(?:-Size)?|Large|Huge|Gargantuan|Colossal)\s+/i, '').trim() === mtype);
+    if (cr) filtered = filtered.filter((m) => m.challenge_rating && crKey(m.challenge_rating) === cr);
+    if (mtype) filtered = filtered.filter((m) => m.type && monsterBaseType(m.type) === mtype);
   } else if (currentTab === 'skills') {
     const cat = document.getElementById('filter-skill-category')?.value;
     const ability = document.getElementById('filter-ability')?.value;
@@ -1527,8 +1708,9 @@ const TAB_LABEL_KEYS = {
 let detailItem = null;      // item shown in the detail panel
 let detailTab = null;       // its section (spells, feats, ...)
 let detailSeq = 0;          // bumped at every open/close: a piece arriving late does not reopen an old entry
+let detailDepth = 0;        // history entries added since the detail opened (1 + one per link followed)
 
-function showDetail(item, overrideTab) {
+function showDetail(item, overrideTab, { push = false, fromHistory = false } = {}) {
   const tab = overrideTab || currentTab;
   const wasHidden = detailPanel.classList.contains('hidden');
   const seq = ++detailSeq;
@@ -1537,7 +1719,7 @@ function showDetail(item, overrideTab) {
   if (partial) {
     loadFullItem(item, tab).then((full) => {
       if (seq !== detailSeq) return;
-      if (full) { showDetail(full, overrideTab); return; }
+      if (full) { showDetail(full, overrideTab, { fromHistory: true }); return; }  // same entry: address already written
       const wait = detailPanel.querySelector('.detail-wait');
       if (wait) wait.innerHTML = t(navigator.onLine === false ? 'msg.detail_offline' : 'msg.detail_error');
     });
@@ -1554,6 +1736,7 @@ function showDetail(item, overrideTab) {
       <button type="button" class="detail-back"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span>${esc(backLabel)}</span></button>
       <span class="detail-head-title">${esc(item.name)}</span>
       <span class="detail-actions"></span>
+      <button type="button" class="btn on-felt detail-copy" title="${t('detail.copy_link_title')}">${t('detail.copy_link')}</button>
       <button type="button" class="detail-close" aria-label="${t('detail.close')}" title="${t('detail.close')}"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <article class="card" style="--sc:${cardColor(item, tab)}">${partial
@@ -1570,9 +1753,23 @@ function showDetail(item, overrideTab) {
   refreshDetailActions();
   detailPanel.querySelector('.detail-close').addEventListener('click', () => closeDetail());
   detailPanel.querySelector('.detail-back').addEventListener('click', () => closeDetail());
+  detailPanel.querySelector('.detail-copy').addEventListener('click', copyDetailLink);
   detailPanel.scrollTop = 0;
-  // The phone's Back button closes the detail instead of leaving the app
-  if (!(history.state && history.state.cbDetail)) history.pushState({ cbDetail: true }, '');
+  // The entry has its own address (#/mostri/troll); the phone's Back button closes the detail instead of leaving the app.
+  // A link to another entry (push) always adds a history entry: Back returns to the previous one. Picking another row
+  // while the detail is open replaces the current entry. Following the address (fromHistory) never writes it.
+  if (!fromHistory) {
+    const h = buildHash(tab, item.slug);
+    const inDetail = !!(history.state && history.state.cbDetail);
+    const state = (d) => ({ cbDetail: true, cat: tab, slug: item.slug, depth: d });
+    if (push || (!inDetail && location.hash !== h)) {
+      detailDepth = (inDetail ? history.state.depth || 1 : 0) + 1;
+      history.pushState(state(detailDepth), '', h);
+    } else if (inDetail) {
+      history.replaceState(state(detailDepth || 1), '', h);
+    }
+  }
+  linkDetailRefs();
   // On the phone the detail replaces the list: start at the top, focus the back button
   if (window.matchMedia('(max-width: 959px)').matches) {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1630,7 +1827,10 @@ function closeDetail({ viaHistory = false } = {}) {
   detailSeq++;
   detailItem = null;
   detailTab = null;
-  if (!viaHistory && history.state && history.state.cbDetail) history.back();
+  if (!viaHistory) {
+    if (history.state && history.state.cbDetail) history.go(-(history.state.depth || 1));
+    else if (wasOpen && parseHash(location.hash)?.slug) history.replaceState(null, '', buildHash(currentTab));
+  }
   if (!wasOpen) return;
   // After closing on the phone the list is visible again: vsRenderVisible may have been a no-op while hidden.
   vsLastRange = null;
@@ -1641,9 +1841,26 @@ function closeDetail({ viaHistory = false } = {}) {
   });
 }
 
-// Switching section leaves the detail closed: the history entry no longer opens anything
-function forgetDetailHistory() {
-  if (history.state && history.state.cbDetail) history.replaceState(null, '');
+// "Copia link": the address of the open entry, built from the page address without its hash
+function copyDetailLink() {
+  if (!detailItem) return;
+  const url = location.href.split('#')[0] + buildHash(detailTab, detailItem.slug);
+  const done = () => showUndoToast(t('toast.link_copied'));
+  const failed = () => showUndoToast(t('toast.link_failed', { url }));
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done, failed);
+    return;
+  }
+  const ta = document.createElement('textarea');
+  ta.value = url;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  ta.remove();
+  (ok ? done : failed)();
 }
 
 function renderDetail(item, tab) {
@@ -1829,9 +2046,9 @@ function renderMonster(m) {
     const sp = String(m.speed).match(/^\s*([^,(]+?)\s*(?:\(([^)]*)\))?\s*(?:,(.*))?$/);
     if (sp) { cell(t('mon.speed'), sp[1], [sp[2], sp[3]].filter(Boolean).join(' · ').trim()); used.add('speed'); }
   }
-  // Saves: "Fort +11, Ref +4, Will +3"
+  // Saves: "Fort +11, Ref +4, Will +3" ("Temp +11, Rifl +4, Vol +3" in the Italian overlay)
   const sv = String(m.saves || '');
-  const fort = sv.match(/Fort\s*([+\-–]?\d+)/i), ref = sv.match(/Ref\s*([+\-–]?\d+)/i), will = sv.match(/Will\s*([+\-–]?\d+)/i);
+  const fort = sv.match(/\b(?:Fort|Temp)\s*([+\-–]?\d+)/i), ref = sv.match(/\b(?:Ref|Rifl)\s*([+\-–]?\d+)/i), will = sv.match(/\b(?:Will|Vol)\s*([+\-–]?\d+)/i);
   if (fort && ref && will) {
     cell(t('mon.fort'), fort[1].replace('–', '−')); cell(t('mon.ref'), ref[1].replace('–', '−')); cell(t('mon.will'), will[1].replace('–', '−'));
     used.add('saves');
@@ -1855,10 +2072,10 @@ function renderMonster(m) {
     html += `<div class="attacks">${attacks.map(([l, v]) => `<p class="atk"><b>${esc(l)}</b> ${escAllowInline(String(v))}</p>`).join('')}</div>`;
   }
 
-  // Abilities: "Str 23, Dex 14, Con 23, Int 6, Wis 9, Cha 6"
-  const abKeys = [['Str', 'abil.str'], ['Dex', 'abil.dex'], ['Con', 'abil.con'], ['Int', 'abil.int'], ['Wis', 'abil.wis'], ['Cha', 'abil.cha']];
+  // Abilities: "Str 23, Dex 14, Con 23, Int 6, Wis 9, Cha 6" (For, Des, Cos, Int, Sag, Car in the Italian overlay)
+  const abKeys = [['Str|For', 'abil.str'], ['Dex|Des', 'abil.dex'], ['Con|Cos', 'abil.con'], ['Int', 'abil.int'], ['Wis|Sag', 'abil.wis'], ['Cha|Car', 'abil.cha']];
   const ab = abKeys.map(([k, key]) => {
-    const x = String(m.abilities || '').match(new RegExp(`\\b${k}\\s*([\\d—–-]+)`, 'i'));
+    const x = String(m.abilities || '').match(new RegExp(`\\b(?:${k})\\s*([\\d—–-]+)`, 'i'));
     return x ? [t(key), x[1]] : null;
   });
   if (ab.every(Boolean)) {
@@ -1967,10 +2184,18 @@ function resolveSourceAbbr(item) {
   return { key: item.source, label: item.source };
 }
 
+// True when the data do not say which manual the entry comes from
+function hasUnknownBook(item) {
+  return !!sourcesData && !itemBookKey(item);
+}
+
 function renderSourceBadge(item) {
+  const unknown = hasUnknownBook(item);
   const info = resolveSourceAbbr(item);
-  if (!info) return '';
-  let html = `<span class="source-badge">${esc(info.label)}</span>`;
+  if (!info && !unknown) return '';
+  let html = unknown
+    ? `<span class="source-badge source-unknown" title="${esc(t('books.unknown_hint'))}">${esc(t('books.unknown'))}</span>`
+    : `<span class="source-badge">${esc(info.label)}</span>`;
   if (item.edition) {
     const editions = item.edition.split(',').map(e => e.trim());
     for (const ed of editions) {
@@ -2036,7 +2261,11 @@ function renderSourceFooter(item) {
     }
   }
 
-  if (refs.length === 0) return '';
+  if (refs.length === 0) {
+    return hasUnknownBook(item)
+      ? `<div class="source-footer"><div class="source-footer-line">${esc(t('books.unknown'))}: ${esc(t('books.unknown_hint'))}</div></div>`
+      : '';
+  }
 
   let html = '<div class="source-footer">';
   for (const ref of refs) {
@@ -2064,6 +2293,22 @@ async function loadSources() {
         const n = (val.name_en || '').toLowerCase();
         if (n) sourceBookMap[n] = key;
       }
+      sourceSlugMap = {};
+      for (const [key, val] of Object.entries(sourcesData)) {
+        const sl = slugifyName(val.name_en);
+        if (sl && !(sl in sourceSlugMap)) sourceSlugMap[sl] = key;
+      }
+    }
+  } catch {}
+  try {
+    const res = await fetch(versioned(`${DATA_BASE}/books-master.json`));
+    if (res.ok) booksMasterMap = buildBooksMasterMap(await res.json());
+  } catch {}
+  try {
+    const res = await fetch(versioned(`${DATA_BASE}/class-names.json`));
+    if (res.ok) {
+      classNames = await res.json();
+      classAliases = buildClassAliases(classNames);
     }
   } catch {}
 }
@@ -2375,6 +2620,86 @@ function renderDesc(html) {
   return `<div class="desc-html">${highlighted}</div>`;
 }
 
+// ── Rimandi tra incantesimi (#40) ────────────────────────────────────────
+// I nomi in corsivo nelle descrizioni che coincidono esattamente con il nome di un incantesimo diventano link.
+
+// Nome per il confronto: senza maiuscole, accenti, punteggiatura finale e spazi doppi.
+function normRefName(s) {
+  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').replace(/^[\s.,;:!?"“”()]+|[\s.,;:!?"“”()]+$/g, '');
+}
+
+// Mappa nome normalizzato -> slug, dai nomi mostrati e da quelli inglesi (_name_en). Un nome che indica
+// due incantesimi diversi è ambiguo e non entra nella mappa.
+function buildRefMap(items) {
+  const map = new Map();
+  const ambiguous = new Set();
+  const add = (name, slug) => {
+    const k = normRefName(name);
+    if (!k) return;
+    if (map.has(k) && map.get(k) !== slug) ambiguous.add(k);
+    else map.set(k, slug);
+  };
+  for (const it of items) { add(it.name, it.slug); if (it._name_en) add(it._name_en, it.slug); }
+  ambiguous.forEach((k) => map.delete(k));
+  return map;
+}
+
+const REF_ITALIC_RE = /<i>([^<>]{3,60})<\/i>/g;
+
+// Trasforma in link i <i>nome</i> che corrispondono esattamente a un nome della mappa (mai a sé stessa).
+// Restituisce l'HTML nuovo; con stats = {linked, self, unresolved} conta anche i rimandi risolti, a sé stessa e non risolti.
+function linkSpellRefs(html, map, selfSlug, stats) {
+  if (!html || !map) return html;
+  return html.replace(REF_ITALIC_RE, (whole, name, offset, str) => {
+    // già dentro un link: non annidare
+    const before = str.slice(0, offset);
+    if (before.lastIndexOf('<a') > before.lastIndexOf('</a>')) return whole;
+    const slug = map.get(normRefName(name));
+    if (slug && slug === selfSlug) { if (stats) stats.self++; return whole; }
+    if (!slug) { if (stats) stats.unresolved++; return whole; }
+    if (stats) stats.linked++;
+    return `<a class="spell-ref" href="#/incantesimi/${esc(slug)}" data-ref-cat="spells" data-ref-slug="${esc(slug)}">${whole}</a>`;
+  });
+}
+
+// Indirizzo di una voce (stesso formato della #36): #/<categoria>/<slug>
+const ENTRY_HASH_CATS = ROUTE_SECTIONS;
+function entryHash(category, slug) {
+  return `#/${ENTRY_HASH_CATS[category] || category}/${slug}`;
+}
+
+// Apre una voce nel dettaglio, con una nuova voce di cronologia: Indietro torna a quella di prima.
+async function openEntry(category, slug) {
+  const data = await loadData(category, { quiet: true });
+  const item = data && data.find((d) => d.slug === slug);
+  if (!item) return false;
+  showDetail(item, category, { push: true });
+  return true;
+}
+
+let refMapCache = { lang: null, map: null };
+async function getRefMap() {
+  const lang = getCurrentLang();
+  if (refMapCache.lang === lang && refMapCache.map) return refMapCache.map;
+  const spells = await loadData('spells', { quiet: true });
+  if (!spells) return null;
+  refMapCache = { lang, map: buildRefMap(spells) };
+  return refMapCache.map;
+}
+
+// Dopo aver mostrato la carta di un incantesimo: i rimandi nelle descrizioni diventano link.
+async function linkDetailRefs() {
+  const item = detailItem;
+  if (!item || detailTab !== 'spells') return;
+  const map = await getRefMap();
+  if (!map || detailItem !== item) return; // nel frattempo si è aperta un'altra voce
+  detailPanel.querySelectorAll('.desc-html').forEach((d) => {
+    const linked = linkSpellRefs(d.innerHTML, map, item.slug);
+    if (linked !== d.innerHTML) d.innerHTML = linked;
+  });
+}
+
 function escAllowInline(str) {
   if (!str) return '';
   return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -2666,18 +2991,307 @@ async function renderSidePanel() {
 
 // ── Back button and Esc ──────────────────────────────────────────────────
 
-function initHistory() {
-  window.addEventListener('popstate', () => {
-    if (!detailPanel.classList.contains('hidden') && !(history.state && history.state.cbDetail)) {
-      closeDetail({ viaHistory: true });
+// Sections with no entries of their own: a slug in the address is ignored there
+const ROUTE_LIST_ONLY = new Set(['prepared', 'learned', 'translation-status']);
+
+async function findRouteItem(route) {
+  if (!route.slug || ROUTE_LIST_ONLY.has(route.tab)) return null;
+  const data = await loadData(route.tab, { quiet: true });
+  return (data && data.find((d) => d.slug === route.slug)) || null;
+}
+
+// The address changed (Back/Forward, edited by hand): open the section and the entry it names.
+async function applyRoute() {
+  const route = parseHash(location.hash);
+  if (!route) return;
+  applyingRoute++;
+  try {
+    if (route.tab !== currentTab) {
+      await activateTab(route.tab, { detail: false });
     }
+    const open = !detailPanel.classList.contains('hidden');
+    const item = await findRouteItem(route);
+    if (!item) {
+      if (open) closeDetail({ viaHistory: true });
+      if (route.slug) history.replaceState(null, '', buildHash(route.tab)); // unknown entry: the section only
+    } else if (!(open && detailTab === route.tab && detailPanel.dataset.activeSlug === item.slug)) {
+      detailDepth = history.state && history.state.cbDetail ? history.state.depth || 1 : 0;
+      showDetail(item, route.tab, { fromHistory: true });
+    }
+  } finally {
+    applyingRoute--;
+  }
+}
+
+function initHistory() {
+  // popstate also fires when the hash is edited by hand
+  window.addEventListener('popstate', () => {
+    if (unwindTo !== null) { finishUnwind(); return; }
+    applyRoute();
+  });
+  detailPanel.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a.spell-ref');
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openEntry(a.dataset.refCat, a.dataset.refSlug);
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
+    if (document.querySelector('dialog[open]')) return; // the dialog closes itself
     if (document.body.classList.contains('more-open')) { setMoreOpen(false); return; }
     if (document.body.classList.contains('panel-drawer-open')) { setDrawer(false); return; }
     if (!detailPanel.classList.contains('hidden')) closeDetail();
   });
+}
+
+// ── Manuals: multiple-choice filter and campaign books (#35) ─────────────
+//
+// Campaign books: the manuals the DM allows, saved in localStorage (CAMPAIGN_KEY, array of data/sources.json ids).
+// When set they filter every list tab, until switched off for the session from the bar next to the result count.
+
+const CAMPAIGN_KEY = 'crystalball_campaign_books';
+const BOOK_TABS = new Set(['spells', 'feats', 'skills', 'classes', 'races', 'equipment', 'monsters']);
+const BOOK_GROUPS = ['core', 'complete', 'supplement', 'fr', 'eberron', 'setting', 'adventure', 'other'];
+let booksMasterMap = null;   // data/books-master.json by abbreviation and by normalised English title
+let bookFilterByTab = {};    // tab → Set of ids chosen in the "Manuals" filter (empty = all)
+let campaignOff = false;     // campaign books switched off for this session
+
+// data/sources.json id of the manual an entry comes from ('' if the data do not say)
+function itemBookKey(item) {
+  if (!sourcesData) return '';
+  const src = item.source;
+  if (src && src !== 'dndtools' && sourcesData[src]) return src;
+  if (src && sourceSlugMap && sourceSlugMap[src]) return sourceSlugMap[src];
+  const sb = '_base_source_book' in item ? item._base_source_book : item.source_book;
+  if (sb && sourceBookMap) {
+    const n = String(sb).toLowerCase();
+    const k = sourceBookMap[n] || sourceBookMap[n.replace(/\s+v\.?3\.[05]$/, '').replace(/:\s.*$/, '').trim()];
+    if (k) return k;
+  }
+  if (item.book_id && sourcesData[item.book_id]) return item.book_id;
+  return '';
+}
+
+function normBookTitle(s) {
+  return String(s || '').toLowerCase().replace(/\(3\.0\)|\s+v\.?3\.5$/g, '').trim();
+}
+
+function buildBooksMasterMap(list) {
+  const map = {};
+  (list || []).forEach((b) => {
+    if (b.abbreviation) map['id:' + b.abbreviation] = b;
+    map['t:' + normBookTitle(b.title_en)] = b;
+  });
+  return map;
+}
+
+// Group of a manual in the picker: core, complete, supplement, fr, eberron, setting, adventure, other
+function bookGroup(key) {
+  const info = (sourcesData && sourcesData[key]) || {};
+  if (key === 'SRD') return 'core';
+  if (/^complete\b/i.test(info.name_en || '')) return 'complete';
+  const b = booksMasterMap && (booksMasterMap['id:' + key] || booksMasterMap['t:' + normBookTitle(info.name_en)]);
+  if (!b) return 'other';
+  if (b.type === 'core') return 'core';
+  if (b.type === 'adventure') return 'adventure';
+  if (b.setting === 'Forgotten Realms') return 'fr';
+  if (b.setting === 'Eberron') return 'eberron';
+  if (b.type === 'setting' || b.setting) return 'setting';
+  if (b.type === 'supplement') return 'supplement';
+  return 'other';
+}
+
+function bookName(key) {
+  const i = sourcesData && sourcesData[key];
+  if (!i) return key;
+  return getCurrentLang() === 'en' ? i.name_en : (i.name_it || i.name_en);
+}
+
+function bookAbbr(key) {
+  const i = sourcesData && sourcesData[key];
+  if (!i) return '';
+  return getCurrentLang() === 'en' ? i.abbreviation : (i.abbreviation_it || i.abbreviation);
+}
+
+// Campaign books saved by the DM (array of data/sources.json ids; [] = none)
+function getCampaignBooks() {
+  let ids;
+  try { ids = JSON.parse(localStorage.getItem(CAMPAIGN_KEY) || '[]'); } catch { ids = []; }
+  if (!Array.isArray(ids)) return [];
+  return [...new Set(ids.filter((id) => typeof id === 'string' && id && (!sourcesData || sourcesData[id])))];
+}
+
+// Save the campaign books; an empty list or null removes them. Returns the saved list.
+function setCampaignBooks(ids) {
+  const list = [...new Set((Array.isArray(ids) ? ids : []).filter((id) => typeof id === 'string' && id
+    && (!sourcesData || sourcesData[id])))];
+  if (list.length) localStorage.setItem(CAMPAIGN_KEY, JSON.stringify(list));
+  else localStorage.removeItem(CAMPAIGN_KEY);
+  if (typeof onCampaignChange === 'function') onCampaignChange();
+  return list;
+}
+
+// Entries allowed by the campaign books (if any and not switched off; entries without a known manual stay) and by the chosen manuals (if any)
+function filterByBooks(data, campaign, chosen) {
+  const c = campaign && campaign.size ? campaign : null;
+  const f = chosen && chosen.size ? chosen : null;
+  if (!c && !f) return data;
+  return data.filter((item) => {
+    const k = itemBookKey(item);
+    // the manual of an entry without one is unknown, not forbidden: the campaign keeps it (shown as "no manual")
+    return (!c || !k || c.has(k)) && (!f || f.has(k));
+  });
+}
+
+function activeCampaignSet() {
+  const ids = getCampaignBooks();
+  return !campaignOff && ids.length ? new Set(ids) : null;
+}
+
+function applyBookFilters(data) {
+  return filterByBooks(data, activeCampaignSet(), bookFilterByTab[currentTab]);
+}
+
+// "Manuals" button in the filters of every list tab, and the campaign bar next to the result count
+function mountBookFilter() {
+  if (!BOOK_TABS.has(currentTab)) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'filter-books';
+  btn.className = 'books-btn';
+  btn.addEventListener('click', () => openBookPicker('filter'));
+  const count = filtersDiv.querySelector('#result-count');
+  filtersDiv.insertBefore(btn, count);
+  updateBookFilterButton();
+}
+
+function updateBookFilterButton() {
+  const btn = document.getElementById('filter-books');
+  if (!btn) return;
+  const sel = bookFilterByTab[currentTab];
+  btn.textContent = sel && sel.size ? t('books.filter_n', { n: sel.size }) : t('books.filter_all');
+  btn.classList.toggle('active', !!(sel && sel.size));
+}
+
+function renderCampaignBar() {
+  const bar = document.getElementById('search-bar');
+  let el = document.getElementById('campaign-bar');
+  const ids = getCampaignBooks();
+  if (!BOOK_TABS.has(currentTab) || !ids.length) { if (el) el.remove(); return; }
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'campaign-bar';
+    el.className = 'campaign-bar';
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.act === 'edit') openBookPicker('campaign');
+      if (b.dataset.act === 'toggle') { campaignOff = !campaignOff; renderCampaignBar(); renderResults(); }
+    });
+  }
+  bar.insertBefore(el, filtersDiv);
+  el.classList.toggle('off', campaignOff);
+  const label = campaignOff ? t('books.campaign_off') : t('books.campaign_n', { n: ids.length });
+  el.innerHTML = `<span class="campaign-label">${esc(label)}</span>`
+    + `<button type="button" data-act="edit">${esc(t('books.change'))}</button>`
+    + `<button type="button" data-act="toggle" aria-pressed="${!campaignOff}">${esc(campaignOff ? t('books.turn_on') : t('books.turn_off'))}</button>`;
+}
+
+function onCampaignChange() {
+  if (typeof document === 'undefined') return;
+  renderCampaignBar();
+  if (BOOK_TABS.has(currentTab)) renderResults();
+}
+
+// Picker dialog. mode 'filter': manuals of this tab, Apply or save as campaign books; mode 'campaign': every manual.
+async function openBookPicker(mode) {
+  const data = (await loadData(currentTab, { quiet: true })) || [];
+  const counts = {};
+  data.forEach((item) => { const k = itemBookKey(item); if (k) counts[k] = (counts[k] || 0) + 1; });
+  const campaign = activeCampaignSet();
+  let keys = mode === 'campaign' ? Object.keys(sourcesData || {}) : Object.keys(counts);
+  if (mode === 'filter' && campaign) keys = keys.filter((k) => campaign.has(k));
+  const checked = new Set(mode === 'campaign' ? getCampaignBooks() : [...(bookFilterByTab[currentTab] || [])]);
+
+  let dlg = document.getElementById('book-picker');
+  if (!dlg) {
+    dlg = document.createElement('dialog');
+    dlg.id = 'book-picker';
+    dlg.className = 'book-picker';
+    document.body.appendChild(dlg);
+  }
+  const groups = {};
+  keys.forEach((k) => { (groups[bookGroup(k)] = groups[bookGroup(k)] || []).push(k); });
+  const list = BOOK_GROUPS.filter((g) => groups[g]).map((g) => {
+    const items = groups[g].sort((a, b) => bookName(a).localeCompare(bookName(b))).map((k) => {
+      const abbr = bookAbbr(k);
+      const n = counts[k] || 0;
+      return `<label class="book-item" data-search="${esc((bookName(k) + ' ' + abbr + ' ' + k).toLowerCase())}">`
+        + `<input type="checkbox" value="${esc(k)}"${checked.has(k) ? ' checked' : ''}>`
+        + `<span class="book-name">${esc(bookName(k))}</span>`
+        + (abbr ? `<span class="book-abbr">${esc(abbr)}</span>` : '')
+        + `<span class="book-count">${n ? n : ''}</span></label>`;
+    }).join('');
+    return `<fieldset class="book-group"><legend>${esc(t('books.group.' + g))}</legend>${items}</fieldset>`;
+  }).join('');
+  const isCampaign = mode === 'campaign';
+  dlg.innerHTML = `<form method="dialog" class="book-picker-form">
+    <h2>${esc(isCampaign ? t('books.campaign_title') : t('books.filter_title'))}</h2>
+    <p class="book-hint">${esc(isCampaign ? t('books.campaign_hint') : (campaign ? t('books.filter_hint_campaign') : t('books.filter_hint')))}</p>
+    <input type="search" class="book-search" placeholder="${esc(t('books.search'))}" aria-label="${esc(t('books.search'))}" autocomplete="off">
+    <div class="book-tools">
+      <button type="button" data-act="all">${esc(t('filter.levels_all'))}</button>
+      <button type="button" data-act="none">${esc(t('filter.levels_none'))}</button>
+      <span class="book-sel-n" aria-live="polite"></span>
+    </div>
+    <div class="book-list">${list || `<p class="book-hint">${esc(t('books.empty'))}</p>`}</div>
+    <div class="book-actions">
+      ${isCampaign
+        ? `<button type="button" data-act="clear-campaign" class="danger">${esc(t('books.campaign_clear'))}</button>`
+        : `<button type="button" data-act="save-campaign">${esc(t('books.save_campaign'))}</button>`}
+      <button type="button" data-act="cancel">${esc(t('books.cancel'))}</button>
+      <button type="button" data-act="ok" class="primary">${esc(isCampaign ? t('books.save') : t('books.apply'))}</button>
+    </div>
+  </form>`;
+
+  const boxes = () => [...dlg.querySelectorAll('.book-item input')];
+  const visible = () => boxes().filter((cb) => !cb.closest('.book-item').hidden);
+  const chosen = () => boxes().filter((cb) => cb.checked).map((cb) => cb.value);
+  const updateN = () => { dlg.querySelector('.book-sel-n').textContent = t('books.selected_n', { n: chosen().length }); };
+  dlg.querySelector('.book-search').addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    dlg.querySelectorAll('.book-item').forEach((el) => { el.hidden = !!q && !el.dataset.search.includes(q); });
+    dlg.querySelectorAll('.book-group').forEach((fs) => { fs.hidden = ![...fs.querySelectorAll('.book-item')].some((el) => !el.hidden); });
+  });
+  dlg.querySelector('.book-list').addEventListener('change', updateN);
+  dlg.querySelector('.book-picker-form').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    const act = b.dataset.act;
+    if (act === 'all' || act === 'none') { visible().forEach((cb) => { cb.checked = act === 'all'; }); updateN(); return; }
+    if (act === 'save-campaign') {
+      campaignOff = false;
+      setCampaignBooks(chosen());
+      bookFilterByTab[currentTab] = new Set();
+      updateBookFilterButton();
+      updateFilterCount();
+    } else if (act === 'clear-campaign') {
+      setCampaignBooks([]);
+    } else if (act === 'ok') {
+      if (isCampaign) { campaignOff = false; setCampaignBooks(chosen()); }
+      else {
+        const sel = chosen();
+        bookFilterByTab[currentTab] = new Set(sel.length === keys.length ? [] : sel);
+        updateBookFilterButton();
+        updateFilterCount();
+        renderResults();
+      }
+    }
+    dlg.close();
+  });
+  updateN();
+  dlg.showModal();
+  dlg.querySelector('.book-search').focus();
 }
 
 // ── Init ─────────────────────────────────────────────────────────────────
@@ -2695,12 +3309,27 @@ async function initApp() {
   initFiltersToggle();
   initSidePanel();
   initHistory();
-  buildFilters();
-  await renderResults();
+  // Opened on an address: start on that section, then on that entry (the address decides which entry is open)
+  const route = parseHash(location.hash);
+  if (route && route.tab !== currentTab) {
+    applyingRoute++;
+    try { await activateTab(route.tab, { save: false, detail: false }); } finally { applyingRoute--; }
+  } else {
+    await buildFilters();
+    restoreTabState(currentTab);
+    await renderResults();
+    restoreTabView(currentTab, { detail: false });
+  }
   renderSidePanel();
+  if (route && route.slug) {
+    // the section gets its own entry below the detail: Back closes the detail, a second Back leaves the app
+    history.replaceState(null, '', buildHash(route.tab));
+    if (!ROUTE_LIST_ONLY.has(route.tab)) await openEntry(route.tab, route.slug);
+  }
   updateContentHeight();
   window.addEventListener('resize', updateContentHeight);
   registerServiceWorker();
 }
 
+window.addEventListener('pagehide', saveTabState);
 initApp();
