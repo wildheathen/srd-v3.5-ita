@@ -161,6 +161,7 @@ function addPrepared(spell) {
     p[spell.slug].prepared++;
   }
   savePrepared(p);
+  prefetchDetails('spells', [spell]);  // its text stays readable without network
 }
 
 function removePrepared(slug) {
@@ -199,6 +200,7 @@ function toggleLearned(feat) {
     delete l[feat.slug];
   } else {
     l[feat.slug] = { name: feat.name, slug: feat.slug };
+    prefetchDetails('feats', [feat]);
   }
   saveLearned(l);
 }
@@ -211,43 +213,107 @@ function removeLearned(slug) {
 
 // ── Data loading (static JSON + i18n overlay) ────────────────────────────
 
+// Big sections (spells, feats, classes, monsters, rules) come in two parts, built at deploy by
+// scripts/build_index.py: a light index (list and filter fields, plus _k, the piece holding the whole entry)
+// and the whole entries in pieces, loaded when an entry is opened. data/index/manifest.json says which
+// sections are split; without it (local copy, no build) every section loads its whole file, as before.
+let splitManifestPromise = null;
+const pendingData = {};     // cacheKey → promise of a load still running: one request per file
+const detailPieces = {};    // url → promise of a piece of whole entries
+
+function loadSplitManifest() {
+  if (!splitManifestPromise) {
+    splitManifestPromise = fetch(`${DATA_BASE}/index/manifest.json`)
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => { splitManifestPromise = null; return null; });
+  }
+  return splitManifestPromise;
+}
+
+async function isSplit(category) {
+  const m = await loadSplitManifest();
+  return !!(m && m.split && m.split[category]);
+}
+
+async function fetchJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
 // quiet: load without touching the results list (side panel, background lookups)
-async function loadData(category, { quiet = false } = {}) {
+// full: whole entries of a split section (search in the description); a section that is not split is always whole
+async function loadData(category, { quiet = false, full = false } = {}) {
   if (category === 'prepared' || category === 'learned') return null; // handled separately
   const lang = getCurrentLang();
-  const cacheKey = `${category}_${lang}`;
-
+  const fullKey = `${category}_${lang}_full`;
+  // once the whole section is here, the list uses it too: no piece to load when an entry is opened
+  if (dataCache[fullKey]) return dataCache[fullKey];
+  const split = await isSplit(category);
+  const cacheKey = split && full ? fullKey : `${category}_${lang}`;
   if (dataCache[cacheKey]) return dataCache[cacheKey];
 
-  if (!quiet) resultsList.innerHTML = `<div class="loading">${t('msg.loading')}</div>`;
+  if (!quiet) resultsList.innerHTML = `<div class="loading">${t(split && full ? 'msg.loading_fulltext' : 'msg.loading')}</div>`;
 
+  if (!pendingData[cacheKey]) {
+    pendingData[cacheKey] = (async () => {
+      const index = split && !full;
+      const [base, overlay] = await Promise.all([
+        fetchJson(index ? `${DATA_BASE}/index/${category}.json` : `${DATA_BASE}/${category}.json`),
+        loadDataOverlay(category, index ? 'index' : 'i18n'),
+      ]);
+      let data = category === 'equipment' ? base.map((item) => ({ ...item, category: item._category || '' })) : base;
+      if (overlay) data = applyOverlay(data, overlay);
+      // a language switch while loading: do not file the data under the new language
+      if (getCurrentLang() === lang) dataCache[cacheKey] = data;
+      return data;
+    })().finally(() => { delete pendingData[cacheKey]; });
+  }
   try {
-    // Load base EN data (always cached under raw key)
-    if (!dataCache[category + '_raw']) {
-      const res = await fetch(`${DATA_BASE}/${category}.json`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      let data = await res.json();
-      if (category === 'equipment') {
-        data = data.map((item) => ({ ...item, category: item._category || '' }));
-      }
-      dataCache[category + '_raw'] = data;
-    }
-
-    let data = dataCache[category + '_raw'];
-
-    // Apply language overlay if not English
-    const overlay = await loadDataOverlay(category);
-    if (overlay) {
-      data = applyOverlay(data, overlay);
-    }
-
-    dataCache[cacheKey] = data;
-    return data;
+    return await pendingData[cacheKey];
   } catch (err) {
     console.error(`Failed to load ${category}:`, err);
-    if (!quiet) resultsList.innerHTML = `<div class="no-results">${t('msg.load_error', { category })}</div>`;
+    if (!quiet) resultsList.innerHTML = `<div class="no-results">${t(navigator.onLine === false ? 'msg.offline' : 'msg.load_error', { category })}</div>`;
     return null;
   }
+}
+
+// The whole entry for the detail panel. An index entry (with _k) needs its piece, base and overlay;
+// null when the piece cannot be loaded (no network and never opened before).
+async function loadFullItem(item, tab) {
+  if (!item || item._k === undefined) return item;
+  const lang = getCurrentLang();
+  const whole = dataCache[`${tab}_${lang}_full`];
+  if (whole) return whole.find((e) => e.slug === item.slug) || null;
+  const url = `${DATA_BASE}/detail/${tab}/${item._k}.json`;
+  if (!detailPieces[url]) {
+    detailPieces[url] = fetchJson(url).catch((err) => { delete detailPieces[url]; throw err; });
+  }
+  try {
+    const [piece, overlay] = await Promise.all([detailPieces[url], loadDataOverlay(`${tab}/${item._k}`, 'detail')]);
+    const entry = piece.find((e) => e.slug === item.slug);
+    return entry ? applyOverlay([entry], overlay)[0] : null;
+  } catch (err) {
+    // No piece, but the whole section may be in the offline copy (a search in the description loaded it):
+    // use it, without ever downloading the whole file for this
+    try {
+      if (window.caches && await caches.match(`${DATA_BASE}/${tab}.json`)) {
+        const whole = await loadData(tab, { full: true, quiet: true });
+        const found = whole && whole.find((e) => e.slug === item.slug);
+        if (found) return found;
+      }
+    } catch {}
+    console.error(`Failed to load ${url}:`, err);
+    return null;
+  }
+}
+
+// Prepared spells and learned feats are read at the table: keep their pieces in the offline copy too.
+function prefetchDetails(tab, items) {
+  const seen = new Set();
+  items.forEach((it) => {
+    if (it && it._k !== undefined && !seen.has(it._k)) { seen.add(it._k); loadFullItem(it, tab); }
+  });
 }
 
 function clearAllDataCache() {
@@ -268,6 +334,7 @@ document.querySelectorAll('.tab').forEach((btn) => {
     searchInput.value = '';
     searchClear.classList.add('hidden');
     detailPanel.classList.add('hidden');
+    detailSeq++;
     forgetDetailHistory();
     setMoreOpen(false);
     syncBottomBar();
@@ -733,12 +800,14 @@ async function renderResults() {
     return;
   }
 
-  const data = await loadData(currentTab);
-  if (!data) return;
-
   const q = searchInput.value.trim().toLowerCase();
-  let filtered = data;
   const fullText = isFullTextSearch();
+  // Searching the description needs the whole text: only then the whole section is loaded
+  const tab = currentTab;
+  const data = await loadData(tab, { full: !!(q && fullText) });
+  if (!data || tab !== currentTab) return;  // another section was opened while this one was loading
+
+  let filtered = data;
 
   // Text search
   if (q) {
@@ -1149,6 +1218,7 @@ async function renderPreparedList() {
     savePrepared(prepared);
     entries = Object.values(prepared);
   }
+  prefetchDetails('spells', entries.map((p) => spellMap[p.slug]));
 
   const countEl = document.getElementById('result-count');
   if (countEl) countEl.textContent = t('msg.prepared_count', { count: entries.length });
@@ -1380,6 +1450,7 @@ async function renderLearnedList() {
   const nameMap = {};
   const enNameMap = {};
   if (feats) feats.forEach((f) => { nameMap[f.slug] = f.name; enNameMap[f.slug] = f._name_en || ''; });
+  if (feats) prefetchDetails('feats', feats.filter((f) => learned[f.slug]));
   entries.forEach((l) => { l.name = nameMap[l.slug] || l.name; l._name_en = enNameMap[l.slug] || ''; });
 
   // Sort by name
@@ -1455,10 +1526,22 @@ const TAB_LABEL_KEYS = {
 };
 let detailItem = null;      // item shown in the detail panel
 let detailTab = null;       // its section (spells, feats, ...)
+let detailSeq = 0;          // bumped at every open/close: a piece arriving late does not reopen an old entry
 
 function showDetail(item, overrideTab) {
   const tab = overrideTab || currentTab;
   const wasHidden = detailPanel.classList.contains('hidden');
+  const seq = ++detailSeq;
+  // An index entry has only the list fields: show its title at once, the rest when its piece arrives
+  const partial = item._k !== undefined;
+  if (partial) {
+    loadFullItem(item, tab).then((full) => {
+      if (seq !== detailSeq) return;
+      if (full) { showDetail(full, overrideTab); return; }
+      const wait = detailPanel.querySelector('.detail-wait');
+      if (wait) wait.innerHTML = t(navigator.onLine === false ? 'msg.detail_offline' : 'msg.detail_error');
+    });
+  }
   detailItem = item;
   detailTab = tab;
   detailPanel.classList.remove('hidden');
@@ -1473,7 +1556,9 @@ function showDetail(item, overrideTab) {
       <span class="detail-actions"></span>
       <button type="button" class="detail-close" aria-label="${t('detail.close')}" title="${t('detail.close')}"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <article class="card" style="--sc:${cardColor(item, tab)}">${renderDetail(item, tab)}</article>`;
+    <article class="card" style="--sc:${cardColor(item, tab)}">${partial
+      ? `${renderDetailTitle(item)}<p class="loading detail-wait" role="status">${t('msg.loading')}</p>`
+      : renderDetail(item, tab)}</article>`;
   // a text still in English says so (with lang="en" for screen readers)
   if (getCurrentLang() !== 'en' && item.language === 'en') {
     detailPanel.querySelectorAll('.desc-html').forEach((d, i) => {
@@ -1542,6 +1627,7 @@ function refreshDetailActions() {
 function closeDetail({ viaHistory = false } = {}) {
   const wasOpen = !detailPanel.classList.contains('hidden');
   detailPanel.classList.add('hidden');
+  detailSeq++;
   detailItem = null;
   detailTab = null;
   if (!viaHistory && history.state && history.state.cbDetail) history.back();
@@ -2419,19 +2505,36 @@ function initFiltersToggle() {
 let toastTimer = null;
 
 function showUndoToast(message, undo) {
+  showToast(message, undo && { label: t('toast.undo'), icon: 'i-undo', run: undo });
+}
+
+// action: { label, icon?, run } shown as a button; ms: how long the message stays
+function showToast(message, action, ms = 7000) {
   const el = document.getElementById('toast');
   if (!el) return;
   el.innerHTML = `<span>${esc(message)}</span>`
-    + (undo ? `<button type="button"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>${t('toast.undo')}</button>` : '');
+    + (action ? `<button type="button">${action.icon ? `<svg class="icon" aria-hidden="true"><use href="#${action.icon}"/></svg>` : ''}${esc(action.label)}</button>` : '');
   el.hidden = false;
   clearTimeout(toastTimer);
-  if (undo) {
+  if (action) {
     el.querySelector('button').addEventListener('click', () => {
-      undo();
+      action.run();
       el.hidden = true;
     }, { once: true });
   }
-  toastTimer = setTimeout(() => { el.hidden = true; }, 7000);
+  toastTimer = setTimeout(() => { el.hidden = true; }, ms);
+}
+
+// ── Offline use (service worker, sw.js) ──────────────────────────────────
+// The worker keeps the app and the data already seen. When a deploy changes it, the new worker takes over
+// and the page offers to reload (the open page still runs the previous version until then).
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController) showToast(t('sw.updated'), { label: t('sw.reload'), run: () => location.reload() }, 30000);
+  });
+  navigator.serviceWorker.register('sw.js').catch((err) => console.warn('service worker:', err));
 }
 
 // ── Side panel (desktop): pinned prepared spells + future MCP chat ───────
@@ -2591,6 +2694,7 @@ async function initApp() {
   renderSidePanel();
   updateContentHeight();
   window.addEventListener('resize', updateContentHeight);
+  registerServiceWorker();
 }
 
 initApp();

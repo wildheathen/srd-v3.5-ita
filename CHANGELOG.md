@@ -6,6 +6,20 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 
 ## [Non rilasciato]
 
+### Aggiunto
+- Uso offline e app installabile (#38):
+  - service worker (`sw.js`): salva l'app all'installazione e i dati man mano che si aprono sezioni e voci; senza rete l'app si apre con ciò che è già stato visto. Il testo degli incantesimi preparati e dei talenti appresi viene salvato subito;
+  - `manifest.webmanifest` e icone (`frontend/icons/`, generate da `scripts/build_icons.py`): l'app si installa dal browser;
+  - quando un deploy cambia l'app compare «È disponibile una nuova versione» con «Ricarica»; un deploy che non tocca i dati non fa riscaricare i dati salvati.
+- `scripts/build_site.py`: costruisce il sito come il deploy (che ora lo usa), anche in locale.
+
+### Cambiato
+- Caricamento più leggero (#38). Misure in locale, italiano, file non compressi:
+  - ogni file di dati arriva una volta sola: prima Incantesimi, Talenti, Abilità, Mostri ed Equipaggiamento scaricavano due volte base e overlay;
+  - sezioni grandi divise in un indice leggero (campi di lista e filtri, `data/index/`) e nel testo intero a pezzi da circa 150 KB (`data/detail/`), caricato quando si apre la voce. Generati nel deploy da `scripts/build_index.py`, non nel repository. Avvio (Incantesimi): 24,6 MB di richieste → 0,93 MB. Lista Mostri: 38 MB di richieste (19 MB di file, due volte) → 0,39 MB; aprire un mostro: circa 0,26 MB;
+  - «Cerca nella descrizione» carica il testo intero della sezione solo quando si cerca davvero, con un messaggio che lo dice;
+  - una copia locale senza build carica i file interi come prima.
+
 ### Cambiato
 - Nuovo aspetto dell'app, direzione «Carte sul tavolo» (variante colori pieni; regole in `DESIGN.md`):
   - panno verde e carte con la banda del colore della scuola o del tipo; sigla della scuola scritta nella riga; gettone con livello o GS;

@@ -35,6 +35,12 @@
 
   "msg.loading": "Caricamento...",
   "msg.load_error": "Errore nel caricamento di ${category}.json",
+  "msg.loading_fulltext": "Carico il testo completo della sezione per cercare nella descrizione...",
+  "msg.offline": "Senza rete: questa sezione non è ancora stata aperta su questo dispositivo.",
+  "msg.detail_offline": "Senza rete: il testo di questa voce non è ancora stato scaricato su questo dispositivo.",
+  "msg.detail_error": "Non riesco a caricare il testo di questa voce. Riprova.",
+  "sw.updated": "È disponibile una nuova versione di Crystal Ball.",
+  "sw.reload": "Ricarica",
   "msg.results_count": "${count} risultati",
   "msg.no_results": "Nessun risultato",
   "msg.prepared_count": "${count} incantesimi",

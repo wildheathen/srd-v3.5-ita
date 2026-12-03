@@ -42,23 +42,28 @@ function t(key, replacements) {
   return str;
 }
 
-async function loadDataOverlay(category) {
-  if (currentLang === 'en') return null; // English is the base data language
-  const cacheKey = `${currentLang}/${category}`;
+// folder: 'i18n' (whole overlay), 'index' (list fields only) or 'detail' (category = '<section>/<piece>'), see
+// scripts/build_index.py. The promise is kept, so calls made while the file is still arriving share one request.
+function loadDataOverlay(category, folder = 'i18n') {
+  if (currentLang === 'en') return Promise.resolve(null); // English is the base data language
+  const cacheKey = `${folder}/${currentLang}/${category}`;
   if (dataOverlayCache[cacheKey] !== undefined) return dataOverlayCache[cacheKey];
-  try {
-    const res = await fetch(`data/i18n/${currentLang}/${category}.json`);
-    if (!res.ok) { dataOverlayCache[cacheKey] = null; return null; }
-    const overlay = await res.json();
-    // Index by slug for fast lookup
-    const map = {};
-    overlay.forEach((item) => { if (item.slug) map[item.slug] = item; });
-    dataOverlayCache[cacheKey] = map;
-    return map;
-  } catch {
-    dataOverlayCache[cacheKey] = null;
-    return null;
-  }
+  const promise = fetch(`data/${folder}/${currentLang}/${category}.json`)
+    .then(async (res) => {
+      if (!res.ok) return null;
+      const overlay = await res.json();
+      // Index by slug for fast lookup
+      const map = {};
+      overlay.forEach((item) => { if (item.slug) map[item.slug] = item; });
+      return map;
+    })
+    .catch(() => {
+      // no network: try again next time instead of remembering "no translation"
+      if (dataOverlayCache[cacheKey] === promise) delete dataOverlayCache[cacheKey];
+      return null;
+    });
+  dataOverlayCache[cacheKey] = promise;
+  return promise;
 }
 
 // Fields whose original EN value must be preserved when overlay replaces them

@@ -72,9 +72,12 @@ Skill Tricks (`category: "skill_trick"`):
 /backend/           → FastAPI app (opzionale, non necessario per GitHub Pages)
 /frontend/          → style.css, app.js, i18n.js (caricati da index.html nella root)
 /frontend/i18n/     → UI string files per lingua (it.json, en.json)
+/frontend/icons/    → icone dell'app installabile (scripts/build_icons.py)
 /tests/             → Test suite pytest (schema JSON, overlay i18n)
 /sources/           → Sorgenti HTML/PDF/CSV (vedi sotto)
 index.html          → Entry point Crystal Ball (root, servito da GitHub Pages)
+sw.js               → service worker: uso offline (versioni inserite da scripts/build_site.py)
+manifest.webmanifest → app installabile
 ```
 
 **Sorgenti e risorse** (sotto `/sources/`):
@@ -175,6 +178,10 @@ python scripts/migrate_provenance.py --check   # solo conteggi; senza --check sc
 
 # ── Libro e pagina delle voci (idempotente; dopo migrate_provenance) ──
 python scripts/fix_books.py --check
+
+# ── Sito come nel deploy (indice leggero, pezzi, sw.js con le versioni) ──
+python scripts/build_site.py --out _site     # poi: python -m http.server -d _site 8000
+python scripts/build_icons.py                # rigenera frontend/icons/
 
 # ── Import JSON → SQLite ──
 python scripts/import_to_db.py
@@ -282,8 +289,9 @@ Tutti gli endpoint accettano `?lang=it` per le traduzioni.
 
 GitHub Actions workflow (`.github/workflows/deploy.yml`):
 - Trigger: push su `master` o manual dispatch
-- Step: test pytest → genera report traduzioni → build con cache-busting → deploy GitHub Pages
-- Copia `index.html`, `frontend/`, `data/*.json`, `data/i18n/` in `_site/`
+- Step: test pytest → genera report traduzioni → `python scripts/build_site.py --out _site` → deploy GitHub Pages
+- `build_site.py`: `index.html` con `?v=<commit>`, `frontend/`, icone, manifest, `catalogo.html`, `data/*.json`, `data/i18n/`, e in più `data/index/` (indice leggero delle sezioni grandi) e `data/detail/` (testo intero a pezzi), generati da `scripts/build_index.py` e mai committati; `sw.js` con la versione dell'app e quella dei dati
+- Senza `data/index/manifest.json` (copia locale non costruita) l'app carica i file interi; «Cerca nella descrizione» carica sempre il file intero della sezione
 
 ## Sistema i18n (multi-lingua)
 
