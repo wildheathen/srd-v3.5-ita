@@ -38,6 +38,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - L'importazione da Crowdin (`scripts/crowdin_sync.py`) salta i testi uguali a una traduzione automatica non revisionata: così non diventano testo ufficiale senza etichetta. (#32)
 
 ### Corretto
+- App, in italiano: 119 talenti mostravano le regole in inglese anche se il testo italiano c'era. Ora si vede quello italiano; un campo inglese resta solo se il testo italiano non ha quella parte (30 righe, quasi tutte "A fighter may select..."). Negli incantesimi tradotti sparisce il riassunto inglese sopra la descrizione. (#32)
 - Provenienza: 35 abilità tradotte solo in parte non risultano più italiane; `awesome-blow` non risulta più testo ufficiale (contiene quello di un altro talento). Un testo è ufficiale solo se sta sotto il titolo giusto nell'SRD. (#32)
 - Import da Crowdin: le chiavi vecchie di "Listen to This" non si mescolano più con l'abilità Ascoltare. (#32)
 - Connettore MCP, testi e provenienza (#32):

@@ -1320,6 +1320,11 @@ function renderDetail(item, tab) {
   }
 }
 
+// The overlay translates desc_html only: the structured English fields would hide it.
+function hasItalianText(item) {
+  return item.language === 'it' && !!item.desc_html;
+}
+
 function renderSpell(s) {
   const fields = [
     [t('detail.spell.school'), [s.school, s.subschool ? `(${s.subschool})` : '', s.descriptor ? `[${s.descriptor}]` : ''].filter(Boolean).join(' ')],
@@ -1333,8 +1338,8 @@ function renderSpell(s) {
     [t('detail.spell.spell_resistance'), s.spell_resistance],
   ];
   let html = renderDetailTitle(s) + renderFields(fields);
-  // Show short_description as summary line
-  if (s.short_description) {
+  // Show short_description as summary line (it only exists in English)
+  if (s.short_description && !hasItalianText(s)) {
     html += `<div class="spell-summary"><em>${esc(s.short_description)}</em></div>`;
   }
   // Show summary if no full description
@@ -1348,19 +1353,22 @@ function renderSpell(s) {
 }
 
 function renderFeat(f) {
+  const italian = hasItalianText(f);
+  // English field, unless the Italian text already has that section
+  const field = (value, section) => (italian && f.desc_html.includes(section) ? '' : value);
   const fields = [
     [t('detail.feat.type'), f.type],
-    [t('detail.feat.prerequisites'), f.prerequisites],
-    [t('detail.feat.benefit'), f.benefit],
-    [t('detail.feat.normal'), f.normal],
-    [t('detail.feat.special'), f.special],
+    [t('detail.feat.prerequisites'), field(f.prerequisites, 'Prerequisiti:')],
+    [t('detail.feat.benefit'), italian ? '' : f.benefit],
+    [t('detail.feat.normal'), field(f.normal, 'Normale:')],
+    [t('detail.feat.special'), field(f.special, 'Speciale:')],
   ];
   if (f.required_for && f.required_for.length) {
     fields.push([t('detail.feat.required_for'), f.required_for.join(', ')]);
   }
   let html = renderDetailTitle(f) + renderFields(fields);
   // Only show desc_html if structured fields are absent (avoids duplication)
-  if (!f.benefit && f.desc_html) html += renderDesc(f.desc_html);
+  if ((italian || !f.benefit) && f.desc_html) html += renderDesc(f.desc_html);
   html += renderSourceFooter(f);
   return html;
 }

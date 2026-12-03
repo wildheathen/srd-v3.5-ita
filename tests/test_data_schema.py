@@ -295,6 +295,58 @@ def test_frontend_merge_is_the_same_without_new_fields(cat, tmp_path):
     assert out[0] == 'uguali' and int(out[1]) == len(load(DATA / f'{cat}.json'))
 
 
+NODE_RENDER = r"""
+const fs=require('fs'),vm=require('vm');
+const src=fs.readFileSync(process.argv[2],'utf8');
+const fn=n=>{const a=src.indexOf('function '+n+'(');if(a<0)return '';return src.slice(a,src.indexOf('}',src.slice(a).search(/^}/m)+a)+1)};
+const ctx=vm.createContext({t:k=>k,esc:x=>x,renderDetailTitle:e=>'',renderSourceFooter:e=>'',
+  renderDesc:d=>d||'',renderFields:a=>a.filter(f=>f[1]).map(f=>f[0]+'='+f[1]).join(';')});
+vm.runInContext(['hasItalianText','renderSpell','renderFeat'].map(fn).join(';')+';this.r={spells:renderSpell,feats:renderFeat};',ctx);
+console.log(JSON.stringify(JSON.parse(fs.readFileSync(process.argv[3],'utf8')).map(([c,e])=>ctx.r[c](e))));
+"""
+
+
+def render(tmp_path, *entries):
+    """Pannello di dettaglio prodotto dalle vere renderSpell e renderFeat di frontend/app.js."""
+    js, data = tmp_path / 'r.js', tmp_path / 'e.json'
+    js.write_text(NODE_RENDER, encoding='utf-8')
+    data.write_text(json.dumps(entries), encoding='utf-8')
+    out = subprocess.run(['node', str(js), str(ROOT / 'frontend/app.js'), str(data)],
+                         capture_output=True, encoding='utf-8', check=True).stdout
+    return json.loads(out)
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='node non installato')
+def test_app_shows_the_italian_text_of_feats_and_not_the_english_fields(tmp_path):
+    """L'overlay ha solo desc_html: l'app mostrava benefit, normal e special inglesi al posto del testo italiano."""
+    base = {e['slug']: e for e in load(DATA / 'feats.json')}
+    feats = [e for e in load(DATA / 'i18n/it/feats.json') if e.get('language') == 'it']
+    assert len(feats) > 100
+    shown = render(tmp_path, *[['feats', {**base[e['slug']], **e}] for e in feats])
+    for e, html in zip(feats, shown):
+        assert e['desc_html'] in html, e['slug']
+        assert 'detail.feat.benefit=' not in html, e['slug']
+        for section, field in (('Normale:', 'normal'), ('Speciale:', 'special'), ('Prerequisiti:', 'prerequisites')):
+            # il campo inglese resta solo se il testo italiano non ha quella parte: così non si perde niente
+            has_english = f'detail.feat.{field}=' in html
+            assert has_english == (bool(base[e['slug']].get(field)) and section not in e['desc_html']), (e['slug'], field)
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='node non installato')
+def test_app_hides_the_english_summary_of_italian_spells(tmp_path):
+    s = {'desc_html': '<p>x</p>', 'short_description': 'A ball of fire.'}
+    it, en = render(tmp_path, ['spells', dict(s, language='it')], ['spells', dict(s, language='en')])
+    assert 'A ball of fire.' not in it and 'A ball of fire.' in en
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='node non installato')
+def test_app_still_shows_english_feats_as_before(tmp_path):
+    f = {'benefit': 'B', 'normal': 'N', 'special': 'S', 'prerequisites': 'P', 'desc_html': 'DESC'}
+    for lang in ('en', 'mixed'):
+        (html,) = render(tmp_path, ['feats', dict(f, language=lang)])
+        assert 'detail.feat.benefit=B' in html and 'DESC' not in html
+
+
 def test_overlay_fields_never_replace_the_english_citation():
     """L'app fonde overlay sopra base: la citazione inglese (libro e pagina) deve sopravvivere."""
     assert not set(prov.OVERLAY_FIELDS) & {'book_id', 'page_printed_en', 'page_pdf_en', 'edition'}

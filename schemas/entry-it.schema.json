@@ -28,7 +28,7 @@
         "mixed",
         "unknown"
       ],
-      "description": "Lingua di TUTTO il testo che l'app mostra, compresi i campi inglesi che l'overlay non copre. it = tutto tradotto. en = ancora il testo inglese, o inglese con qualche etichetta tradotta. mixed = in parte italiano e in parte inglese (vedi translated_fields). unknown = testo diverso dall'inglese ma senza parole riconoscibili. Assente = la voce non ha testo."
+      "description": "Lingua del testo descrittivo della voce, compresi i campi inglesi che l'overlay non copre (MAIN_TEXT in scripts/provenance.py: desc_html, traits e le sezioni delle abilità). Non contano i dati brevi (gittata, durata, bersaglio...) né benefit, normal e special dei talenti: se language è it l'app mostra desc_html al loro posto. it = tutto tradotto. en = ancora il testo inglese, o inglese con qualche etichetta tradotta. mixed = in parte italiano e in parte inglese (vedi translated_fields). unknown = testo diverso dall'inglese ma senza parole riconoscibili. Assente = la voce non ha testo."
     },
     "text_origin": {
       "enum": [
