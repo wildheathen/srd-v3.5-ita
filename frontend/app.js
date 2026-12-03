@@ -1897,10 +1897,18 @@ function resolveSourceAbbr(item) {
   return { key: item.source, label: item.source };
 }
 
+// True when the data do not say which manual the entry comes from
+function hasUnknownBook(item) {
+  return !!sourcesData && !itemBookKey(item);
+}
+
 function renderSourceBadge(item) {
+  const unknown = hasUnknownBook(item);
   const info = resolveSourceAbbr(item);
-  if (!info) return '';
-  let html = `<span class="source-badge">${esc(info.label)}</span>`;
+  if (!info && !unknown) return '';
+  let html = unknown
+    ? `<span class="source-badge source-unknown" title="${esc(t('books.unknown_hint'))}">${esc(t('books.unknown'))}</span>`
+    : `<span class="source-badge">${esc(info.label)}</span>`;
   if (item.edition) {
     const editions = item.edition.split(',').map(e => e.trim());
     for (const ed of editions) {
@@ -1966,7 +1974,11 @@ function renderSourceFooter(item) {
     }
   }
 
-  if (refs.length === 0) return '';
+  if (refs.length === 0) {
+    return hasUnknownBook(item)
+      ? `<div class="source-footer"><div class="source-footer-line">${esc(t('books.unknown'))}: ${esc(t('books.unknown_hint'))}</div></div>`
+      : '';
+  }
 
   let html = '<div class="source-footer">';
   for (const ref of refs) {
@@ -2691,14 +2703,15 @@ function setCampaignBooks(ids) {
   return list;
 }
 
-// Entries allowed by the campaign books (if any and not switched off) and by the chosen manuals (if any)
+// Entries allowed by the campaign books (if any and not switched off; entries without a known manual stay) and by the chosen manuals (if any)
 function filterByBooks(data, campaign, chosen) {
   const c = campaign && campaign.size ? campaign : null;
   const f = chosen && chosen.size ? chosen : null;
   if (!c && !f) return data;
   return data.filter((item) => {
     const k = itemBookKey(item);
-    return (!c || c.has(k)) && (!f || f.has(k));
+    // the manual of an entry without one is unknown, not forbidden: the campaign keeps it (shown as "no manual")
+    return (!c || !k || c.has(k)) && (!f || f.has(k));
   });
 }
 

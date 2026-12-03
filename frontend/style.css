@@ -1503,3 +1503,5 @@ details.english-text { border-top: 1px solid var(--line); }
 .book-actions .primary:hover { background: var(--brass); filter: brightness(1.05); }
 .book-actions .danger { margin-right: auto; color: var(--danger); }
 @media (prefers-color-scheme: dark) { .book-actions .danger { color: var(--danger-on-felt); } }
+/* Entry whose manual is not known (#35) */
+.source-badge.source-unknown { border: 1px dashed currentColor; }

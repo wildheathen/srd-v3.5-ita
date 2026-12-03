@@ -18,6 +18,8 @@
   "filter.all_domains": "All domains",
   "filter.group.base_classes": "Base classes",
   "filter.group.prestige_classes": "Prestige classes",
+  "books.unknown": "No manual",
+  "books.unknown_hint": "the manual of this entry has not been found yet",
   "books.filter_all": "Books: all",
   "books.filter_n": "Books: ${n}",
   "books.filter_title": "Filter by book",

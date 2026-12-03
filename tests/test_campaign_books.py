@@ -103,15 +103,16 @@ def test_every_entry_with_a_book_gets_a_catalog_id(run):
     assert run['cats']['classes']['unknown'] == run['cats']['races']['unknown'] == run['cats']['equipment']['unknown'] == 0
     assert run['cats']['feats']['unknown'] <= 3          # "Dragons of Ebberon": manuale scritto male
     assert run['cats']['skills']['unknown'] <= 6         # 6 abilità senza fonte
-    # i mostri di complete-reference.com non hanno manuale: con la campagna attiva non si vedono
+    # i mostri di complete-reference.com non hanno manuale: con la campagna attiva restano visibili, segnati «Senza manuale»
     assert run['cats']['monsters']['unknownSources'] == ['complete-reference.com']
 
 
 def test_campaign_filters_every_tab(run):
     for cat in CATS:
         c = run['cats'][cat]
-        assert set(c['campaign']) <= set(CAMPAIGN), cat
-        assert len(c['campaign']) == c['expectedCampaign'], cat
+        assert set(c['campaign']) <= set(CAMPAIGN) | {''}, cat  # '' = manuale sconosciuto: resta visibile
+        assert c['campaign'].count('') == c['unknown'], cat
+        assert len(c['campaign']) == c['expectedCampaign'] + c['unknown'], cat
         assert set(c['both']) <= set(CHOSEN), cat
         assert c['same'], cat  # senza campagna e senza scelta i dati non cambiano
     for cat in ('spells', 'feats', 'classes', 'races', 'equipment', 'monsters', 'skills'):
