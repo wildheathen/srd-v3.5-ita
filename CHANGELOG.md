@@ -8,7 +8,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 
 ### Aggiunto
 - `scripts/fix_books.py`: corregge libro e pagina delle voci attribuite al manuale sbagliato, solo con una prova nel testo dei manuali letti. (#32)
-- `docs/crowdin-da-correggere.csv` (da `scripts/crowdin_dubbi.py`): 2.415 pagine "pag. N" e nomi di manuali da controllare su Crowdin, con il valore giusto dove c'è la prova. (#32)
+- `docs/crowdin-da-correggere.csv` (da `scripts/crowdin_dubbi.py`): 2.414 pagine "pag. N" e nomi di manuali da controllare su Crowdin, con il valore giusto dove c'è la prova. (#32)
 - *Faerun Update 1* (`FRUpd`) nel catalogo `data/sources.json`. (#32)
 - Modello dati 1.0.0 (tappa 2 della issue #32): ogni voce dichiara la lingua del testo (`language`), da dove viene (`text_origin`), il libro (`book_id`, `book_id_it`) e la pagina, separata per l'edizione inglese e quella italiana (`page_printed_en`, `page_printed_it`). Le regole sono in `schemas/`, la versione in `data/schema-version.json`. (#32) `language` vale `mixed` se il testo è tradotto solo in parte, con l'elenco in `translated_fields`.
 - `scripts/migrate_provenance.py`: riempie i campi nuovi dai dati già presenti, senza inventare. Si può rilanciare; `--check` mostra i conteggi senza scrivere. (#32)
@@ -47,7 +47,9 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 ### Corretto
 - Equipaggiamento riletto dalle tabelle dell'SRD (276 → 269 voci): ogni valore è nella sua colonna (per esempio il peso di `bolts-5` e la gittata di `net`), le armature hanno le loro statistiche, i 170 oggetti di "Goods and Services" hanno prezzo, peso e gruppo, le armi dicono se sono semplici, da guerra o esotiche. Tolte 14 righe che erano titoli di gruppo ("Light armor", "Lock"); le righe generiche hanno un nome completo ("Lock, good") e uno slug nuovo, 7 che si perdevano sono tornate. I numeri di nota non stanno più attaccati ai valori ("1d23" era 1d2 con la nota 3): il testo della nota è in `Notes`. (#32)
 - App, in italiano: 119 talenti mostravano le regole in inglese anche se il testo italiano c'era. Ora si vede quello italiano; le regole inglesi stanno in un riquadro da aprire ("Testo inglese"), perché a volte sono più complete. Negli incantesimi tradotti sparisce il riassunto inglese sopra la descrizione. (#32)
-- Libro e pagina inglesi di 272 voci: 47 con il testo dell'SRD attribuite a un altro manuale (*Barbarian* a Eberron, *Acrobatic* a Song and Silence) e 225 incantesimi con il nome di un libro e la pagina dello Spell Compendium. **Nel filtro per manuale questi 225 incantesimi passano sotto Spell Compendium.** (#32)
+- Libro e pagina inglesi di 272 voci: 47 con il testo dell'SRD attribuite a un altro manuale (*Barbarian* a Eberron, *Acrobatic* a Song and Silence) e 225 incantesimi con il nome di un libro e la pagina dello Spell Compendium. (#32)
+- `book_id` è il libro da cui viene il testo: 269 incantesimi presi dai *Complete* e da altri manuali risultavano di una ristampa o di un libro più vecchio. La citazione mostrata dall'app (`manual_name`, `reference`) non cambia. (#32)
+- `source`: 611 sigle sbagliate. **Nel filtro per manuale 560 incantesimi passano da "Sunless Citadel" a "Spell Compendium"**; 42 trucchi di abilità sono di Complete Scoundrel (non CityScape), 9 voci di Savage Species (non Shining South). (#32)
 - `awesome-blow` (*Colpo Terrificante*) ha il suo testo, preso dall'SRD italiano. Il dettaglio di 23 razze in italiano non va più in errore: i tratti sono di nuovo un elenco, anche dopo un import da Crowdin. (#32)
 - Lingua dei testi: 11 voci inglesi risultavano miste per colpa di "Con" (Constitution) e altre parole; 10 incantesimi "italiani" con una tabella ancora in inglese ora sono misti. (#32)
 - Provenienza: 35 abilità tradotte solo in parte non risultano più italiane; `awesome-blow` non risulta più testo ufficiale (contiene quello di un altro talento). Un testo è ufficiale solo se sta sotto il titolo giusto nell'SRD. (#32)
@@ -74,7 +76,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Conteggi delle voci in `README.md` e `CLAUDE.md`. (#32)
 
 ### Problemi noti
-- 323 incantesimi hanno libro e pagina inglesi senza conferma: per 234 il libro non è stato letto, per 89 il testo non si ritrova alla pagina indicata.
+- Incantesimi: per 1.336 il libro inglese non è stato letto, quindi `book_id` viene solo dal nome; per 31 il libro è letto ma il testo non si ritrova.
 - L'SRD convertito (`sources/pdf-ita/05-talenti/talentielenco.html`) ha il titolo di *Colpo Terrificante* sopra il testo di *Creare Costrutto*. Il testo italiano di *Autorità* (`leadership`) è più corto di quello inglese.
 - Connettore MCP: la revisione del 2026-12-02 ha trovato provenienza errata in molti casi (testo inglese etichettato come italiano, libro e pagina da campi diversi) e un avvio fragile con file anomali; correzioni in corso sul ramo `fix/mcp-revisione`. Non esporre il connettore online prima di quelle correzioni.
 - `scripts/parse_srd_spells_it.py` abbina male due incantesimi (*Rifugio* e *Trasformazione*): vedi `docs/glossario-conflitti.md`.

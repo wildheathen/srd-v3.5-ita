@@ -66,10 +66,10 @@ public class RealDataTests
     }
 
     [Fact]
-    public void Accelerated_movement_e_dello_spell_compendium()
+    public void Accelerated_movement_e_di_complete_adventurer()
     {
         if (Voce("spells", "accelerated-movement") is not { } r) return;
-        Assert.Contains("Manuale: Spell Compendium (SpC) | Pagina: p. 7 (edizione inglese)", r);
+        Assert.Contains("Manuale: Complete Adventurer (CAd) | Pagina: p. 142 (edizione inglese)", r);
     }
 
     [Fact]

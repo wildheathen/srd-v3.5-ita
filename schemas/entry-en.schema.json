@@ -38,7 +38,7 @@
     "book_id": {
       "type": "string",
       "minLength": 1,
-      "description": "Sigla in data/sources.json del libro inglese a cui si riferisce page_printed_en."
+      "description": "Sigla in data/sources.json del libro inglese da cui viene il testo della voce, provato con i manuali letti dove si può. page_printed_en è una pagina di questo libro. Può essere diverso da manual_name e reference, che citano un'altra stampa della stessa voce."
     },
     "page_printed_en": {
       "type": "integer",

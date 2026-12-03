@@ -33,7 +33,7 @@ SOURCE_MAP_DNDTOOLS_TO_EXISTING = {
     "CDiv": "CD",
     "CAd": "CAd",
     "DMG": "DMG",
-    "SC": "SC",
+    "SC": "SpC",  # SC in data/sources.json è Sunless Citadel
     "PHB2": "PHB2",
 }
 
@@ -44,6 +44,7 @@ EN_BOOK_NAMES = {
     "CD": "Complete Divine",
     "CAd": "Complete Adventurer",
     "SC": "Spell Compendium",
+    "SpC": "Spell Compendium",
     "PHB2": "Player's Handbook II",
     "DMG": "Dungeon Master's Guide v.3.5",
     "CArc": "Complete Arcane",

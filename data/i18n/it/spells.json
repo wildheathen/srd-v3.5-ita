@@ -39657,7 +39657,7 @@
     "school": "Abiurazione",
     "level": "Sorcerer 6, Wizard 6",
     "manual_name": "Perfetto Avventuriero",
-    "reference": "p. 2221",
+    "reference": "p. 221",
     "desc_html": "<p><em>Mimicking the marks of the sigil on the slate you hold, you render yourself immune to detection by the magic symbol.</em></p>\n<p>You place a protective spell upon your hand that allows you to touch an untriggered magic sigil (such as a glyph of warding or a symbol of death) without setting it off. The touched sigil is removed from its location and held as magical potential on your hand, as though it were a touch spell.</p>\n<p>To pick up a sigil in this manner, you must make a successful caster level check (DC 20 + the target glyph&#39;s spell level). Failure indicates that you have triggered the glyph or symbol. If you successfully transfer the sigil to your hand, you can use a standard action to place it on a surface (not a creature) of the sort on which it can normally be scribed. The transferred sigil works normally thereafter and retains all its original triggering conditions, although its current location might make its triggers difficult or impossible to achieve.</p>\n<p>You can maintain the magic sigil on your hand as long as you concentrate. If your concentration lapses or the spell duration expires while the sigil is thus stored as potential, it immediately triggers upon you (and only you), even if you normally would not meet its same saving throw and spell resistance as the original spell did. The only safe way to rid yourself of the stored sigil is to place it upon a suitable surface.</p>\n<p>Focus: A piece of slate that has been scoured bare and smooth on one side.</p>",
     "language": "en"
   },
@@ -41676,7 +41676,7 @@
     "school": "Invocazione",
     "level": "Chierico 4, Mago 4, Stregone 4",
     "manual_name": "Perfetto Avventuriero",
-    "reference": "p. 134",
+    "reference": "p. 234",
     "desc_html": "<p><em>A blinding flash accompanies the completion of this spell as a wall of pure light springs into being.</em></p>\n<p>This spell causes a wall of dazzling yellow-white light to come into being at any point within range. The wall is opaque to all other creatures, though you can see through it without difficulty. A wall of light has no physical substance and does not otherwise hinder attacks, movement, or spells passing through it, although it blocks line of sight for other creatures.</p>\n<p>A creature that passes through a wall of light becomes dazzled for the duration of the spell. Spell resistance applies when passing through the wall. Sightless creatures and those already dazzled are not affected by passing through a wall of light.</p>\n<p>A wall of light sheds light equivalent to a <em>daylight</em> spell. Wall of light counters or dispels any darkness spell of equal or lower level.</p>\n<p>Material Component: A pinch of powdered sunstone.</p>",
     "language": "en",
     "unverified_fields": [

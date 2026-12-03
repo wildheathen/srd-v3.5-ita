@@ -17,7 +17,7 @@ Ultimo aggiornamento: 2026-12-03, ramo `feat/pendenze-dati` (commit locali, **ni
    | Sandstorm (2, altri 62 in inglese) | Tempesta di sabbia | Sabbia e Polvere |
    | Oriental Adventures (1) | Cronache Orientali | Oriental Adventures (*Perfetto Sacerdote*, OCR `p012`: "Avventure Orientali") |
 
-2. **Correggere su Crowdin** (`docs/crowdin-da-correggere.csv`, 2.415 righe): 929 nomi di un altro libro e 312 pagine sbagliate (con il valore giusto), 1.174 pagine senza prova. Più il testo di `awesome-blow.desc_html`.
+2. **Correggere su Crowdin** (`docs/crowdin-da-correggere.csv`, 2414 righe): 928 nomi di un altro libro e 312 pagine sbagliate (con il valore giusto), 1174 pagine senza prova. Più il testo di `awesome-blow.desc_html`.
 3. **Titolo inglese di FRUpd**: nel catalogo c'è solo il nome del file, "Faerun Update 1".
 4. **Push**: tutto è in commit locali.
 
@@ -61,8 +61,20 @@ Le correzioni successive ad `af1ddb66` non hanno avuto un'altra revisione indipe
 ### 3. Pulizia dei dati
 
 - **Equipaggiamento**: 269 voci, si rigenera con `python scripts/parse_srd.py equipment`. 22 slug nuovi (es. `lock-good`) e 29 tolti: **su Crowdin vanno aggiornati**; finché arrivano le chiavi vecchie, l'import le ignora e tiene le traduzioni nuove.
-- **Libri**: `python scripts/fix_books.py --check`. Dopo un merge dei dati va rilanciato, prima di `migrate_provenance.py`.
-- **Da guardare**: 323 incantesimi con libro e pagina senza conferma; `source_url` di `barbarian` e simili punta ancora alla pagina dndtools del libro vecchio.
+- **Libri**: `python scripts/fix_books.py --check`. Dopo un merge dei dati va rilanciato, **dopo** `migrate_provenance.py` (che calcola `text_origin` e il primo `book_id`), e di nuovo quando arrivano nuovi manuali in `data/text-en/`: più testi, più prove.
+
+**Regola generale sui campi del libro:**
+
+| Campo | Significato | Ci si può fidare? |
+|---|---|---|
+| `book_id` | il libro da cui viene **il testo** della voce | sì dove c'è la prova nei manuali letti; altrimenti è ancora quello ricavato dal nome |
+| `page_printed_en` | pagina di `book_id`, mai di un altro libro | come sopra; manca dove il testo c'è ma non si trova il titolo, o le pagine lette non hanno numero stampato (CD, CS, CW) |
+| `manual_name` / `source_book` + `reference` / `source_page` | **citazione** che l'app mostra: una stampa vera della voce, che può essere una ristampa | sì come coppia; può essere un libro diverso da `book_id` |
+| `source` | sigla del catalogo da cui la voce è entrata (per i *Complete* è il libro vero); il filtro per manuale degli incantesimi usa questo | le tre sigle sbagliate note sono corrette; alcuni valori non sono sigle (`dndtools`, `expanded-psionics-handbook`) |
+
+Se il testo sta in più libri vince quello a cui somiglia di più; a parità resta quello che c'è. Se il testo dell'SRD sta nel Player's Handbook, il libro è `PH`: delle 151 voci con `source` SRD e un `book_id` diverso da SRD, quelle davvero sbagliate erano 29 (più 18 incantesimi).
+
+- **Da guardare**: 1.336 incantesimi di libri non letti e 31 con il testo non ritrovato (gli altri 2.236 sono provati, 20 sono troppo corti); `source_url` di `barbarian` e simili punta ancora alla pagina dndtools del libro vecchio.
 
 ## Tappa 6, distribuzione (ramo `feat/mcp-distribuzione`)
 

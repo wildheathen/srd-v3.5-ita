@@ -276,6 +276,22 @@ def test_srd_text_is_not_attributed_to_another_book(cat):
     assert not bad, bad
 
 
+def test_source_is_the_code_of_the_right_book():
+    """SC voleva dire Spell Compendium ma in catalogo è Sunless Citadel; Ci era Complete Scoundrel, ShS Savage Species."""
+    wrong = {('SC', 'Spell Compendium'), ('Ci', 'Complete Scoundrel'), ('ShS', 'Savage Species')}
+    for cat in prov.CATEGORIES:
+        bad = [e['slug'] for e in load(DATA / f'{cat}.json')
+               if (e.get('source'), e.get('source_book') or e.get('manual_name')) in wrong]
+        assert not bad, (cat, bad[:5])
+
+
+def test_book_id_is_the_book_the_text_comes_from():
+    """Accelerated Movement: il testo è quello di Complete Adventurer, lo Spell Compendium (p. 7) è una ristampa."""
+    e = next(e for e in load(DATA / 'spells.json') if e['slug'] == 'accelerated-movement')
+    assert (e['book_id'], e['page_printed_en']) == ('CAd', 142)
+    assert (e['manual_name'], e['reference']) == ('Spell Compendium', 'p. 7'), 'la citazione resta una coppia coerente'
+
+
 def test_book_and_page_of_known_srd_entries():
     feats = {e['slug']: e for e in load(DATA / 'feats.json')}
     classes = {e['slug']: e for e in load(DATA / 'classes.json')}

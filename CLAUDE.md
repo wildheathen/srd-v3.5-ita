@@ -169,7 +169,7 @@ python scripts/parse_srd.py monsters     # parse solo mostri
 # ── Campi di provenienza (idempotente) ──
 python scripts/migrate_provenance.py --check   # solo conteggi; senza --check scrive
 
-# ── Libro e pagina delle voci (idempotente; prima di migrate_provenance) ──
+# ── Libro e pagina delle voci (idempotente; dopo migrate_provenance) ──
 python scripts/fix_books.py --check
 
 # ── Import JSON → SQLite ──
@@ -253,6 +253,7 @@ python -m pytest tests/ -v
 - `test_json_schema.py` — Validazione schema JSON per tutte le categorie (campi obbligatori, no duplicati, no nomi vuoti, conteggi minimi)
 - `test_provenance.py` — Regole della provenienza e della migrazione, su dati di prova
 - `test_data_schema.py` — Dati veri contro `schemas/`, frontend e Crowdin invariati
+- `test_fix_books.py` — Libro e pagina cambiano solo con una prova nel testo
 - `test_equipment.py` — Equipaggiamento: valori nella colonna giusta, nessun titolo di gruppo
 - `test_i18n_overlay.py` — Integrita overlay traduzioni (slug validi, no orfani, merge corretto, fallback EN)
 

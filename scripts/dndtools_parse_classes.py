@@ -342,7 +342,7 @@ BOOK_ABBREVIATIONS = {
     "Expanded Psionics Handbook": "XPH",
     "Player's Handbook II": "PHB2",
     "Dungeon Master's Guide II": "DMG2",
-    "Spell Compendium": "SC",
+    "Spell Compendium": "SpC",
     "Magic Item Compendium": "MIC",
     "Unearthed Arcana": "UA",
     "Book of Exalted Deeds": "BoED",
