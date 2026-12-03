@@ -14,6 +14,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fix_mojibake import repair_obj  # noqa: E402  caratteri corrotti delle fonti (issue #34)
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
 
@@ -80,7 +83,7 @@ def merge_spells(apply=False):
     # Load parsed cref spells
     parsed_path = DATA / 'cref' / 'spells_en_parsed.json'
     with open(parsed_path, 'r', encoding='utf-8') as f:
-        parsed = json.load(f)
+        parsed = repair_obj(json.load(f))
 
     # Build lookup for current spells
     current_by_norm = {}

@@ -2,7 +2,33 @@
 
 Stato del lavoro per chi riprende (persona o agente). Aggiornato a ogni passaggio; la cronologia sta in `CHANGELOG.md`, gli obiettivi e le decisioni nella issue #32.
 
-Ultimo aggiornamento: 2026-12-03 sera, ramo `feat/crystal-ball-mcp` (commit locali, **niente push** senza l'ok di Davide).
+Ultimo aggiornamento: 2026-12-04 notte.
+
+## Punto della situazione (2026-12-04, notte)
+
+Ramo `feat/integrazione-dicembre`: unisce verso `master` i lavori finiti. Gli altri sono su rami propri.
+
+| Lavoro | Stato | Dove |
+|---|---|---|
+| #34 caratteri corrotti | finito, unito | `fix/issue-34-caratteri` |
+| #35 filtri e manuali della campagna | finito, unito; restano i punti 4 (scuole miste) e 6 (tipi di mostro strani) | `fix/issue-35-filtri` |
+| #36 link alle voci e #40 rimandi | finiti, uniti (#40 sta dentro #36) | `fix/issue-36-link` |
+| #39 valori in inglese | unito in gran parte; 110 incantesimi non hanno valori neanche in inglese | `fix/issue-39-valori-inglesi` |
+| #41 filtri persi | finito, unito | `fix/issue-41-filtri-persi` |
+| Glossario dai manuali | unito, spento: servono le scelte di Davide sui 12 conflitti (`docs/glossario-manuali-conflitti.md`) | `feat/glossario-manuali` |
+| Termini ufficiali nella traduzione | unito | `feat/mt-glossario` |
+| #38 offline e caricamento, compresa la cache delle etichette | in corso | `fix/issue-38-offline` |
+| Secondo giro del restyling, #42, tabelle più belle | in corso | `feat/revamp-grafico` |
+| #37 indice delle Regole | da iniziare, dopo il restyling | |
+| #44 nomi inglesi di 7 domini, #45 testo più scorrevole | aperte, da iniziare | |
+
+**Nell'unione**: #36 e #41 cambiavano entrambe il cambio di scheda. Ora c'è una sola funzione, `activateTab` (async): salva lo stato, aggiorna l'indirizzo, riempie i filtri, ripristina lo stato. Con un link diretto decide l'indirizzo quale voce è aperta. Chi unisce #38 e il restyling deve tenere questa versione.
+
+**Deciso da Davide**: con i manuali della campagna attivi le voci senza manuale (1.856 mostri) restano visibili e segnate «Senza manuale». Il loro manuale va trovato.
+
+**Da verificare**: sul telefono di Davide la pagina si è aperta larga come sul computer. La pagina pubblicata ha il `viewport` giusto; ipotesi non verificata: «Sito desktop» attivo in Chrome.
+
+**Macchine Colab**: A100 (`cb-big`) e G4 (`cb-g4`) ritraducono i testi con termini mancanti (399 e 424 voci, log `/content/out/mt_retry.log`); la L4 (`cb-l4a`) legge con l'OCR DD, poi DM. Alle 23:30 vLLM si era bloccato sulla G4 a metà lavoro (0 token/s, poi `Connection error`): la scheda era sana, è bastato rilanciare.
 
 ## Revamp grafico (ramo `feat/revamp-grafico`, 2026-12-03, commit locali)
 
@@ -24,9 +50,31 @@ Restyling dell'app guidato dalla skill Impeccable. Passi: critica e brief (fatti
 ## Prossimi lavori decisi con Davide (2026-12-03 sera)
 
 1. **Glossario nella traduzione** (ramo `feat/mt-glossario`, agente al lavoro): il modello riceve i termini ufficiali ma non li usa (Flame Strike -> "colpo di fiamma" invece di "Colpo Infuocato"; "(Su)" invece di "(Sop)"). Correzione: pre-sostituzione dei termini nel testo inglese, abbreviazioni dei poteri corrette dopo, ritraduzione solo dei campi segnati. Prova prima/dopo sulla GPU prima del lotto.
-2. **Glossario ufficiale dai manuali** (approvato da Davide): affiancare i nomi di incantesimi, talenti e abilità tra edizione inglese e italiana dello stesso manuale (PHB, Perfetto Arcanista/Avventuriero/Sacerdote/Combattente: OCR italiano + testo o OCR inglese) per ricavare le traduzioni dell'editore, per manuale. I termini oggi presi da Crowdin (3.094 su 3.215; 1.481 già ritrovati nell'SRD italiano) diventano "ufficiale, da manuale". Prima serve l'import nel repo del PHB italiano e dei manuali inglesi letti il 2026-12-03.
+2. **Glossario ufficiale dai manuali** (approvato da Davide): affiancare i nomi di incantesimi, talenti e abilità tra edizione inglese e italiana dello stesso manuale (PHB, Perfetto Arcanista/Avventuriero/Sacerdote/Combattente: OCR italiano + testo o OCR inglese) per ricavare le traduzioni dell'editore, per manuale. I termini oggi presi da Crowdin (3.094 su 3.215; 1.481 già ritrovati nell'SRD italiano) diventano "ufficiale, da manuale". Prima serve l'import nel repo del PHB italiano e dei manuali inglesi letti il 2026-12-03. **Fatto il primo passo** (ramo `feat/glossario-manuali`, commit locali): vedi la sezione "Glossario dai manuali" qui sotto.
 3. **Pipeline OCR per le scansioni future**: OXR due passate (pagina intera + catena completa), chandra solo sulle pagine in disaccordo (soglia 0,95), tabelle da OXR. Misurato su 29 pagine pulite: 97,9% come chandra in ~28% di tempo in meno. Da verificare su pagine scansionate con il PDF digitale dello stesso manuale come riferimento (Complete Arcane, Magic Item Compendium).
 4. **Revamp grafico** (ramo `feat/revamp-grafico`): direzione A "Carte sul tavolo", variante 3 "Colori pieni" senza icone (scuola e tipo in testo), tema chiaro e scuro, pannello laterale aperto da 1680 px (Preparati + posto per la futura chat MCP, vedi `docs/design/idee-future.md`).
+
+## Glossario dai manuali (ramo `feat/glossario-manuali`, 2026-12-03, commit locali)
+
+- **Fatto**: `scripts/build_glossary_manuali.py` scrive `data/glossary_manuali.csv` (EN, IT, tipo, libro, pagina_en, pagina_it, metodo, confidenza, più `pdf_en`, `pdf_it` e `prova`) e `docs/glossario-manuali-conflitti.md`. Test in `tests/test_build_glossary_manuali.py`. Si rilancia dopo ogni nuovo import di pagine (circa 35 secondi).
+- **Metodo**: blocchi di definizione (incantesimi: titolo + scuola + `Level:/Livello:`; talenti: titolo + `Benefit:/Beneficio:`; abilità: `NOME (INT)`; classi: `Hit Die:/Dado Vita:`; privilegi: etichette `(Ex)/(Str)` dentro due classi abbinate, in ordine). L'ordine non serve: l'edizione italiana è in ordine alfabetico italiano, anche le tabelle sono rinumerate. Si abbina per **impronta** del contenuto (dadi, bonus, CD, pagine citate, caratteristiche, livelli, gradi, monete, componenti, righe della tabella di classe, nomi già abbinati citati nel testo) con vincoli rigidi (scuola e livelli, tipo di talento, caratteristica chiave, Dado Vita e punti abilità). Si accetta solo la coppia migliore in entrambe le direzioni con distacco dal secondo candidato.
+- **Numeri** (misurati il 2026-12-03): 1.073 coppie (758 incantesimi, 181 talenti, 42 abilità, 5 caratteristiche, 58 classi, 29 privilegi); 991 a confidenza alta. Contro `data/glossary_official.csv`: **998 confermate, 63 nuove, 12 in conflitto**. Dove il confronto è possibile l'accordo è del 98,8% (998 su 1.010). Un nome uguale a una voce di altro tipo del glossario conta come nuovo (l'incantesimo *Heal* = "Guarigione" contro l'abilità *Heal* = "Guarire"; il privilegio *Moment of Clarity* contro l'incantesimo omonimo). 12 nomi scartati per errore di OCR.
+- **Copertura** (coppie su blocchi inglesi trovati): incantesimi 88% nel PHB, 75-91% nei Perfetti; abilità 95% nel PHB; talenti 57% nel PHB, 35-58% nei Perfetti (molti hanno un'impronta povera, "+2 a due abilità"); classi 80% nel PHB, 39-53% nei Perfetti; privilegi 0-20% (solo dove le due classi hanno la stessa sequenza di etichette).
+- **Errori di OCR trovati** (non entrano nel glossario, elenco nel rapporto): *Mantello del caos* due volte come titolo a p. 256 del PHB (il secondo è *Martello del caos*, che le liste di p. 189 riportano giusto), *Robustesza Migliorata* (Perfetto Combattente; anche il titolo *Robustesza* del PHB, file `p100`), *Occchi Infuocati*, *Stretta di Piedra*, *Valanga Obbiediente*, *Scugno segreto di Leomund*, *Colpo Dirompende* e altri. *W contro Incantesimo Migliorato* (PHB, file `p094`) non è abbinato.
+- **Refusi di Crowdin trovati** (tra i conflitti): *Dimora Nascosa di Leomund* e *Tramutare Roccia in Lava*; il manuale stampa *Dimora Nascosta* e *Trasmutare*. Per *Draconic Heritage* Crowdin ha "Eredità Draconico", il Perfetto Arcanista stampa *Retaggio Draconico* (29 volte).
+- **Pagine**: `pagina_en`/`pagina_it` sono il numero stampato (dal PDF digitale o dal piè di pagina letto dall'OCR); se manca, `pdf N`. `pdf_en`/`pdf_it` danno sempre il file `pNNN.json`.
+
+### Aspetta Davide
+
+1. **I 12 conflitti** in `docs/glossario-manuali-conflitti.md`: per ognuno, forma del manuale o del glossario. Da guardare in particolare *Augment Familiar* = "Aumentare famiglia" (4 volte nel Perfetto Combattente, anche nella lista degli incantesimi: "Il famiglia dell'incantatore"; refuso dell'edizione italiana o OCR?), *Ventriloquism* = "Ventriloco", *Tenser's Transformation* (il PHB tiene il nome del mago, l'SRD scrive "Trasformazione del Mago").
+2. **Accendere la precedenza** dei manuali nel glossario della traduzione. È pronta, spenta: `python scripts/build_official_glossary.py --manuali` (prima `--check --manuali` per vedere i numeri). Regola: SRD italiano > manuale > Crowdin, solo coppie a confidenza alta; i termini che Davide vuole tenere come sono vanno in `MANUALI_RIFIUTATI` (in cima allo script). Misurato oggi: 895 termini Crowdin confermati (cambia solo `Origine` in `manuale`), **10 sostituiti** (i conflitti di incantesimi e talenti; restano fuori *Tenser's Transformation*, che si aggiunge come termine nuovo accanto a "Transformation" dell'SRD, e *Temple Raider of Olidammara*, a confidenza media; l'incantesimo *Heal* non si aggiunge perché il glossario ha già il termine *Heal* per l'abilità, "Guarire"), 53 aggiunti con Description `[Manuali] <tipo> (<libro>)`, 13 termini dell'SRD confermati, nessuno toccato. Test: `tests/test_glossario_precedenza.py`. Dopo l'accensione va rilanciata la preparazione della traduzione (`scripts/mt_prepare.py`).
+3. **Push**: tutto è in commit locali.
+
+### Prossimi passi possibili
+
+- Talenti: più segnali per quelli con impronta povera (le tabelle dei talenti, i rimandi tra capitoli).
+- Oggetti magici, condizioni e termini di regola (il glossario del PHB, la riga "Prezzo/Price" degli oggetti): non ancora coperti.
+- Rilanciare quando arriva il resto di CW in inglese.
 
 ## Macchine Colab accese (2026-12-03, 19:50) — come riprendere se una si spegne
 
@@ -212,6 +260,8 @@ Come la applica `scripts/fix_books.py` (dettagli nella sua docstring):
 
 ## Modello dati (tappa 2) — fatto, ramo `feat/modello-dati`, commit locali
 
+Valori brevi (gittata, durata, tipo del mostro...): `python scripts/translate_short_fields.py`, da rilanciare dopo un merge dei dati o un cambio dei nomi italiani. L'origine di ogni valore sta in `field_origin`, campo facoltativo aggiunto senza cambiare la versione dello schema (#39): lo schema delle pagine la fissa a 1.0.0.
+
 Regole: `schemas/*.schema.json` (versione 1.0.0, dichiarata in `data/schema-version.json`). Logica comune: `scripts/provenance.py`. Migrazione già applicata a `data/`: `scripts/migrate_provenance.py` (`--check` per vedere i conteggi).
 
 - **`translation_source` e `reviewed` restano come sono.** `translation_source` dice *come* il testo è entrato, il nuovo `text_origin` dice *di chi è* il testo. Servono entrambi: `ocr` non vuol dire ufficiale.
@@ -277,6 +327,20 @@ Decisioni che aspettano Davide:
 - la regola per libbre, miglia e altre unità (indizi in `docs/stima-traduzione-automatica.md`). Si scrive in `mt_units.py` e si rilancia `mt_apply.py`, senza ritradurre;
 - includere o no 295 voci con testo misto (`--include-mixed`) e 397 voci dei manuali in OCR (`--skip-books`);
 - caricare i suggerimenti su Crowdin (`crowdin-suggestions.yml`), **mai** con l'approvazione automatica.
+
+### Nomi ufficiali e ritraduzione (ramo `feat/mt-glossario`, 2026-12-03, commit locali)
+
+Problema misurato dal coordinatore sulle prime 3.732 voci: 892 campi di testo su 2.045 da rivedere, il più frequente `termine_mancante` (1.336). Cambiato, senza chiamare il modello:
+- **Sigle** (Su)/(Ex)/(Sp) -> (Sop)/(Str)/(Mag) (verificate nel glossario dell'SRD italiano): le corregge `mt_apply.py`, che ricontrolla anche ogni campo con le regole attuali. Non serve ritradurre.
+- **Pre-sostituzione** (`mc.presubstitute`, prompt versione 2): i nomi del glossario riconosciuti con sicurezza vanno al modello già in italiano. Su `mt_batch.jsonl`: 4.934 voci su 8.950 hanno almeno una sostituzione (4.723 senza contare le sigle), 44.401 sostituzioni. Per regola: maiuscole 17.231, corsivo 13.892, sigle 11.729, "*X* spell" 785, elenchi "5th—" 764. 893 nomi si trovano solo al plurale e non si sostituiscono. Campione guardato a mano: 30 sostituzioni su 30 giuste, dopo aver corretto due regole che sbagliavano ("Undulating Displacement", "Wolf-Spider"). Si rimisura con `python -I scripts/mt_presub_report.py`.
+- **Controllo**: il "3.5" che viene dal glossario non è più un numero in più; via i falsi termini "Mount Othrys" e "Harm, Mass" (due voci di un elenco). Restano falsi positivi noti i **domini** (Evil, Plant: il glossario dà Malvagio e Pianta, il dominio è Male e Vegetale).
+
+Per usarlo sulle VM (in attesa del coordinatore):
+1. Sul PC `python scripts/mt_prepare.py --terms-only` (fatto in locale: 3.222 termini, 4 in più del file già copiato; ambiguo solo `Heal`). Poi copiare `inputs/mt_terms.json`, `mt_checks.py` e `translate_batch.py` sulla VM. Con il `mt_terms.json` vecchio (senza tipo) la pre-sostituzione vale solo per i nomi di più parole in corsivo o con le maiuscole.
+2. Finito il lotto, con le stesse opzioni (`--out`, `--skip-books`, parte): prima `python translate_batch.py ... --retry-flagged termine_mancante --dry-run`, poi senza `--dry-run`. Ritraduce solo i campi già da rivedere con un prompt vecchio; non tocca le voci ok; se si spegne, la stessa riga riprende. Senza tipi (`--retry-flagged`) riprova ogni problema.
+3. `python scripts/mt_apply.py --dry-run`, poi senza.
+
+Rischi: le sostituzioni seguono il glossario, quindi anche le decisioni ancora aperte (*Mage's Sword* = "Spada", i nomi dei maghi tolti, vedi `docs/glossario-conflitti.md`); il modello potrebbe ritoccare un nome già italiano (lo segnala `termine_mancante`); 7.798 sostituzioni sono nomi di una parola con la maiuscola (quasi tutte abilità prima di "check"), quelle con più margine d'errore.
 
 Attenzione: l'app non mostra ancora `it-machine` (tappa 7). Per i talenti mostra `benefit`, che l'overlay italiano non ha: anche i 119 talenti già tradotti dovrebbero quindi comparire in inglese (dedotto dal codice, non provato nell'app).
 

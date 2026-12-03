@@ -91,6 +91,17 @@
       "uniqueItems": true,
       "description": "Campi brevi (nome, scuola, livello, manuale...) presi da Crowdin e non ancora controllati da una persona: Crowdin non dice quali traduzioni sono approvate. Assente non vuol dire verificato: i campi entrati prima del 2026-12-03 non hanno questa indicazione."
     },
+    "field_origin": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "enum": [
+          "official_it",
+          "deterministic_from_en"
+        ]
+      },
+      "description": "Origine dei valori brevi (gittata, durata, tiro salvezza, tipo del mostro...), campo per campo. official_it = preso dall'SRD italiano (sources/pdf-ita) sotto il titolo della voce. deterministic_from_en = tradotto dall'inglese con le regole fisse di scripts/short_fields.py: non è ufficiale. Lo scrive scripts/translate_short_fields.py, che a ogni giro ricalcola solo i campi elencati qui."
+    },
     "translated_fields": {
       "type": "array",
       "items": {

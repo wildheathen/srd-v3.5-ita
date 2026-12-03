@@ -19,6 +19,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fix_mojibake import repair_obj  # noqa: E402  caratteri corrotti delle fonti (issue #34)
+
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE_DIR = os.path.join(REPO_ROOT, "html_cache")
 SKILLS_CACHE = os.path.join(CACHE_DIR, "skills", "items")
@@ -606,7 +609,7 @@ def main():
 
     # Write JSON output
     with open(output_file, "w", encoding="utf-8") as f:
-        json.dump(all_items, f, indent=2, ensure_ascii=False)
+        json.dump(repair_obj(all_items), f, indent=2, ensure_ascii=False)
     print(f"\nWritten to: {output_file}")
 
     # Stats

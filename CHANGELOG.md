@@ -6,7 +6,25 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 
 ## [Non rilasciato]
 
+### Aggiunto
+- Manuali della campagna (#35): il master sceglie i manuali ammessi e le voci degli altri spariscono da tutte le schede con voci (incantesimi, talenti, abilità, classi, razze, equipaggiamento, mostri). Salvati in `localStorage` (`crystalball_campaign_books`, elenco di id di `data/sources.json`); barra «Manuali della campagna: N · cambia · disattiva» accanto al conteggio dei risultati, anche sul telefono; «disattiva» vale fino al ricaricamento. Le voci di cui non si conosce il manuale (1.856 mostri) restano visibili e portano la scritta «Senza manuale». Funzioni `getCampaignBooks()` e `setCampaignBooks(ids)` per la pagina Impostazioni.
+- Filtro per manuale a scelta multipla in ogni scheda con voci: finestra con ricerca, manuali raggruppati (base, Complete, supplementi, Forgotten Realms, Eberron, altre ambientazioni, avventure, altri; tipo preso da `data/books-master.json`), numero di voci per manuale, «Tutti», «Nessuno» e «Salva come manuali della campagna». Sostituisce il menu a tendina «Tutti i manuali» degli incantesimi.
+
+### Corretto
+- Cambiando due schede in fretta, il riempimento dei menu non va più in errore.
+- Filtri degli incantesimi e dei mostri (#35):
+  - una sola voce per classe, nella lingua scelta: «Chierico» trova anche i livelli scritti «Cleric» (con l'overlay italiano da 751 a 1.087 incantesimi); classi base e di prestigio separate nel menu. Chiave unica in `data/class-names.json`, generata da `scripts/build_class_names.py` (`--check` per controllarla);
+  - domini fuori dal menu delle classi: 53 domini con l'overlay italiano (7 con la chiave inglese dedotta, segnati `uncertain`);
+  - menu dei manuali con il nome del catalogo `data/sources.json` (italiano o inglese) e la sigla: nessuno slug;
+  - GS in ordine numerico (1/10, 1/8 … 1/2, 1, 2 …), «Varies» e il trattino in fondo; «Â1/2» va con 1/2;
+  - i livelli con una nota («Wu Jen 1 (acqua)») ora contano; con una classe scelta non compaiono più gli incantesimi senza livello.
+
 ### Cambiato
+- Valori dei campi in italiano (#39), con le misure in metri:
+  - incantesimi: componenti, tempo di lancio, raggio, bersaglio/area/effetto, durata, tiro salvezza e resistenza agli incantesimi. Tradotti 19.048 valori su 20.010 (95,2%; prima 0). Per esempio Individuazione del Magico mostra «1 azione standard», «18 m», «Nessuno»;
+  - mostri: tipo e taglia («Gigante Grande») e il blocco statistiche. Le capacità speciali sono ancora in gran parte in inglese (dal 26% al 34% tradotto);
+  - un valore si traduce intero o resta in inglese, mai a metà. Copertura per campo in `docs/campi-brevi-copertura.md`, valori rimasti in `docs/campi-brevi-non-coperti.csv`;
+  - ogni valore dice da dove viene (`field_origin` nell'overlay): `official_it` dall'SRD italiano (2.730), `deterministic_from_en` dalle regole fisse, non ufficiale.
 - Nuovo aspetto dell'app, direzione «Carte sul tavolo» (variante colori pieni; regole in `DESIGN.md`):
   - panno verde e carte con la banda del colore della scuola o del tipo; sigla della scuola scritta nella riga; gettone con livello o GS;
   - tema scuro quando lo chiede il sistema;
@@ -21,7 +39,20 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Righe della lista virtuale da 56 px (carta da 52 più 4 di stacco), intestazioni da 40 (`VS_ROW_HEIGHT`, `VS_HEADER_HEIGHT`).
 - «GS» al posto di «CR» in italiano; stringhe che erano fisse in inglese («Skill Trick», «Yes/No», «(trained)», errore dello stato traduzioni) passate a i18n.
 
+### Corretto
+- Il filtro per tipo dei mostri e il blocco statistiche funzionano anche con i valori italiani («Gigante Grande», «Temp +11», «For 23»).
+
 ### Aggiunto
+- Link diretti alle voci (#36): ogni voce ha un indirizzo con hash (`#/mostri/troll`, `#/incantesimi/fireball`; lo slug è quello inglese, uguale in ogni lingua).
+  - L'app si apre sulla sezione e sulla voce dell'indirizzo, anche quando l'hash cambia (Indietro/Avanti, indirizzo scritto a mano); una voce inesistente apre solo la sezione.
+  - Aprire una voce scrive l'indirizzo, cambiare sezione lo sostituisce: niente passi vuoti; Indietro chiude il dettaglio, un secondo Indietro esce.
+  - Cambiando sezione con un dettaglio aperto la cronologia torna sotto il dettaglio (e sotto i rimandi seguiti, #40) e viene riscritta: Indietro non riapre più un dettaglio della sezione di prima.
+  - Integrato con la #40: stessi nomi di sezione, stesso stato di cronologia (`cbDetail`, `depth`); all'avvio l'app usa `openEntry`.
+  - Pulsante «Copia link» nella testata del dettaglio.
+  - Test in `tests/test_routing.py`.
+- Rimandi cliccabili (#40): nelle descrizioni degli incantesimi i nomi in corsivo che coincidono esattamente con un incantesimo (italiano o inglese, senza distinguere maiuscole e accenti, mai a sé stessi, mai se il nome è ambiguo) sono link alla voce. Il clic usa `openEntry(categoria, slug)`, aggiunge una voce di cronologia con indirizzo `#/incantesimi/<slug>` e Indietro torna all'incantesimo di prima. Misurato sui dati: in italiano 356 rimandi risolti in 203 incantesimi, 267 a sé stessi (non linkati), 367 non risolti (soprattutto vecchi nomi italiani come «individuazione della magia»); in inglese 641 risolti, 705 a sé stessi, 278 non risolti. Test in `tests/test_spell_refs.py`.
+- Ogni sezione conserva il suo stato quando si va su un'altra e si torna (#41): testo cercato, menu, livelli spuntati, «Includi edizione 3.0», livelli chiusi, posizione di scorrimento e voce aperta. Lo stato sta anche in `sessionStorage` (chiave `crystalball_tabstate`): sopravvive al ricaricamento ma non alla chiusura della scheda del browser, così il giorno dopo l'app si apre pulita. Cambiando lingua i filtri restano; un valore che non esiste nell'altra lingua torna a «Tutti». «Cerca nella descrizione» resta una preferenza unica, in `localStorage`.
+- `scripts/translate_short_fields.py` (regole in `scripts/short_fields.py`): traduce i valori brevi negli overlay italiani; `--check` mostra solo i conteggi.
 - Bozze delle issue rimaste fuori dal restyling (`docs/issue-bozze/`): caratteri corrotti nei dati, doppioni nei filtri, link alle voci, indice delle Regole, uso offline, valori dei campi in inglese, rimandi tra incantesimi, filtri persi al cambio sezione, rilievi minori.
 - Il tasto Indietro del telefono ed Esc chiudono il dettaglio.
 - Preparati:
@@ -38,6 +69,10 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Mockup della direzione A: tre varianti in più (colori pieni, scure col bordo, icone delle scuole) e pannello laterale del desktop con i Preparati fissati e lo spazio per la futura chat MCP, mostrato a 2560×1080, 1920×1080 e 1440×900. L'idea della chat è in `docs/design/idee-future.md`.
 - Mockup statici delle tre direzioni visive, con due varianti ciascuna, in `docs/design/mockup/`: lista degli incantesimi, Palla di Fuoco, Troll e Preparati, su telefono e desktop, con gli screenshot.
 - Critica dell'interfaccia (`docs/design/critica-2026-12-03.md`), descrizione del prodotto per il design (`PRODUCT.md`) e tre direzioni visive proposte per il restyling (`docs/design/direzioni-2026-12-03.md`).
+- Glossario EN->IT ricavato dai manuali stampati (`data/glossary_manuali.csv`, da `scripts/build_glossary_manuali.py`): 1.073 nomi di incantesimi, talenti, abilità, classi e privilegi di classe presi affiancando l'edizione inglese e quella italiana di Player's Handbook, Complete Arcane, Adventurer, Divine e Warrior. Ogni riga ha libro, pagine inglese e italiana, metodo e prova dell'abbinamento; le coppie incerte sono scartate. Confronto con il glossario ufficiale (998 confermati, 63 nuovi, 12 conflitti) ed errori di OCR trovati in `docs/glossario-manuali-conflitti.md`. Il glossario usato dalla traduzione non cambia. (#32)
+- Proposta di precedenza nel glossario della traduzione: `scripts/build_official_glossary.py --manuali` mette SRD italiano, poi manuale, poi Crowdin (solo coppie a confidenza alta; i termini rifiutati da Davide vanno in `MANUALI_RIFIUTATI`). Spenta di default: senza l'opzione `data/glossary_official.csv` resta identico. Con l'opzione oggi: 895 termini Crowdin confermati dal manuale, 10 sostituiti, 53 aggiunti, nessun termine dell'SRD italiano toccato. (#32)
+- Traduzione automatica, nomi ufficiali: prima di mandare un testo al modello, `translate_batch.py` scrive in italiano i nomi del glossario riconosciuti con sicurezza (incantesimi negli elenchi e nei corsivi, talenti, abilità, classi e tipi di creatura con le iniziali maiuscole, "*X* spell") e le sigle delle capacità; regole e rischi in `mt_checks.presubstitute`. Il prompt dice di lasciarli come sono (`PROMPT_VERSION` 2). `scripts/mt_presub_report.py` misura l'effetto sul lotto senza chiamare il modello. (#32)
+- `translate_batch.py --retry-flagged [tipi]`: ritraduce solo i campi già da rivedere, anche solo per alcuni tipi di problema (per esempio `termine_mancante`); riprende dopo uno spegnimento, non tocca le voci ok e, se il nuovo tentativo è peggiore, tiene il vecchio. `mt_prepare.py --terms-only` rigenera solo `mt_terms.json`, che ora ha il tipo di ogni termine. (#32)
 - `scripts/fix_books.py`: corregge libro e pagina delle voci attribuite al manuale sbagliato, solo con una prova nel testo dei manuali letti. (#32)
 - `docs/crowdin-da-correggere.csv` (da `scripts/crowdin_dubbi.py`): 2.416 pagine "pag. N" e nomi di manuali da controllare su Crowdin, con il valore giusto dove c'è la prova. (#32)
 - *Faerun Update 1* (`FRUpd`) nel catalogo `data/sources.json`. (#32)
@@ -62,6 +97,8 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Accesso a Drive con **rclone** e scope `drive.file` (il token vede solo i file creati da rclone, non il resto del Drive): remote `cbdrive`, cartella "Crystal Ball (rclone)"; copia dei manuali dal PC con `scripts/colab/rclone_copia_manuali.sh` (riprende da dove si era fermata).
 
 ### Modificato
+- `mt_apply.py` corregge senza ritradurre le sigle delle capacità rimaste in inglese ((Su) -> (Sop), (Ex) -> (Str), (Sp) -> (Mag), sigle verificate nell'SRD italiano) e ricontrolla ogni campo con le regole di oggi: un termine sistemato dalla correzione non resta segnalato. (#32)
+- Controlli della traduzione automatica: il "3.5" di "Manuale del Giocatore 3.5" non conta più come numero in più; i nomi rovesciati del glossario ("Dispel Magic, Greater") si cercano nell'ordine del testo ("greater dispel magic") e non più a cavallo di due voci di un elenco; un nome di una parola seguito da un'altra maiuscola ("Mount Othrys") o attaccato con un trattino ("Wolf-Spider") non è più un termine obbligatorio. (#32)
 - Dashboard di catalogo: le pagine si contano per lingua rispetto alle pagine del PDF di quella lingua, con il modo di lettura (testo digitale o OCR) e le pagine con problema a parte. Un manuale ha il testo disponibile solo se è stata letta ogni lingua di cui c'è il PDF. Se in una lingua ci sono più PDF si vedono tutti. I dati rigenerati comprendono i testi inglesi e italiani arrivati il 2026-12-03. (#32)
 - L'import da Crowdin non perde più niente: un export parziale non cancella voci, testi o pagine, e il file cambia solo quando quello nuovo è completo. Le chiavi di voci che non esistono si ignorano. (#32)
 - Se Crowdin cambia il testo di una voce, `reviewed` torna `false` e `translation_source` sparisce. L'etichetta della traduzione automatica resta finché un campo è ancora tradotto così. (#32)
@@ -77,6 +114,15 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - L'importazione da Crowdin (`scripts/crowdin_sync.py`) salta i testi uguali a una traduzione automatica non revisionata: così non diventano testo ufficiale senza etichetta. (#32)
 
 ### Corretto
+- Caratteri corrotti nei testi (#34): 14.072 sequenze riparate con `scripts/fix_mojibake.py` (8.294 nei dati base, 5.492 negli overlay italiani, 286 nel file intermedio di dndtools). Esempi: *Amiq Rasol* ora ha `Con —` (prima `Con Â-`), *Aboleth Grand* «aboleth’s», *Backblast* «Faerûn», *Cold Endurance* «0° F», *Abjurant Champion* «5 × the spell». Nel riquadro delle caratteristiche del restyling i mostri leggibili passano da 1.585 a 1.783.
+  - Causa: i testi di complete-reference.com erano codificati più volte (Windows-1252 letto come latin-1, poi UTF-8 riletto come latin-1: "’" diventava "Â" + U+0092); quelli di dndtools.net erano UTF-8 letti come Windows-1252 ("Ã»" per "û"). Poi `fix_monsters.py` aveva sostituito U+0097 e U+0096 con "-" nei campi delle statistiche, perdendo il carattere: da lì vengono i 2.507 `Â-`.
+  - Decodifica esatta: 9.596 coppie "Â"/"Ã" + carattere e 1.838 caratteri di controllo C1 isolati (apostrofi, lineette, virgolette, °, ×, û, é, ½).
+  - Ricostruite dal contesto, dove il carattere era perso: `Â-` prima di una cifra diventa "–" (1.183: meno e intervalli, per esempio `(–1 size`, `(2–10)`), altrimenti "—" (1.324: nessun valore, per esempio `Con —`, `DR 5/—`); `Ã-` diventa "×" (24, `1d6+4/×4`); `Â1/2` diventa `1/2` (1). La regola è verificata sui byte rimasti nelle descrizioni degli stessi mostri (davanti a una cifra 427 volte su 427 "–"; nei valori come `Con`, `Str`, `Level Adjustment` e `DR x/` 92 volte su 93 "—") e sul testo dell'SRD (davanti a una cifra 652 volte "–", mai "—").
+  - 98 trattini morbidi corrotti tolti (invisibili, ma impedivano di trovare "Intelligence" con la ricerca); dove spezzavano una parola a fine riga la parola è riunita ("heal ing" → "healing").
+  - 8 correzioni a mano, elencate nello script con il motivo: "they¿re" → "they’re", "SelÛne" → "Selûne", "host‘s" → "host’s".
+  - Da rivedere: 2 (talento *Dream of Strength*, base e overlay): "dream" e "touched" sono separati da un a capo; il trattino morbido è tolto ma le due metà non sono riunite. Resta anche "jet· black" nell'incantesimo *Ebon Eyes*: il carattere è quello della fonte, probabilmente era "jet-black".
+  - Gli import non rimettono più i caratteri corrotti: `fix_monsters.py` decodifica invece di sostituire con "-", e gli script di complete-reference.com (`cref_*`), di dndtools.net (`dndtools_merge*`, `dndtools_parse_skills.py`) e l'import da Crowdin (`crowdin_sync.py`) riparano i testi in ingresso. I file in `data/i18n/crowdin/` non sono stati toccati: li scrive Crowdin e hanno ancora i testi corrotti.
+  - Nuovo test `tests/test_mojibake.py`: fallisce se nei JSON ricompaiono "Â"/"Ã" seguiti da un carattere di continuazione, `Â-`/`Ã-` o caratteri di controllo C1.
 - Dashboard di catalogo: i 560 incantesimi dello *Spell Compendium* non risultano più di *Sunless Citadel*, i trucchi di abilità del *Complete Scoundrel* non risultano più di *CityScape*, e le voci con una sigla di manuale non riconosciuta compaiono sul loro manuale. Ogni voce conta per un solo manuale, anche se è stata ristampata in altri. (#32)
 - Dashboard di catalogo: le pagine italiane e inglesi non si sommano più (il *Perfetto Combattente* risultava completo con l'inglese a metà); un manuale con il solo registro delle pagine non risulta più "da leggere"; per il *Magic Item Compendium* il totale è quello del PDF da cui è stato letto. (#32)
 - Terza revisione (14 punti, tutti con un test che prima falliva) (#32):
