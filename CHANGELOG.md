@@ -84,6 +84,8 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - L'importazione da Crowdin (`scripts/crowdin_sync.py`) salta i testi uguali a una traduzione automatica non revisionata: così non diventano testo ufficiale senza etichetta. (#32)
 
 ### Corretto
+- Avanzamento del caricamento: la barra compare solo quando la dimensione totale è vera; con i file compressi del sito si vedono i MB arrivati. (#42)
+- Stato traduzioni usabile da tastiera; niente nome inglese uguale all'italiano a parte gli accenti; legenda delle sigle nelle Impostazioni. (#42)
 - Carta di 35 razze, 23 mostri e circa 660 classi: la citazione del manuale finiva fuori dalla carta o dentro il testo, e l'indice laterale non compariva. I testi con tag in più, mancanti o tagliati a metà ora vengono chiusi prima di essere mostrati; i dati non cambiano.
 - Gettone del GS: "Varies" e gli altri valori lunghi non escono più dal bordo.
 - Dashboard di catalogo: i 560 incantesimi dello *Spell Compendium* non risultano più di *Sunless Citadel*, i trucchi di abilità del *Complete Scoundrel* non risultano più di *CityScape*, e le voci con una sigla di manuale non riconosciuta compaiono sul loro manuale. Ogni voce conta per un solo manuale, anche se è stata ristampata in altri. (#32)

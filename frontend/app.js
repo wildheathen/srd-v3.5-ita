@@ -253,7 +253,8 @@ async function loadData(category, { quiet = false } = {}) {
 // Reads a large JSON showing how much has arrived (megabytes, and a bar when the size is known)
 async function readJsonWithProgress(res) {
   if (!res.body || !res.body.getReader) return res.json();
-  const total = Number(res.headers.get('content-length')) || 0;
+  // compressed (as on GitHub Pages): content-length is the compressed size, smaller than what is counted here
+  const total = res.headers.get('content-encoding') ? 0 : Number(res.headers.get('content-length')) || 0;
   const reader = res.body.getReader();
   const chunks = [];
   let received = 0;
@@ -269,7 +270,6 @@ async function readJsonWithProgress(res) {
       const box = resultsList.querySelector('.loading');
       if (box) {
         const mb = (received / 1e6).toLocaleString(getCurrentLang(), { maximumFractionDigits: 1, minimumFractionDigits: 1 });
-        // with compression the transferred size is not the decoded one: the bar only when it adds up
         const pct = total && received <= total ? Math.round((received / total) * 100) : null;
         box.innerHTML = `<span>${t('msg.loading')}</span> <span class="loading-mb">${mb} MB</span>`
           + (pct !== null ? `<span class="loading-bar"><i style="width:${pct}%"></i></span>` : '');
