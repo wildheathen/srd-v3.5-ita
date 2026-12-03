@@ -18,7 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from provenance import MAIN_TEXT, mark_unverified, refresh_after_import  # noqa: E402
+from provenance import MAIN_TEXT, mark_unverified, refresh_after_import, text_fields  # noqa: E402
 
 TRANSLATABLE_FIELDS = {
     "skills":    ["name", "source_book", "check", "action", "special", "synergy", "try_again", "restriction", "untrained", "benefit", "desc_html"],
@@ -149,7 +149,7 @@ def import_translations(lang_code):
                     translated_count += 1
             refresh_after_import(entry, existing.get(slug), base.get(slug, {}), name)
             if name in MAIN_TEXT:
-                short = [f for f in fields if f not in MAIN_TEXT[name]]
+                short = [f for f in fields if f not in text_fields(name)]
                 mark_unverified(entry, existing.get(slug), base.get(slug), short)
             if len(entry) > 1:  # ha almeno un campo oltre slug
                 new_entries.append(keep_order(entry, existing.get(slug, {})))

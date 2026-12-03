@@ -17,13 +17,22 @@ CATEGORIES = ["spells", "feats", "classes", "monsters", "races", "skills", "rule
 MAIN_TEXT = {
     "spells": ["desc_html"],
     "feats": ["desc_html"],
-    "classes": ["desc_html"],
+    "classes": ["desc_html", "table_html"],
     "monsters": ["desc_html"],
     "races": ["desc_html", "traits"],
     "skills": ["desc_html", "check", "action", "try_again", "special", "synergy",
                "restriction", "untrained", "benefit"],
     "rules": ["desc_html"],
 }
+
+# Testi lunghi che l'app non mostra ma Crowdin traduce: se cambiano è cambiato il testo, non un campo breve.
+HIDDEN_TEXT = {"classes": ["desc_html_dndtools"]}
+
+
+def text_fields(cat):
+    """Tutti i campi di testo della categoria: quelli mostrati (MAIN_TEXT) e quelli nascosti."""
+    return MAIN_TEXT.get(cat, []) + HIDDEN_TEXT.get(cat, [])
+
 
 BASE_FIELDS = ["language", "text_origin", "book_id", "page_printed_en", "page_pdf_en"]
 TEXT_FIELDS = ["language", "text_origin", "translated_fields", "translated_from", "translation_model", "translation_date"]
@@ -109,7 +118,8 @@ def set_text_provenance(entry, base, cat, is_official=lambda text: False):
     lang, fields = overlay_language(entry, base, cat)
     if entry.get("text_origin") in DECLARED:
         if lang and "language" not in entry:
-            entry["language"] = "mixed" if lang == "mixed" else "it"
+            # la lingua si misura anche qui: un testo dichiarato tradotto ma ancora inglese resta 'en'
+            entry["language"] = lang if lang in ("en", "mixed") else "it"
             if lang == "mixed":
                 entry["translated_fields"] = fields
         return
@@ -133,13 +143,13 @@ def refresh_after_import(new, old, base, cat):
     """
     if cat not in MAIN_TEXT:
         return
-    if old and all(plain(new.get(f)) == plain(old.get(f)) for f in MAIN_TEXT[cat]):
+    if old and all(plain(new.get(f)) == plain(old.get(f)) for f in text_fields(cat)):
         return
     if "reviewed" in new:
         new["reviewed"] = False
     new.pop("translation_source", None)
     still_machine = old and old.get("text_origin") == "machine_from_en" and any(
-        plain(new.get(f)) == plain(old.get(f)) not in ("", plain(base.get(f))) for f in MAIN_TEXT[cat])
+        plain(new.get(f)) == plain(old.get(f)) not in ("", plain(base.get(f))) for f in text_fields(cat))
     for f in ("language", "translated_fields") if still_machine else TEXT_FIELDS:
         new.pop(f, None)
     if base:
@@ -149,10 +159,12 @@ def refresh_after_import(new, old, base, cat):
 def mark_unverified(new, old, base, fields):
     """Campi brevi (nome, scuola, livello, manuale...) cambiati da un import da Crowdin: sono da verificare.
 
-    I testi veri e propri non passano di qui: per loro c'è text_origin = unknown.
+    I testi veri e propri non passano di qui: per loro c'è text_origin = unknown. Una voce nuova (old None)
+    ha tutti i campi brevi da verificare.
     """
-    if not old or not base:
+    if not base:
         return
+    old = old or {}
     known = old.get("unverified_fields", [])
     todo = [f for f in fields if new.get(f) and new[f] != base.get(f) and (f in known or new[f] != old.get(f))]
     if todo:
