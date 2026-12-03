@@ -27,6 +27,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
   - Aprire una voce scrive l'indirizzo, cambiare sezione lo sostituisce: niente passi vuoti; Indietro chiude il dettaglio, un secondo Indietro esce.
   - Pulsante «Copia link» nella testata del dettaglio.
   - Test in `tests/test_routing.py`.
+- Rimandi cliccabili (#40): nelle descrizioni degli incantesimi i nomi in corsivo che coincidono esattamente con un incantesimo (italiano o inglese, senza distinguere maiuscole e accenti, mai a sé stessi, mai se il nome è ambiguo) sono link alla voce. Il clic usa `openEntry(categoria, slug)`, aggiunge una voce di cronologia con indirizzo `#/incantesimi/<slug>` e Indietro torna all'incantesimo di prima. Misurato sui dati: in italiano 356 rimandi risolti in 203 incantesimi, 267 a sé stessi (non linkati), 367 non risolti (soprattutto vecchi nomi italiani come «individuazione della magia»); in inglese 641 risolti, 705 a sé stessi, 278 non risolti. Test in `tests/test_spell_refs.py`.
 - Bozze delle issue rimaste fuori dal restyling (`docs/issue-bozze/`): caratteri corrotti nei dati, doppioni nei filtri, link alle voci, indice delle Regole, uso offline, valori dei campi in inglese, rimandi tra incantesimi, filtri persi al cambio sezione, rilievi minori.
 - Il tasto Indietro del telefono ed Esc chiudono il dettaglio.
 - Preparati:

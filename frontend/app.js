@@ -283,6 +283,12 @@ function buildHash(tab, slug) {
   if (!name) return '';
   return '#/' + name + (slug ? '/' + encodeURIComponent(slug) : '');
 }
+let unwindTo = null;        // indirizzo da scrivere appena la cronologia è tornata sotto il dettaglio
+function finishUnwind() {
+  if (unwindTo === null) return;
+  history.replaceState(null, '', unwindTo);
+  unwindTo = null;
+}
 // ── fine routing ─────────────────────────────────────────────────────────
 
 // ── Tab switching ────────────────────────────────────────────────────────
@@ -303,7 +309,17 @@ function activateTab(tab) {
   searchInput.value = '';
   searchClear.classList.add('hidden');
   detailPanel.classList.add('hidden');
-  if (!applyingRoute) history.replaceState(null, '', buildHash(currentTab));
+  if (!applyingRoute) {
+    const st = history.state;
+    if (st && st.cbDetail) {
+      // go back to the entry below the detail (and its links) first, then rewrite it: no old detail left to reopen
+      unwindTo = buildHash(currentTab);
+      history.go(-(st.depth || 1));
+      setTimeout(finishUnwind, 600);
+    } else {
+      history.replaceState(null, '', buildHash(currentTab));
+    }
+  }
   setMoreOpen(false);
   syncBottomBar();
   const hideSearch = currentTab === 'prepared' || currentTab === 'learned' || currentTab === 'translation-status';
@@ -1501,8 +1517,9 @@ const TAB_LABEL_KEYS = {
 };
 let detailItem = null;      // item shown in the detail panel
 let detailTab = null;       // its section (spells, feats, ...)
+let detailDepth = 0;        // history entries added since the detail opened (1 + one per link followed)
 
-function showDetail(item, overrideTab) {
+function showDetail(item, overrideTab, { push = false, fromHistory = false } = {}) {
   const tab = overrideTab || currentTab;
   const wasHidden = detailPanel.classList.contains('hidden');
   detailItem = item;
@@ -1534,15 +1551,21 @@ function showDetail(item, overrideTab) {
   detailPanel.querySelector('.detail-back').addEventListener('click', () => closeDetail());
   detailPanel.querySelector('.detail-copy').addEventListener('click', copyDetailLink);
   detailPanel.scrollTop = 0;
-  // The entry has its own address; the phone's Back button closes the detail instead of leaving the app.
-  // Opening another entry while one is open replaces the address; following the address (applyRoute) never writes it.
-  if (!applyingRoute) {
+  // The entry has its own address (#/mostri/troll); the phone's Back button closes the detail instead of leaving the app.
+  // A link to another entry (push) always adds a history entry: Back returns to the previous one. Picking another row
+  // while the detail is open replaces the current entry. Following the address (fromHistory) never writes it.
+  if (!fromHistory) {
     const h = buildHash(tab, item.slug);
-    if (location.hash !== h) {
-      if (history.state && history.state.cbDetail) history.replaceState({ cbDetail: true }, '', h);
-      else history.pushState({ cbDetail: true }, '', h);
+    const inDetail = !!(history.state && history.state.cbDetail);
+    const state = (d) => ({ cbDetail: true, cat: tab, slug: item.slug, depth: d });
+    if (push || (!inDetail && location.hash !== h)) {
+      detailDepth = (inDetail ? history.state.depth || 1 : 0) + 1;
+      history.pushState(state(detailDepth), '', h);
+    } else if (inDetail) {
+      history.replaceState(state(detailDepth || 1), '', h);
     }
   }
+  linkDetailRefs();
   // On the phone the detail replaces the list: start at the top, focus the back button
   if (window.matchMedia('(max-width: 959px)').matches) {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1600,7 +1623,7 @@ function closeDetail({ viaHistory = false } = {}) {
   detailItem = null;
   detailTab = null;
   if (!viaHistory) {
-    if (history.state && history.state.cbDetail) history.back();
+    if (history.state && history.state.cbDetail) history.go(-(history.state.depth || 1));
     else if (wasOpen && parseHash(location.hash)?.slug) history.replaceState(null, '', buildHash(currentTab));
   }
   if (!wasOpen) return;
@@ -2366,6 +2389,86 @@ function renderDesc(html) {
   return `<div class="desc-html">${highlighted}</div>`;
 }
 
+// ── Rimandi tra incantesimi (#40) ────────────────────────────────────────
+// I nomi in corsivo nelle descrizioni che coincidono esattamente con il nome di un incantesimo diventano link.
+
+// Nome per il confronto: senza maiuscole, accenti, punteggiatura finale e spazi doppi.
+function normRefName(s) {
+  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').replace(/^[\s.,;:!?"“”()]+|[\s.,;:!?"“”()]+$/g, '');
+}
+
+// Mappa nome normalizzato -> slug, dai nomi mostrati e da quelli inglesi (_name_en). Un nome che indica
+// due incantesimi diversi è ambiguo e non entra nella mappa.
+function buildRefMap(items) {
+  const map = new Map();
+  const ambiguous = new Set();
+  const add = (name, slug) => {
+    const k = normRefName(name);
+    if (!k) return;
+    if (map.has(k) && map.get(k) !== slug) ambiguous.add(k);
+    else map.set(k, slug);
+  };
+  for (const it of items) { add(it.name, it.slug); if (it._name_en) add(it._name_en, it.slug); }
+  ambiguous.forEach((k) => map.delete(k));
+  return map;
+}
+
+const REF_ITALIC_RE = /<i>([^<>]{3,60})<\/i>/g;
+
+// Trasforma in link i <i>nome</i> che corrispondono esattamente a un nome della mappa (mai a sé stessa).
+// Restituisce l'HTML nuovo; con stats = {linked, self, unresolved} conta anche i rimandi risolti, a sé stessa e non risolti.
+function linkSpellRefs(html, map, selfSlug, stats) {
+  if (!html || !map) return html;
+  return html.replace(REF_ITALIC_RE, (whole, name, offset, str) => {
+    // già dentro un link: non annidare
+    const before = str.slice(0, offset);
+    if (before.lastIndexOf('<a') > before.lastIndexOf('</a>')) return whole;
+    const slug = map.get(normRefName(name));
+    if (slug && slug === selfSlug) { if (stats) stats.self++; return whole; }
+    if (!slug) { if (stats) stats.unresolved++; return whole; }
+    if (stats) stats.linked++;
+    return `<a class="spell-ref" href="#/incantesimi/${esc(slug)}" data-ref-cat="spells" data-ref-slug="${esc(slug)}">${whole}</a>`;
+  });
+}
+
+// Indirizzo di una voce (stesso formato della #36): #/<categoria>/<slug>
+const ENTRY_HASH_CATS = ROUTE_SECTIONS;
+function entryHash(category, slug) {
+  return `#/${ENTRY_HASH_CATS[category] || category}/${slug}`;
+}
+
+// Apre una voce nel dettaglio, con una nuova voce di cronologia: Indietro torna a quella di prima.
+async function openEntry(category, slug) {
+  const data = await loadData(category, { quiet: true });
+  const item = data && data.find((d) => d.slug === slug);
+  if (!item) return false;
+  showDetail(item, category, { push: true });
+  return true;
+}
+
+let refMapCache = { lang: null, map: null };
+async function getRefMap() {
+  const lang = getCurrentLang();
+  if (refMapCache.lang === lang && refMapCache.map) return refMapCache.map;
+  const spells = await loadData('spells', { quiet: true });
+  if (!spells) return null;
+  refMapCache = { lang, map: buildRefMap(spells) };
+  return refMapCache.map;
+}
+
+// Dopo aver mostrato la carta di un incantesimo: i rimandi nelle descrizioni diventano link.
+async function linkDetailRefs() {
+  const item = detailItem;
+  if (!item || detailTab !== 'spells') return;
+  const map = await getRefMap();
+  if (!map || detailItem !== item) return; // nel frattempo si è aperta un'altra voce
+  detailPanel.querySelectorAll('.desc-html').forEach((d) => {
+    const linked = linkSpellRefs(d.innerHTML, map, item.slug);
+    if (linked !== d.innerHTML) d.innerHTML = linked;
+  });
+}
+
 function escAllowInline(str) {
   if (!str) return '';
   return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -2657,7 +2760,8 @@ async function applyRoute() {
       if (open) closeDetail({ viaHistory: true });
       if (route.slug) history.replaceState(null, '', buildHash(route.tab)); // unknown entry: the section only
     } else if (!(open && detailTab === route.tab && detailPanel.dataset.activeSlug === item.slug)) {
-      showDetail(item, route.tab);
+      detailDepth = history.state && history.state.cbDetail ? history.state.depth || 1 : 0;
+      showDetail(item, route.tab, { fromHistory: true });
     }
   } finally {
     applyingRoute--;
@@ -2666,7 +2770,16 @@ async function applyRoute() {
 
 function initHistory() {
   // popstate also fires when the hash is edited by hand
-  window.addEventListener('popstate', applyRoute);
+  window.addEventListener('popstate', () => {
+    if (unwindTo !== null) { finishUnwind(); return; }
+    applyRoute();
+  });
+  detailPanel.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a.spell-ref');
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openEntry(a.dataset.refCat, a.dataset.refSlug);
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (document.body.classList.contains('more-open')) { setMoreOpen(false); return; }
@@ -2699,8 +2812,7 @@ async function initApp() {
   if (route && route.slug) {
     // the section gets its own entry below the detail: Back closes the detail, a second Back leaves the app
     history.replaceState(null, '', buildHash(route.tab));
-    const item = await findRouteItem(route);
-    if (item) showDetail(item, route.tab);
+    if (!ROUTE_LIST_ONLY.has(route.tab)) await openEntry(route.tab, route.slug);
   }
   updateContentHeight();
   window.addEventListener('resize', updateContentHeight);
