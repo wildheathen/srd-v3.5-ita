@@ -1,0 +1,11 @@
+{
+ "book_id": "MoI",
+ "page_pdf": 94,
+ "page_printed": 95,
+ "language": "en",
+ "engine": "pymupdf 2.2",
+ "date": "2026-12-02",
+ "text_raw": "95\nIllus. by D. Grifﬁ th\nIllus. by D. Grifﬁ th\neldshapers are not the only characters who \ncan harness the power of incarnum. Both \ntraditional spellcasters and psionic char-\nacters can use their existing abilities in \nconjunction with incarnum to weave potent \neffects. Incarnum can also be invested in specially crafted \nmagic items. This chapter presents arcane and divine spells \nand psionic powers for each spellcasting and psionic class in \nthe Player’s Handbook, Dungeon Master’s Guide, and Expanded \nPsionics Handbook, as well as options for character classes from \nother books. The format and order of presentation are the \nsame as in those books.\n The hexblade appears in Complete Warrior. The warlock \nappears in Complete Arcane.\n In the following lists, a superscript E denotes a spell or \npower in which the caster can invest essentia. A superscript \nI denotes a spell with the incarnum descriptor; only char-\nacters who have the Incarnum Spellshaping feat (see page \n38) can cast them.\nASSASSIN SPELLS\n2ND-LEVEL ASSASSIN SPELLS\nDivest Essentia: Target’s essentia becomes uninvested.\nSoul Blight: Deal 1d4 + 1 per three caster levels essentia \ndamage to foe.\n3RD-LEVEL ASSASSIN SPELLS\nRend EssentiaI: Deal Charisma damage or essentia \ndamage to foe; gain essentia.\nUnbind ChakraE: Sever one chakra bind per four \ncaster levels; deal 1d6 + 1d6/essentia damage per bind \nsevered.\n4TH-LEVEL ASSASSIN SPELL\nSoulbleedI: Melee weapon drains 1 point of essentia \nper hit.\nBARD SPELLS\n1ST-LEVEL BARD SPELL\nDetect Incarnum: Detect soulmelds and essentia \nwithin 60 feet.\n4TH-LEVEL BARD SPELL\nValiant SpiritIE: Subject can activate bonus on \nattack, damage, Fort saves, and Str-based checks \nfor 1 minute.\n",
+ "flags": [],
+ "stato": "letta"
+}

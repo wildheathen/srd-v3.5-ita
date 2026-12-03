@@ -1,0 +1,11 @@
+{
+ "book_id": "Dr",
+ "page_pdf": 81,
+ "page_printed": 81,
+ "language": "en",
+ "engine": "pymupdf 2.2",
+ "date": "2026-12-02",
+ "text_raw": "Sharptooth\nTransmutation\nLevel: Sor/Wiz 4\nComponents: V, S\nCasting Time: 1 standard action\nRange: Personal\nTarget: You\nDuration: 1 round/level\nChoose one of your natural weapons (your bite, a single\nclaw, a wing, a crush, a tail slap, or a tail sweep). For the dura-\ntion of the spell, that natural weapon deals damage as\nthough you were one size larger than your actual size. You\ncannot gain additional attack forms (such as a tail slap) by\nusing this spell; you can only improve attacks you already\npossess. This spell does not stack with itself.\nThis spell’s name derives from a marked preference\namong dragons for improving their bite attacks with this\nspell, but it works equally well on claw, wing, tail, and\ncrush attacks.\nStunning Breath\nTransmutation\nLevel: Sor/Wiz 4\nComponents: S, B\nCasting Time: 1 standard action\nRange: Personal\nTarget: Your breath weapon\nDuration: Instantaneous\nYou imbue your damaging breath weapon with concussive\nforce that can stun those caught in its area. Creatures that\ntake damage from the breath weapon must make successful\nFortitude saves (DC equal to your breath weapon save DC)\nor be stunned for 1 round. The modification applies only to\nthe breath produced as part of the casting.\nStunning Breath, Greater\nTransmutation\nLevel: Sor/Wiz 7\nAs stunning breath, but creatures that fail their Fortitude\nsaves are stunned for 2d4 rounds.\nWingbind\nEvocation [Force]\nLevel: Sor/Wiz 4\nComponents: V, S\nCasting Time: 1 standard action\nRange: Close (25 ft. + 5 ft./2 levels)\nTarget: One creature\nDuration: 1 round/level (D)\nSaving Throw: Reflex negates\nSpell Resistance: Yes\n81\nCHAPTER 2:\nA DM’S GUIDE\nTO DRAGONS\nThis blue dragon’s rebuking breath blasts wraiths from the sky.\n",
+ "flags": [],
+ "stato": "letta"
+}

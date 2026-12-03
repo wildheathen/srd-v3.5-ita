@@ -1,0 +1,11 @@
+{
+ "book_id": "CAd",
+ "page_pdf": 202,
+ "page_printed": null,
+ "language": "en",
+ "engine": "pymupdf 2.2",
+ "date": "2026-12-02",
+ "text_raw": "WEALTH\nMONEY \nGEMS \nART \nOTHER\nCP—\nSP—\nGP—\nPP—\nCARRYING CAPACITY\nLIGHT LOAD \nMEDIUM LOAD \nHEAVY LOAD \nLIFT OVER HEAD \nLIFT OFF GROUND \nPUSH OR DRAG\n \n \n \nEQUALS MAX LOAD \n2 X MAX LOAD \n5 X MAX LOAD\nPOSSESSIONS\nITEM \nLOCATION \nPAGE REF. \nWEIGHT\nITEM \nLOCATION \nPAGE REF. \nWEIGHT\nTOTAL WEIGHT \nCARRIED\nRACIAL TRAITS\nLANGUAGES\nINITIAL LANGUAGES=Common + racial languages + Int bonus\nEACH ADDITIONAL LANGUAGE (Speak Language)=1 skill point\n",
+ "flags": [],
+ "stato": "letta"
+}

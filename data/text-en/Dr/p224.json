@@ -1,0 +1,13 @@
+{
+ "book_id": "Dr",
+ "page_pdf": 224,
+ "page_printed": 224,
+ "language": "en",
+ "engine": "pymupdf 2.2",
+ "date": "2026-12-02",
+ "text_raw": "",
+ "flags": [
+  "vuota"
+ ],
+ "stato": "problema"
+}

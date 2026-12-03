@@ -1,0 +1,13 @@
+{
+ "book_id": "MH",
+ "page_pdf": 1,
+ "page_printed": null,
+ "language": "en",
+ "engine": "pymupdf 2.2",
+ "date": "2026-12-02",
+ "text_raw": "",
+ "flags": [
+  "vuota"
+ ],
+ "stato": "problema"
+}

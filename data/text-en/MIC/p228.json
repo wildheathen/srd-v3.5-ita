@@ -1,0 +1,11 @@
+{
+ "book_id": "MIC",
+ "page_pdf": 228,
+ "page_printed": 228,
+ "language": "en",
+ "engine": "pymupdf 2.2",
+ "date": "2026-12-02",
+ "text_raw": "CHAPTER 6\nUSING\nMAGIC ITEMS\n228\nEQUIPPING A PC\nThis system also lets you quickly select gear for a player character \nabove 2nd level. It’s not quite as accurate as the normal system, \nbut the variation is typically no more than a couple percentage \npoints from normal.\n Starting at the PC’s character level, select two items of each \nlevel all the way down to 1st level. For example, a 5th-level PC \nwould have two 5th-level items, two 4th-level items, two 3rd-level \nitems, two 2nd-level items, and two 1st-level items. Just as when \nequipping an NPC, pick the most important items ﬁ rst, ﬁ lling \nout with the less crucial gear at the end of the process.\n You can also allow the PC to take a lower-level item in place of \na higher-level item. If you can’t ﬁ nd a 12th-level item that interests \nyou, you can always take an item of 11th level or lower in its place.\n You can trade multiple individual items for a single, higher-level \nitem. Generally, this isn’t as efﬁ cient (you get less total value than \nwhat you give up), but the increased potency of the higher-level \nitem is often worth it. The reverse is also true: To gain additional, \nweaker items you can trade a single higher-level item. See Table 6–4: \nItem Level Equivalencies, and use the following guidelines:\n• To trade down, use the left-hand column to ﬁ nd the item you’re \ngiving up, then read across to see what two items you get in \nreturn.\n• To trade up, use the right-hand column to ﬁ nd the pair of items \nyou’re giving up, then read across to see the single item you get \nin return.\nTable 6–4: Item Level Equivalencies\nOne Item of \nEquals Two Items of\nThis Level \nThis Level\n1st \n1/2\n2nd \n1st\n3rd \n2nd\n4th \n3rd\n5th or 6th \n4th\n7th \n5th\n8th \n6th\n9th \n7th\n10th \n8th\n11th \n9th\n12th \n10th\n13th \n11th\n14th \n12th\n15th \n13th\n16th \n14th\n17th or 18th \n15th\n19th \n16th\n20th \n17th\n21st or 22nd \n18th\n23rd or 24th \n19th\n25th or 26th \n20th\n27th or 28th \n21st\n29th \n22nd\n30th \n23rd\nMagic item creation requires much knowledge and many ingredients, some of them quite unsavory\nIllus. by D. Allsop\n",
+ "flags": [],
+ "stato": "letta"
+}
