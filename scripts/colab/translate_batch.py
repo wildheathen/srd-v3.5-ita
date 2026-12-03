@@ -11,7 +11,9 @@ Ogni voce ha stato "ok" oppure "da_rivedere" con l'elenco dei problemi trovati. 
 struttura fallisce (tag, misure, testo troncato) si riprova una volta e si tiene il tentativo migliore.
 
 Uso sulla VM: python /content/cb/translate_batch.py [--out DIR] [--categories spells,feats]
-              [--limit N] [--workers 32] [--skip-books CAr,CAd] [--retry-flagged] [--dry-run]
+              [--limit N] [--workers 32] [--skip-books CAr,CAd] [--retry-flagged] [--dry-run] [--shard 0/2]
+Più VM in parallelo: --shard i/n (oppure un file "mt_shard" accanto allo script con "i/n") tiene solo
+le voci la cui impronta di categoria e slug dà resto i: le parti sono disgiunte e si uniscono copiando le cartelle.
 """
 import argparse
 import hashlib
@@ -229,11 +231,27 @@ def summarize(out):
     print(json.dumps(tot, ensure_ascii=False, indent=1))
 
 
+def shard_of(entry, n):
+    return int(hashlib.sha1(f"{entry['category']}/{entry['slug']}".encode()).hexdigest(), 16) % n
+
+
+def parse_shard(text):
+    """"i/n" -> (i, n); vuoto -> None."""
+    text = (text or "").strip()
+    if not text:
+        return None
+    i, n = (int(x) for x in text.split("/"))
+    if not 0 <= i < n:
+        raise ValueError(f"parte non valida: {text}")
+    return i, n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="/content/out/translate_batch")
     ap.add_argument("--inputs", default=str(HERE / "inputs"))
     ap.add_argument("--categories", default="", help="elenco separato da virgole (predefinito: tutte)")
+    ap.add_argument("--shard", default="", help="i/n: solo la parte i di n (anche dal file mt_shard)")
     ap.add_argument("--skip-books", default="", help="sigle o nomi di manuali da saltare, separati da virgole")
     ap.add_argument("--limit", type=int, default=0, help="solo le prime N voci (prova)")
     ap.add_argument("--workers", type=int, default=32)
@@ -252,6 +270,10 @@ def main():
     skip = {s.strip().lower() for s in a.skip_books.split(",") if s.strip()}
     entries = [e for e in entries if (not cats or e["category"] in cats)
                and not {str(e.get("source") or "").lower(), str(e.get("source_book") or "").lower()} & skip]
+    shard = parse_shard(a.shard or ((HERE / "mt_shard").read_text() if (HERE / "mt_shard").exists() else ""))
+    if shard:
+        entries = [e for e in entries if shard_of(e, shard[1]) == shard[0]]
+        print(f"parte {shard[0]}/{shard[1]}: {len(entries)} voci", flush=True)
     if a.limit:
         entries = entries[:a.limit]
     index = mc.TermIndex(terms)

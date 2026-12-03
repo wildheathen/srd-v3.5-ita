@@ -7,7 +7,7 @@
 # scripts/colab/keepalive.sh (un comando ogni 4 minuti). Vedi HANDOFF.md, incidente del 2026-12-03.
 set -u
 # Variabili (facoltative): TAG nome della VM per i log su Drive (log/<TAG>/), BOOKS sigle inglesi da leggere
-# separate da virgole (predefinito: tutte), PHB_IT=0 per saltare il Manuale del Giocatore italiano,
+# separate da virgole (predefinito: tutte; NONE = nessuna, solo traduzione), PHB_IT=0 per saltare il Manuale del Giocatore italiano,
 # OCR_ONLY=1 per fermarsi dopo l'OCR (GPU piccole), WORKERS richieste in parallelo (predefinito 32).
 TAG=${TAG:-$(hostname)}; BOOKS=${BOOKS:-}; PHB_IT=${PHB_IT:-1}; OCR_ONLY=${OCR_ONLY:-0}; WORKERS=${WORKERS:-32}
 SKIP="CAr,CD,CAd,CW"
@@ -36,8 +36,8 @@ for i in $(seq 1 60); do [ -d "$D" ] && break; sleep 30; done
 [ -d "$D" ] || { log "ERRORE: Drive non montato dopo 30 minuti, mi fermo"; exit 1; }
 
 log "copio i PDF e il lavoro già fatto da Drive"
-for f in "${EN[@]}"; do cp -n "$D/pdf-en/archive-org/originali/$f" /content/pdf/en/ 2>/dev/null; done
-cp -n "$D/pdf/$PHB" /content/pdf/it/ 2>/dev/null
+[ "$BOOKS" = NONE ] || for f in "${EN[@]}"; do cp -n "$D/pdf-en/archive-org/originali/$f" /content/pdf/en/ 2>/dev/null; done
+[ "$PHB_IT" = 1 ] && cp -n "$D/pdf/$PHB" /content/pdf/it/ 2>/dev/null
 cp -rn "$D/ocr/en/." /content/ocr-batch/en/ 2>/dev/null
 [ -d "$D/ocr/it/PH" ] && cp -rn "$D/ocr/it/PH" /content/ocr-batch/it/ 2>/dev/null
 for x in mt_prova mt; do [ -d "$D/traduzioni/$x" ] && mkdir -p /content/out/$x && cp -rn "$D/traduzioni/$x/." /content/out/$x/; done
