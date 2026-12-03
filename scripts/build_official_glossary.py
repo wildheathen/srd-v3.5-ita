@@ -8,7 +8,17 @@ Scrive:  data/glossary_official.csv   glossario da usare nella traduzione automa
 
 Ogni termine preso dall'SRD viene cercato nel testo ufficiale: se non c'è, lo script si ferma.
 
-Uso: python scripts/build_official_glossary.py [--check]   (--check: non scrive, mostra solo i numeri)
+Con --manuali (proposta, spenta finché Davide non decide i conflitti in docs/glossario-manuali-conflitti.md)
+vale anche data/glossary_manuali.csv, il glossario ricavato dai manuali stampati (scripts/build_glossary_manuali.py).
+Precedenza: SRD italiano, poi manuale, poi Crowdin. In pratica, per le sole coppie a confidenza "alta":
+  - un termine Crowdin che il manuale conferma passa a Origine "manuale" (la traduzione non cambia);
+  - un termine Crowdin che il manuale stampa diverso prende la forma del manuale (la vecchia resta in
+    "Term (IT) Crowdin"), salvo i termini in MANUALI_RIFIUTATI;
+  - un termine dell'SRD italiano non cambia mai: se il manuale dice altro resta nel rapporto;
+  - i nomi che il glossario non ha si aggiungono con Description "[Manuali] <tipo>".
+
+Uso: python scripts/build_official_glossary.py [--check] [--manuali]
+     --check: non scrive, mostra solo i numeri; --manuali: applica anche il glossario dai manuali
 """
 import argparse
 import csv
@@ -26,6 +36,7 @@ import parse_srd_feats_it as feats_it  # noqa: E402
 import parse_srd_spells_it as spells_it  # noqa: E402
 
 CROWDIN = ROOT / "data" / "glossary_crowdin.csv"
+MANUALI = ROOT / "data" / "glossary_manuali.csv"
 OUT_CSV = ROOT / "data" / "glossary_official.csv"
 OUT_MD = ROOT / "docs" / "glossario-conflitti.md"
 FIELDS = ["Term", "Term (IT)", "Description", "Part of Speech", "Origine", "Term (IT) Crowdin", "Occorrenze SRD IT"]
@@ -81,6 +92,13 @@ DA_DECIDERE = {
     "Plant": ("Vegetale", "tipo di creatura: l'SRD scrive \"vegetale/vegetali\"; la pianta comune resta \"pianta\""),
     "Dismissible": ("Interrompere", "l'SRD scrive (I) e il verbo \"interrompere\", non \"congedabile\""),
 }
+
+# Termini inglesi (minuscolo) per cui Davide tiene la forma del glossario anche se il manuale stampa altro.
+# Si riempie dopo la revisione di docs/glossario-manuali-conflitti.md; vale solo con --manuali.
+MANUALI_RIFIUTATI = set()
+# Tipo della coppia nel glossario dai manuali -> inizio della Description del glossario Crowdin
+MANUALI_KIND = {"incantesimo": "[Spells]", "talento": "[Feats]", "abilità": "[Skills]", "caratteristica": "[",
+                "classe base": "[Classes]", "classe di prestigio": "[Classes]", "privilegio di classe": "["}
 
 # Nomi dell'SRD italiano abbinati a mano perché l'overlay usa un altro nome. Livello e scuola controllati.
 # (parse_srd_spells_it.py abbina male RIFUGIO e TRASFORMAZIONE: qui sono corretti.)
@@ -193,7 +211,58 @@ def feat_names():
             if norm_quotes(n).lower() != norm_quotes(ov_name.get(s, "")).lower()]
 
 
-def build():
+def load_manuali(path=MANUALI):
+    """Coppie a confidenza alta del glossario dai manuali, per termine inglese e tipo; scarta i termini che due
+    manuali traducono in modo diverso."""
+    if not path.exists():
+        sys.exit(f"manca {path.relative_to(ROOT)}: lanciare prima scripts/build_glossary_manuali.py")
+    by = {}
+    with open(path, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["confidenza"] == "alta":
+                by.setdefault((norm_quotes(r["EN"]).strip().lower(), r["tipo"]), []).append(r)
+    return {k: v[0] for k, v in by.items() if len({x["IT"].strip().lower() for x in v}) == 1}
+
+
+def apply_manuali(out, corpus, manuali):
+    """Precedenza SRD italiano > manuale > Crowdin sulle righe del glossario (vedi la docstring del modulo)."""
+    stats = Counter()
+    used = set()
+    for row in out:
+        en = norm_quotes(row["Term"]).strip().lower()
+        hits = [(k, m) for k, m in manuali.items() if k[0] == en
+                and row["Description"].startswith(MANUALI_KIND.get(k[1]) or "[")]
+        if not hits:
+            continue
+        k, m = hits[0]
+        used.add(k)
+        same = no_accents(m["IT"].lower()) == no_accents(row["Term (IT)"].lower())
+        if row["Origine"] == "srd_it":
+            stats["srd_confermato" if same else "srd_diverso"] += 1
+        elif same:
+            row["Origine"] = "manuale"
+            stats["confermato"] += 1
+        elif en in MANUALI_RIFIUTATI:
+            stats["rifiutato"] += 1
+        else:
+            row["Term (IT) Crowdin"] = row["Term (IT)"]
+            row["Term (IT)"] = m["IT"]
+            row["Origine"] = "manuale"
+            row["Occorrenze SRD IT"] = count(corpus, row["Term (IT)"])
+            stats["sostituito"] += 1
+    seen = {norm_quotes(r["Term"]).strip().lower() for r in out}
+    for k, m in sorted(manuali.items()):
+        if k in used or k[0] in seen:
+            continue
+        seen.add(k[0])
+        out.append({"Term": m["EN"], "Term (IT)": m["IT"], "Description": f"[Manuali] {m['tipo']} ({m['libro']})",
+                    "Part of Speech": "noun", "Origine": "manuale", "Term (IT) Crowdin": "",
+                    "Occorrenze SRD IT": count(corpus, m["IT"])})
+        stats["aggiunto"] += 1
+    return stats
+
+
+def build(manuali=False):
     with open(CROWDIN, encoding="utf-8-sig", newline="") as f:
         rows = [r for r in csv.DictReader(f) if r["Term"].strip() and r["Term (IT)"].strip()]
     corpus = load_corpus()
@@ -256,8 +325,10 @@ def build():
     dup = {k: sorted(v) for k, v in dup.items() if len({x.lower() for x in v}) > 1}
     decide = [(en, seen[en.lower()]["Term (IT)"], count(corpus, seen[en.lower()]["Term (IT)"]), it, count(corpus, it), why)
               for en, (it, why) in DA_DECIDERE.items() if en.lower() in seen]
+    man = apply_manuali(out, corpus, load_manuali()) if manuali else None
     return {"rows": out, "conflicts": conflicts, "added": added, "unver": unver, "dup": dup, "decide": decide,
-            "n_crowdin": len(rows), "n_core": len([r for r in out if not r["Description"].startswith(GENERIC)])}
+            "n_crowdin": len(rows), "n_core": len([r for r in out if not r["Description"].startswith(GENERIC)]),
+            "manuali": man}
 
 
 TITOLI = {"termine": "Termini di gioco", "talento": "Nomi dei talenti", "incantesimo": "Nomi degli incantesimi",
@@ -316,8 +387,11 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--manuali", action="store_true", help="applica anche data/glossary_manuali.csv (proposta)")
     a = ap.parse_args()
-    d = build()
+    d = build(manuali=a.manuali)
+    if d["manuali"] is not None:
+        print("glossario dai manuali:", dict(d["manuali"]))
     print(f"termini Crowdin {d['n_crowdin']}, di gioco {d['n_core']}; conflitti {len(d['conflicts'])}",
           dict(Counter(c["tipo"] for c in d["conflicts"])),
           f"aggiunti {len(d['added'])}, da decidere {len(d['decide'])}, non trovati {len(d['unver'])}, doppi {len(d['dup'])}")
