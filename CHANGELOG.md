@@ -19,6 +19,11 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
   - i livelli con una nota («Wu Jen 1 (acqua)») ora contano; con una classe scelta non compaiono più gli incantesimi senza livello.
 
 ### Cambiato
+- Valori dei campi in italiano (#39), con le misure in metri:
+  - incantesimi: componenti, tempo di lancio, raggio, bersaglio/area/effetto, durata, tiro salvezza e resistenza agli incantesimi. Tradotti 19.048 valori su 20.010 (95,2%; prima 0). Per esempio Individuazione del Magico mostra «1 azione standard», «18 m», «Nessuno»;
+  - mostri: tipo e taglia («Gigante Grande») e il blocco statistiche. Le capacità speciali sono ancora in gran parte in inglese (dal 26% al 34% tradotto);
+  - un valore si traduce intero o resta in inglese, mai a metà. Copertura per campo in `docs/campi-brevi-copertura.md`, valori rimasti in `docs/campi-brevi-non-coperti.csv`;
+  - ogni valore dice da dove viene (`field_origin` nell'overlay): `official_it` dall'SRD italiano (2.730), `deterministic_from_en` dalle regole fisse, non ufficiale.
 - Nuovo aspetto dell'app, direzione «Carte sul tavolo» (variante colori pieni; regole in `DESIGN.md`):
   - panno verde e carte con la banda del colore della scuola o del tipo; sigla della scuola scritta nella riga; gettone con livello o GS;
   - tema scuro quando lo chiede il sistema;
@@ -33,6 +38,9 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Righe della lista virtuale da 56 px (carta da 52 più 4 di stacco), intestazioni da 40 (`VS_ROW_HEIGHT`, `VS_HEADER_HEIGHT`).
 - «GS» al posto di «CR» in italiano; stringhe che erano fisse in inglese («Skill Trick», «Yes/No», «(trained)», errore dello stato traduzioni) passate a i18n.
 
+### Corretto
+- Il filtro per tipo dei mostri e il blocco statistiche funzionano anche con i valori italiani («Gigante Grande», «Temp +11», «For 23»).
+
 ### Aggiunto
 - Link diretti alle voci (#36): ogni voce ha un indirizzo con hash (`#/mostri/troll`, `#/incantesimi/fireball`; lo slug è quello inglese, uguale in ogni lingua).
   - L'app si apre sulla sezione e sulla voce dell'indirizzo, anche quando l'hash cambia (Indietro/Avanti, indirizzo scritto a mano); una voce inesistente apre solo la sezione.
@@ -43,6 +51,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
   - Test in `tests/test_routing.py`.
 - Rimandi cliccabili (#40): nelle descrizioni degli incantesimi i nomi in corsivo che coincidono esattamente con un incantesimo (italiano o inglese, senza distinguere maiuscole e accenti, mai a sé stessi, mai se il nome è ambiguo) sono link alla voce. Il clic usa `openEntry(categoria, slug)`, aggiunge una voce di cronologia con indirizzo `#/incantesimi/<slug>` e Indietro torna all'incantesimo di prima. Misurato sui dati: in italiano 356 rimandi risolti in 203 incantesimi, 267 a sé stessi (non linkati), 367 non risolti (soprattutto vecchi nomi italiani come «individuazione della magia»); in inglese 641 risolti, 705 a sé stessi, 278 non risolti. Test in `tests/test_spell_refs.py`.
 - Ogni sezione conserva il suo stato quando si va su un'altra e si torna (#41): testo cercato, menu, livelli spuntati, «Includi edizione 3.0», livelli chiusi, posizione di scorrimento e voce aperta. Lo stato sta anche in `sessionStorage` (chiave `crystalball_tabstate`): sopravvive al ricaricamento ma non alla chiusura della scheda del browser, così il giorno dopo l'app si apre pulita. Cambiando lingua i filtri restano; un valore che non esiste nell'altra lingua torna a «Tutti». «Cerca nella descrizione» resta una preferenza unica, in `localStorage`.
+- `scripts/translate_short_fields.py` (regole in `scripts/short_fields.py`): traduce i valori brevi negli overlay italiani; `--check` mostra solo i conteggi.
 - Bozze delle issue rimaste fuori dal restyling (`docs/issue-bozze/`): caratteri corrotti nei dati, doppioni nei filtri, link alle voci, indice delle Regole, uso offline, valori dei campi in inglese, rimandi tra incantesimi, filtri persi al cambio sezione, rilievi minori.
 - Il tasto Indietro del telefono ed Esc chiudono il dettaglio.
 - Preparati:

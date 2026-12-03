@@ -212,6 +212,8 @@ Come la applica `scripts/fix_books.py` (dettagli nella sua docstring):
 
 ## Modello dati (tappa 2) — fatto, ramo `feat/modello-dati`, commit locali
 
+Valori brevi (gittata, durata, tipo del mostro...): `python scripts/translate_short_fields.py`, da rilanciare dopo un merge dei dati o un cambio dei nomi italiani. L'origine di ogni valore sta in `field_origin`, campo facoltativo aggiunto senza cambiare la versione dello schema (#39): lo schema delle pagine la fissa a 1.0.0.
+
 Regole: `schemas/*.schema.json` (versione 1.0.0, dichiarata in `data/schema-version.json`). Logica comune: `scripts/provenance.py`. Migrazione già applicata a `data/`: `scripts/migrate_provenance.py` (`--check` per vedere i conteggi).
 
 - **`translation_source` e `reviewed` restano come sono.** `translation_source` dice *come* il testo è entrato, il nuovo `text_origin` dice *di chi è* il testo. Servono entrambi: `ocr` non vuol dire ufficiale.

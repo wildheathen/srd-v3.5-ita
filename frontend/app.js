@@ -96,11 +96,15 @@ const TAB_COLORS = {
   classes: '#6d4c2f', races: '#8a5a12', equipment: '#4a5450', monsters: '#6d4c2f', rules: '#0e6f86',
 };
 
+// Creature type without size and subtypes: "Large Giant (Fire)" -> "Giant", "Gigante Grande (Fuoco)" -> "Gigante"
+function monsterBaseType(type) {
+  const SIZE = /\b(?:fine|diminutive|tiny|small|medium(?:-size)?|large|huge|gargantuan|colossal|piccolissim[oa]|minuscol[oa]|minut[oa]|piccol[oa]|medi[oa]|grande|enorme|mastodontic[oa]|colossale)\b/gi;
+  return String(type || '').replace(/\s*\(.*\)/, '').replace(SIZE, '').replace(/\s+/g, ' ').trim();
+}
+
 function getMonsterTypeColor(type) {
   if (!type) return '';
-  const SIZE = /\b(?:fine|diminutive|tiny|small|medium(?:-size)?|large|huge|gargantuan|colossal|piccolissim[oa]|minuscol[oa]|minut[oa]|piccol[oa]|medi[oa]|grande|enorme|mastodontic[oa]|colossale)\b/g;
-  const base = type.toLowerCase().replace(/\s*\(.*\)/, '').replace(/,.*$/, '').replace(SIZE, '').replace(/\s+/g, ' ').trim();
-  return MONSTER_TYPE_COLORS[base] || '';
+  return MONSTER_TYPE_COLORS[monsterBaseType(type).toLowerCase().replace(/,.*$/, '').trim()] || '';
 }
 
 // Colour of the card band / row tag for an item
@@ -836,11 +840,10 @@ async function populateMonsterFilters() {
   });
 
   // Types — extract base creature type, stripping size prefix and subtypes
-  const SIZES = /^(?:Fine|Diminutive|Tiny|Small|Medium(?:-Size)?|Large|Huge|Gargantuan|Colossal)\s+/i;
   const types = new Set();
   data.forEach((m) => {
     if (m.type) {
-      const base = m.type.replace(/\s*\(.*\)/, '').replace(SIZES, '').trim();
+      const base = monsterBaseType(m.type);
       if (base) types.add(base);
     }
   });
@@ -987,7 +990,7 @@ async function renderResults() {
     const cr = document.getElementById('filter-cr')?.value;
     const mtype = document.getElementById('filter-mtype')?.value;
     if (cr) filtered = filtered.filter((m) => m.challenge_rating && crKey(m.challenge_rating) === cr);
-    if (mtype) filtered = filtered.filter((m) => m.type && m.type.replace(/\s*\(.*\)/, '').replace(/^(?:Fine|Diminutive|Tiny|Small|Medium(?:-Size)?|Large|Huge|Gargantuan|Colossal)\s+/i, '').trim() === mtype);
+    if (mtype) filtered = filtered.filter((m) => m.type && monsterBaseType(m.type) === mtype);
   } else if (currentTab === 'skills') {
     const cat = document.getElementById('filter-skill-category')?.value;
     const ability = document.getElementById('filter-ability')?.value;
@@ -1950,9 +1953,9 @@ function renderMonster(m) {
     const sp = String(m.speed).match(/^\s*([^,(]+?)\s*(?:\(([^)]*)\))?\s*(?:,(.*))?$/);
     if (sp) { cell(t('mon.speed'), sp[1], [sp[2], sp[3]].filter(Boolean).join(' · ').trim()); used.add('speed'); }
   }
-  // Saves: "Fort +11, Ref +4, Will +3"
+  // Saves: "Fort +11, Ref +4, Will +3" ("Temp +11, Rifl +4, Vol +3" in the Italian overlay)
   const sv = String(m.saves || '');
-  const fort = sv.match(/Fort\s*([+\-–]?\d+)/i), ref = sv.match(/Ref\s*([+\-–]?\d+)/i), will = sv.match(/Will\s*([+\-–]?\d+)/i);
+  const fort = sv.match(/\b(?:Fort|Temp)\s*([+\-–]?\d+)/i), ref = sv.match(/\b(?:Ref|Rifl)\s*([+\-–]?\d+)/i), will = sv.match(/\b(?:Will|Vol)\s*([+\-–]?\d+)/i);
   if (fort && ref && will) {
     cell(t('mon.fort'), fort[1].replace('–', '−')); cell(t('mon.ref'), ref[1].replace('–', '−')); cell(t('mon.will'), will[1].replace('–', '−'));
     used.add('saves');
@@ -1976,10 +1979,10 @@ function renderMonster(m) {
     html += `<div class="attacks">${attacks.map(([l, v]) => `<p class="atk"><b>${esc(l)}</b> ${escAllowInline(String(v))}</p>`).join('')}</div>`;
   }
 
-  // Abilities: "Str 23, Dex 14, Con 23, Int 6, Wis 9, Cha 6"
-  const abKeys = [['Str', 'abil.str'], ['Dex', 'abil.dex'], ['Con', 'abil.con'], ['Int', 'abil.int'], ['Wis', 'abil.wis'], ['Cha', 'abil.cha']];
+  // Abilities: "Str 23, Dex 14, Con 23, Int 6, Wis 9, Cha 6" (For, Des, Cos, Int, Sag, Car in the Italian overlay)
+  const abKeys = [['Str|For', 'abil.str'], ['Dex|Des', 'abil.dex'], ['Con|Cos', 'abil.con'], ['Int', 'abil.int'], ['Wis|Sag', 'abil.wis'], ['Cha|Car', 'abil.cha']];
   const ab = abKeys.map(([k, key]) => {
-    const x = String(m.abilities || '').match(new RegExp(`\\b${k}\\s*([\\d—–-]+)`, 'i'));
+    const x = String(m.abilities || '').match(new RegExp(`\\b(?:${k})\\s*([\\d—–-]+)`, 'i'));
     return x ? [t(key), x[1]] : null;
   });
   if (ab.every(Boolean)) {
