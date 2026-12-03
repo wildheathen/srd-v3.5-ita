@@ -121,11 +121,14 @@ Tab disponibili: **Incantesimi**, **Preparati**, **Talenti**, **Appresi**, **Abi
 
 ### Feature principali
 
-- **Virtual scrolling**: con 3.600+ spell, il DOM renderizza solo ~30-40 nodi visibili (altezza fissa 52px per riga, buffer ±15 righe). Riduce drasticamente il consumo di memoria.
+- **Virtual scrolling**: con 3.600+ spell, il DOM renderizza solo ~30-40 nodi visibili (altezza fissa 56px per riga = carta da 52px + 4px di stacco, intestazioni di livello 40px, buffer ±15 righe; costanti `VS_ROW_HEIGHT`/`VS_HEADER_HEIGHT` in `app.js`, da tenere allineate al CSS). Riduce drasticamente il consumo di memoria.
 - **Ricerca full-text**: toggle "Cerca nella descrizione" accanto alla barra di ricerca. Quando attivo, cerca anche in `desc_html` e `benefit` (con strip dei tag HTML). Preferenza salvata in localStorage.
 - **Highlighting**: i termini cercati vengono evidenziati con `<mark>` sia nella lista risultati che nel pannello dettaglio.
 - **Persistenza selezione al cambio lingua**: quando si cambia lingua (IT/EN), l'item aperto nel dettaglio resta selezionato e viene aggiornato nella nuova lingua.
-- **Touch target mobile**: bottoni min 36x36px per usabilita su dispositivi touch.
+- **Touch target mobile**: tutti i controlli almeno 44x44px.
+- **Aspetto**: direzione «Carte sul tavolo», regole e token in `DESIGN.md`; prodotto in `PRODUCT.md`. Tema scuro dal sistema (`prefers-color-scheme`).
+- **Telefono**: barra in basso (Incantesimi, Preparati, Mostri, Regole, Altro), filtri dietro il pulsante «Filtri», dettaglio a tutto schermo; il tasto Indietro ed Esc chiudono il dettaglio (`history.pushState`).
+- **Desktop largo (≥1680px)**: pannello laterale con i Preparati fissati e la scheda «Chiedi» (anteprima della futura chat MCP, vedi `docs/design/idee-future.md`); sotto i 1680px si apre a cassetto. Preferenza in `localStorage` (`crystalball_panel`).
 
 ### Incantesimi
 - Filtro scuola (dropdown), filtro classe/dominio (dropdown), filtro manuale
@@ -136,10 +139,11 @@ Tab disponibili: **Incantesimi**, **Preparati**, **Talenti**, **Appresi**, **Abi
 - Bottone **+** per aggiungere alla lista preparati
 
 ### Preparati
-- Lista incantesimi preparati con contatori uso/preparati (+/- per entrambi)
-- Persistenza in localStorage
-- Click sul nome per vedere il dettaglio dell'incantesimo
-- Indicatore visivo rosso quando tutti gli usi sono esauriti
+- Gruppi per livello; ogni incantesimo ha i pallini degli slot (pieni = liberi), «Lancia» o «Esaurito»
+- «Nuovo giorno» rimette liberi tutti gli slot; «Modifica» mostra − uso, ± preparati, rimuovi e «Cancella tutti»
+- Lancia, rimozione e Nuovo giorno mostrano un messaggio con «Annulla»
+- Persistenza in localStorage (stesso formato di prima: `prepared`, `used`)
+- Click sul nome per vedere il dettaglio dell'incantesimo; «Prepara» anche dalla testata del dettaglio
 
 ### Abilita
 - Filtro per categoria (Abilita / Trucchi / Entrambi)

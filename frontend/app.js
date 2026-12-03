@@ -15,8 +15,8 @@ let sourcesData = null;
 let sourceBookMap = null;   // reverse map: normalised source_book → abbreviation key
 
 // ── Virtual scroll state ────────────────────────────────────────────────
-const VS_ROW_HEIGHT = 64;  // px per result item (padding + margin + content)
-const VS_HEADER_HEIGHT = 36; // px per level group header
+const VS_ROW_HEIGHT = 56;  // px per result item: 52px card + 4px gap (see .result-item in style.css)
+const VS_HEADER_HEIGHT = 40; // px per level group header
 const VS_BUFFER = 15;      // extra rows above/below viewport
 let vsFilteredData = [];    // current filtered dataset for virtual scroll
 let vsDisplayMap = [];      // maps display-row-index → {type:'header',label,level,count} | {type:'item',dataIdx}
@@ -25,6 +25,7 @@ let vsTotalHeight = 0;      // total height of all rows
 let vsDataToDisplay = {};   // reverse map: dataIdx → displayIdx (for scroll-to-item)
 let vsCollapsedLevels = new Set(); // collapsed level groups (-1 = no level, 0-9 = spell levels)
 let prepCollapsedLevels = new Set(); // collapsed level groups for prepared spells tab
+let prepEditing = false;    // Prepared tab: edit controls (undo use, prepared count, remove) shown
 let vsSpellFilterCls = '';  // current class/domain filter for spell level calculation
 let vsLastRange = null;     // last rendered range {start, end} to avoid redundant renders
 
@@ -65,24 +66,65 @@ const SPELL_DOMAINS = new Set([
   'Protezione', 'Forza', 'Sole', 'Viaggio', 'Inganno', 'Guerra', 'Acqua',
 ]);
 
-// School-of-magic color map (EN + IT names)
+// School-of-magic color map (EN + IT names). Deep colours: white text on them is >= 4.5:1 (DESIGN.md).
 const SCHOOL_COLORS = {
-  'abjuration': '#4fc3f7', 'abiurazione': '#4fc3f7',
-  'conjuration': '#81c784', 'evocazione': '#81c784',
-  'divination': '#90caf9', 'divinazione': '#90caf9',
-  'enchantment': '#f48fb1', 'ammaliamento': '#f48fb1',
-  'evocation': '#ff8a65', 'invocazione': '#ff8a65',
-  'illusion': '#ce93d8', 'illusione': '#ce93d8',
-  'necromancy': '#ef5350', 'necromanzia': '#ef5350',
-  'transmutation': '#ffd54f', 'trasmutazione': '#ffd54f',
-  'universal': '#b0bec5', 'universale': '#b0bec5',
+  'abjuration': '#2456a6', 'abiurazione': '#2456a6',
+  'conjuration': '#8a5a12', 'evocazione': '#8a5a12',
+  'divination': '#0e6f86', 'divinazione': '#0e6f86',
+  'enchantment': '#a32a62', 'ammaliamento': '#a32a62',
+  'evocation': '#b8320b', 'invocazione': '#b8320b',
+  'illusion': '#5a3f9e', 'illusione': '#5a3f9e',
+  'necromancy': '#3f4b46', 'necromanzia': '#3f4b46',
+  'transmutation': '#2a7034', 'trasmutazione': '#2a7034',
+  'universal': '#5b6670', 'universale': '#5b6670',
   // Tome of Battle disciplines
-  'desert wind': '#ff7043', 'devoted spirit': '#7986cb',
-  'diamond mind': '#4dd0e1', 'iron heart': '#90a4ae',
-  'setting sun': '#ffb74d', 'shadow hand': '#78909c',
-  'stone dragon': '#a1887f', 'tiger claw': '#e57373',
-  'white raven': '#e0e0e0',
+  'desert wind': '#b8320b', 'devoted spirit': '#2456a6',
+  'diamond mind': '#0e6f86', 'iron heart': '#4a5450',
+  'setting sun': '#8a5a12', 'shadow hand': '#3f4b46',
+  'stone dragon': '#6d4c2f', 'tiger claw': '#a32a62',
+  'white raven': '#5b6670',
 };
+
+// Creature type → card colour (base type, English as in the data)
+const MONSTER_TYPE_COLORS = {
+  'aberration': '#5a3f9e', 'animal': '#8a5a12', 'construct': '#4a5450', 'dragon': '#a32a62',
+  'elemental': '#b8320b', 'fey': '#2a7034', 'giant': '#6d4c2f', 'humanoid': '#2456a6',
+  'magical beast': '#a32a62', 'monstrous humanoid': '#6d4c2f', 'ooze': '#2a7034',
+  'outsider': '#2456a6', 'plant': '#2a7034', 'undead': '#3f4b46', 'vermin': '#8a5a12',
+  'deathless': '#5b6670',
+  // Italian names (the overlay may translate the type)
+  'aberrazione': '#5a3f9e', 'animale': '#8a5a12', 'costrutto': '#4a5450', 'drago': '#a32a62',
+  'elementale': '#b8320b', 'folletto': '#2a7034', 'gigante': '#6d4c2f', 'umanoide': '#2456a6',
+  'bestia magica': '#a32a62', 'umanoide mostruoso': '#6d4c2f', 'melma': '#2a7034',
+  'esterno': '#2456a6', 'vegetale': '#2a7034', 'non morto': '#3f4b46', 'parassita': '#8a5a12',
+};
+
+// Default card colour per section when there is no school or creature type
+const TAB_COLORS = {
+  spells: '#5b6670', prepared: '#5b6670', feats: '#2456a6', learned: '#2456a6', skills: '#2a7034',
+  classes: '#6d4c2f', races: '#8a5a12', equipment: '#4a5450', monsters: '#6d4c2f', rules: '#0e6f86',
+};
+
+function getMonsterTypeColor(type) {
+  if (!type) return '';
+  const SIZE = /\b(?:fine|diminutive|tiny|small|medium(?:-size)?|large|huge|gargantuan|colossal|piccolissim[oa]|minuscol[oa]|minut[oa]|piccol[oa]|medi[oa]|grande|enorme|mastodontic[oa]|colossale)\b/g;
+  const base = type.toLowerCase().replace(/\s*\(.*\)/, '').replace(/,.*$/, '').replace(SIZE, '').replace(/\s+/g, ' ').trim();
+  return MONSTER_TYPE_COLORS[base] || '';
+}
+
+// Colour of the card band / row tag for an item
+function cardColor(item, tab) {
+  if (tab === 'spells' || tab === 'prepared') return getSchoolColor(item.school) || TAB_COLORS.spells;
+  if (tab === 'monsters') return getMonsterTypeColor(item.type) || TAB_COLORS.monsters;
+  return TAB_COLORS[tab] || TAB_COLORS.spells;
+}
+
+// Three-letter school abbreviation, written out (the colour is never the only signal)
+function schoolAbbr(school) {
+  if (!school) return '';
+  const first = school.split(/[\/(]/)[0].trim();
+  return first.slice(0, 3);
+}
 
 function getSchoolColor(school) {
   if (!school) return '';
@@ -169,14 +211,15 @@ function removeLearned(slug) {
 
 // ── Data loading (static JSON + i18n overlay) ────────────────────────────
 
-async function loadData(category) {
+// quiet: load without touching the results list (side panel, background lookups)
+async function loadData(category, { quiet = false } = {}) {
   if (category === 'prepared' || category === 'learned') return null; // handled separately
   const lang = getCurrentLang();
   const cacheKey = `${category}_${lang}`;
 
   if (dataCache[cacheKey]) return dataCache[cacheKey];
 
-  resultsList.innerHTML = `<div class="loading">${t('msg.loading')}</div>`;
+  if (!quiet) resultsList.innerHTML = `<div class="loading">${t('msg.loading')}</div>`;
 
   try {
     // Load base EN data (always cached under raw key)
@@ -202,7 +245,7 @@ async function loadData(category) {
     return data;
   } catch (err) {
     console.error(`Failed to load ${category}:`, err);
-    resultsList.innerHTML = `<div class="no-results">${t('msg.load_error', { category })}</div>`;
+    if (!quiet) resultsList.innerHTML = `<div class="no-results">${t('msg.load_error', { category })}</div>`;
     return null;
   }
 }
@@ -215,12 +258,19 @@ function clearAllDataCache() {
 
 document.querySelectorAll('.tab').forEach((btn) => {
   btn.addEventListener('click', () => {
-    document.querySelector('.tab.active').classList.remove('active');
+    const prev = document.querySelector('.tab.active');
+    prev.classList.remove('active');
+    prev.setAttribute('aria-selected', 'false');
     btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
     currentTab = btn.dataset.tab;
+    document.body.dataset.tab = currentTab;
     searchInput.value = '';
     searchClear.classList.add('hidden');
     detailPanel.classList.add('hidden');
+    forgetDetailHistory();
+    setMoreOpen(false);
+    syncBottomBar();
     const hideSearch = currentTab === 'prepared' || currentTab === 'learned' || currentTab === 'translation-status';
     searchInput.closest('.search-wrapper').style.display = hideSearch ? 'none' : '';
     buildFilters();
@@ -257,11 +307,13 @@ function initLangSwitcher() {
     clearAllDataCache();
     await loadI18n(sel.value);
     updateTabLabels();
+    updateStaticLabels();
     searchInput.placeholder = t('search.placeholder');
     const ftLabel = document.getElementById('fulltext-text');
     if (ftLabel) ftLabel.textContent = t('search.fulltext');
     buildFilters();
     await renderResults();
+    renderSidePanel();
     // Re-select same item after language switch
     if (prevSlug && prevTab === currentTab) {
       // For prepared/learned tabs, reload the item from the source data
@@ -289,9 +341,9 @@ function initLangSwitcher() {
           });
         }
       }
-      if (!item) detailPanel.classList.add('hidden');
+      if (!item) closeDetail();
     } else {
-      detailPanel.classList.add('hidden');
+      closeDetail();
     }
   });
 }
@@ -448,18 +500,21 @@ function buildFilters() {
     filtersDiv.querySelector('#filter-show-30').addEventListener('change', renderResults);
   } else if (currentTab === 'prepared') {
     filtersDiv.innerHTML = `
-      <button id="clear-prepared" class="level-toggle" style="color: #e57373;">${t('btn.clear_prepared')}</button>
+      <button id="clear-prepared" class="level-toggle danger" type="button">${t('btn.clear_prepared')}</button>
       <span id="result-count"></span>
     `;
     filtersDiv.querySelector('#clear-prepared').addEventListener('click', () => {
       if (confirm(t('msg.confirm_clear'))) {
+        const before = loadPrepared();
         savePrepared({});
         renderResults();
+        renderSidePanel();
+        showUndoToast(t('toast.cleared'), () => { savePrepared(before); renderResults(); renderSidePanel(); });
       }
     });
   } else if (currentTab === 'learned') {
     filtersDiv.innerHTML = `
-      <button id="clear-learned" class="level-toggle" style="color: #e57373;">${t('btn.clear_learned')}</button>
+      <button id="clear-learned" class="level-toggle danger" type="button">${t('btn.clear_learned')}</button>
       <span id="result-count"></span>
     `;
     filtersDiv.querySelector('#clear-learned').addEventListener('click', () => {
@@ -477,6 +532,35 @@ function buildFilters() {
   } else {
     filtersDiv.innerHTML = '<span id="result-count"></span>';
   }
+  afterBuildFilters();
+}
+
+// The result count stays visible next to the "Filters" button, also when the filters are folded away
+function afterBuildFilters() {
+  const bar = document.getElementById('search-bar');
+  bar.querySelectorAll(':scope > #result-count').forEach((el) => el.remove());
+  const count = filtersDiv.querySelector('#result-count');
+  if (count) {
+    count.setAttribute('aria-live', 'polite');
+    bar.insertBefore(count, filtersDiv);
+  }
+  filtersDiv.querySelectorAll('select').forEach((sel) => {
+    if (!sel.getAttribute('aria-label') && sel.options.length) sel.setAttribute('aria-label', sel.options[0].textContent);
+  });
+  filtersDiv.querySelectorAll('button').forEach((b) => { if (!b.getAttribute('type')) b.setAttribute('type', 'button'); });
+  filtersDiv.addEventListener('change', updateFilterCount);
+  updateFilterCount();
+}
+
+// Number of active filters, shown on the "Filters" button
+function updateFilterCount() {
+  let n = 0;
+  filtersDiv.querySelectorAll('select').forEach((sel) => { if (sel.value) n++; });
+  const levels = filtersDiv.querySelectorAll('#filter-levels input');
+  if (levels.length && [...levels].some((cb) => !cb.checked)) n++;
+  filtersDiv.querySelectorAll('input[type=checkbox]:not(#filter-levels input)').forEach((cb) => { if (cb.checked) n++; });
+  const badge = document.getElementById('filters-n');
+  if (badge) { badge.textContent = String(n); badge.hidden = n === 0; }
 }
 
 async function populateSpellFilters() {
@@ -566,7 +650,7 @@ async function populateMonsterFilters() {
   });
   const crSel = document.getElementById('filter-cr');
   crs.forEach((cr) => {
-    crSel.innerHTML += `<option value="${esc(cr)}">CR ${esc(cr)}</option>`;
+    crSel.innerHTML += `<option value="${esc(cr)}">${t('meta.cr')} ${esc(cr)}</option>`;
   });
 
   // Types — extract base creature type, stripping size prefix and subtypes
@@ -754,6 +838,7 @@ async function renderResults() {
   // Update count
   const countEl = document.getElementById('result-count');
   if (countEl) countEl.textContent = t('msg.results_count', { count: filtered.length });
+  updateFilterCount();
 
   if (filtered.length === 0) {
     vsFilteredData = [];
@@ -887,8 +972,8 @@ function vsCreateRow(displayIdx, prepared, learned, q) {
   if (entry.type === 'header') {
     div.className = `level-group-header${entry.collapsed ? ' collapsed' : ''}`;
     div.dataset.level = String(entry.level);
-    div.setAttribute('style', `position:absolute;top:${top}px;left:0;right:0;height:${h}px;box-sizing:border-box;display:flex;align-items:center`);
-    div.innerHTML = `<span class="level-chevron">${entry.collapsed ? '\u25B8' : '\u25BE'}</span>${esc(entry.label)}<span class="level-count">${entry.count}</span>`;
+    div.setAttribute('style', `position:absolute;top:${top}px;left:0;right:0;height:${h}px;box-sizing:border-box`);
+    div.innerHTML = `<button type="button" class="level-toggle-btn" aria-expanded="${entry.collapsed ? 'false' : 'true'}"><svg class="icon level-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="level-name">${esc(entry.label)}</span><span class="level-count">${entry.count}</span></button>`;
     return div;
   }
 
@@ -898,32 +983,37 @@ function vsCreateRow(displayIdx, prepared, learned, q) {
   if (currentTab === 'spells') {
     const p = prepared[item.slug];
     if (p) {
-      const allUsed = p.used >= p.prepared;
-      actionHtml = `<span class="prep-badge ${allUsed ? 'exhausted' : ''}">${p.used}/${p.prepared}</span>`
-        + `<button class="prep-btn prep-btn-active" data-idx="${entry.dataIdx}" title="${t('btn.add_prep')}">+</button>`;
+      const free = Math.max(0, p.prepared - p.used);
+      actionHtml = `<span class="prep-badge ${free === 0 ? 'exhausted' : ''}" title="${t('prep.free_badge_title')}">${free}/${p.prepared}</span>`
+        + `<button class="prep-btn prep-btn-active" type="button" data-idx="${entry.dataIdx}" title="${t('btn.add_prep')}" aria-label="${t('btn.add_prep')}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>`;
     } else {
-      actionHtml = `<button class="prep-btn" data-idx="${entry.dataIdx}" title="${t('btn.prepare_spell')}">+</button>`;
+      actionHtml = `<button class="prep-btn" type="button" data-idx="${entry.dataIdx}" title="${t('btn.prepare_spell')}" aria-label="${t('btn.prepare_spell')}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>`;
     }
   } else if (currentTab === 'feats') {
     const isLearned = !!learned[item.slug];
-    actionHtml = `<button class="learn-btn ${isLearned ? 'learn-btn-active' : ''}" data-idx="${entry.dataIdx}" title="${isLearned ? t('btn.unlearn_feat') : t('btn.learn_feat')}">\u2713</button>`;
+    const label = isLearned ? t('btn.unlearn_feat') : t('btn.learn_feat');
+    actionHtml = `<button class="learn-btn ${isLearned ? 'learn-btn-active' : ''}" type="button" data-idx="${entry.dataIdx}" title="${label}" aria-label="${label}" aria-pressed="${isLearned}"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>`;
   }
   const isPrepared = currentTab === 'spells' && prepared[item.slug];
   const isLearned = currentTab === 'feats' && learned[item.slug];
-  const schoolStyle = currentTab === 'spells' && item.school ? ` style="--school-clr: ${getSchoolColor(item.school)}"` : '';
+  let tagHtml = '';
+  if (currentTab === 'spells' && item.school) {
+    tagHtml = `<span class="row-tag" title="${esc(item.school)}">${esc(schoolAbbr(item.school))}</span>`;
+  } else if (currentTab === 'monsters' && item.challenge_rating) {
+    tagHtml = `<span class="row-tag" title="${t('detail.monster.cr')}">${esc(item.challenge_rating)}</span>`;
+  }
   const nameHtml = q ? highlightText(item.name, q) : esc(item.name);
-  const enNameHtml = item._name_en ? `<span class="name-en">${q ? highlightText(item._name_en, q) : esc(item._name_en)}</span>` : '';
-  div.className = `result-item ${isPrepared ? 'is-prepared' : ''} ${isLearned ? 'is-learned' : ''}`.trim();
+  const enNameHtml = item._name_en ? `<span class="name-en" lang="en">${q ? highlightText(item._name_en, q) : esc(item._name_en)}</span>` : '';
+  div.className = `result-item ${tagHtml ? 'has-tag' : ''} ${isPrepared ? 'is-prepared' : ''} ${isLearned ? 'is-learned' : ''}`.replace(/\s+/g, ' ').trim();
   div.dataset.dataIdx = entry.dataIdx;
   div.dataset.slug = item.slug || '';
-  div.setAttribute('style', `position:absolute;top:${top}px;left:0;right:0;height:${VS_ROW_HEIGHT}px;box-sizing:border-box${schoolStyle ? ';--school-clr:' + getSchoolColor(item.school) : ''}`);
-  div.innerHTML = `<div class="result-row">
-    <div class="result-text">
-      <div class="name"><span class="name-text">${nameHtml}</span>${renderSourceBadge(item)}${enNameHtml}</div>
-      ${meta ? `<div class="meta">${esc(meta)}</div>` : ''}
-    </div>
-    ${actionHtml}
-  </div>`;
+  div.setAttribute('style', `position:absolute;top:${top}px;left:0;right:0;height:${VS_ROW_HEIGHT}px;box-sizing:border-box;--sc:${cardColor(item, currentTab)}`);
+  div.innerHTML = `${tagHtml}<button type="button" class="result-text">
+      <span class="name"><span class="name-text">${nameHtml}</span>${enNameHtml}</span>
+      ${meta ? `<span class="meta">${esc(meta)}</span>` : ''}
+    </button>
+    <span class="row-source">${renderSourceBadge(item)}</span>
+    ${actionHtml}`;
   return div;
 }
 
@@ -1006,6 +1096,8 @@ function vsHandleClick(e) {
       vsCollapsedLevels.add(level);
     }
     vsRebuildDisplayMap();
+    const again = resultsList.querySelector(`.level-group-header[data-level="${level}"] button`);
+    if (again) again.focus();
     return;
   }
 
@@ -1013,14 +1105,14 @@ function vsHandleClick(e) {
   if (prepBtn) {
     e.stopPropagation();
     const item = vsFilteredData[parseInt(prepBtn.dataset.idx)];
-    if (item) { addPrepared(item); renderResults(); }
+    if (item) { addPrepared(item); renderResults(); renderSidePanel(); refreshDetailActions(); }
     return;
   }
   const learnBtn = e.target.closest('.learn-btn');
   if (learnBtn) {
     e.stopPropagation();
     const item = vsFilteredData[parseInt(learnBtn.dataset.idx)];
-    if (item) { toggleLearned(item); renderResults(); }
+    if (item) { toggleLearned(item); renderResults(); refreshDetailActions(); }
     return;
   }
   const row = e.target.closest('.result-item');
@@ -1098,96 +1190,40 @@ async function renderPreparedList() {
     levelGroups[levelGroups.length - 1].items.push(p);
   }
 
-  let html = '';
+  const totals = entries.reduce((acc, p) => {
+    acc.total += p.prepared;
+    acc.free += Math.max(0, p.prepared - p.used);
+    return acc;
+  }, { total: 0, free: 0 });
+
+  let html = `<div class="prep-head">
+    <p class="prep-sub">${freeLabel('prep.free_total', totals.free, totals.total)}</p>
+    <div class="prep-actions">
+      <button type="button" class="btn on-felt prep-new-day"><svg class="icon" aria-hidden="true"><use href="#i-dawn"/></svg>${t('prep.new_day')}</button>
+      <button type="button" class="btn on-felt prep-edit-toggle" aria-pressed="${prepEditing}">${prepEditing ? t('prep.done') : t('prep.edit')}</button>
+    </div>
+  </div>`;
   for (const group of levelGroups) {
     const label = group.level === -1
       ? t('spell.no_level_header')
       : t('spell.level_header', { level: group.level });
     const collapsed = prepCollapsedLevels.has(group.level);
-    html += `<div class="level-group-header${collapsed ? ' collapsed' : ''}" data-prep-level="${group.level}" style="display:flex;align-items:center">`;
-    html += `<span class="level-chevron">${collapsed ? '\u25B8' : '\u25BE'}</span>${esc(label)}<span class="level-count">${group.items.length}</span>`;
-    html += `</div>`;
+    const gTotal = group.items.reduce((a, p) => a + p.prepared, 0);
+    const gFree = group.items.reduce((a, p) => a + Math.max(0, p.prepared - p.used), 0);
+    html += `<section class="prep-group${collapsed ? ' collapsed' : ''}">`;
+    html += `<button type="button" class="level-group-header prep-group-header${collapsed ? ' collapsed' : ''}" data-prep-level="${group.level}" aria-expanded="${!collapsed}">`;
+    html += `<svg class="icon level-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="level-name">${esc(label)}</span><span class="level-count">${freeLabel('prep.level_free', gFree, gTotal)}</span>`;
+    html += `</button>`;
     if (!collapsed) {
       for (const p of group.items) {
-        const allUsed = p.used >= p.prepared;
-        const schoolClr = getSchoolColor(p.school);
-        const schoolStyle = schoolClr ? ` style="--school-clr: ${schoolClr}"` : '';
-        const meta = [p.school, p.level].filter(Boolean).join(' — ');
-        html += `<div class="result-item prepared-item ${allUsed ? 'all-used' : ''}" data-slug="${esc(p.slug)}"${schoolStyle}>
-      <div class="prep-info">
-        <div class="prep-name">${esc(p.name)}${p._name_en ? `<span class="name-en">${esc(p._name_en)}</span>` : ''}</div>
-        ${meta ? `<div class="meta">${esc(meta)}</div>` : ''}
-      </div>
-      <div class="prep-controls">
-        <div class="prep-counter">
-          <button class="counter-btn use-minus" data-slug="${esc(p.slug)}" title="${t('btn.undo_use')}">-</button>
-          <span class="prep-usage ${allUsed ? 'exhausted' : ''}">${p.used}/${p.prepared}</span>
-          <button class="counter-btn use-plus" data-slug="${esc(p.slug)}" title="${t('btn.use')}">+</button>
-        </div>
-        <div class="prep-adjust">
-          <button class="counter-btn prep-minus" data-slug="${esc(p.slug)}" title="${t('btn.less_prepared')}">-</button>
-          <span class="prep-label">prep</span>
-          <button class="counter-btn prep-plus" data-slug="${esc(p.slug)}" title="${t('btn.more_prepared')}">+</button>
-        </div>
-        <button class="remove-btn" data-slug="${esc(p.slug)}" title="${t('btn.remove')}">&times;</button>
-      </div>
-    </div>`;
+        html += renderPreparedItem(p, prepEditing);
       }
     }
+    html += `</section>`;
   }
   resultsList.innerHTML = html;
-
-  // Event: click on prep-info area to show spell detail
-  resultsList.querySelectorAll('.prep-info').forEach((el) => {
-    el.addEventListener('click', async () => {
-      const slug = el.closest('[data-slug]').dataset.slug;
-      const spells = await loadData('spells');
-      if (!spells) return;
-      const spell = spells.find((s) => s.slug === slug);
-      if (spell) showDetail(spell, 'spells');
-    });
-  });
-
-  // Event: use +/-
-  resultsList.querySelectorAll('.use-plus').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      updatePreparedCount(btn.dataset.slug, 'used', 1);
-      renderPreparedList();
-    });
-  });
-  resultsList.querySelectorAll('.use-minus').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      updatePreparedCount(btn.dataset.slug, 'used', -1);
-      renderPreparedList();
-    });
-  });
-
-  // Event: prepared +/-
-  resultsList.querySelectorAll('.prep-plus').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      updatePreparedCount(btn.dataset.slug, 'prepared', 1);
-      renderPreparedList();
-    });
-  });
-  resultsList.querySelectorAll('.prep-minus').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const p = loadPrepared();
-      if (p[btn.dataset.slug] && p[btn.dataset.slug].prepared <= 1) {
-        removePrepared(btn.dataset.slug);
-      } else {
-        updatePreparedCount(btn.dataset.slug, 'prepared', -1);
-      }
-      renderPreparedList();
-    });
-  });
-
-  // Event: remove
-  resultsList.querySelectorAll('.remove-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      removePrepared(btn.dataset.slug);
-      renderPreparedList();
-    });
-  });
+  document.body.classList.toggle('prep-editing', prepEditing);
+  bindPreparedEvents(resultsList, renderPreparedList);
 
   // Event: toggle level group collapse
   resultsList.querySelectorAll('.level-group-header[data-prep-level]').forEach((hdr) => {
@@ -1199,6 +1235,127 @@ async function renderPreparedList() {
         prepCollapsedLevels.add(level);
       }
       renderPreparedList();
+    });
+  });
+  resultsList.querySelector('.prep-edit-toggle').addEventListener('click', () => {
+    prepEditing = !prepEditing;
+    renderPreparedList();
+  });
+}
+
+// "1 slot libero" / "2 slot liberi": the singular has its own key
+function freeLabel(key, free, total) {
+  return t(free === 1 ? key + '_one' : key, { free, total });
+}
+
+// One prepared spell: slots as pips (filled = free), "Cast", and the edit controls
+function renderPreparedItem(p, editing) {
+  const free = Math.max(0, p.prepared - p.used);
+  const allUsed = free === 0;
+  const color = getSchoolColor(p.school) || TAB_COLORS.spells;
+  const pips = Array.from({ length: Math.min(p.prepared, 9) }, (_, i) =>
+    `<i class="pip${i < free ? '' : ' used'}"></i>`).join('') + (p.prepared > 9 ? '<span class="pip-more">+</span>' : '');
+  const slug = esc(p.slug);
+  let html = `<div class="result-item prepared-item ${allUsed ? 'all-used' : ''}" data-slug="${slug}" style="--sc:${color}">
+    ${p.school ? `<span class="row-tag" title="${esc(p.school)}">${esc(schoolAbbr(p.school))}</span>` : '<span></span>'}
+    <button type="button" class="prep-info">
+      <span class="prep-name">${esc(p.name)}</span>${p._name_en ? `<span class="name-en" lang="en">${esc(p._name_en)}</span>` : ''}
+    </button>
+    <span class="pips" role="img" aria-label="${t('prep.slots_aria', { free, total: p.prepared })}">${pips}</span>
+    ${allUsed
+      ? `<span class="prep-spent">${t('prep.spent')}</span>`
+      : `<button type="button" class="cast-btn use-plus" data-slug="${slug}">${t('prep.cast')}</button>`}`;
+  if (editing) {
+    html += `<div class="prep-controls">
+        <button type="button" class="counter-btn use-minus" data-slug="${slug}" ${p.used ? '' : 'disabled'}><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>${t('btn.undo_use')}</button>
+        <span class="prep-adjust">
+          <button type="button" class="counter-btn prep-minus" data-slug="${slug}" aria-label="${t('btn.less_prepared')}">−</button>
+          <span class="prep-usage">${p.prepared} ${t('prep.prepared_label')}</span>
+          <button type="button" class="counter-btn prep-plus" data-slug="${slug}" aria-label="${t('btn.more_prepared')}">+</button>
+        </span>
+        <button type="button" class="remove-btn" data-slug="${slug}"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>${t('btn.remove')}</button>
+      </div>`;
+  }
+  html += `</div>`;
+  return html;
+}
+
+// Events shared by the Prepared tab and the side panel. rerender: function that redraws the caller.
+function bindPreparedEvents(root, rerender) {
+  const refreshAll = () => {
+    rerender();
+    if (rerender !== renderPreparedList && currentTab === 'prepared') renderPreparedList();
+    if (rerender !== renderSidePanel) renderSidePanel();
+    if (currentTab === 'spells') { vsLastRange = null; vsRenderVisible(); }
+    refreshDetailActions();
+  };
+  // the name as shown (current language), else the one saved when the spell was prepared
+  const nameOf = (slug) => {
+    const shown = root.querySelector(`[data-slug="${CSS.escape(slug)}"] .prep-name`);
+    if (shown) return shown.textContent;
+    const p = loadPrepared()[slug];
+    return p ? p.name : slug;
+  };
+
+  root.querySelectorAll('.prep-info').forEach((el) => {
+    el.addEventListener('click', async () => {
+      const slug = el.closest('[data-slug]').dataset.slug;
+      const spells = await loadData('spells', { quiet: true });
+      if (!spells) return;
+      const spell = spells.find((s) => s.slug === slug);
+      if (spell) showDetail(spell, 'spells');
+    });
+  });
+  root.querySelectorAll('.use-plus').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const before = loadPrepared();
+      updatePreparedCount(btn.dataset.slug, 'used', 1);
+      refreshAll();
+      showUndoToast(t('toast.cast', { name: nameOf(btn.dataset.slug) }), () => { savePrepared(before); refreshAll(); });
+    });
+  });
+  root.querySelectorAll('.use-minus').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      updatePreparedCount(btn.dataset.slug, 'used', -1);
+      refreshAll();
+    });
+  });
+  root.querySelectorAll('.prep-plus').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      updatePreparedCount(btn.dataset.slug, 'prepared', 1);
+      refreshAll();
+    });
+  });
+  root.querySelectorAll('.prep-minus').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const before = loadPrepared();
+      const name = nameOf(btn.dataset.slug);
+      if (before[btn.dataset.slug] && before[btn.dataset.slug].prepared <= 1) {
+        removePrepared(btn.dataset.slug);
+        showUndoToast(t('toast.removed', { name }), () => { savePrepared(before); refreshAll(); });
+      } else {
+        updatePreparedCount(btn.dataset.slug, 'prepared', -1);
+      }
+      refreshAll();
+    });
+  });
+  root.querySelectorAll('.remove-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const before = loadPrepared();
+      const name = nameOf(btn.dataset.slug);
+      removePrepared(btn.dataset.slug);
+      refreshAll();
+      showUndoToast(t('toast.removed', { name }), () => { savePrepared(before); refreshAll(); });
+    });
+  });
+  root.querySelectorAll('.prep-new-day').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const before = loadPrepared();
+      const p = loadPrepared();
+      Object.values(p).forEach((e) => { e.used = 0; });
+      savePrepared(p);
+      refreshAll();
+      showUndoToast(t('toast.new_day'), () => { savePrepared(before); refreshAll(); });
     });
   });
 }
@@ -1229,9 +1386,9 @@ async function renderLearnedList() {
   entries.sort((a, b) => a.name.localeCompare(b.name));
 
   resultsList.innerHTML = entries.map((l) => {
-    return `<div class="result-item learned-item" data-slug="${esc(l.slug)}">
-      <div class="learned-name">${esc(l.name)}${l._name_en ? `<span class="name-en">${esc(l._name_en)}</span>` : ''}</div>
-      <button class="remove-btn" data-slug="${esc(l.slug)}" title="${t('btn.remove')}">&times;</button>
+    return `<div class="result-item learned-item" data-slug="${esc(l.slug)}" style="--sc:${TAB_COLORS.feats}">
+      <button type="button" class="learned-name"><span class="name-text">${esc(l.name)}</span>${l._name_en ? `<span class="name-en" lang="en">${esc(l._name_en)}</span>` : ''}</button>
+      <button type="button" class="remove-btn" data-slug="${esc(l.slug)}" title="${t('btn.remove')}" aria-label="${t('btn.remove')}"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>`;
   }).join('');
 
@@ -1249,8 +1406,12 @@ async function renderLearnedList() {
   // Remove buttons
   resultsList.querySelectorAll('.remove-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
+      const before = loadLearned();
+      const name = (before[btn.dataset.slug] || {}).name || btn.dataset.slug;
       removeLearned(btn.dataset.slug);
       renderLearnedList();
+      refreshDetailActions();
+      showUndoToast(t('toast.removed', { name }), () => { saveLearned(before); renderLearnedList(); refreshDetailActions(); });
     });
   });
 }
@@ -1258,17 +1419,17 @@ async function renderLearnedList() {
 function getMeta(item) {
   switch (currentTab) {
     case 'spells':
-      return [item.school, item.level].filter(Boolean).join(' — ');
+      return [item.school, item.level].filter(Boolean).join(' · ');
     case 'feats':
       return item.type || '';
     case 'skills':
-      if (item.category === 'skill_trick') return 'Skill Trick';
-      return [item.key_ability, item.trained_only ? '(trained)' : ''].filter(Boolean).join(' ');
+      if (item.category === 'skill_trick') return t('meta.skill_trick');
+      return [item.key_ability, item.trained_only ? t('meta.trained') : ''].filter(Boolean).join(' ');
     case 'classes': {
       const parts = [];
       if (item.is_prestige === 'True' || item.is_prestige === true) parts.push(t('detail.class.prestige'));
       if (item.hit_die) parts.push(item.hit_die);
-      return parts.join(' — ');
+      return parts.join(' · ');
     }
     case 'races':
       return item.size || '';
@@ -1277,7 +1438,7 @@ function getMeta(item) {
       return cat === 'weapon' ? t('cat.weapon') : cat === 'armor' ? t('cat.armor') : cat === 'goods' ? t('cat.goods_short') : cat;
     }
     case 'monsters':
-      return [item.type, item.challenge_rating ? `CR ${item.challenge_rating}` : ''].filter(Boolean).join(' — ');
+      return [item.type, item.challenge_rating ? `${t('meta.cr')} ${item.challenge_rating}` : ''].filter(Boolean).join(' · ');
     case 'rules':
       return '';
     default:
@@ -1287,23 +1448,116 @@ function getMeta(item) {
 
 // ── Detail view ──────────────────────────────────────────────────────────
 
+const TAB_LABEL_KEYS = {
+  spells: 'tab.spells', prepared: 'tab.prepared', feats: 'tab.feats', learned: 'tab.learned',
+  skills: 'tab.skills', classes: 'tab.classes', races: 'tab.races', equipment: 'tab.equipment',
+  monsters: 'tab.monsters', rules: 'tab.rules', 'translation-status': 'tab.translation_status',
+};
+let detailItem = null;      // item shown in the detail panel
+let detailTab = null;       // its section (spells, feats, ...)
+
 function showDetail(item, overrideTab) {
   const tab = overrideTab || currentTab;
+  const wasHidden = detailPanel.classList.contains('hidden');
+  detailItem = item;
+  detailTab = tab;
   detailPanel.classList.remove('hidden');
   detailPanel.dataset.activeSlug = item.slug || '';
-  detailPanel.innerHTML = `<button class="detail-close" aria-label="Chiudi">&times;</button>` + renderDetail(item, tab);
-  detailPanel.querySelector('.detail-close').addEventListener('click', () => {
-    detailPanel.classList.add('hidden');
-    // After closing on mobile, the list becomes visible again (CSS :has).
-    // Force re-render since vsRenderVisible may have been a no-op while hidden.
-    vsLastRange = null;
-    requestAnimationFrame(() => vsRenderVisible());
-  });
-  // On mobile, CSS :has() hides the list+search when detail is visible.
-  // Scroll to top so the detail panel is immediately readable.
-  if (window.matchMedia('(max-width: 768px)').matches) {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+  detailPanel.setAttribute('role', 'region');
+  detailPanel.setAttribute('aria-label', item.name || '');
+  // the back label names the list the user came from
+  const backLabel = t(TAB_LABEL_KEYS[currentTab] || TAB_LABEL_KEYS[tab]);
+  detailPanel.innerHTML = `<div class="detail-head">
+      <button type="button" class="detail-back"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span>${esc(backLabel)}</span></button>
+      <span class="detail-head-title">${esc(item.name)}</span>
+      <span class="detail-actions"></span>
+      <button type="button" class="detail-close" aria-label="${t('detail.close')}" title="${t('detail.close')}"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <article class="card" style="--sc:${cardColor(item, tab)}">${renderDetail(item, tab)}</article>`;
+  // a text still in English says so (with lang="en" for screen readers)
+  if (getCurrentLang() !== 'en' && item.language === 'en') {
+    detailPanel.querySelectorAll('.desc-html').forEach((d, i) => {
+      d.setAttribute('lang', 'en');
+      if (i === 0) d.insertAdjacentHTML('beforebegin', `<p class="lang-note">${t('detail.english_note')}</p>`);
+    });
   }
+  splitCard(detailPanel.querySelector('.card'));
+  refreshDetailActions();
+  detailPanel.querySelector('.detail-close').addEventListener('click', () => closeDetail());
+  detailPanel.querySelector('.detail-back').addEventListener('click', () => closeDetail());
+  detailPanel.scrollTop = 0;
+  // The phone's Back button closes the detail instead of leaving the app
+  if (!(history.state && history.state.cbDetail)) history.pushState({ cbDetail: true }, '');
+  // On the phone the detail replaces the list: start at the top, focus the back button
+  if (window.matchMedia('(max-width: 959px)').matches) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (wasHidden) detailPanel.querySelector('.detail-back').focus({ preventScroll: true });
+  }
+}
+
+// Card in two parts: data (band, fields, stat block) and text (description, English rules, citation).
+// On a narrow screen they stack in that order; on a wide one (CSS container query) they sit side by side.
+function splitCard(card) {
+  if (!card) return;
+  const side = document.createElement('div');
+  side.className = 'card-side';
+  const main = document.createElement('div');
+  main.className = 'card-main';
+  const toMain = (el) => el.matches('.desc-html, .lang-note, .spell-summary, .english-text, .source-footer');
+  [...card.children].forEach((el) => (toMain(el) ? main : side).appendChild(el));
+  card.appendChild(side);
+  if (main.children.length) card.appendChild(main);
+  card.classList.toggle('card--split', !!main.querySelector('.desc-html'));
+}
+
+// Buttons in the detail head: "Prepare" for spells, "Learned" for feats
+function refreshDetailActions() {
+  const box = detailPanel.querySelector('.detail-actions');
+  if (!box || !detailItem) return;
+  if (detailTab === 'spells') {
+    const p = loadPrepared()[detailItem.slug];
+    const n = p ? `<span class="btn-count">${Math.max(0, p.prepared - p.used)}/${p.prepared}</span>` : '';
+    box.innerHTML = `<button type="button" class="btn primary detail-prepare" title="${t('btn.add_prep')}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>${t('detail.prepare')}${n}</button>`;
+    box.querySelector('.detail-prepare').addEventListener('click', () => {
+      addPrepared(detailItem);
+      refreshDetailActions();
+      renderSidePanel();
+      if (currentTab === 'spells') { vsLastRange = null; vsRenderVisible(); }
+      if (currentTab === 'prepared') renderPreparedList();
+    });
+  } else if (detailTab === 'feats') {
+    const on = !!loadLearned()[detailItem.slug];
+    box.innerHTML = `<button type="button" class="btn ${on ? 'primary' : ''} detail-learn" aria-pressed="${on}"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>${on ? t('btn.unlearn_feat') : t('btn.learn_feat')}</button>`;
+    box.querySelector('.detail-learn').addEventListener('click', () => {
+      toggleLearned(detailItem);
+      refreshDetailActions();
+      if (currentTab === 'feats') { vsLastRange = null; vsRenderVisible(); }
+      if (currentTab === 'learned') renderLearnedList();
+    });
+  } else {
+    box.innerHTML = '';
+  }
+}
+
+function closeDetail({ viaHistory = false } = {}) {
+  const wasOpen = !detailPanel.classList.contains('hidden');
+  detailPanel.classList.add('hidden');
+  detailItem = null;
+  detailTab = null;
+  if (!viaHistory && history.state && history.state.cbDetail) history.back();
+  if (!wasOpen) return;
+  // After closing on the phone the list is visible again: vsRenderVisible may have been a no-op while hidden.
+  vsLastRange = null;
+  requestAnimationFrame(() => {
+    vsRenderVisible();
+    const sel = resultsList.querySelector('.result-item.selected .result-text');
+    if (sel) sel.focus({ preventScroll: true });
+  });
+}
+
+// Switching section leaves the detail closed: the history entry no longer opens anything
+function forgetDetailHistory() {
+  if (history.state && history.state.cbDetail) history.replaceState(null, '');
 }
 
 function renderDetail(item, tab) {
@@ -1389,8 +1643,8 @@ function renderSkill(s) {
   // Regular skill
   const fields = [
     [t('detail.skill.key_ability'), s.key_ability],
-    [t('detail.skill.trained_only'), s.trained_only ? 'Yes' : 'No'],
-    [t('detail.skill.armor_check_penalty'), s.armor_check_penalty ? 'Yes' : 'No'],
+    [t('detail.skill.trained_only'), s.trained_only ? t('common.yes') : t('common.no')],
+    [t('detail.skill.armor_check_penalty'), s.armor_check_penalty ? t('common.yes') : t('common.no')],
   ];
   let html = renderDetailTitle(s) + renderFields(fields);
   // Skill sections
@@ -1468,32 +1722,96 @@ function renderEquipment(e) {
   return html;
 }
 
+// Monster stat block: combat numbers first and large, then attacks, abilities, the rest folded.
+// Every value comes from the data as written; a field that does not parse is shown whole.
 function renderMonster(m) {
-  const fields = [
-    [t('detail.monster.type'), m.type],
-    [t('detail.monster.hit_dice'), m.hit_dice],
-    [t('detail.monster.initiative'), m.initiative],
-    [t('detail.monster.speed'), m.speed],
-    [t('detail.monster.armor_class'), m.armor_class],
-    [t('detail.monster.base_attack'), m.base_attack_grapple],
-    [t('detail.monster.attack'), m.attack],
+  const num = (s) => { const x = String(s || '').match(/^\s*([+\-–]?\d+)/); return x ? x[1].replace('–', '−') : ''; };
+  const cells = [];
+  const cell = (label, value, sub) => {
+    if (!value) return;
+    cells.push(`<div class="stat"><dt>${esc(label)}</dt><dd>${esc(value)}</dd>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</div>`);
+  };
+  const used = new Set(['type']);  // the type is in the card band
+  // Armour class: "16 (–1 size, +2 Dex, +5 natural), touch 11, flat-footed 14"
+  const ac = num(m.armor_class);
+  if (ac) { cell(t('mon.ac'), ac, String(m.armor_class).replace(/^\s*[+\-–]?\d+\s*/, '')); used.add('armor_class'); }
+  // Hit points: "6d8+36 (63 hp)"
+  const hp = String(m.hit_dice || '').match(/\((\d+)\s*(?:hp|pf)\)/i);
+  if (hp) { cell(t('mon.hp'), hp[1], String(m.hit_dice).replace(/\s*\(.*$/, '')); used.add('hit_dice'); }
+  if (m.initiative && String(m.initiative).length <= 12) { cell(t('mon.init'), m.initiative); used.add('initiative'); }
+  if (m.speed) {
+    const sp = String(m.speed).match(/^\s*([^,(]+?)\s*(?:\(([^)]*)\))?\s*(?:,(.*))?$/);
+    if (sp) { cell(t('mon.speed'), sp[1], [sp[2], sp[3]].filter(Boolean).join(' · ').trim()); used.add('speed'); }
+  }
+  // Saves: "Fort +11, Ref +4, Will +3"
+  const sv = String(m.saves || '');
+  const fort = sv.match(/Fort\s*([+\-–]?\d+)/i), ref = sv.match(/Ref\s*([+\-–]?\d+)/i), will = sv.match(/Will\s*([+\-–]?\d+)/i);
+  if (fort && ref && will) {
+    cell(t('mon.fort'), fort[1].replace('–', '−')); cell(t('mon.ref'), ref[1].replace('–', '−')); cell(t('mon.will'), will[1].replace('–', '−'));
+    used.add('saves');
+  }
+  // Base attack / grapple: "+4/+14"
+  const bg = String(m.base_attack_grapple || '').match(/^\s*([+\-–]?\d+)\s*\/\s*([+\-–]?\d+)\s*$/);
+  if (bg) { cell(t('mon.grapple'), bg[2].replace('–', '−'), `${t('mon.bab')} ${bg[1].replace('–', '−')}`); used.add('base_attack_grapple'); }
+
+  let html = renderDetailTitle(m);
+  if (cells.length) html += `<dl class="stats combat">${cells.join('')}</dl>`;
+
+  const attacks = [
     [t('detail.monster.full_attack'), m.full_attack],
-    [t('detail.monster.space_reach'), m.space_reach],
+    [t('detail.monster.attack'), m.full_attack && m.full_attack === m.attack ? '' : m.attack],
     [t('detail.monster.special_attacks'), m.special_attacks],
     [t('detail.monster.special_qualities'), m.special_qualities],
-    [t('detail.monster.saves'), m.saves],
-    [t('detail.monster.abilities'), m.abilities],
-    [t('detail.monster.skills'), m.skills],
-    [t('detail.monster.feats'), m.feats],
-    [t('detail.monster.environment'), m.environment],
-    [t('detail.monster.organization'), m.organization],
-    [t('detail.monster.cr'), m.challenge_rating],
-    [t('detail.monster.treasure'), m.treasure],
-    [t('detail.monster.alignment'), m.alignment],
-    [t('detail.monster.advancement'), m.advancement],
-    [t('detail.monster.level_adjustment'), m.level_adjustment],
+    [t('detail.monster.space_reach'), m.space_reach],
+  ].filter(([, v]) => v);
+  ['full_attack', 'attack', 'special_attacks', 'special_qualities', 'space_reach'].forEach((k) => used.add(k));
+  if (attacks.length) {
+    html += `<div class="attacks">${attacks.map(([l, v]) => `<p class="atk"><b>${esc(l)}</b> ${escAllowInline(String(v))}</p>`).join('')}</div>`;
+  }
+
+  // Abilities: "Str 23, Dex 14, Con 23, Int 6, Wis 9, Cha 6"
+  const abKeys = [['Str', 'abil.str'], ['Dex', 'abil.dex'], ['Con', 'abil.con'], ['Int', 'abil.int'], ['Wis', 'abil.wis'], ['Cha', 'abil.cha']];
+  const ab = abKeys.map(([k, key]) => {
+    const x = String(m.abilities || '').match(new RegExp(`\\b${k}\\s*([\\d—–-]+)`, 'i'));
+    return x ? [t(key), x[1]] : null;
+  });
+  if (ab.every(Boolean)) {
+    html += `<dl class="abil">${ab.map(([l, v]) => {
+      const n = parseInt(v, 10);
+      const mod = isNaN(n) ? '' : (n >= 10 ? '+' : '−') + Math.abs(Math.floor((n - 10) / 2));
+      return `<div><dt>${esc(l)}</dt><dd>${esc(v)}${mod ? ` <span>${mod}</span>` : ''}</dd></div>`;
+    }).join('')}</dl>`;
+    used.add('abilities');
+  }
+
+  // Everything not shown above, in the original order, folded
+  const rest = [
+    ['type', t('detail.monster.type'), m.type],
+    ['hit_dice', t('detail.monster.hit_dice'), m.hit_dice],
+    ['initiative', t('detail.monster.initiative'), m.initiative],
+    ['speed', t('detail.monster.speed'), m.speed],
+    ['armor_class', t('detail.monster.armor_class'), m.armor_class],
+    ['base_attack_grapple', t('detail.monster.base_attack'), m.base_attack_grapple],
+    ['saves', t('detail.monster.saves'), m.saves],
+    ['abilities', t('detail.monster.abilities'), m.abilities],
+    ['skills', t('detail.monster.skills'), m.skills],
+    ['feats', t('detail.monster.feats'), m.feats],
+    ['environment', t('detail.monster.environment'), m.environment],
+    ['organization', t('detail.monster.organization'), m.organization],
+    ['challenge_rating', t('detail.monster.cr'), m.challenge_rating],
+    ['treasure', t('detail.monster.treasure'), m.treasure],
+    ['alignment', t('detail.monster.alignment'), m.alignment],
+    ['advancement', t('detail.monster.advancement'), m.advancement],
+    ['level_adjustment', t('detail.monster.level_adjustment'), m.level_adjustment],
   ];
-  let html = renderDetailTitle(m) + renderFields(fields) + renderDesc(m.desc_html);
+  // fields that did not fit the combat box stay visible; the others are folded
+  const visible = rest.filter(([k, , v]) => v && !used.has(k) && ['type', 'hit_dice', 'initiative', 'speed', 'armor_class', 'base_attack_grapple', 'saves', 'abilities'].includes(k));
+  const folded = rest.filter(([k, , v]) => v && !used.has(k) && !visible.some(([vk]) => vk === k));
+  if (visible.length) html += renderFields(visible.map(([, l, v]) => [l, v]));
+  if (folded.length) {
+    html += `<details class="more"><summary>${t('mon.more')}<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>${renderFields(folded.map(([, l, v]) => [l, v]))}</details>`;
+  }
+  html += renderDesc(m.desc_html);
   html += renderSourceFooter(m);
   return html;
 }
@@ -1504,11 +1822,28 @@ function renderRules(r) {
 
 // ── Detail title with EN subtitle ────────────────────────────────────────
 
+// Card band: kind (school or type, written out), name, English name, source badge, and a token with
+// the spell level or the challenge rating. Self-contained: the tests run it on its own.
 function renderDetailTitle(item) {
-  let html = `<h2>${esc(item.name)}${renderSourceBadge(item)}</h2>`;
-  if (item._name_en) {
-    html += `<div class="detail-name-en">${esc(item._name_en)}</div>`;
+  const kind = [item.school, item.subschool ? `(${item.subschool})` : '', item.descriptor ? `[${item.descriptor}]` : '']
+    .filter(Boolean).join(' ') || item.type || '';
+  let token = '';
+  if (item.challenge_rating) {
+    token = `<div class="token"><span class="token-n">${esc(String(item.challenge_rating))}</span><span class="token-l">${t('token.cr')}</span></div>`;
+  } else if (item.school && item.level) {
+    const lv = [...new Set((String(item.level).match(/\d+/g) || []).map(Number))].sort((a, b) => a - b);
+    if (lv.length) {
+      const n = lv.length === 1 ? String(lv[0]) : `${lv[0]}–${lv[lv.length - 1]}`;
+      token = `<div class="token"><span class="token-n">${n}</span><span class="token-l">${t('token.level')}</span></div>`;
+    }
   }
+  let html = `<header class="band${token ? ' has-token' : ''}">`;
+  if (kind) html += `<p class="band-kind">${esc(kind)}</p>`;
+  html += `<h2>${esc(item.name)}${renderSourceBadge(item)}</h2>`;
+  if (item._name_en) {
+    html += `<div class="detail-name-en" lang="en">${esc(item._name_en)}</div>`;
+  }
+  html += token + '</header>';
   return html;
 }
 
@@ -1675,7 +2010,7 @@ async function renderTranslationStatus(selectedLang) {
     const data = await res.json();
     renderStatusDashboard(data, langs, lang);
   } catch (err) {
-    resultsList.innerHTML = `<div class="no-results">Translation status data not available.</div>`;
+    resultsList.innerHTML = `<div class="no-results">${t('status.unavailable')}</div>`;
   }
 }
 
@@ -2012,18 +2347,246 @@ function initFullTextToggle() {
   });
 }
 
+// ── Labels outside the tabs (bottom bar, buttons, side panel) ─────────────
+
+function updateStaticLabels() {
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  const set = (id, fn) => { const el = document.getElementById(id); if (el) fn(el); };
+  set('filters-toggle-text', (el) => { el.textContent = t('filters.toggle'); });
+  set('search-label', (el) => { el.textContent = t('search.label'); });
+  set('search-clear', (el) => { el.setAttribute('aria-label', t('search.clear')); });
+  set('panel-toggle-text', (el) => { el.textContent = t('tab.prepared'); });
+  set('detail-empty', (el) => { el.textContent = t('detail.empty'); });
+  set('side-panel', (el) => { el.setAttribute('aria-label', t('panel.label')); });
+  set('tabs', (el) => { el.setAttribute('aria-label', t('nav.sections')); });
+  set('bottombar', (el) => { el.setAttribute('aria-label', t('nav.sections')); });
+}
+
+// ── Phone navigation: bottom bar + "More" sheet (the full tab list) ──────
+
+const BOTTOM_TABS = ['spells', 'prepared', 'monsters', 'rules'];
+
+function setMoreOpen(open) {
+  document.body.classList.toggle('more-open', open);
+  const more = document.querySelector('#bottombar [data-go="more"]');
+  if (more) more.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function syncBottomBar() {
+  document.querySelectorAll('#bottombar [data-go]').forEach((b) => {
+    const on = b.dataset.go === 'more' ? !BOTTOM_TABS.includes(currentTab) : b.dataset.go === currentTab;
+    b.classList.toggle('on', on);
+    if (on && b.dataset.go !== 'more') b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+}
+
+function initNav() {
+  document.querySelectorAll('#bottombar [data-go]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const go = b.dataset.go;
+      if (go === 'more') { setMoreOpen(!document.body.classList.contains('more-open')); return; }
+      setMoreOpen(false);
+      if (go === currentTab) { closeDetail(); return; }
+      const tab = document.querySelector(`.tab[data-tab="${go}"]`);
+      if (tab) tab.click();
+    });
+  });
+  syncBottomBar();
+}
+
+// ── Filters: folded behind a button on the phone, open on the desktop ────
+
+const deskMQ = window.matchMedia('(min-width: 960px)');
+const wideMQ = window.matchMedia('(min-width: 1680px)');
+
+function setFiltersOpen(open) {
+  document.body.classList.toggle('filters-open', open);
+  const btn = document.getElementById('filters-toggle');
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function initFiltersToggle() {
+  const btn = document.getElementById('filters-toggle');
+  if (!btn) return;
+  setFiltersOpen(deskMQ.matches);
+  btn.addEventListener('click', () => setFiltersOpen(!document.body.classList.contains('filters-open')));
+}
+
+// ── Undo message ─────────────────────────────────────────────────────────
+
+let toastTimer = null;
+
+function showUndoToast(message, undo) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.innerHTML = `<span>${esc(message)}</span>`
+    + (undo ? `<button type="button"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>${t('toast.undo')}</button>` : '');
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  if (undo) {
+    el.querySelector('button').addEventListener('click', () => {
+      undo();
+      el.hidden = true;
+    }, { once: true });
+  }
+  toastTimer = setTimeout(() => { el.hidden = true; }, 7000);
+}
+
+// ── Side panel (desktop): pinned prepared spells + future MCP chat ───────
+// From 1680px it is a third column, open unless the user hid it (crystalball_panel = '0');
+// below that it opens as a drawer over the detail. Not on the phone.
+
+const PANEL_KEY = 'crystalball_panel';
+let panelTab = 'prep';
+
+function panelPinned() {
+  return wideMQ.matches && localStorage.getItem(PANEL_KEY) !== '0';
+}
+
+function setDrawer(open) {
+  document.body.classList.toggle('panel-drawer-open', open && deskMQ.matches && !wideMQ.matches);
+  applyPanelState();
+  if (open && document.body.classList.contains('panel-drawer-open')) {
+    const first = document.querySelector('#side-panel [role=tab][aria-selected=true]');
+    if (first) first.focus();
+  }
+}
+
+function applyPanelState() {
+  const pinned = panelPinned();
+  document.body.classList.toggle('panel-pinned', pinned);
+  const open = pinned || document.body.classList.contains('panel-drawer-open');
+  const toggle = document.getElementById('panel-toggle');
+  if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function initSidePanel() {
+  const toggle = document.getElementById('panel-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      if (wideMQ.matches) {
+        localStorage.setItem(PANEL_KEY, panelPinned() ? '0' : '1');
+        applyPanelState();
+      } else {
+        setDrawer(!document.body.classList.contains('panel-drawer-open'));
+      }
+    });
+  }
+  const scrim = document.getElementById('side-scrim');
+  if (scrim) scrim.addEventListener('click', () => setDrawer(false));
+  const onChange = () => { setDrawer(false); renderSidePanel(); };
+  wideMQ.addEventListener('change', onChange);
+  deskMQ.addEventListener('change', onChange);
+  applyPanelState();
+}
+
+async function renderSidePanel() {
+  const el = document.getElementById('side-panel');
+  if (!el) return;
+  if (!deskMQ.matches) { el.innerHTML = ''; return; }
+  const entries = Object.values(loadPrepared()).filter((p) => p && p.prepared);
+  // Names, school and level in the current language; never touches the results list
+  let spells = dataCache[`spells_${getCurrentLang()}`];
+  if (!spells && entries.length) spells = await loadData('spells', { quiet: true });
+  const map = {};
+  (spells || []).forEach((s) => { map[s.slug] = s; });
+  entries.forEach((p) => {
+    const sp = map[p.slug];
+    if (sp) { p.name = sp.name; p._name_en = sp._name_en || ''; p.school = sp.school || ''; p.level = sp.level || ''; }
+  });
+  entries.sort((a, b) => getSpellSortLevel(a) - getSpellSortLevel(b) || String(a.name).localeCompare(String(b.name)));
+  const total = entries.reduce((a, p) => a + p.prepared, 0);
+  const free = entries.reduce((a, p) => a + Math.max(0, p.prepared - p.used), 0);
+
+  const count = document.getElementById('panel-toggle-count');
+  if (count) count.textContent = total ? `${free}/${total}` : '';
+
+  let body = '';
+  if (panelTab === 'prep') {
+    body += `<div class="sp-bar"><span class="sp-pinned"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>${freeLabel('prep.free_total', free, total)}</span>`
+      + `<button type="button" class="btn on-felt prep-new-day"${total ? '' : ' disabled'}><svg class="icon" aria-hidden="true"><use href="#i-dawn"/></svg>${t('prep.new_day')}</button></div>`;
+    if (!entries.length) {
+      body += `<p class="sp-empty">${t('msg.no_prepared')}</p>`;
+    } else {
+      let last = null;
+      let open = false;
+      for (const p of entries) {
+        const lvl = getSpellSortLevel(p);
+        if (lvl !== last) {
+          if (open) body += '</section>';
+          const label = lvl === -1 ? t('spell.no_level_header') : t('spell.level_header', { level: lvl });
+          const group = entries.filter((e) => getSpellSortLevel(e) === lvl);
+          const gTotal = group.reduce((a, e) => a + e.prepared, 0);
+          const gFree = group.reduce((a, e) => a + Math.max(0, e.prepared - e.used), 0);
+          body += `<section class="sp-group"><h3 class="sp-group-h"><span>${esc(label)}</span><span>${freeLabel('prep.level_free', gFree, gTotal)}</span></h3>`;
+          open = true;
+          last = lvl;
+        }
+        body += renderPreparedItem(p, false);
+      }
+      if (open) body += '</section>';
+    }
+  } else {
+    body += `<div class="sp-chat"><h3 class="sp-chat-title">${t('panel.ask_title')}</h3><p class="sp-chat-text">${t('panel.ask_text')}</p>`
+      + `<form class="chat-input" onsubmit="return false"><label class="sr-only" for="chat-q">${t('panel.ask_placeholder')}</label>`
+      + `<input id="chat-q" type="text" placeholder="${t('panel.ask_placeholder')}" disabled>`
+      + `<button type="submit" class="btn primary icon-only" aria-label="${t('panel.send')}" disabled><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button></form></div>`;
+  }
+
+  el.innerHTML = `<div class="sp-head">
+      <div class="sp-tabs" role="tablist">
+        <button type="button" role="tab" data-sp="prep" aria-selected="${panelTab === 'prep'}"><svg class="icon" aria-hidden="true"><use href="#i-prepared"/></svg>${t('tab.prepared')}${total ? ` <span class="nav-count">${free}/${total}</span>` : ''}</button>
+        <button type="button" role="tab" data-sp="chat" aria-selected="${panelTab === 'chat'}"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>${t('panel.ask')} <span class="soon">${t('panel.soon')}</span></button>
+      </div>
+      <button type="button" class="sp-close" aria-label="${t('panel.close')}" title="${t('panel.close')}"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="sp-body" role="tabpanel">${body}</div>`;
+
+  el.querySelectorAll('.sp-tabs [role=tab]').forEach((b) => {
+    b.addEventListener('click', () => { panelTab = b.dataset.sp; renderSidePanel(); });
+  });
+  el.querySelector('.sp-close').addEventListener('click', () => {
+    if (wideMQ.matches) { localStorage.setItem(PANEL_KEY, '0'); applyPanelState(); } else setDrawer(false);
+    const toggle = document.getElementById('panel-toggle');
+    if (toggle) toggle.focus();
+  });
+  bindPreparedEvents(el.querySelector('.sp-body'), renderSidePanel);
+}
+
+// ── Back button and Esc ──────────────────────────────────────────────────
+
+function initHistory() {
+  window.addEventListener('popstate', () => {
+    if (!detailPanel.classList.contains('hidden') && !(history.state && history.state.cbDetail)) {
+      closeDetail({ viaHistory: true });
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (document.body.classList.contains('more-open')) { setMoreOpen(false); return; }
+    if (document.body.classList.contains('panel-drawer-open')) { setDrawer(false); return; }
+    if (!detailPanel.classList.contains('hidden')) closeDetail();
+  });
+}
+
 // ── Init ─────────────────────────────────────────────────────────────────
 
 async function initApp() {
   await loadI18n();
   await loadSources();
   updateTabLabels();
+  updateStaticLabels();
   searchInput.placeholder = t('search.placeholder');
   initLangSwitcher();
   initHeaderToggle();
   initFullTextToggle();
+  initNav();
+  initFiltersToggle();
+  initSidePanel();
+  initHistory();
   buildFilters();
-  renderResults();
+  await renderResults();
+  renderSidePanel();
   updateContentHeight();
   window.addEventListener('resize', updateContentHeight);
 }
