@@ -1,0 +1,17 @@
+{
+ "book_id": "HB",
+ "page_pdf": 0,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 29.6,
+ "output_tokens": 401,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons Supplement logo](8c73dbbd6fcebaa293879f071b5e10c1_1_img.webp)The logo for the Dungeons & Dragons Supplement. It features a central sword with a red and gold border. The word \"DUNGEONS\" is written in a stylized red font above the sword, and \"DRAGONS\" is written below it. The word \"Supplement\" is written in a smaller, gold font to the right of the sword.\n\n# HEROES of BATTLE™\n\n![Illustration of a battle scene](8c73dbbd6fcebaa293879f071b5e10c1_3_img.webp)A detailed illustration of a fantasy battle scene. In the center, a muscular man with a determined expression is swinging a heavy mace. To his left, a large, green-skinned ogre with a wide, toothy grin is breathing fire. In the foreground, a woman in a brown leather outfit is casting a spell, with energy emanating from her hands. To her right, a man in silver plate armor is engaged in combat with a large, dark-skinned warrior in black armor who is wielding a long sword. In the background, several other warriors in various styles of armor are visible, including one with a large axe. The scene is set against a dark, stormy sky with lightning bolts. The artist's signature \"Hoodmud\" is visible in the bottom left corner.\n\nDavid Noonan, Will McDermott, Stephen Schubert",
+ "raw_output": "<div data-bbox=\"229 34 730 153\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons Supplement logo\"/>The logo for the Dungeons &amp; Dragons Supplement. It features a central sword with a red and gold border. The word \"DUNGEONS\" is written in a stylized red font above the sword, and \"DRAGONS\" is written below it. The word \"Supplement\" is written in a smaller, gold font to the right of the sword.</div><div data-bbox=\"61 175 911 261\" data-label=\"Section-Header\"><h1>HEROES of BATTLE™</h1></div><div data-bbox=\"0 312 1000 996\" data-label=\"Image\"><img alt=\"Illustration of a battle scene\"/>A detailed illustration of a fantasy battle scene. In the center, a muscular man with a determined expression is swinging a heavy mace. To his left, a large, green-skinned ogre with a wide, toothy grin is breathing fire. In the foreground, a woman in a brown leather outfit is casting a spell, with energy emanating from her hands. To her right, a man in silver plate armor is engaged in combat with a large, dark-skinned warrior in black armor who is wielding a long sword. In the background, several other warriors in various styles of armor are visible, including one with a large axe. The scene is set against a dark, stormy sky with lightning bolts. The artist's signature \"Hoodmud\" is visible in the bottom left corner.</div><div data-bbox=\"177 953 778 982\" data-label=\"Text\"><p>David Noonan, Will McDermott, Stephen Schubert</p></div>"
+}

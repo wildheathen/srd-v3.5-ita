@@ -1,0 +1,17 @@
+{
+ "book_id": "EL",
+ "page_pdf": 261,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 17.6,
+ "output_tokens": 597,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "# Legend\n\n![Blank Wall symbol: two parallel lines](b058b35e129cc8760c1e5f34ebacb892_2_img.webp)\n\nBlank Wall\n\n![Rubbish Pile symbol: a small pile of brown and orange debris](b058b35e129cc8760c1e5f34ebacb892_4_img.webp)\n\nRubbish Pile\n\n![Wooden Stairway to Surface symbol: a small square with a crosshair](b058b35e129cc8760c1e5f34ebacb892_6_img.webp)\n\nWooden Stairway  \nto Surface\n\n![Scale bar showing 0, 12.5, 25, and 50 feet](b058b35e129cc8760c1e5f34ebacb892_8_img.webp)\n\n0 12.5 25 50\n\nScale in Feet\n\n![A detailed map of the Market Quarter Underground, showing a complex network of stone walls, rooms, and several rubbish piles. The map is set on a parchment background with a torn edge. A wooden stairway symbol is visible in the upper right corner.](b058b35e129cc8760c1e5f34ebacb892_10_img.webp)\n\n## Market Quarter Underground",
+ "raw_output": "<div data-bbox=\"908 153 947 227\" data-label=\"Section-Header\"><h1>Legend</h1></div><div data-bbox=\"854 111 888 173\" data-label=\"Image\"><img alt=\"Blank Wall symbol: two parallel lines\"/></div><div data-bbox=\"861 180 887 247\" data-label=\"Text\"><p>Blank Wall</p></div><div data-bbox=\"783 121 833 158\" data-label=\"Image\"><img alt=\"Rubbish Pile symbol: a small pile of brown and orange debris\"/></div><div data-bbox=\"796 180 820 256\" data-label=\"Text\"><p>Rubbish Pile</p></div><div data-bbox=\"721 126 760 154\" data-label=\"Image\"><img alt=\"Wooden Stairway to Surface symbol: a small square with a crosshair\"/></div><div data-bbox=\"710 180 757 285\" data-label=\"Text\"><p>Wooden Stairway<br/>to Surface</p></div><div data-bbox=\"600 119 657 213\" data-label=\"Figure\"><img alt=\"Scale bar showing 0, 12.5, 25, and 50 feet\"/><p>0 12.5 25 50</p></div><div data-bbox=\"598 134 617 197\" data-label=\"Text\"><p>Scale in Feet</p></div><div data-bbox=\"150 145 830 900\" data-label=\"Image\"><img alt=\"A detailed map of the Market Quarter Underground, showing a complex network of stone walls, rooms, and several rubbish piles. The map is set on a parchment background with a torn edge. A wooden stairway symbol is visible in the upper right corner.\"/></div><div data-bbox=\"185 131 252 303\" data-label=\"Section-Header\"><h2>Market Quarter<br/>Underground</h2></div><div data-bbox=\"0 208 68 301\" data-label=\"Page-Footer\"><p>CHAPTER 6:<br/>AN EPIC<br/>SETTING</p></div><div data-bbox=\"0 910 68 950\" data-label=\"Page-Footer\"><p>262</p></div>"
+}

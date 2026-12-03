@@ -1,0 +1,17 @@
+{
+ "book_id": "Fr",
+ "page_pdf": 236,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 11.4,
+ "output_tokens": 619,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "supported the ship quickly breaks up and melts. Any icegaunts left alive continue to terrorize the town until they too are destroyed.\n\n## FURTHER ADVENTURES\n\nAfter dealing with Captain Kerakes's ghost, the PCs might want to seek out the wreck of the *Blue Puffin* or visit the dwarves of the Glittering Gnasher, or both. They can find references to both the glacier and the *Blue Puffin* in the ship's log of the *Rusty Walrus*.\n\n## ABOUT THE AUTHOR\n\nJames Jacobs works at Paizo Publishing as the associate editor for *Dungeon Magazine*. He's written several adventures and articles for both *Dungeon* and *Dragon* and has contributed to several Wizards of the Coast publications, including *Monster Manual II*, *Races of Faerûn*, *Fiend Folio*, and *Frostburn*. He also writes the monthly Far Corners of the World column for the Wizards of the Coast website. When he's not scrambling to finish freelance projects, James spends his time watching DVDs and playing in one of seven (soon to be eight) ongoing d20 campaigns.",
+ "raw_output": "<div data-bbox=\"64 117 424 165\" data-label=\"Text\"><img alt=\"A decorative horizontal line with a large arrow pointing to the right, spanning the top of the page.\" data-bbox=\"30 40 950 110\"/><p>supported the ship quickly breaks up and melts. Any icegaunts left alive continue to terrorize the town until they too are destroyed.</p></div><div data-bbox=\"88 174 424 198\" data-label=\"Section-Header\"><h2><u>FURTHER ADVENTURES</u></h2></div><div data-bbox=\"64 202 425 297\" data-label=\"Text\"><p>After dealing with Captain Kerakes's ghost, the PCs might want to seek out the wreck of the <i>Blue Puffin</i> or visit the dwarves of the Glittering Gnasher, or both. They can find references to both the glacier and the <i>Blue Puffin</i> in the ship's log of the <i>Rusty Walrus</i>.</p></div><div data-bbox=\"495 111 795 135\" data-label=\"Section-Header\"><h2><u>ABOUT THE AUTHOR</u></h2></div><div data-bbox=\"436 140 796 314\" data-label=\"Text\"><p>James Jacobs works at Paizo Publishing as the associate editor for <i>Dungeon Magazine</i>. He's written several adventures and articles for both <i>Dungeon</i> and <i>Dragon</i> and has contributed to several Wizards of the Coast publications, including <i>Monster Manual II</i>, <i>Races of Faerûn</i>, <i>Fiend Folio</i>, and <i>Frostburn</i>. He also writes the monthly Far Corners of the World column for the Wizards of the Coast website. When he's not scrambling to finish freelance projects, James spends his time watching DVDs and playing in one of seven (soon to be eight) ongoing d20 campaigns.</p><img alt=\"A vertical decorative strip on the right side of the page, featuring a series of circular, stylized symbols or runes. The strip has a textured, parchment-like appearance.\" data-bbox=\"830 0 970 1000\"/></div><div data-bbox=\"820 912 843 938\" data-label=\"Page-Footer\"><p>7</p><img alt=\"A decorative circular element containing the number 7, located at the bottom right corner of the page.\" data-bbox=\"800 880 900 960\"/></div>"
+}

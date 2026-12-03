@@ -1,0 +1,17 @@
+{
+ "book_id": "EL",
+ "page_pdf": 319,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 11.4,
+ "output_tokens": 517,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons logo featuring a sword and the text 'DUNGEONS & DRAGONS'.](3d7937f5b2e288b9a077a49b0f0c416a_1_img.webp)\n\n# find adventure WITHOUT A Dungeon Master\n\nLeave your dice bag behind. For this trek into the exciting world of **Dungeons & Dragons®**, all you need is your imagination. Join Regdar, Lidda, Jozan, Mialee, and other familiar characters as they burst out of the core rulebooks and onto the pages of this action-packed novel series. So, pick up a **Dungeons & Dragons** novel at your favorite hobby or bookstore. And enjoy keeping all the experience for yourself.\n\n![Four Dungeons & Dragons novels by T.H. Lain: 'The Savage Caves', 'The Living Dead', 'Oath of Nerull', and 'City of Fire'. Each cover features a different character in action.](3d7937f5b2e288b9a077a49b0f0c416a_4_img.webp)\n\nDUNGEONS & DRAGONS NOVELS\n\n![Wizards of the Coast logo.](3d7937f5b2e288b9a077a49b0f0c416a_6_img.webp)\n\n[www.wizards.com/books](http://www.wizards.com/books)\n\nAll trademarks, including character names and their distinctive likenesses, are property of Wizards of the Coast, Inc. ©2002 Wizards.",
+ "raw_output": "<div data-bbox=\"420 58 614 98\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons logo featuring a sword and the text 'DUNGEONS &amp; DRAGONS'.\"/></div><div data-bbox=\"93 203 931 399\" data-label=\"Section-Header\"><h1>find adventure<br/>WITHOUT A<br/>Dungeon Master</h1></div><div data-bbox=\"98 466 931 562\" data-label=\"Text\"><p>Leave your dice bag behind. For this trek into the exciting world of <b>Dungeons &amp; Dragons®</b>, all you need is your imagination. Join Regdar, Lidda, Jozan, Mialee, and other familiar characters as they burst out of the core rulebooks and onto the pages of this action-packed novel series. So, pick up a <b>Dungeons &amp; Dragons</b> novel at your favorite hobby or bookstore. And enjoy keeping all the experience for yourself.</p></div><div data-bbox=\"34 585 980 863\" data-label=\"Image\"><img alt=\"Four Dungeons &amp; Dragons novels by T.H. Lain: 'The Savage Caves', 'The Living Dead', 'Oath of Nerull', and 'City of Fire'. Each cover features a different character in action.\"/></div><div data-bbox=\"303 877 722 897\" data-label=\"Text\"><p>DUNGEONS &amp; DRAGONS NOVELS</p></div><div data-bbox=\"479 912 544 945\" data-label=\"Image\"><img alt=\"Wizards of the Coast logo.\"/></div><div data-bbox=\"416 951 610 967\" data-label=\"Text\"><p><a href=\"http://www.wizards.com/books\">www.wizards.com/books</a></p></div><div data-bbox=\"219 971 806 983\" data-label=\"Text\"><p><small>All trademarks, including character names and their distinctive likenesses, are property of Wizards of the Coast, Inc. ©2002 Wizards.</small></p></div>"
+}

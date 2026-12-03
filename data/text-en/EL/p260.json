@@ -1,0 +1,17 @@
+{
+ "book_id": "EL",
+ "page_pdf": 260,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 13.8,
+ "output_tokens": 355,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![A detailed map of the Market Quarter in Union, showing buildings, streets, and landmarks like the Marketplace and Sentinel Section House.](ae25b17ace181bc3e043bae45e01a5ac_2_img.webp)\n\nThis is a detailed, hand-drawn style map of the Market Quarter in Union. The map is set against a parchment-like background with a torn edge. The layout features a central rectangular blue area labeled \"Marketplace\". Surrounding this are numerous small, rectangular buildings with red roofs and light-colored walls, arranged in a grid-like fashion. A winding path or street cuts through the lower-left portion of the map. Several labels with leader lines point to specific features: \"Stairwell down to lower level\" points to four different locations along the winding path and the western edge of the map. \"Sentinel Section House\" points to a larger, more prominent building on the eastern edge. In the upper-right corner, there is a scale bar with markings at 12.5, 25, and 50, labeled \"Scale in Feet\".\n\nMarket Quarter, Union",
+ "raw_output": "<div data-bbox=\"938 209 993 300\" data-label=\"Page-Header\"><p>CHAPTER 6:<br/>AN EPIC<br/>SETTING</p></div><div data-bbox=\"55 80 835 915\" data-label=\"Image\"><img alt=\"A detailed map of the Market Quarter in Union, showing buildings, streets, and landmarks like the Marketplace and Sentinel Section House.\"/><p>This is a detailed, hand-drawn style map of the Market Quarter in Union. The map is set against a parchment-like background with a torn edge. The layout features a central rectangular blue area labeled \"Marketplace\". Surrounding this are numerous small, rectangular buildings with red roofs and light-colored walls, arranged in a grid-like fashion. A winding path or street cuts through the lower-left portion of the map. Several labels with leader lines point to specific features: \"Stairwell down to lower level\" points to four different locations along the winding path and the western edge of the map. \"Sentinel Section House\" points to a larger, more prominent building on the eastern edge. In the upper-right corner, there is a scale bar with markings at 12.5, 25, and 50, labeled \"Scale in Feet\".</p></div><div data-bbox=\"765 625 810 870\" data-label=\"Caption\"><p>Market Quarter, Union</p></div><div data-bbox=\"930 920 995 965\" data-label=\"Page-Footer\"><p>261</p></div>"
+}

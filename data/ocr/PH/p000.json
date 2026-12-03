@@ -1,0 +1,17 @@
+{
+ "book_id": "PH",
+ "page_pdf": 0,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 26.2,
+ "output_tokens": 347,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons logo featuring a sword and the text 'DUNGEONS & DRAGONS' in a stylized font.](9899fa42d4d2cc7f15262e3afa7bc41d_1_img.webp)The logo for Dungeons & Dragons is centered at the top. It consists of a horizontal sword with a cross-guard, set against a gold-colored rectangular background with a dark border. The word 'DUNGEONS' is written in a red, serif font above the sword, and 'DRAGONS' is written below it in the same style. A small ampersand is positioned between the two words.\n\n# MANUALE del GIOCATORE\n\n![Central illustration of a sword and a chest, surrounded by decorative elements.](9899fa42d4d2cc7f15262e3afa7bc41d_3_img.webp)The central part of the cover features a detailed illustration of a sword with a cross-guard, positioned vertically. Behind the sword is a circular emblem containing a chest with two drawers. This central motif is surrounded by a decorative arrangement of gold spheres and red gemstones, all set against a dark brown, textured background that resembles leather.\n\nMANUALE BASE I  \nv.3.5",
+ "raw_output": "<div data-bbox=\"240 90 765 195\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons logo featuring a sword and the text 'DUNGEONS &amp; DRAGONS' in a stylized font.\"/>The logo for Dungeons &amp; Dragons is centered at the top. It consists of a horizontal sword with a cross-guard, set against a gold-colored rectangular background with a dark border. The word 'DUNGEONS' is written in a red, serif font above the sword, and 'DRAGONS' is written below it in the same style. A small ampersand is positioned between the two words.</div><div data-bbox=\"198 230 805 355\" data-label=\"Section-Header\"><h1>MANUALE del<br/>GIOCATORE</h1></div><div data-bbox=\"325 365 705 750\" data-label=\"Image\"><img alt=\"Central illustration of a sword and a chest, surrounded by decorative elements.\"/>The central part of the cover features a detailed illustration of a sword with a cross-guard, positioned vertically. Behind the sword is a circular emblem containing a chest with two drawers. This central motif is surrounded by a decorative arrangement of gold spheres and red gemstones, all set against a dark brown, textured background that resembles leather.</div><div data-bbox=\"330 770 710 855\" data-label=\"Text\"><p>MANUALE BASE I<br/>v.3.5</p></div>"
+}

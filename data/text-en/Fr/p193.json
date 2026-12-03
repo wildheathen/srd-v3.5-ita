@@ -1,0 +1,17 @@
+{
+ "book_id": "Fr",
+ "page_pdf": 193,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 11.0,
+ "output_tokens": 441,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "# Icerazer Palace\n\n## Upper Floor\n\nThe floor plan of the Icerazer Palace Upper Floor is a complex, symmetrical layout. It features a central octagonal area with a dotted border. Surrounding this are several rooms: four rooms labeled '22' are arranged in a cross pattern around the center, each containing three statues. Four rooms labeled '23' are located in the outer corners. Four rooms labeled '24' are positioned along the outer curved edges. A circular room labeled '25' is situated on the left side. Stairs are indicated by small lines along the walls. The entire plan is overlaid on a grid.\n\n![Legend for statue symbol.](ba20fa53c422666c248cc3c4ec5513d9_4_img.webp)\n\nstatue\n\nOne Square Equals 5 feet",
+ "raw_output": "<div data-bbox=\"291 128 658 170\" data-label=\"Section-Header\"><h1>Icerazer Palace</h1></div><div data-bbox=\"398 172 556 200\" data-label=\"Section-Header\"><h2>Upper Floor</h2></div><div data-bbox=\"136 246 812 742\" data-label=\"Diagram\"><img alt=\"Floor plan of Icerazer Palace Upper Floor showing rooms 22, 23, 24, and 25, along with statue locations.\"/><p>The floor plan of the Icerazer Palace Upper Floor is a complex, symmetrical layout. It features a central octagonal area with a dotted border. Surrounding this are several rooms: four rooms labeled '22' are arranged in a cross pattern around the center, each containing three statues. Four rooms labeled '23' are located in the outer corners. Four rooms labeled '24' are positioned along the outer curved edges. A circular room labeled '25' is situated on the left side. Stairs are indicated by small lines along the walls. The entire plan is overlaid on a grid.</p></div><div data-bbox=\"412 787 503 809\" data-label=\"Image\"><img alt=\"Legend for statue symbol.\"/><p>statue</p></div><div data-bbox=\"361 828 569 850\" data-label=\"Text\"><p>One Square Equals 5 feet</p></div><div data-bbox=\"938 216 988 298\" data-label=\"Page-Footer\"><p>CHAPTER 7<br/>ADVENTURE<br/>SITES</p></div><div data-bbox=\"938 928 993 954\" data-label=\"Page-Footer\"><p>193</p></div>"
+}

@@ -1,0 +1,17 @@
+{
+ "book_id": "Fr",
+ "page_pdf": 1,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 25.4,
+ "output_tokens": 298,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons logo featuring a sword and the text 'DUNGEONS' and 'DRAGONS' in red and gold lettering, set against a gold background with a sword graphic.](d398f52a890b65a5ad7a201949e6f2aa_1_img.webp)The logo for Dungeons & Dragons is centered at the top. It consists of a gold-colored rectangular plate with a sword graphic running horizontally through the middle. The word 'DUNGEONS' is written in a stylized red font above the sword, and 'DRAGONS' is written below it in a similar red font. The entire logo is framed by a decorative border that includes circular motifs in the corners and a triangular motif at the bottom center.\n\n# FROSTBURN™\n\nMastering the Perils of Ice and Snow\n\nWolfgang Baur, James Jacobs, George Strayton",
+ "raw_output": "<div data-bbox=\"246 188 775 302\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons logo featuring a sword and the text 'DUNGEONS' and 'DRAGONS' in red and gold lettering, set against a gold background with a sword graphic.\"/>The logo for Dungeons &amp; Dragons is centered at the top. It consists of a gold-colored rectangular plate with a sword graphic running horizontally through the middle. The word 'DUNGEONS' is written in a stylized red font above the sword, and 'DRAGONS' is written below it in a similar red font. The entire logo is framed by a decorative border that includes circular motifs in the corners and a triangular motif at the bottom center.</div><div data-bbox=\"182 349 840 440\" data-label=\"Section-Header\"><h1>FROSTBURN™</h1></div><div data-bbox=\"286 443 734 470\" data-label=\"Text\"><p>Mastering the Perils of Ice and Snow</p></div><div data-bbox=\"250 780 771 805\" data-label=\"Text\"><p>Wolfgang Baur, James Jacobs, George Strayton</p></div>"
+}

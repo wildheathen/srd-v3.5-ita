@@ -924,6 +924,14 @@
    "data": "2026-12-02"
   },
   {
+   "page_pdf": 115,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
    "page_pdf": 116,
    "page_printed": null,
    "page_printed_verificato": false,
@@ -940,12 +948,44 @@
    "data": "2026-12-02"
   },
   {
+   "page_pdf": 118,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 119,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 120,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
    "page_pdf": 121,
    "page_printed": null,
    "page_printed_verificato": false,
    "stato": "letta",
    "modello": "datalab-to/chandra-ocr-2",
    "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 122,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
   },
   {
    "page_pdf": 123,
@@ -996,6 +1036,14 @@
    "data": "2026-12-02"
   },
   {
+   "page_pdf": 129,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
    "page_pdf": 130,
    "page_printed": null,
    "page_printed_verificato": false,
@@ -1010,6 +1058,247 @@
    "stato": "letta",
    "modello": "datalab-to/chandra-ocr-2",
    "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 132,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 133,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 134,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "problema",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03",
+   "note": "flag: ripetizioni"
+  },
+  {
+   "page_pdf": 135,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 136,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 137,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 138,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 139,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 140,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 141,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 142,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 143,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 144,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 145,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 146,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 147,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 148,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 149,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 150,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 151,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 152,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 153,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 154,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 155,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 156,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 157,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 158,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 159,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 160,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
+  },
+  {
+   "page_pdf": 161,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "datalab-to/chandra-ocr-2",
+   "data": "2026-12-03"
   }
  ],
  "book_it": "Perfetto Combattente",

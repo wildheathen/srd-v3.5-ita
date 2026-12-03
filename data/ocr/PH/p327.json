@@ -1,0 +1,17 @@
+{
+ "book_id": "PH",
+ "page_pdf": 327,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 14.2,
+ "output_tokens": 759,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "# Infinite avventure e grandi emozioni ti attendono\n\ndi Jonathan Tweet, Monte Cook  \ne Skip Williams\n\nPreparati ad andare all'avventura assieme ai tuoi coraggiosi  \ncompagni in un mondo eroico e fantastico. In queste pagine  \ntroverai le opzioni e gli strumenti necessari per creare  \npersonaggi degni di canti e leggende per il gioco di ruolo  \ndi DUNGEONS & DRAGONS®.\n\nISBN 88-8288-067-2\n\n![Barcode graphic](c622ad6bbddaf30e1a9027203d94e9df_5_img.webp)\n\n9 788882 880675\n\nScan, Edit, OCR by\n\nDungeon Master\n\n![Twenty Five Edition logo](c622ad6bbddaf30e1a9027203d94e9df_9_img.webp)\n\nTWENTY FIVE EDITION s.r.l.\n\nSede: 43100 Parma (Italy)\n\nVisita il sito web: [www.25edition.it](http://www.25edition.it)\n\n![d20 system logo](c622ad6bbddaf30e1a9027203d94e9df_13_img.webp)\n\n![Official Wizards of the Coast logo](c622ad6bbddaf30e1a9027203d94e9df_14_img.webp)\n\n![Illustration of a character](c622ad6bbddaf30e1a9027203d94e9df_15_img.webp)\n\nVisita il sito web [www.wizards.com/dnd](http://www.wizards.com/dnd)",
+ "raw_output": "<div data-bbox=\"282 144 679 239\" data-label=\"Section-Header\"><h1>Infinite avventure<br/>e grandi emozioni<br/>ti attendono</h1></div><div data-bbox=\"278 257 684 307\" data-label=\"Text\"><p>di Jonathan Tweet, Monte Cook<br/>e Skip Williams</p></div><div data-bbox=\"212 321 750 416\" data-label=\"Text\"><p>Preparati ad andare all'avventura assieme ai tuoi coraggiosi<br/>compagni in un mondo eroico e fantastico. In queste pagine<br/>troverai le opzioni e gli strumenti necessari per creare<br/>personaggi degni di canti e leggende per il gioco di ruolo<br/>di DUNGEONS &amp; DRAGONS®.</p></div><div data-bbox=\"264 768 414 781\" data-label=\"Text\"><p>ISBN 88-8288-067-2</p></div><div data-bbox=\"265 782 414 838\" data-label=\"Image\"><img alt=\"Barcode graphic\"/></div><div data-bbox=\"244 827 411 842\" data-label=\"Text\"><p>9 788882 880675</p></div><div data-bbox=\"297 841 377 851\" data-label=\"Text\"><p>Scan, Edit, OCR by</p></div><div data-bbox=\"271 847 401 862\" data-label=\"Text\"><p>Dungeon Master</p></div><div data-bbox=\"534 765 634 815\" data-label=\"Image\"><img alt=\"Twenty Five Edition logo\"/></div><div data-bbox=\"488 822 684 836\" data-label=\"Text\"><p>TWENTY FIVE EDITION s.r.l.</p></div><div data-bbox=\"516 836 657 848\" data-label=\"Text\"><p>Sede: 43100 Parma (Italy)</p></div><div data-bbox=\"454 851 720 865\" data-label=\"Text\"><p>Visita il sito web: <a href=\"http://www.25edition.it\">www.25edition.it</a></p></div><div data-bbox=\"446 884 515 924\" data-label=\"Image\"><img alt=\"d20 system logo\"/></div><div data-bbox=\"544 882 634 926\" data-label=\"Image\"><img alt=\"Official Wizards of the Coast logo\"/></div><div data-bbox=\"662 881 726 926\" data-label=\"Image\"><img alt=\"Illustration of a character\"/></div><div data-bbox=\"431 942 737 957\" data-label=\"Text\"><p>Visita il sito web <a href=\"http://www.wizards.com/dnd\">www.wizards.com/dnd</a></p></div>"
+}
