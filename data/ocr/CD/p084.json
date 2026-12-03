@@ -1,0 +1,17 @@
+{
+ "book_id": "CD",
+ "page_pdf": 84,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 20.7,
+ "output_tokens": 253,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![A fantasy illustration of a knight on a black horse charging a large, horned dragon. The knight wears silver armor and a white shield with a purple paw print. The dragon is breathing fire, and the scene is set against a dark, rocky background.](c81f99d7d457d25c06d173f9bf276c91_1_img.webp)A dynamic fantasy illustration depicting a knight in full plate armor riding a black horse, charging towards a massive, horned dragon. The knight is positioned in the center-left, leaning forward as he attacks. He holds a long, glowing green sword in his right hand, which is angled upwards. He wears a white shield on his left arm, decorated with a purple paw print. The dragon, a large, scaly creature with horns and a wide, toothy mouth, is breathing a stream of bright orange and yellow fire from its mouth. The fire is depicted with vibrant colors and a sense of motion, swirling around the knight and horse. The background is dark and rocky, with some architectural elements visible at the bottom, suggesting a castle or fortress. The overall style is reminiscent of classic fantasy art, with strong contrasts and a focus on action and drama.",
+ "raw_output": "<div data-bbox=\"0 0 1000 1000\" data-label=\"Image\"><img alt=\"A fantasy illustration of a knight on a black horse charging a large, horned dragon. The knight wears silver armor and a white shield with a purple paw print. The dragon is breathing fire, and the scene is set against a dark, rocky background.\"/>A dynamic fantasy illustration depicting a knight in full plate armor riding a black horse, charging towards a massive, horned dragon. The knight is positioned in the center-left, leaning forward as he attacks. He holds a long, glowing green sword in his right hand, which is angled upwards. He wears a white shield on his left arm, decorated with a purple paw print. The dragon, a large, scaly creature with horns and a wide, toothy mouth, is breathing a stream of bright orange and yellow fire from its mouth. The fire is depicted with vibrant colors and a sense of motion, swirling around the knight and horse. The background is dark and rocky, with some architectural elements visible at the bottom, suggesting a castle or fortress. The overall style is reminiscent of classic fantasy art, with strong contrasts and a focus on action and drama.</div>"
+}

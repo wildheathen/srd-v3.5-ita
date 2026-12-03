@@ -1,0 +1,17 @@
+{
+ "book_id": "PH",
+ "page_pdf": 326,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 7.2,
+ "output_tokens": 270,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons logo featuring a sword and the text 'DUNGEONS & DRAGONS' in a stylized font.](993364967cf6a04273cec7d5da88e843_1_img.webp)\n\nMINIATURE\n\n![A detailed miniature painting of a fantasy battle scene. On the left, a wizard with a long white beard and green robe is casting a fireball from his right hand. He holds a sword in his left. In the center, a female warrior in chainmail armor is shouting and swinging a hammer. On the right, a large, dark, horned demon with a long tail and a flaming tail tip is lunging forward. A bald, muscular man in a red robe is crouching and blocking the demon's attack. The scene is set in a dark, wooded area with ferns in the foreground. The artist's signature 'WAP.03' is in the bottom right corner.](993364967cf6a04273cec7d5da88e843_3_img.webp)",
+ "raw_output": "<div data-bbox=\"350 28 638 83\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons logo featuring a sword and the text 'DUNGEONS &amp; DRAGONS' in a stylized font.\"/></div><div data-bbox=\"407 86 581 111\" data-label=\"Text\"><p>MINIATURE</p></div><div data-bbox=\"0 242 1000 1000\" data-label=\"Image\"><img alt=\"A detailed miniature painting of a fantasy battle scene. On the left, a wizard with a long white beard and green robe is casting a fireball from his right hand. He holds a sword in his left. In the center, a female warrior in chainmail armor is shouting and swinging a hammer. On the right, a large, dark, horned demon with a long tail and a flaming tail tip is lunging forward. A bald, muscular man in a red robe is crouching and blocking the demon's attack. The scene is set in a dark, wooded area with ferns in the foreground. The artist's signature 'WAP.03' is in the bottom right corner.\"/></div>"
+}

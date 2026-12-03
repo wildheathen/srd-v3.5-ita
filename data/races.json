@@ -23,7 +23,11 @@
     "source_page": "209",
     "source_url": "https://dndtools.net/races/races-of-destiny--81/aasimar--17/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "RD",
+    "page_printed_en": 209
   },
   {
     "name": "Bariaur",
@@ -47,7 +51,11 @@
     "source_page": "165",
     "source_url": "https://dndtools.net/races/book-of-exalted-deeds--52/bariaur--23/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "BE",
+    "page_printed_en": 165
   },
   {
     "name": "Diabolus",
@@ -80,7 +88,11 @@
     "source_page": "6",
     "source_url": "https://dndtools.net/races/dragon-compendium--109/diabolus--29/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "DC",
+    "page_printed_en": 6
   },
   {
     "name": "Diopsid",
@@ -113,7 +125,11 @@
     "source_page": "10",
     "source_url": "https://dndtools.net/races/dragon-compendium--109/diopsid--30/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "DC",
+    "page_printed_en": 10
   },
   {
     "name": "Doppleganger",
@@ -131,7 +147,11 @@
     "source_page": "93",
     "source_url": "https://dndtools.net/races/races-of-destiny--81/doppleganger--9/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "RD",
+    "page_printed_en": 93
   },
   {
     "name": "Drow",
@@ -157,7 +177,10 @@
     "source_page": "",
     "source_url": "https://dndtools.net/races/monster-manual-v35--5/drow--6/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "MM"
   },
   {
     "name": "Dvati",
@@ -186,7 +209,10 @@
     "source_page": "",
     "source_url": "https://dndtools.net/races/dragon-compendium--109/dvati--31/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "DC"
   },
   {
     "name": "Dwarves",
@@ -218,7 +244,11 @@
     "source_page": "14",
     "source_url": "https://dndtools.net/races/players-handbook-v35--6/dwarf--4/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "official_en",
+    "book_id": "PH",
+    "page_printed_en": 14
   },
   {
     "name": "Elves",
@@ -244,7 +274,11 @@
     "source_page": "15",
     "source_url": "https://dndtools.net/races/players-handbook-v35--6/elf--2/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "official_en",
+    "book_id": "PH",
+    "page_printed_en": 15
   },
   {
     "name": "Feral gargan",
@@ -262,7 +296,10 @@
     "source_page": "",
     "source_url": "https://dndtools.net/races/races-of-stone--82/feral-gargan--14/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "RS"
   },
   {
     "name": "Gnomes",
@@ -293,7 +330,11 @@
     "source_page": "16",
     "source_url": "https://dndtools.net/races/players-handbook-v35--6/gnome--12/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "official_en",
+    "book_id": "PH",
+    "page_printed_en": 16
   },
   {
     "name": "Goliath",
@@ -311,7 +352,10 @@
     "source_page": "",
     "source_url": "https://dndtools.net/races/races-of-stone--82/goliath--13/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "RS"
   },
   {
     "name": "Half-Elves",
@@ -337,7 +381,11 @@
     "source_page": "18",
     "source_url": "https://dndtools.net/races/players-handbook-v35--6/half-elf--3/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "official_en",
+    "book_id": "PH",
+    "page_printed_en": 18
   },
   {
     "name": "Half-moon elf",
@@ -355,7 +403,10 @@
     "source_page": "",
     "source_url": "https://dndtools.net/races/forgotten-realms-campaign-setting--19/half-moon-elf--19/",
     "edition": "3.0",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "FRCS"
   },
   {
     "name": "Half-ogre",
@@ -373,7 +424,10 @@
     "source_page": "",
     "source_url": "https://dndtools.net/races/races-of-destiny--81/half-ogre--11/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "RD"
   },
   {
     "name": "Half-ogres",
@@ -386,12 +440,16 @@
     "reach": "10",
     "traits": [],
     "desc_html": "<p>Half-ogres are taller than humans or half-orcs, but not as tall as pure-blood ogres. Their skin color ranges from dull yellow to dull brown. Their thick hides sport patches of dark, warty bumps, and they generally have dark hair.</p>\n<h3>Racial Traits</h3>\n<p><strong>Darkvision:</strong> Half-ogres have darkvision with a range of 60 feet. <br /><strong>Giant Blood:</strong> For all special abilities and effects, a half-ogre is considered a giant. Half-ogres can use giant weapons and magic items with racially specific giant powers as if they were giants.</p>\n    </div>\n\n    \n\n\n    </div>",
-    "source": "ShS",
+    "source": "SS",
     "source_book": "Savage Species",
     "source_page": "217",
     "source_url": "https://dndtools.net/races/savage-species--47/half-ogres--40/",
     "edition": "3.0",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "SS",
+    "page_printed_en": 217
   },
   {
     "name": "Half-Orcs",
@@ -415,7 +473,11 @@
     "source_page": "18",
     "source_url": "https://dndtools.net/races/players-handbook-v35--6/half-orc--7/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "official_en",
+    "book_id": "PH",
+    "page_printed_en": 18
   },
   {
     "name": "Halflings",
@@ -440,7 +502,10 @@
     "source_book": "Player's Handbook v.3.5",
     "source_url": "https://dndtools.net/races/players-handbook-v35--6/halfling--15/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "official_en",
+    "book_id": "PH"
   },
   {
     "name": "Hengeyokai",
@@ -458,7 +523,11 @@
     "source_page": "10",
     "source_url": "https://dndtools.net/races/oriental-adventures--96/hengeyokai--38/",
     "edition": "3.0",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "OA",
+    "page_printed_en": 10
   },
   {
     "name": "Humans",
@@ -480,7 +549,11 @@
     "source_book": "Player's Handbook v.3.5",
     "source_url": "https://dndtools.net/races/players-handbook-v35--6/human--5/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "official_en",
+    "book_id": "PH",
+    "page_printed_en": 12
   },
   {
     "name": "Illumian",
@@ -498,7 +571,10 @@
     "source_page": "",
     "source_url": "https://dndtools.net/races/races-of-destiny--81/illumian--10/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "RD"
   },
   {
     "name": "Jerren",
@@ -516,7 +592,11 @@
     "source_page": "13",
     "source_url": "https://dndtools.net/races/book-of-vile-darkness--37/jerren--36/",
     "edition": "3.0",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "BV",
+    "page_printed_en": 13
   },
   {
     "name": "Kalashtar",
@@ -541,7 +621,11 @@
     "source_page": "55",
     "source_url": "https://dndtools.net/races/races-of-eberron--10/kalashtar--39/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "RE",
+    "page_printed_en": 55
   },
   {
     "name": "Korobukuru",
@@ -567,7 +651,11 @@
     "source_page": "11",
     "source_url": "https://dndtools.net/races/oriental-adventures--96/korobukuru--34/",
     "edition": "3.0",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "OA",
+    "page_printed_en": 11
   },
   {
     "name": "Kuo-Toa",
@@ -601,7 +689,11 @@
     "source_page": "15",
     "source_url": "https://dndtools.net/races/underdark--34/kuo-toa--21/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "Und",
+    "page_printed_en": 15
   },
   {
     "name": "Lupin",
@@ -631,7 +723,11 @@
     "source_page": "18",
     "source_url": "https://dndtools.net/races/dragon-compendium--109/lupin--32/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "DC",
+    "page_printed_en": 18
   },
   {
     "name": "Minotaur",
@@ -658,7 +754,11 @@
     "source_page": "189",
     "source_url": "https://dndtools.net/races/monster-manual-v35--5/minotaur--1/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "MM",
+    "page_printed_en": 189
   },
   {
     "name": "Nezumi",
@@ -676,7 +776,11 @@
     "source_page": "13",
     "source_url": "https://dndtools.net/races/oriental-adventures--96/nezumi--25/",
     "edition": "3.0",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "OA",
+    "page_printed_en": 13
   },
   {
     "name": "Orc",
@@ -694,7 +798,11 @@
     "source_page": "203",
     "source_url": "https://dndtools.net/races/monster-manual-v35--5/orc--8/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "MM",
+    "page_printed_en": 203
   },
   {
     "name": "Pixie (Sprite)",
@@ -712,12 +820,16 @@
       "Automatic Languages: Common and Sylvan."
     ],
     "desc_html": "<p>Pixies are pranksters and greatly enjoy leading travelers astray, but some break out of this simple mentality and try to learn more about their world, seek great treasures, or avenge a particular insult to themselves, their people, or their homeland. With their natural ability to fly, sense thoughts, disrupt enemy magic, and become invisible, pixies are formidable creatures when angered. They are good choices for players who like to play mischievous characters and want some magic to carry out their plans.</p>\n\n\n\n\t<p>Despite their size, full-grown pixies can be very dangerous. Their magical powers and high number of skill points and feats are responsible for their total <span class=\"caps\">ECL</span> of 5, but their low Hit Dice are their greatest drawback. The class is built around scaling the spell-like abilities, and their natural invisibility isn&#39;t introduced until 4th level. At the highest level of the class are the most powerful spell-like abilities and spell resistance.</p>\n<h3>Racial Traits</h3>\n<ul>\n\n\t\t<li>As Small creatures, pixies gain a +1 size bonus to Armor Class, a +1 size bonus on attack rolls, and a +4 size bonus on Hide checks, but they must use smaller weapons than Medium-size creatures do, and their lifting and carrying limits are three-quarters of those of Medium-size characters.</li>\n\n\t</ul>\n\n\n\n\t<ul>\n\n\t\t<li>Low-Light Vision: Pixies can see twice as far as a human in starlight, moonlight, torchlight, and similar conditions of poor illumination. They retain the ability to distinguish color and detail under these conditions.</li>\n\n\t</ul>\n\n\n\n\t<ul>\n\n\t\t<li>Skills: +2 racial bonus on Listen, Search, and Spot checks.</li>\n\n\t</ul>\n\n\n\n\t<ul>\n\n\t\t<li>Automatic Languages: Common and Sylvan.</li>\n\n\t</ul>\n    </div>\n\n    \n\n\n    </div>",
-    "source": "ShS",
+    "source": "SS",
     "source_book": "Savage Species",
     "source_page": "190",
     "source_url": "https://dndtools.net/races/savage-species--47/pixie-sprite--22/",
     "edition": "3.0",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "SS",
+    "page_printed_en": 190
   },
   {
     "name": "Raptoran",
@@ -735,7 +847,11 @@
     "source_page": "65",
     "source_url": "https://dndtools.net/races/races-of-the-wild--84/raptoran--16/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "RW",
+    "page_printed_en": 65
   },
   {
     "name": "Skarn",
@@ -753,7 +869,10 @@
     "source_page": "",
     "source_url": "https://dndtools.net/races/magic-of-incarnum--74/skarn--18/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "MoI"
   },
   {
     "name": "Skulk",
@@ -771,7 +890,10 @@
     "source_page": "",
     "source_url": "https://dndtools.net/races/races-of-destiny--81/skulk--42/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "RD"
   },
   {
     "name": "Spirit Folk, Bamboo",
@@ -789,7 +911,11 @@
     "source_page": "14",
     "source_url": "https://dndtools.net/races/oriental-adventures--96/spirit-folk-bamboo--26/",
     "edition": "3.0",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "OA",
+    "page_printed_en": 14
   },
   {
     "name": "Spirit Folk, River",
@@ -807,7 +933,11 @@
     "source_page": "14",
     "source_url": "https://dndtools.net/races/oriental-adventures--96/spirit-folk-river--27/",
     "edition": "3.0",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "OA",
+    "page_printed_en": 14
   },
   {
     "name": "Spirit Folk, Sea",
@@ -825,7 +955,10 @@
     "source_page": "",
     "source_url": "https://dndtools.net/races/oriental-adventures--96/spirit-folk-sea--28/",
     "edition": "3.0",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "OA"
   },
   {
     "name": "Tibbit",
@@ -854,7 +987,11 @@
     "source_page": "21",
     "source_url": "https://dndtools.net/races/dragon-compendium--109/tibbit--33/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "DC",
+    "page_printed_en": 21
   },
   {
     "name": "Tiefling",
@@ -876,7 +1013,11 @@
     "source_page": "107",
     "source_url": "https://dndtools.net/races/races-of-destiny--81/tiefling--20/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "RD",
+    "page_printed_en": 107
   },
   {
     "name": "Underfolk",
@@ -898,7 +1039,11 @@
     "source_page": "108",
     "source_url": "https://dndtools.net/races/races-of-destiny--81/underfolk--41/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "RD",
+    "page_printed_en": 108
   },
   {
     "name": "Vanara",
@@ -916,7 +1061,11 @@
     "source_page": "15",
     "source_url": "https://dndtools.net/races/oriental-adventures--96/vanara--24/",
     "edition": "3.0",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "OA",
+    "page_printed_en": 15
   },
   {
     "name": "Vashar",
@@ -934,7 +1083,11 @@
     "source_page": "12",
     "source_url": "https://dndtools.net/races/book-of-vile-darkness--37/vashar--37/",
     "edition": "3.0",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "BV",
+    "page_printed_en": 12
   },
   {
     "name": "Whisper Gnome",
@@ -966,6 +1119,10 @@
     "source_page": "94",
     "source_url": "https://dndtools.net/races/races-of-stone--82/whisper-gnome--35/",
     "edition": "3.5",
-    "source_site": "dndtools.net"
+    "source_site": "dndtools.net",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "RS",
+    "page_printed_en": 94
   }
 ]

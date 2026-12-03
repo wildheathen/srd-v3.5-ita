@@ -1,0 +1,11 @@
+{
+ "book_id": "MH",
+ "page_pdf": 176,
+ "page_printed": null,
+ "language": "en",
+ "engine": "pymupdf 2.2",
+ "date": "2026-12-02",
+ "text_raw": "EXIT\nEXIT\nEXIT\nEXIT\nEXIT CORNER\nEXIT CORNER\nAssembly Tile\n©2003 Wizards of the Coast, Inc. Permission granted to photocopy this page for personal use.\n                                                                   Assembly Tile with Statue\nExit: When your creatures rout, they move off the battle grid from exit squares on your assembly tile, if they can.\nExit Corner: When your creatures rout, they move at double speed toward the exit corner on your assembly tile.\nStatue: It costs 2 squares to move into a square containing a statue (3 squares if moving diagonally). A creature can’t \nend its movement in a square containing a statue. A statue provides cover to creatures behind it but does not block line of sight.\nWall: Walls block movement, line of sight, and line of effect. A creature can’t move diagonally past a corner or end of a wall. \nCount around walls to see if a commander is close enough to influence the creatures in its warband. \nEXIT\nEXIT\nEXIT\nEXIT\nEXIT CORNER\nAssembly Tile\n",
+ "flags": [],
+ "stato": "letta"
+}

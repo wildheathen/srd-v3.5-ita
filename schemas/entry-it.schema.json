@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "crystal-ball/1.0.0/entry-it.schema.json",
+  "schema_version": "1.0.0",
+  "title": "Voce overlay (italiano)",
+  "description": "Una voce di data/i18n/it/<categoria>.json. language e text_origin descrivono il testo principale della voce, non il nome.",
+  "type": "object",
+  "required": [
+    "slug"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string"
+    },
+    "edition": {
+      "type": "string",
+      "pattern": "^3\\.[05](, 3\\.[05])?$",
+      "description": "Edizione del manuale: 3.0, 3.5 o entrambe."
+    },
+    "language": {
+      "enum": [
+        "it",
+        "en",
+        "mixed",
+        "unknown"
+      ],
+      "description": "Lingua del testo descrittivo della voce, compresi i campi inglesi che l'overlay non copre (MAIN_TEXT in scripts/provenance.py: desc_html, traits e le sezioni delle abilità). Non contano i dati brevi (gittata, durata, bersaglio...) né benefit, normal e special dei talenti: se language è it l'app mostra desc_html al loro posto. it = tutto tradotto. en = ancora il testo inglese, o inglese con qualche etichetta tradotta. mixed = in parte italiano e in parte inglese (vedi translated_fields). unknown = testo diverso dall'inglese ma senza parole riconoscibili. Assente = la voce non ha testo."
+    },
+    "text_origin": {
+      "enum": [
+        "official_it",
+        "machine_from_en",
+        "community",
+        "mixed",
+        "unknown"
+      ],
+      "description": "official_it = ritrovato nell'SRD italiano ufficiale (sources/pdf-ita) sotto il titolo della voce. machine_from_en = traduzione automatica. community = approvata su Crowdin. mixed = testo solo in parte tradotto, quindi senza un'origine unica. unknown = origine non tracciata. machine_from_en e community le dichiara chi scrive il testo e la migrazione non le tocca."
+    },
+    "translated_from": {
+      "const": "en"
+    },
+    "translation_model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "translation_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "translation_source": {
+      "enum": [
+        "manual",
+        "auto",
+        "ocr",
+        "pdf"
+      ],
+      "description": "Come il testo è stato inserito (campo storico). Non dice se il testo è ufficiale: per quello c'è text_origin."
+    },
+    "reviewed": {
+      "type": "boolean",
+      "description": "Una persona ha riletto la traduzione."
+    },
+    "book_id_it": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Sigla in data/sources.json del libro italiano a cui si riferisce page_printed_it. Può essere diverso da book_id della voce base."
+    },
+    "page_printed_it": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Numero di pagina stampato nel libro italiano book_id_it."
+    },
+    "page_pdf_it": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Indice (da 0) della pagina nel PDF italiano."
+    },
+    "book_id": false,
+    "page_printed_en": false,
+    "page_pdf_en": false,
+    "unverified_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Campi brevi (nome, scuola, livello, manuale...) presi da Crowdin e non ancora controllati da una persona: Crowdin non dice quali traduzioni sono approvate. Assente non vuol dire verificato: i campi entrati prima del 2026-12-03 non hanno questa indicazione."
+    },
+    "translated_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Solo con language = mixed: campi che contengono testo italiano. Gli altri sono in inglese."
+    }
+  },
+  "dependentRequired": {
+    "page_printed_it": [
+      "book_id_it"
+    ],
+    "page_pdf_it": [
+      "book_id_it"
+    ]
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "translation_source": {
+            "const": "ocr"
+          }
+        },
+        "required": [
+          "translation_source"
+        ]
+      },
+      "then": {
+        "properties": {
+          "text_origin": {
+            "not": {
+              "const": "official_it"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "language": {
+            "const": "en"
+          }
+        },
+        "required": [
+          "language"
+        ]
+      },
+      "then": {
+        "properties": {
+          "text_origin": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "language": {
+            "const": "it"
+          }
+        },
+        "required": [
+          "language"
+        ]
+      },
+      "then": {
+        "required": [
+          "text_origin"
+        ],
+        "properties": {
+          "text_origin": {
+            "not": {
+              "const": "mixed"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "language": {
+            "const": "mixed"
+          }
+        },
+        "required": [
+          "language"
+        ]
+      },
+      "then": {
+        "required": [
+          "text_origin",
+          "translated_fields"
+        ],
+        "properties": {
+          "text_origin": {
+            "enum": [
+              "mixed",
+              "machine_from_en",
+              "community"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "translated_fields": false,
+          "text_origin": {
+            "not": {
+              "const": "mixed"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "language": {
+            "const": "unknown"
+          }
+        },
+        "required": [
+          "language"
+        ]
+      },
+      "then": {
+        "required": [
+          "text_origin"
+        ],
+        "properties": {
+          "text_origin": {
+            "const": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "text_origin": {
+            "enum": [
+              "official_it",
+              "community",
+              "mixed",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "text_origin"
+        ]
+      },
+      "then": {
+        "required": [
+          "language"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "text_origin": {
+            "const": "machine_from_en"
+          }
+        },
+        "required": [
+          "text_origin"
+        ]
+      },
+      "then": {
+        "required": [
+          "translated_from",
+          "translation_model",
+          "translation_date"
+        ]
+      },
+      "else": {
+        "properties": {
+          "translated_from": false,
+          "translation_model": false,
+          "translation_date": false
+        }
+      }
+    }
+  ]
+}

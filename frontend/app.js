@@ -1320,6 +1320,16 @@ function renderDetail(item, tab) {
   }
 }
 
+// The overlay translates desc_html only: the structured English fields would hide it.
+function hasItalianText(item) {
+  return item.language === 'it' && !!item.desc_html;
+}
+
+// The description shown is a translation, even if a table in it is still English ('mixed').
+function hasTranslatedText(item) {
+  return (item.language === 'it' || item.language === 'mixed') && !!item.desc_html;
+}
+
 function renderSpell(s) {
   const fields = [
     [t('detail.spell.school'), [s.school, s.subschool ? `(${s.subschool})` : '', s.descriptor ? `[${s.descriptor}]` : ''].filter(Boolean).join(' ')],
@@ -1333,8 +1343,8 @@ function renderSpell(s) {
     [t('detail.spell.spell_resistance'), s.spell_resistance],
   ];
   let html = renderDetailTitle(s) + renderFields(fields);
-  // Show short_description as summary line
-  if (s.short_description) {
+  // Show short_description as summary line (it only exists in English): not above a translated text
+  if (s.short_description && !hasTranslatedText(s)) {
     html += `<div class="spell-summary"><em>${esc(s.short_description)}</em></div>`;
   }
   // Show summary if no full description
@@ -1348,19 +1358,24 @@ function renderSpell(s) {
 }
 
 function renderFeat(f) {
-  const fields = [
-    [t('detail.feat.type'), f.type],
+  const italian = hasItalianText(f);
+  const type = [[t('detail.feat.type'), f.type]];
+  const rules = [
     [t('detail.feat.prerequisites'), f.prerequisites],
     [t('detail.feat.benefit'), f.benefit],
     [t('detail.feat.normal'), f.normal],
     [t('detail.feat.special'), f.special],
   ];
+  const fields = italian ? type : [...type, ...rules];
   if (f.required_for && f.required_for.length) {
     fields.push([t('detail.feat.required_for'), f.required_for.join(', ')]);
   }
   let html = renderDetailTitle(f) + renderFields(fields);
   // Only show desc_html if structured fields are absent (avoids duplication)
-  if (!f.benefit && f.desc_html) html += renderDesc(f.desc_html);
+  if ((italian || !f.benefit) && f.desc_html) html += renderDesc(f.desc_html);
+  // The Italian text can be shorter than the English one: keep the English rules, folded
+  const englishRules = italian ? renderFields(rules) : '';
+  if (englishRules) html += `<details class="english-text"><summary>${t('detail.english_text')}</summary>${englishRules}</details>`;
   html += renderSourceFooter(f);
   return html;
 }
@@ -1508,9 +1523,10 @@ function resolveSourceAbbr(item) {
     const src = sourcesData[item.source];
     return { key: item.source, label: src['abbreviation_' + lang] || src.abbreviation || item.source };
   }
-  // Reverse lookup via source_book name for dndtools items
-  if (item.source_book && sourceBookMap) {
-    const norm = item.source_book.toLowerCase();
+  // Reverse lookup via source_book name for dndtools items (the English one: the overlay may have replaced it)
+  const sourceBook = '_base_source_book' in item ? item._base_source_book : item.source_book;
+  if (sourceBook && sourceBookMap) {
+    const norm = sourceBook.toLowerCase();
     let key = sourceBookMap[norm];
     // Try stripping common suffixes: " v.3.5", " v3.5", " 3.0", subtitle after ":"
     if (!key) {
@@ -1523,7 +1539,7 @@ function resolveSourceAbbr(item) {
       return { key, label: src['abbreviation_' + lang] || src.abbreviation || key };
     }
     // Fallback: generate initials from source_book
-    const initials = item.source_book.split(/[\s-]+/)
+    const initials = sourceBook.split(/[\s-]+/)
       .map(w => w[0]).filter(c => c && c === c.toUpperCase()).join('');
     return { key: initials, label: initials };
   }
@@ -1549,21 +1565,25 @@ function renderSourceFooter(item) {
   const lang = getCurrentLang();
   const refs = [];
 
-  // _base_manual_name semantics (set by applyOverlay):
-  //   undefined → overlay did NOT provide manual_name → item.manual_name is from base data (EN)
-  //   "" (empty) → overlay DID provide manual_name, base had none → item.manual_name is IT
-  //   "Book Name" → overlay REPLACED manual_name → _base_ is EN, item.manual_name is IT
+  // _base_manual_name / _base_source_book semantics (set by applyOverlay):
+  //   undefined → overlay did NOT provide the book → the item's value is from base data (EN)
+  //   "" (empty) → overlay DID provide the book, base had none → the item's value is IT
+  //   "Book Name" → overlay REPLACED the book → _base_ is EN, the item's value is IT
+  // Spells cite the book in manual_name, the other categories in source_book.
   const hasOverlayManual = '_base_manual_name' in item;
+  // an untranslated source_book (same as the English one) is not an Italian citation: the catalog names it below
+  const hasOverlaySourceBook = '_base_source_book' in item && item._base_source_book !== item.source_book;
   const hasOverlayRef = '_base_reference' in item;
 
   // EN reference: prefer preserved base value, fallback to source_book, then manual_name if no overlay
-  const enBook = (hasOverlayManual ? item._base_manual_name : '') || item.source_book || (!hasOverlayManual ? item.manual_name : '') || '';
+  const enSourceBook = hasOverlaySourceBook ? item._base_source_book : item.source_book;
+  const enBook = (hasOverlayManual ? item._base_manual_name : '') || enSourceBook || (!hasOverlayManual ? item.manual_name : '') || '';
   const enPage = (hasOverlayRef ? item._base_reference : '') || (item.source_page ? `p. ${item.source_page}` : '') || (!hasOverlayRef ? item.reference : '') || '';
   if (enBook) refs.push({ lang: 'EN', book: enBook, page: enPage });
 
-  // IT reference: only when overlay provided manual_name (_base_ key exists)
-  if (lang !== 'en' && hasOverlayManual) {
-    const itBook = item.manual_name || '';
+  // IT reference: only when overlay provided the book (_base_ key exists)
+  if (lang !== 'en' && (hasOverlayManual || hasOverlaySourceBook)) {
+    const itBook = (hasOverlayManual ? item.manual_name : item.source_book) || '';
     const itPage = hasOverlayRef ? (item.reference || '') : '';
     if (itBook) refs.push({ lang: 'IT', book: itBook, page: itPage });
   }

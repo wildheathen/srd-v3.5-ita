@@ -1,0 +1,17 @@
+{
+ "book_id": "Fr",
+ "page_pdf": 226,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 8.3,
+ "output_tokens": 359,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "### **Ebony Lake**\n\n**Ebony Ice:** Slows movement; undead creatures gain +2 on attacks and +4 turn resistance.\n\n**D&D Miniatures:** Difficult terrain; Undead gain attack +2 and save +4 against turn resistance.\n\n### **Crevasse**\n\n**Pit:** 5d6 damage to a nonflying creature forced into a crevasse, DC 20 Reflex save to avoid falling.",
+ "raw_output": "<div data-bbox=\"632 203 662 297\" data-label=\"Section-Header\"><h3><b>Ebony Lake</b></h3></div><div data-bbox=\"584 128 634 374\" data-label=\"Text\"><p><b>Ebony Ice:</b> Slows movement; undead creatures gain +2 on attacks and +4 turn resistance.</p></div><div data-bbox=\"513 120 563 381\" data-label=\"Text\"><p><b>D&amp;D Miniatures:</b> Difficult terrain; Undead gain attack +2 and save +4 against turn resistance.</p></div><div data-bbox=\"634 719 660 787\" data-label=\"Section-Header\"><h3><b>Crevasse</b></h3></div><div data-bbox=\"560 659 632 845\" data-label=\"Text\"><p><b>Pit:</b> 5d6 damage to a nonflying creature forced into a crevasse, DC 20 Reflex save to avoid falling.</p></div><div data-bbox=\"34 179 52 310\" data-label=\"Page-Footer\"><p>©2004 Wizards of the Coast, Inc.</p></div><div data-bbox=\"33 687 51 821\" data-label=\"Page-Footer\"><p>©2004 Wizards of the Coast, Inc.</p></div>"
+}

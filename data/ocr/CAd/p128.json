@@ -1,0 +1,17 @@
+{
+ "book_id": "CAd",
+ "page_pdf": 128,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 25.3,
+ "output_tokens": 322,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "*L'armatura di pelle bestiale  \nsi trasforma con il druido quando  \negli assume la forma di un orso*\n\n![A dramatic fantasy illustration of a druid's transformation into a bear.](6621d68428318fa41f43ae259eb1b701_2_img.webp)A dramatic fantasy illustration depicting a druid's transformation into a bear. In the center, a massive, roaring bear with golden-brown fur and metallic, scale-like armor on its chest and shoulders is the focal point. The bear's mouth is wide open, showing sharp teeth and a red interior. Below the bear, a man in a brown and gold scale armor is kneeling on the ground, looking up in awe and fear. He is surrounded by several other figures in a dark, wooded setting. To the left, a figure in dark armor holds a lit torch. To the right, another figure in dark armor is also visible. In the background, a small, glowing, monkey-like creature is perched on the bear's chest. The scene is lit by the warm glow of torches and the bear's own light, creating a high-contrast, atmospheric effect. The background is a dark, dense forest with silhouetted trees. The artist's signature 'H. ENOX 2004' is visible in the bottom right corner.",
+ "raw_output": "<div data-bbox=\"158 171 354 212\" data-label=\"Text\"><p><i>L'armatura di pelle bestiale<br/>si trasforma con il druido quando<br/>egli assume la forma di un orso</i></p></div><div data-bbox=\"15 15 979 979\" data-label=\"Image\"><img alt=\"A dramatic fantasy illustration of a druid's transformation into a bear.\"/>A dramatic fantasy illustration depicting a druid's transformation into a bear. In the center, a massive, roaring bear with golden-brown fur and metallic, scale-like armor on its chest and shoulders is the focal point. The bear's mouth is wide open, showing sharp teeth and a red interior. Below the bear, a man in a brown and gold scale armor is kneeling on the ground, looking up in awe and fear. He is surrounded by several other figures in a dark, wooded setting. To the left, a figure in dark armor holds a lit torch. To the right, another figure in dark armor is also visible. In the background, a small, glowing, monkey-like creature is perched on the bear's chest. The scene is lit by the warm glow of torches and the bear's own light, creating a high-contrast, atmospheric effect. The background is a dark, dense forest with silhouetted trees. The artist's signature 'H. ENOX 2004' is visible in the bottom right corner.</div>"
+}

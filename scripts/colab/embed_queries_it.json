@@ -1,0 +1,554 @@
+[
+ {
+  "q": "palla di fuoco che esplode in un'area",
+  "expect": [
+   "fireball"
+  ]
+ },
+ {
+  "q": "dardi magici che non mancano mai il bersaglio",
+  "expect": [
+   "magic-missile"
+  ]
+ },
+ {
+  "q": "curare le ferite leggere",
+  "expect": [
+   "cure-light-wounds"
+  ]
+ },
+ {
+  "q": "curare ferite gravi",
+  "expect": [
+   "cure-serious-wounds"
+  ]
+ },
+ {
+  "q": "guarire completamente un alleato da quasi tutti i mali",
+  "expect": [
+   "heal"
+  ]
+ },
+ {
+  "q": "diventare invisibile",
+  "expect": [
+   "invisibility"
+  ]
+ },
+ {
+  "q": "rimanere invisibile anche mentre attacco",
+  "expect": [
+   "invisibility-greater",
+   "improved-invisibility"
+  ]
+ },
+ {
+  "q": "vedere le creature invisibili",
+  "expect": [
+   "see-invisibility"
+  ]
+ },
+ {
+  "q": "volare",
+  "expect": [
+   "fly"
+  ]
+ },
+ {
+  "q": "teletrasportarsi in un luogo lontano",
+  "expect": [
+   "teleport"
+  ]
+ },
+ {
+  "q": "spostarsi di pochi metri con un lampo di luce",
+  "expect": [
+   "dimension-door"
+  ]
+ },
+ {
+  "q": "aumentare la velocità e dare un'azione in più agli alleati",
+  "expect": [
+   "haste"
+  ]
+ },
+ {
+  "q": "rallentare i nemici",
+  "expect": [
+   "slow"
+  ]
+ },
+ {
+  "q": "annullare un incantesimo in corso",
+  "expect": [
+   "dispel-magic"
+  ]
+ },
+ {
+  "q": "riportare in vita un morto",
+  "expect": [
+   "raise-dead",
+   "resurrection",
+   "true-resurrection"
+  ]
+ },
+ {
+  "q": "capire cosa fa un oggetto magico",
+  "expect": [
+   "identify"
+  ]
+ },
+ {
+  "q": "individuare la magia intorno a me",
+  "expect": [
+   "detect-magic"
+  ]
+ },
+ {
+  "q": "rendere amico un umanoide",
+  "expect": [
+   "charm-person"
+  ]
+ },
+ {
+  "q": "controllare la mente di una persona",
+  "expect": [
+   "dominate-person"
+  ]
+ },
+ {
+  "q": "far addormentare i nemici deboli",
+  "expect": [
+   "sleep"
+  ]
+ },
+ {
+  "q": "ragnatela che blocca le creature",
+  "expect": [
+   "web"
+  ]
+ },
+ {
+  "q": "parlare con un cadavere",
+  "expect": [
+   "speak-with-dead"
+  ]
+ },
+ {
+  "q": "respirare sott'acqua",
+  "expect": [
+   "water-breathing"
+  ]
+ },
+ {
+  "q": "cadere piano come una piuma",
+  "expect": [
+   "feather-fall"
+  ]
+ },
+ {
+  "q": "aprire una serratura con la magia",
+  "expect": [
+   "knock"
+  ]
+ },
+ {
+  "q": "paralizzare un umanoide",
+  "expect": [
+   "hold-person"
+  ]
+ },
+ {
+  "q": "paralizzare un mostro",
+  "expect": [
+   "hold-monster"
+  ]
+ },
+ {
+  "q": "esprimere un desiderio che altera la realtà",
+  "expect": [
+   "wish"
+  ]
+ },
+ {
+  "q": "pelle dura come la pietra contro i danni",
+  "expect": [
+   "stoneskin"
+  ]
+ },
+ {
+  "q": "immagini illusorie di me stesso che confondono gli attacchi",
+  "expect": [
+   "mirror-image"
+  ]
+ },
+ {
+  "q": "muro di fuoco",
+  "expect": [
+   "wall-of-fire"
+  ]
+ },
+ {
+  "q": "muro di forza invisibile e indistruttibile",
+  "expect": [
+   "wall-of-force"
+  ]
+ },
+ {
+  "q": "fulmine che colpisce in linea retta",
+  "expect": [
+   "lightning-bolt"
+  ]
+ },
+ {
+  "q": "cono di freddo",
+  "expect": [
+   "cone-of-cold"
+  ]
+ },
+ {
+  "q": "nuvola velenosa che uccide le creature deboli",
+  "expect": [
+   "cloudkill"
+  ]
+ },
+ {
+  "q": "uccidere istantaneamente una creatura con un dito",
+  "expect": [
+   "finger-of-death"
+  ]
+ },
+ {
+  "q": "trasformare una creatura in un animale",
+  "expect": [
+   "baleful-polymorph",
+   "polymorph"
+  ]
+ },
+ {
+  "q": "cambiare il mio aspetto con un'illusione",
+  "expect": [
+   "disguise-self"
+  ]
+ },
+ {
+  "q": "ingrandire una persona",
+  "expect": [
+   "enlarge-person"
+  ]
+ },
+ {
+  "q": "rimpicciolire una persona",
+  "expect": [
+   "reduce-person"
+  ]
+ },
+ {
+  "q": "evocare un mostro che combatte per me",
+  "expect": [
+   "summon-monster-i",
+   "summon-monster-ii",
+   "summon-monster-iii",
+   "summon-monster-iv",
+   "summon-monster-v",
+   "summon-monster-vi",
+   "summon-monster-vii",
+   "summon-monster-viii",
+   "summon-monster-ix"
+  ]
+ },
+ {
+  "q": "luce magica su un oggetto",
+  "expect": [
+   "light"
+  ]
+ },
+ {
+  "q": "buio magico che spegne le luci",
+  "expect": [
+   "darkness"
+  ]
+ },
+ {
+  "q": "protezione dal male",
+  "expect": [
+   "protection-from-evil"
+  ]
+ },
+ {
+  "q": "benedire gli alleati in combattimento",
+  "expect": [
+   "bless"
+  ]
+ },
+ {
+  "q": "rimuovere una maledizione",
+  "expect": [
+   "remove-curse"
+  ]
+ },
+ {
+  "q": "neutralizzare un veleno",
+  "expect": [
+   "neutralize-poison"
+  ]
+ },
+ {
+  "q": "togliere la paura agli alleati",
+  "expect": [
+   "remove-fear"
+  ]
+ },
+ {
+  "q": "comunicare con una divinità facendo domande",
+  "expect": [
+   "commune"
+  ]
+ },
+ {
+  "q": "vedere un luogo lontano con una sfera di cristallo",
+  "expect": [
+   "scrying"
+  ]
+ },
+ {
+  "q": "leggere i pensieri superficiali",
+  "expect": [
+   "detect-thoughts"
+  ]
+ },
+ {
+  "q": "parlare tutte le lingue",
+  "expect": [
+   "tongues"
+  ]
+ },
+ {
+  "q": "camminare sulle pareti come un ragno",
+  "expect": [
+   "spider-climb"
+  ]
+ },
+ {
+  "q": "saltare molto in alto",
+  "expect": [
+   "jump"
+  ]
+ },
+ {
+  "q": "arma che diventa magica per un po'",
+  "expect": [
+   "magic-weapon"
+  ]
+ },
+ {
+  "q": "armatura magica di forza",
+  "expect": [
+   "mage-armor"
+  ]
+ },
+ {
+  "q": "scudo di forza che blocca i dardi incantati",
+  "expect": [
+   "shield"
+  ]
+ },
+ {
+  "q": "fermare il tempo",
+  "expect": [
+   "time-stop"
+  ]
+ },
+ {
+  "q": "tempesta di meteore",
+  "expect": [
+   "meteor-swarm"
+  ]
+ },
+ {
+  "q": "disintegrare una creatura o un oggetto",
+  "expect": [
+   "disintegrate"
+  ]
+ },
+ {
+  "q": "combattere con due armi",
+  "expect": [
+   "two-weapon-fighting"
+  ]
+ },
+ {
+  "q": "rinunciare alla precisione per fare più danni in mischia",
+  "expect": [
+   "power-attack"
+  ]
+ },
+ {
+  "q": "attacco gratuito dopo aver ucciso un nemico",
+  "expect": [
+   "cleave"
+  ]
+ },
+ {
+  "q": "agire prima degli altri nel combattimento",
+  "expect": [
+   "improved-initiative"
+  ]
+ },
+ {
+  "q": "avere più punti ferita",
+  "expect": [
+   "toughness"
+  ]
+ },
+ {
+  "q": "tirare due frecce nello stesso round",
+  "expect": [
+   "rapid-shot"
+  ]
+ },
+ {
+  "q": "lanciare incantesimi senza provocare attacchi",
+  "expect": [
+   "combat-casting"
+  ]
+ },
+ {
+  "q": "lanciare un incantesimo più velocemente",
+  "expect": [
+   "quicken-spell"
+  ]
+ },
+ {
+  "q": "lanciare incantesimi in forma animale",
+  "expect": [
+   "natural-spell"
+  ]
+ },
+ {
+  "q": "avere un gregario e dei seguaci",
+  "expect": [
+   "leadership"
+  ]
+ },
+ {
+  "q": "seguire le tracce",
+  "expect": [
+   "track"
+  ]
+ },
+ {
+  "q": "colpi critici più frequenti con un'arma",
+  "expect": [
+   "improved-critical"
+  ]
+ },
+ {
+  "q": "bonus ai tiri salvezza sulla volontà",
+  "expect": [
+   "iron-will"
+  ]
+ },
+ {
+  "q": "bonus ai tiri salvezza sui riflessi",
+  "expect": [
+   "lightning-reflexes"
+  ]
+ },
+ {
+  "q": "bonus ai tiri salvezza sulla tempra",
+  "expect": [
+   "great-fortitude"
+  ]
+ },
+ {
+  "q": "far durare il doppio un incantesimo",
+  "expect": [
+   "extend-spell"
+  ]
+ },
+ {
+  "q": "aumentare i danni di un incantesimo della metà",
+  "expect": [
+   "empower-spell"
+  ]
+ },
+ {
+  "q": "schivare gli attacchi di un avversario",
+  "expect": [
+   "dodge"
+  ]
+ },
+ {
+  "q": "muoversi intorno ai nemici senza provocare attacchi di opportunità",
+  "expect": [
+   "mobility"
+  ]
+ },
+ {
+  "q": "combattere a cavallo",
+  "expect": [
+   "mounted-combat"
+  ]
+ },
+ {
+  "q": "bonus con un'arma specifica",
+  "expect": [
+   "weapon-focus"
+  ]
+ },
+ {
+  "q": "usare armi da guerra",
+  "expect": [
+   "martial-weapon-proficiency"
+  ]
+ },
+ {
+  "q": "disarmare l'avversario senza essere attaccati",
+  "expect": [
+   "improved-disarm"
+  ]
+ },
+ {
+  "q": "sbilanciare e far cadere l'avversario",
+  "expect": [
+   "improved-trip"
+  ]
+ },
+ {
+  "q": "tirare con l'arco da vicino senza penalità",
+  "expect": [
+   "point-blank-shot"
+  ]
+ },
+ {
+  "q": "creare oggetti meravigliosi",
+  "expect": [
+   "craft-wondrous-item"
+  ]
+ },
+ {
+  "q": "scrivere pergamene",
+  "expect": [
+   "scribe-scroll"
+  ]
+ },
+ {
+  "q": "creare bacchette magiche",
+  "expect": [
+   "craft-wand"
+  ]
+ },
+ {
+  "q": "scacciare più non morti",
+  "expect": [
+   "extra-turning"
+  ]
+ },
+ {
+  "q": "combattere senza armi come un monaco",
+  "expect": [
+   "improved-unarmed-strike"
+  ]
+ }
+]

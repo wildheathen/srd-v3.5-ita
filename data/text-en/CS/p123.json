@@ -1,0 +1,17 @@
+{
+ "book_id": "CS",
+ "page_pdf": 123,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 11.9,
+ "output_tokens": 264,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "*Scoundrels use their wits  \nto overcome even the  \ndeadliest challenges*\n\n![A dramatic painting of a red dragon breathing fire on a group of people in a rocky landscape.](dda14f2210e81fdd95eeb37c7ac8a283_2_img.webp)A dramatic painting depicting a large, red-scaled dragon with a long, curved tail and a wide, toothy mouth, breathing fire or smoke. The dragon is positioned in the upper right, its head angled towards the left. Below it, a group of people are gathered in a rocky, mountainous landscape. One person in the center is wearing a blue and gold helmet and armor, looking up at the dragon. To the right, another person in a green hooded cloak and dark armor is visible. In the foreground, there are wooden structures, possibly traps or barriers, made of logs and ropes. The background is dark and rocky, with a small bird perched on a rock in the upper left corner. The overall tone is dark and intense, suggesting a scene of danger and conflict.",
+ "raw_output": "<div data-bbox=\"430 48 585 95\" data-label=\"Text\"><p><i>Scoundrels use their wits<br/>to overcome even the<br/>deadliest challenges</i></p></div><div data-bbox=\"25 0 1000 1000\" data-label=\"Image\"><img alt=\"A dramatic painting of a red dragon breathing fire on a group of people in a rocky landscape.\"/>A dramatic painting depicting a large, red-scaled dragon with a long, curved tail and a wide, toothy mouth, breathing fire or smoke. The dragon is positioned in the upper right, its head angled towards the left. Below it, a group of people are gathered in a rocky, mountainous landscape. One person in the center is wearing a blue and gold helmet and armor, looking up at the dragon. To the right, another person in a green hooded cloak and dark armor is visible. In the foreground, there are wooden structures, possibly traps or barriers, made of logs and ropes. The background is dark and rocky, with a small bird perched on a rock in the upper left corner. The overall tone is dark and intense, suggesting a scene of danger and conflict.</div>"
+}

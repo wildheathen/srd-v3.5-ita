@@ -1,0 +1,4 @@
+[
+ {"slug": "fireball", "name": "Palla di Fuoco", "desc_html": "<p>Un incantesimo <i>palla di fuoco</i> genera una sfera infuocata che infligge 1d6 danni da fuoco per livello.</p>", "language": "it", "text_origin": "official_it", "book_id_it": "PH", "page_printed_it": 266, "reference": "pag. 999", "reviewed": false},
+ {"slug": "magic-missile", "name": "Dardo Incantato", "desc_html": "<p>A missile of magical energy darts forth from your fingertip.</p>"}
+]

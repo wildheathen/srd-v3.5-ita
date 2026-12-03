@@ -17,7 +17,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-METADATA_FIELDS = {"translation_source", "reviewed"}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from provenance import MAIN_TEXT, mark_unverified, refresh_after_import, text_fields  # noqa: E402
 
 TRANSLATABLE_FIELDS = {
     "skills":    ["name", "source_book", "check", "action", "special", "synergy", "try_again", "restriction", "untrained", "benefit", "desc_html"],
@@ -29,6 +30,51 @@ TRANSLATABLE_FIELDS = {
     "rules":     ["name", "desc_html"],
     "spells":    ["name", "summary_it", "school", "level", "manual_name", "reference", "desc_html"],
 }
+
+def split_old_listen_keys(flat, existing):
+    """L'abilità Listen e il trucco "Listen to This" avevano lo stesso slug. Finché Crowdin manda le chiavi
+    vecchie (si riconoscono da listen.benefit, che solo il trucco ha), i testi del trucco vanno al suo slug."""
+    if "listen.benefit" not in flat:
+        return
+    for field in ("source_book", "benefit", "desc_html"):
+        if f"listen.{field}" in flat:
+            flat.setdefault(f"listen-to-this.{field}", flat.pop(f"listen.{field}"))
+            flat.pop(f"listen.{field}", None)
+    for slug, field in (("listen", "source_book"), ("listen-to-this", "name")):
+        if existing.get(slug, {}).get(field):
+            flat.setdefault(f"{slug}.{field}", existing[slug][field])
+
+
+def load_machine(lang_code, name):
+    """Testi della traduzione automatica non revisionati: {slug: {campo: testo}} (vedi mt_apply.py)."""
+    path = os.path.join(ROOT, "data", "i18n", f"{lang_code}-machine", f"{name}.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return {e["slug"]: e for e in json.load(f) if not e.get("reviewed")}
+
+
+def is_machine_text(machine, slug, field, value):
+    """True se il testo arrivato da Crowdin è uguale a un suggerimento automatico non revisionato."""
+    m = machine.get(slug, {}).get(field)
+    if isinstance(m, list):
+        m = "\n".join(str(v) for v in m)
+    return bool(m) and " ".join(m.split()) == " ".join(value.split())
+
+
+def like_base(value, base_value):
+    """Crowdin ha solo testi: i campi che in inglese sono un elenco (traits delle razze) tornano un elenco."""
+    if not isinstance(base_value, list):
+        return value
+    if value == "\n".join(base_value):  # non tradotto: alcune righe inglesi contengono un a capo
+        return list(base_value)
+    return [line.strip() for line in value.split("\n") if line.strip()]
+
+
+def keep_order(new, old):
+    """Campi nell'ordine che avevano: così un import che non cambia niente non cambia il file."""
+    return {k: new[k] for k in [*old, *new] if k in new}
+
 
 def import_translations(lang_code):
     """
@@ -51,6 +97,20 @@ def import_translations(lang_code):
         with open(crowdin_path, encoding="utf-8") as f:
             flat = json.load(f)
 
+        # Carica array esistente (se presente) per preservare metadati
+        existing, end_of_file = {}, ""
+        if os.path.exists(app_path):
+            with open(app_path, encoding="utf-8") as f:
+                text = f.read()
+            existing_list = json.loads(text)
+            end_of_file = "\n" if text.endswith("\n") else ""
+            for entry in existing_list:
+                if "slug" in entry:
+                    existing[entry["slug"]] = entry
+
+        if name == "skills":
+            split_old_listen_keys(flat, existing)
+
         # Raggruppa per slug
         by_slug = {}
         for key, val in flat.items():
@@ -61,36 +121,46 @@ def import_translations(lang_code):
                 by_slug[slug] = {}
             by_slug[slug][field] = val
 
-        # Carica array esistente (se presente) per preservare metadati
-        existing = {}
-        if os.path.exists(app_path):
-            with open(app_path, encoding="utf-8") as f:
-                existing_list = json.load(f)
-            for entry in existing_list:
-                if "slug" in entry:
-                    existing[entry["slug"]] = entry
+        # Voci inglesi: servono per capire se il testo importato è una traduzione
+        base_path = os.path.join(ROOT, "data", f"{name}.json")
+        base = {}
+        if os.path.exists(base_path):
+            with open(base_path, encoding="utf-8") as f:
+                base = {e["slug"]: e for e in json.load(f) if e.get("slug")}
 
-        # Costruisci nuovo array
+        # Costruisci nuovo array: si parte da quello che c'è, e un campo che Crowdin non manda resta com'è
         new_entries = []
         translated_count = 0
-        for slug, translations in by_slug.items():
-            entry = {"slug": slug}
-            # Preserva metadati esistenti
-            if slug in existing:
-                for meta_key in METADATA_FIELDS:
-                    if meta_key in existing[slug]:
-                        entry[meta_key] = existing[slug][meta_key]
-            # Aggiorna campi tradotti
+        machine = load_machine(lang_code, name)
+        machine_skipped = 0
+        for slug in dict.fromkeys([*existing, *by_slug]):
+            if base and slug not in base:  # chiave vecchia di una voce che non c'è più
+                continue
+            translations = by_slug.get(slug, {})
+            entry = dict(existing.get(slug, {"slug": slug}))
             for field in fields:
-                if field in translations and translations[field].strip():
-                    entry[field] = translations[field]
+                if (translations.get(field) or "").strip():
+                    # Crowdin può esportare anche i suggerimenti non approvati: non devono diventare
+                    # testo ufficiale senza etichetta. Si tiene il valore che c'era.
+                    if is_machine_text(machine, slug, field, translations[field]):
+                        machine_skipped += 1
+                        continue
+                    entry[field] = like_base(translations[field], base.get(slug, {}).get(field))
                     translated_count += 1
+            refresh_after_import(entry, existing.get(slug), base.get(slug, {}), name)
+            if name in MAIN_TEXT:
+                short = [f for f in fields if f not in text_fields(name)]
+                mark_unverified(entry, existing.get(slug), base.get(slug), short)
             if len(entry) > 1:  # ha almeno un campo oltre slug
-                new_entries.append(entry)
+                new_entries.append(keep_order(entry, existing.get(slug, {})))
 
-        with open(app_path, "w", encoding="utf-8") as f:
-            json.dump(new_entries, f, indent=2, ensure_ascii=False)
+        text = json.dumps(new_entries, indent=2, ensure_ascii=False) + end_of_file
+        with open(app_path + ".tmp", "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        os.replace(app_path + ".tmp", app_path)  # il file vero cambia solo quando quello nuovo è completo
         print(f"[{lang_code.upper()}] {name}.json: {len(new_entries)} entries, {translated_count} campi tradotti")
+        if machine_skipped:
+            print(f"  {machine_skipped} campi saltati: traduzione automatica non revisionata")
 
 def generate():
     """Rigenera i file flat Crowdin da sorgenti."""

@@ -1,0 +1,17 @@
+{
+ "book_id": "EL",
+ "page_pdf": 252,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 12.9,
+ "output_tokens": 460,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "# City-Plane of Union Overview\n\nHigh Quarter\n\nMilitary Quarter\n\nGuild Quarter\n\nTavern Quarter\n\nStaircase Gate\n\nPerfumed Quarter\n\nMagic Quarter\n\nMarket Quarter\n\nTemple Quarter\n\nPlanar Gate\n\nMaterial Gate\n\nCommerce Quarter\n\n0 50 100 200  \nScale in Feet",
+ "raw_output": "<div data-bbox=\"62 128 121 338\" data-label=\"Section-Header\"><h1>City-Plane of Union<br/>Overview</h1></div><div data-bbox=\"25 75 895 915\" data-label=\"Diagram\"><img alt=\"A hand-drawn map of the City-Plane of Union showing various quarters and gates. The map is on aged, stained paper with a torn edge. It features a central 'Commerce Quarter' with a detailed brick pattern. Radiating from this center are several other areas: 'High Quarter' (top left), 'Military Quarter' (top left), 'Guild Quarter' (top left), 'Tavern Quarter' (top left), 'Staircase Gate' (top left), 'Perfumed Quarter' (top left), 'Magic Quarter' (top center), 'Market Quarter' (top right), 'Temple Quarter' (bottom right), and 'Planar Gate' (bottom center). A 'Material Gate' is located between the Military and Commerce quarters. A scale bar at the bottom right indicates distances of 0, 50, 100, and 200 feet.\"/><p>High Quarter</p><p>Military Quarter</p><p>Guild Quarter</p><p>Tavern Quarter</p><p>Staircase Gate</p><p>Perfumed Quarter</p><p>Magic Quarter</p><p>Market Quarter</p><p>Temple Quarter</p><p>Planar Gate</p><p>Material Gate</p><p>Commerce Quarter</p><p>0 50 100 200<br/>Scale in Feet</p></div><div data-bbox=\"930 920 995 965\" data-label=\"Page-Footer\"><p>253</p></div><div data-bbox=\"900 100 1000 400\" data-label=\"Page-Footer\"><p>CHAPTER 6:<br/>AN EPIC<br/>SETTING</p></div>"
+}

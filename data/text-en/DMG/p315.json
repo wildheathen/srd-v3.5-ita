@@ -1,0 +1,17 @@
+{
+ "book_id": "DMG",
+ "page_pdf": 315,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 8.6,
+ "output_tokens": 325,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Three sets of double doors with a stone texture.](1453dcea04d76b9d67337fb34d09345e_1_img.webp)Three sets of double doors are displayed side-by-side. Each set consists of two doors, each featuring a grid of 12 rectangular panels (6 rows by 2 columns). The panels have a light brown, textured appearance resembling stone or wood grain. The doors are separated by a dark vertical gap. The entire set is framed by a decorative border with a cracked pattern.\n\n![Close-up details of door panels.](1453dcea04d76b9d67337fb34d09345e_2_img.webp)A close-up view of the door panels is shown below the main image. It consists of three groups of two panels each. The top row shows the light brown, textured panels. The middle row shows the dark brown, wood-grain panels. The bottom row shows the light brown, textured panels again. The panels are arranged in a staggered fashion to show their individual details.\n\nDouble Doors [wooden]",
+ "raw_output": "<div data-bbox=\"91 56 875 710\" data-label=\"Image\"><img alt=\"Three sets of double doors with a stone texture.\"/>Three sets of double doors are displayed side-by-side. Each set consists of two doors, each featuring a grid of 12 rectangular panels (6 rows by 2 columns). The panels have a light brown, textured appearance resembling stone or wood grain. The doors are separated by a dark vertical gap. The entire set is framed by a decorative border with a cracked pattern.</div><div data-bbox=\"62 744 900 931\" data-label=\"Image\"><img alt=\"Close-up details of door panels.\"/>A close-up view of the door panels is shown below the main image. It consists of three groups of two panels each. The top row shows the light brown, textured panels. The middle row shows the dark brown, wood-grain panels. The bottom row shows the light brown, textured panels again. The panels are arranged in a staggered fashion to show their individual details.</div><div data-bbox=\"100 940 294 962\" data-label=\"Caption\"><p>Double Doors [wooden]</p></div><div data-bbox=\"269 961 704 976\" data-label=\"Page-Footer\"><p>©2003 Wizards of the Coast, Inc. Permission granted to photocopy this page for personal use.</p></div>"
+}

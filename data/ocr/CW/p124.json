@@ -1,0 +1,17 @@
+{
+ "book_id": "CW",
+ "page_pdf": 124,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 24.3,
+ "output_tokens": 305,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![A detailed fantasy illustration of a battle scene. On the left, a massive, armored, horned creature (possibly a dragon or demon) is charging forward, wielding a large black axe. It is surrounded by smaller, similarly armored figures. On the right, a group of human soldiers in plate armor are engaged in combat, some holding spears and shields. The background features a dark, stormy sky with lightning and falling arrows. The overall style is reminiscent of classic fantasy art, with a focus on dramatic lighting and detailed armor.](dfe3878bfa667da0798f8a3c3f1d7c39_1_img.webp)\n\n*Un'orda di orchi carica una falange di nani pronta a combattere.*",
+ "raw_output": "<div data-bbox=\"0 0 1000 1000\" data-label=\"Image\"><img alt=\"A detailed fantasy illustration of a battle scene. On the left, a massive, armored, horned creature (possibly a dragon or demon) is charging forward, wielding a large black axe. It is surrounded by smaller, similarly armored figures. On the right, a group of human soldiers in plate armor are engaged in combat, some holding spears and shields. The background features a dark, stormy sky with lightning and falling arrows. The overall style is reminiscent of classic fantasy art, with a focus on dramatic lighting and detailed armor.\"/></div><div data-bbox=\"591 91 801 120\" data-label=\"Text\"><p><i>Un'orda di orchi carica una falange di nani pronta a combattere.</i></p></div><div data-bbox=\"958 203 978 284\" data-label=\"Page-Footer\"><p>CAPITOLO 4</p></div><div data-bbox=\"978 208 998 284\" data-label=\"Page-Footer\"><p>CIMMIA</p></div><div data-bbox=\"928 938 982 962\" data-label=\"Page-Footer\"><p>WDP</p></div>"
+}

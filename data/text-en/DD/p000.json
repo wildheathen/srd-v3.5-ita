@@ -1,0 +1,17 @@
+{
+ "book_id": "DD",
+ "page_pdf": 0,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 48.7,
+ "output_tokens": 356,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons Supplement logo featuring a sword and the text 'DUNGEONS & DRAGONS® Supplement'.](980339bca6a0675b16616783dbf50244_1_img.webp)The logo is a horizontal gold banner with a sword graphic. The word 'DUNGEONS' is in red, and 'DRAGONS' is in red with a black outline. The word 'Supplement' is in a smaller, black, sans-serif font to the right of 'DRAGONS'.\n\n# deities AND demigods\n\n![A central circular diagram containing various deities and symbols, with a dragon's hand holding a spear pointing at it.](980339bca6a0675b16616783dbf50244_3_img.webp)A circular diagram with a golden border, set against a cream-colored background. It contains several circular icons: a sun-like face at the top, a hand holding a hammer on the left, a cross-like symbol on the right, an eye in a pentagon at the bottom center, and a sunburst-like symbol at the bottom left. A dragon's hand with a spear is positioned on the right side, pointing towards the diagram.\n\nRich Redman, Skip Williams,  \nJames Wyatt",
+ "raw_output": "<div data-bbox=\"210 55 790 175\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons Supplement logo featuring a sword and the text 'DUNGEONS &amp; DRAGONS® Supplement'.\"/>The logo is a horizontal gold banner with a sword graphic. The word 'DUNGEONS' is in red, and 'DRAGONS' is in red with a black outline. The word 'Supplement' is in a smaller, black, sans-serif font to the right of 'DRAGONS'.</div><div data-bbox=\"240 185 770 345\" data-label=\"Section-Header\"><h1>deities AND<br/>demigods</h1></div><div data-bbox=\"175 330 830 865\" data-label=\"Image\"><img alt=\"A central circular diagram containing various deities and symbols, with a dragon's hand holding a spear pointing at it.\"/>A circular diagram with a golden border, set against a cream-colored background. It contains several circular icons: a sun-like face at the top, a hand holding a hammer on the left, a cross-like symbol on the right, an eye in a pentagon at the bottom center, and a sunburst-like symbol at the bottom left. A dragon's hand with a spear is positioned on the right side, pointing towards the diagram.</div><div data-bbox=\"310 885 700 945\" data-label=\"Text\"><p>Rich Redman, Skip Williams,<br/>James Wyatt</p></div>"
+}

@@ -1,0 +1,17 @@
+{
+ "book_id": "CW",
+ "page_pdf": 107,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 9.2,
+ "output_tokens": 268,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "*This paladin's Divine Resistance feat partially protects her and her allies from fire damage.*\n\n![A fantasy illustration of a paladin in plate armor using a shield to block a fire attack from a dragon, while two other characters are nearby.](303a2d8b0350efd5c06ce801c71ceb9c_2_img.webp)A dynamic fantasy illustration depicting a battle scene. In the upper left, a large, scaly dragon with a red and orange hue breathes a powerful stream of fire towards the center. A paladin, clad in detailed plate armor and a green cape, stands in the center, holding a large, light-colored shield that deflects the fire. To her right, another character in armor is partially visible, looking towards the dragon. In the foreground, a third character is shown in a dynamic pose, possibly in motion or falling, with one arm raised. The background is a dark, rocky landscape with a bright, glowing light source behind the dragon, creating a dramatic atmosphere. The artist's signature, \"TON SPENGER 03\", is visible in the bottom right corner.",
+ "raw_output": "<div data-bbox=\"648 86 895 131\" data-label=\"Text\"><p><i>This paladin's Divine Resistance feat partially protects her and her allies from fire damage.</i></p></div><div data-bbox=\"0 0 1000 1000\" data-label=\"Image\"><img alt=\"A fantasy illustration of a paladin in plate armor using a shield to block a fire attack from a dragon, while two other characters are nearby.\"/>A dynamic fantasy illustration depicting a battle scene. In the upper left, a large, scaly dragon with a red and orange hue breathes a powerful stream of fire towards the center. A paladin, clad in detailed plate armor and a green cape, stands in the center, holding a large, light-colored shield that deflects the fire. To her right, another character in armor is partially visible, looking towards the dragon. In the foreground, a third character is shown in a dynamic pose, possibly in motion or falling, with one arm raised. The background is a dark, rocky landscape with a bright, glowing light source behind the dragon, creating a dramatic atmosphere. The artist's signature, \"TON SPENGER 03\", is visible in the bottom right corner.</div>"
+}

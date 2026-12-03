@@ -52,6 +52,10 @@ BOOK_ABBR = {
 }
 
 
+# Trucchi che su dndtools.net hanno lo stesso slug di un'abilita'
+TRICK_SLUG_OVERRIDES = {"listen": "listen-to-this"}
+
+
 def book_slug_to_abbr(book_slug):
     """Convert a dndtools book slug to an abbreviation."""
     # Try exact match first (slug without the --ID suffix)
@@ -301,7 +305,7 @@ def parse_skill_trick_html(html, filename):
         # Remove the dndtools numeric ID suffix (--1234)
         trick_slug = re.sub(r"--\d+$", "", trick_part)
         book_slug_raw = book_part
-        data["slug"] = trick_slug
+        data["slug"] = TRICK_SLUG_OVERRIDES.get(trick_slug, trick_slug)
         data["source_url"] = f"https://dndtools.net/feats/{book_part}/{trick_part}/"
     else:
         trick_slug = re.sub(r"--\d+$", "", raw_name)

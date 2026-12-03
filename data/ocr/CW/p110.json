@@ -1,0 +1,17 @@
+{
+ "book_id": "CW",
+ "page_pdf": 110,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 21.8,
+ "output_tokens": 287,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "*Questo cavaliere utilizza il talento Carica del Cavaliere per travolgere un gruppo di orchi.*\n\n![A dynamic fantasy illustration of a knight on a white horse charging a group of orcs.](de2459bcfa96b72234a3a300b83ecb56_2_img.webp)A dynamic fantasy illustration of a knight on a white horse charging a group of orcs. The knight, wearing silver plate armor and a red cape, is depicted in mid-air, having just leaped from his horse. He holds a spiked mace aloft in his right hand, while his left hand grips the reins of his white horse. The horse is rearing up, its front legs off the ground, conveying a sense of intense power and movement. Below them, a large group of orcs, depicted with green skin and brown fur, are shown in various states of defeat, some lying on the ground and others being trampled. The scene is set against a dramatic sky with a large, bright full moon in the upper left corner, casting a cool blue light. The overall style is reminiscent of classic European oil paintings, with strong contrasts and a focus on action and heroism.",
+ "raw_output": "<div data-bbox=\"555 98 834 129\" data-label=\"Text\"><p><i>Questo cavaliere utilizza il talento Carica del Cavaliere per travolgere un gruppo di orchi.</i></p></div><div data-bbox=\"0 168 998 1000\" data-label=\"Image\"><img alt=\"A dynamic fantasy illustration of a knight on a white horse charging a group of orcs.\"/>A dynamic fantasy illustration of a knight on a white horse charging a group of orcs. The knight, wearing silver plate armor and a red cape, is depicted in mid-air, having just leaped from his horse. He holds a spiked mace aloft in his right hand, while his left hand grips the reins of his white horse. The horse is rearing up, its front legs off the ground, conveying a sense of intense power and movement. Below them, a large group of orcs, depicted with green skin and brown fur, are shown in various states of defeat, some lying on the ground and others being trampled. The scene is set against a dramatic sky with a large, bright full moon in the upper left corner, casting a cool blue light. The overall style is reminiscent of classic European oil paintings, with strong contrasts and a focus on action and heroism.</div>"
+}

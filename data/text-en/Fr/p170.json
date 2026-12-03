@@ -1,0 +1,17 @@
+{
+ "book_id": "Fr",
+ "page_pdf": 170,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 11.9,
+ "output_tokens": 436,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "# Delzomen's Forge\n\n![Compass rose showing North (N) direction.](b3e7444c3ab549b022efdc5170e64e97_3_img.webp)\n\n![Legend for the map: a yellow circle with a brown border represents a 'forge', and a dark brown irregular shape represents 'stalactite'.](b3e7444c3ab549b022efdc5170e64e97_4_img.webp)\n\n![A map of Delzomen's Forge on a grid. The map shows several numbered locations: 1 (a large forge in the upper left), 2 (stalactites in the upper right), 3 (stalactites in the center), 4 (stalactites and a forge in the lower right), 5 (stalactites and a forge in the lower right), 6 (stalactites and a forge in the lower left), 7 (stalactites in the lower left), and 8 (a starting point marked with an 'S' and an arrow). The map is surrounded by dark blue water and features various stalactites and forges.](b3e7444c3ab549b022efdc5170e64e97_5_img.webp)\n\nOne Square Equals 5 feet",
+ "raw_output": "<div data-bbox=\"18 214 75 298\" data-label=\"Page-Header\"><p>CHAPTER 7<br/>ADVENTURE<br/>SITES</p></div><div data-bbox=\"324 106 765 157\" data-label=\"Section-Header\"><h1>Delzomen's Forge</h1></div><div data-bbox=\"212 136 303 227\" data-label=\"Image\"><img alt=\"Compass rose showing North (N) direction.\"/></div><div data-bbox=\"630 188 767 250\" data-label=\"Image\"><img alt=\"Legend for the map: a yellow circle with a brown border represents a 'forge', and a dark brown irregular shape represents 'stalactite'.\"/></div><div data-bbox=\"146 84 895 920\" data-label=\"Image\"><img alt=\"A map of Delzomen's Forge on a grid. The map shows several numbered locations: 1 (a large forge in the upper left), 2 (stalactites in the upper right), 3 (stalactites in the center), 4 (stalactites and a forge in the lower right), 5 (stalactites and a forge in the lower right), 6 (stalactites and a forge in the lower left), 7 (stalactites in the lower left), and 8 (a starting point marked with an 'S' and an arrow). The map is surrounded by dark blue water and features various stalactites and forges.\"/></div><div data-bbox=\"431 875 612 894\" data-label=\"Text\"><p>One Square Equals 5 feet</p></div><div data-bbox=\"0 910 75 965\" data-label=\"Page-Footer\"><p>170</p></div>"
+}

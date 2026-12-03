@@ -312,10 +312,6 @@
     "name": "Shuriken (5)"
   },
   {
-    "slug": "light-armor",
-    "name": "Armatura leggera"
-  },
-  {
     "slug": "padded",
     "name": "Imbottita"
   },
@@ -330,10 +326,6 @@
   {
     "slug": "chain-shirt",
     "name": "Giaco di maglia"
-  },
-  {
-    "slug": "medium-armor",
-    "name": "Armatura media"
   },
   {
     "slug": "hide",
@@ -352,10 +344,6 @@
     "name": "Corazza"
   },
   {
-    "slug": "heavy-armor",
-    "name": "Armatura pesante"
-  },
-  {
     "slug": "splint-mail",
     "name": "Corazza di bande"
   },
@@ -370,10 +358,6 @@
   {
     "slug": "full-plate",
     "name": "Armatura completa"
-  },
-  {
-    "slug": "shields",
-    "name": "Scudi"
   },
   {
     "slug": "buckler",
@@ -398,10 +382,6 @@
   {
     "slug": "shield-tower",
     "name": "Scudo torre"
-  },
-  {
-    "slug": "extras",
-    "name": "Extra"
   },
   {
     "slug": "armor-spikes",
@@ -540,24 +520,20 @@
     "name": "Lanterna con cappuccio"
   },
   {
-    "slug": "lock",
-    "name": "Serratura"
+    "slug": "lock-very-simple",
+    "name": "Serratura, molto semplice"
   },
   {
-    "slug": "very-simple",
-    "name": "Molto semplice"
+    "slug": "lock-average",
+    "name": "Serratura, media"
   },
   {
-    "slug": "average",
-    "name": "Media"
+    "slug": "lock-good",
+    "name": "Serratura, buona"
   },
   {
-    "slug": "good",
-    "name": "Buona"
-  },
-  {
-    "slug": "amazing",
-    "name": "Eccezionale"
+    "slug": "lock-amazing",
+    "name": "Serratura, eccezionale"
   },
   {
     "slug": "manacles",
@@ -852,16 +828,12 @@
     "name": "Abito da viaggio"
   },
   {
-    "slug": "ale",
-    "name": "Birra"
+    "slug": "ale-gallon",
+    "name": "Birra, caraffa"
   },
   {
-    "slug": "gallon",
-    "name": "Gallone"
-  },
-  {
-    "slug": "mug",
-    "name": "Boccale"
+    "slug": "ale-mug",
+    "name": "Birra, boccale"
   },
   {
     "slug": "banquet-per-person",
@@ -876,48 +848,48 @@
     "name": "Formaggio, pezzo"
   },
   {
-    "slug": "inn-stay-per-day",
-    "name": "Soggiorno alla locanda (al giorno)"
+    "slug": "inn-stay-good",
+    "name": "Locanda (al giorno), buona"
   },
   {
-    "slug": "common",
-    "name": "Comune"
+    "slug": "inn-stay-common",
+    "name": "Locanda (al giorno), normale"
   },
   {
-    "slug": "poor",
-    "name": "Scadente"
+    "slug": "inn-stay-poor",
+    "name": "Locanda (al giorno), scadente"
   },
   {
-    "slug": "meals-per-day",
-    "name": "Pasti (al giorno)"
+    "slug": "meals-good",
+    "name": "Pasti (al giorno), buono"
+  },
+  {
+    "slug": "meals-common",
+    "name": "Pasti (al giorno), normale"
+  },
+  {
+    "slug": "meals-poor",
+    "name": "Pasti (al giorno), scadente"
   },
   {
     "slug": "meat-chunk-of",
     "name": "Carne, pezzo"
   },
   {
-    "slug": "wine",
-    "name": "Vino"
+    "slug": "wine-common-pitcher",
+    "name": "Vino, comune (caraffa)"
   },
   {
-    "slug": "common-pitcher",
-    "name": "Comune (brocca)"
+    "slug": "wine-fine-bottle",
+    "name": "Vino, buono (bottiglia)"
   },
   {
-    "slug": "fine-bottle",
-    "name": "Pregiato (bottiglia)"
+    "slug": "barding-medium-creature",
+    "name": "Bardatura, creatura Media"
   },
   {
-    "slug": "barding",
-    "name": "Barda"
-  },
-  {
-    "slug": "medium-creature",
-    "name": "Creatura media"
-  },
-  {
-    "slug": "large-creature",
-    "name": "Creatura grande"
+    "slug": "barding-large-creature",
+    "name": "Bardatura, creatura Grande"
   },
   {
     "slug": "bit-and-bridle",
@@ -938,10 +910,6 @@
   {
     "slug": "feed-per-day",
     "name": "Mangime (al giorno)"
-  },
-  {
-    "slug": "horse",
-    "name": "Cavallo"
   },
   {
     "slug": "horse-heavy",
@@ -968,24 +936,28 @@
     "name": "Pony da guerra"
   },
   {
-    "slug": "saddle",
-    "name": "Sella"
+    "slug": "saddle-military",
+    "name": "Sella militare"
   },
   {
-    "slug": "military",
-    "name": "Militare"
+    "slug": "saddle-pack",
+    "name": "Sella da carico"
   },
   {
-    "slug": "pack",
-    "name": "Da soma"
+    "slug": "saddle-riding",
+    "name": "Sella da galoppo"
   },
   {
-    "slug": "riding",
-    "name": "Da cavalcatura"
+    "slug": "saddle-exotic-military",
+    "name": "Sella esotica militare"
   },
   {
-    "slug": "saddle-exotic",
-    "name": "Sella esotica"
+    "slug": "saddle-exotic-pack",
+    "name": "Sella esotica da carico"
+  },
+  {
+    "slug": "saddle-exotic-riding",
+    "name": "Sella esotica da galoppo"
   },
   {
     "slug": "saddlebags",

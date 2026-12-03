@@ -1,0 +1,11 @@
+{
+ "book_id": "SpC",
+ "page_pdf": 101,
+ "page_printed": 101,
+ "language": "en",
+ "engine": "pymupdf 2.2",
+ "date": "2026-12-02",
+ "text_raw": "101\nCHAPTER 1\nSPELL \nDESCRIPTIONS\nYou touch the target and it vanishes in a \nshower of golden sparks. Almost instantly, \nit appears a short distance away.\nYou teleport a target to a random, safe \nlocation up to 100 feet distant and vis-\nible to you.\nTo randomly determine the subject’s \ndestination, roll 1d8 to determine the \ndirection, then roll 1d10×10 to deter-\nmine the distance from the subject’s \nprevious location. Roll direction and \ndistance again if this new destination \nis outside your line of sight, within a \nsolid object, or more than \n5 feet above the ground.\nIf your target is being \nheld (whether an object \nheld by a character or a \ncharacter being grappled \nby a creature), the hold-\ning or grappling creature \nalso receives a Will saving \nthrow to resist.\nGEMBOMB\nEvocation [Force]\nLevel: Gnome 2, Trade 2\nComponents: V, S, M\nCasting Time: 1 round\nRange: Touch\nTarget: Gem touched\nDu ration: 10 minutes/\nlevel or until used\nSaving Throw: Reflex half\nSpell Resistance: Yes\nYou place a small spark of energy in \nthe heart of a valuable gem.\nYou turn a gem into a bomb that \nyou (and only you) can lob at enemies. \nYou must hold the gem in your hand \nwhen casting the spell.\nYou can toss the bomb with perfect \naccuracy anywhere within 60 feet. \nThe gembomb explodes in a 5-foot-\nradius burst dealing 1d8 points of \nforce damage per two caster levels \n(maximum 5d8). Tossing a gembomb \nis a standard action.\nMaterial Component: A gem worth \nat least 1 gp.\nGEMJUMP\nConjuration [Teleportation]\nLevel: Sorcerer/wizard 6\nComponents: V, S, F\nCasting Time: 1 round\nRange: Unlimited; see text\nTarget: You and willing creatures \ntotaling up to one/3 levels; see text\nDuration: Until triggered\nSaving Throw: None; see text\nSpell Resistance: No; see text\nYou mutter over the iridescent, faceted \ngem. It twinkles in response, and you feel \na strong link between you and the stone. \nWhen you speak the word, the two of you \nwill be reunited.\nA marilith makes good use of the fuse arms spell\nIllus. by E. Polak\n",
+ "flags": [],
+ "stato": "letta"
+}

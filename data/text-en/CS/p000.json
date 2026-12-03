@@ -1,0 +1,17 @@
+{
+ "book_id": "CS",
+ "page_pdf": 0,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 30.5,
+ "output_tokens": 428,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons Supplement logo featuring a sword and the word 'Supplement'.](52caa2bdfd17b17b0933c83e74a81c75_1_img.webp)The logo for the Dungeons & Dragons Supplement. It features a golden sword with a red and black hilt, positioned horizontally. The word \"DUNGEONS\" is written in a stylized, red, serif font above the sword's blade, and \"DRAGONS\" is written below it in the same style. To the right of the sword, the word \"Supplement\" is written in a smaller, black, sans-serif font. The entire logo is set against a dark brown, textured background that resembles leather.\n\n# COMPLETE SCOUNDREL™\n\nA Player's Guide to Trickery and Ingenuity\n\n![Illustration of a Scoundrel character in armor holding playing cards.](52caa2bdfd17b17b0933c83e74a81c75_4_img.webp)A detailed illustration of a Scoundrel character, likely a human with blonde hair and pointed ears, wearing ornate golden armor and a red cloak. The character is shown from the waist up, holding a fan of playing cards in their right hand. The illustration is framed by a decorative, golden border with small, colorful gemstones (red, green, blue, and purple) at the corners and midpoints. The background of the illustration is a dark, textured surface.\n\nMike McArtor and F. Wesley Schneider",
+ "raw_output": "<div data-bbox=\"222 74 812 200\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons Supplement logo featuring a sword and the word 'Supplement'.\"/>The logo for the Dungeons &amp; Dragons Supplement. It features a golden sword with a red and black hilt, positioned horizontally. The word \"DUNGEONS\" is written in a stylized, red, serif font above the sword's blade, and \"DRAGONS\" is written below it in the same style. To the right of the sword, the word \"Supplement\" is written in a smaller, black, sans-serif font. The entire logo is set against a dark brown, textured background that resembles leather.</div><div data-bbox=\"311 216 768 339\" data-label=\"Section-Header\"><h1>COMPLETE<br/>SCOUNDREL™</h1></div><div data-bbox=\"298 335 739 360\" data-label=\"Text\"><p>A Player's Guide to Trickery and Ingenuity</p></div><div data-bbox=\"256 364 778 847\" data-label=\"Image\"><img alt=\"Illustration of a Scoundrel character in armor holding playing cards.\"/>A detailed illustration of a Scoundrel character, likely a human with blonde hair and pointed ears, wearing ornate golden armor and a red cloak. The character is shown from the waist up, holding a fan of playing cards in their right hand. The illustration is framed by a decorative, golden border with small, colorful gemstones (red, green, blue, and purple) at the corners and midpoints. The background of the illustration is a dark, textured surface.</div><div data-bbox=\"284 886 751 912\" data-label=\"Text\"><p>Mike McArtor and F. Wesley Schneider</p></div>"
+}

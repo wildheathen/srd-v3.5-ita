@@ -1,0 +1,530 @@
+{
+ "book_id": "EA",
+ "language": "en",
+ "pages": [
+  {
+   "page_pdf": 0,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "problema",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02",
+   "note": "flag: vuota"
+  },
+  {
+   "page_pdf": 1,
+   "page_printed": 2,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 2,
+   "page_printed": 3,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 3,
+   "page_printed": 4,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 4,
+   "page_printed": 5,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 5,
+   "page_printed": 6,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 6,
+   "page_printed": 7,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 7,
+   "page_printed": 8,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 8,
+   "page_printed": 9,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 9,
+   "page_printed": 10,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 10,
+   "page_printed": 11,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 11,
+   "page_printed": 12,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 12,
+   "page_printed": 13,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 13,
+   "page_printed": 14,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 14,
+   "page_printed": 15,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 15,
+   "page_printed": 16,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 16,
+   "page_printed": 17,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 17,
+   "page_printed": 18,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 18,
+   "page_printed": 19,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 19,
+   "page_printed": 20,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 20,
+   "page_printed": 21,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 21,
+   "page_printed": 22,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 22,
+   "page_printed": 23,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 23,
+   "page_printed": 24,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 24,
+   "page_printed": 25,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 25,
+   "page_printed": 26,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 26,
+   "page_printed": 27,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 27,
+   "page_printed": 28,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 28,
+   "page_printed": 29,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 29,
+   "page_printed": 30,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 30,
+   "page_printed": 31,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 31,
+   "page_printed": 32,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 32,
+   "page_printed": 33,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 33,
+   "page_printed": 34,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 34,
+   "page_printed": 35,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 35,
+   "page_printed": 36,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 36,
+   "page_printed": 37,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 37,
+   "page_printed": 38,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 38,
+   "page_printed": 39,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 39,
+   "page_printed": 40,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 40,
+   "page_printed": 41,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 41,
+   "page_printed": 42,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 42,
+   "page_printed": 43,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 43,
+   "page_printed": 44,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 44,
+   "page_printed": 45,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 45,
+   "page_printed": 46,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 46,
+   "page_printed": 47,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 47,
+   "page_printed": 48,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 48,
+   "page_printed": 49,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 49,
+   "page_printed": 50,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 50,
+   "page_printed": 51,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 51,
+   "page_printed": 52,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 52,
+   "page_printed": 53,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 53,
+   "page_printed": 54,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 54,
+   "page_printed": 55,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 55,
+   "page_printed": 56,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 56,
+   "page_printed": 57,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 57,
+   "page_printed": 58,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 58,
+   "page_printed": 59,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 59,
+   "page_printed": 60,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 60,
+   "page_printed": 61,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 61,
+   "page_printed": 62,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 62,
+   "page_printed": 63,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 63,
+   "page_printed": 64,
+   "page_printed_verificato": false,
+   "stato": "letta",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02"
+  },
+  {
+   "page_pdf": 64,
+   "page_printed": null,
+   "page_printed_verificato": false,
+   "stato": "problema",
+   "modello": "pymupdf 2.2",
+   "data": "2026-12-02",
+   "note": "flag: vuota"
+  }
+ ],
+ "book_it": "Enemies and Allies",
+ "book_en": "Enemies and Allies"
+}

@@ -1,0 +1,17 @@
+{
+ "book_id": "HB",
+ "page_pdf": 1,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 27.1,
+ "output_tokens": 239,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons logo featuring a sword and the text 'DUNGEONS DRAGONS®' in a stylized font.](e621d48ea5604c0843b316874c316ac1_1_img.webp)The logo consists of a horizontal rectangular plate with a metallic, riveted appearance. A sword with a dark handle and a silver blade is positioned across the center of the plate. The word \"DUNGEONS\" is written in a red, serif font above the sword's blade, and the word \"DRAGONS®\" is written in the same red font below it. The entire logo is set against a light, textured background.\n\n# HEROES of BATTLE™\n\nDavid Noonan, Will McDermott, Stephen Schubert",
+ "raw_output": "<div data-bbox=\"203 181 743 296\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons logo featuring a sword and the text 'DUNGEONS DRAGONS®' in a stylized font.\"/>The logo consists of a horizontal rectangular plate with a metallic, riveted appearance. A sword with a dark handle and a silver blade is positioned across the center of the plate. The word \"DUNGEONS\" is written in a red, serif font above the sword's blade, and the word \"DRAGONS®\" is written in the same red font below it. The entire logo is set against a light, textured background.</div><div data-bbox=\"138 344 818 412\" data-label=\"Section-Header\"><h1>HEROES of BATTLE™</h1></div><div data-bbox=\"193 770 757 795\" data-label=\"Text\"><p>David Noonan, Will McDermott, Stephen Schubert</p></div>"
+}

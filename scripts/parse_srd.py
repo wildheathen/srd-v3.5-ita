@@ -315,106 +315,129 @@ def parse_all_races():
 # Equipment
 # ---------------------------------------------------------------------------
 
-def parse_table_rows(table):
-    """Parse an HTML table into a list of dicts using header row as keys."""
-    rows = table.find_all("tr")
-    if not rows:
-        return []
+WEAPON_FIELDS = ["Cost", "Dmg (S)", "Dmg (M)", "Critical", "Range Increment", "Weight", "Type"]
+ARMOR_FIELDS = ["Cost", "Armor/Shield Bonus", "Maximum Dex Bonus", "Armor Check Penalty",
+                "Arcane Spell Failure Chance", "Speed (30 ft.)", "Speed (20 ft.)", "Weight"]
+GOODS_FIELDS = ["Cost", "Weight"]
 
-    # Find header row (first row with <th> cells)
-    headers = []
-    data_start = 0
-    for i, row in enumerate(rows):
-        ths = row.find_all("th")
-        # Skip colspan-only header rows (like "Spells per Day")
-        if ths and not any(th.get("colspan") for th in ths if int(th.get("colspan", 1)) > 2):
-            headers = [th.get_text(strip=True) for th in ths]
-            data_start = i + 1
-            break
-
-    if not headers:
-        return []
-
-    items = []
-    for row in rows[data_start:]:
-        cells = row.find_all("td")
-        if not cells:
-            continue
-
-        # Skip category rows (single cell spanning full width)
-        if len(cells) == 1 and cells[0].get("colspan"):
-            continue
-
-        # Handle colspan in data cells
-        values = []
-        for cell in cells:
-            values.append(cell.get_text(strip=True))
-
-        # Pad or truncate to match headers
-        while len(values) < len(headers):
-            values.append("")
-        values = values[: len(headers)]
-
-        item = dict(zip(headers, values))
-        items.append(item)
-
-    return items
+# Righe di titolo in "Goods and Services" le cui righe figlie ("Good", "Military"...) da sole non dicono cosa sono:
+# titolo -> inizio dello slug. Quelle di "Horse" hanno già un nome completo.
+GOODS_PARENTS = {"Lock": "lock", "Ale": "ale", "Inn stay (per day)": "inn-stay", "Meals (per day)": "meals",
+                 "Wine": "wine", "Barding": "barding", "Saddle": "saddle", "Saddle, Exotic": "saddle-exotic"}
 
 
-def clean_equipment_name(name):
-    """Strip leading whitespace chars (nbsp) from equipment names."""
-    return name.replace("\xa0", " ").strip()
+def slugify(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
-def parse_equipment_table(soup, caption_pattern):
-    """Find a table by caption pattern and parse it."""
+def equipment_cell(cell):
+    """Testo della cella senza il numero di nota, e i numeri delle note."""
+    notes = [sup.get_text(strip=True) for sup in cell.find_all("sup")]
+    text = "".join(s for s in cell.strings if not s.find_parent("sup"))
+    return " ".join(text.replace("\xa0", " ").split()), notes
+
+
+def equipment_table(soup, caption):
     for table in soup.find_all("table"):
         cap = table.find("caption")
-        if cap and re.search(caption_pattern, cap.get_text(), re.IGNORECASE):
-            return parse_table_rows(table)
-    return []
+        if cap and cap.get_text(strip=True) == caption:
+            return table
+    raise ValueError(f"tabella non trovata: {caption}")
+
+
+def equipment_rows(table):
+    """Righe della tabella: (celle, testi, note, riga intera). Le note a piè di tabella stanno a parte."""
+    rows, footnotes = [], {}
+    for tr in table.find_all("tr"):
+        cells = tr.find_all(["td", "th"])
+        if len(cells) == 1:
+            m = re.match(r"(\d)\s+(.*)", " ".join(cells[0].get_text(" ").split()))
+            if m:
+                footnotes[m[1]] = m[2]
+                continue
+        parsed = [equipment_cell(c) for c in cells]
+        rows.append((cells, [t for t, _ in parsed], [n for _, ns in parsed for n in ns]))
+    return rows, footnotes
+
+
+def equipment_item(category, group, fields, values, notes, footnotes, name, slug, subgroup=None):
+    item = {"Group": group}
+    if subgroup:
+        item["Subgroup"] = subgroup
+    item.update(zip(fields, values))
+    text = " ".join(footnotes[n] for n in sorted(set(notes)))
+    if text:
+        item["Notes"] = text
+    item.update({"_category": category, "name": name, "slug": slug, "source": "SRD"})
+    return item
+
+
+def raw_slug(cell):
+    """Slug con il numero di nota attaccato, come 'longspear4': cambiarlo scollegherebbe le traduzioni."""
+    return slugify(cell.get_text(strip=True).replace("\xa0", " "))
+
+
+def parse_weapons(soup):
+    rows, footnotes = equipment_rows(equipment_table(soup, "Table: Weapons"))
+    group = subgroup = None
+    for cells, texts, notes in rows:
+        if cells[0].name == "th":
+            group = texts[0]
+        elif len(cells) == 1:
+            subgroup = texts[0]
+        else:
+            values = texts[1:]
+            # In tre righe ("Bolts (5)" e "Net") manca la cella del critico: tutto è spostato di una colonna
+            if not values[-1] and not values[5].endswith("lb."):
+                values = values[:3] + ["—"] + values[3:-1]
+            yield equipment_item("weapon", group, WEAPON_FIELDS, values, notes, footnotes, texts[0],
+                                 raw_slug(cells[0]), subgroup)
+
+
+def parse_armor(soup):
+    rows, footnotes = equipment_rows(equipment_table(soup, "Table: Armor and Shields"))
+    group = None
+    for cells, texts, notes in rows[2:]:  # le prime due sono l'intestazione
+        if not any(texts[1:]):
+            group = texts[0]
+            continue
+        values = texts[1:]
+        for i, cell in enumerate(cells[1:]):
+            if cell.name == "th":  # "Gauntlet, locked": il 4 è il numero della nota, senza <sup>
+                notes, values[i] = notes + [values[i]], "—"
+        yield equipment_item("armor", group, ARMOR_FIELDS, values, notes, footnotes, texts[0], raw_slug(cells[0]))
+
+
+def parse_goods(soup):
+    rows, footnotes = equipment_rows(equipment_table(soup, "Table: Goods and Services"))
+    group = parent = None
+    for cells, texts, notes in rows:
+        if cells[0].name == "th":
+            if texts[0] not in ("Item", "Service"):
+                group = texts[0]
+            continue
+        if len(cells) == 1:  # "— No weight, or no weight worth noting."
+            continue
+        name, slug = texts[0], raw_slug(cells[0])
+        if not cells[0].get_text().startswith("\xa0" * 4):
+            parent = None
+            if not texts[1]:  # senza prezzo: è il titolo delle righe che seguono
+                parent = name
+                continue
+        elif parent in GOODS_PARENTS:
+            slug = f"{GOODS_PARENTS[parent]}-{slug}"
+            name = f"{parent.replace('Exotic', 'exotic')}, {name[0].lower()}{name[1:]}"
+        yield equipment_item("goods", group, GOODS_FIELDS, texts[1:], notes, footnotes, name, slug)
 
 
 def parse_all_equipment():
-    filepath = RULES_DIR / "equipment.html"
-    soup = load_soup(filepath)
-
-    all_items = []
-
-    # Weapons table
-    weapons = parse_equipment_table(soup, r"weapons")
-    for w in weapons:
-        name = clean_equipment_name(w.get(list(w.keys())[0], "") if w else "")
-        if not name or name == "—":
-            continue
-        w["_category"] = "weapon"
-        w["name"] = name
-        w["slug"] = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
-        all_items.append(w)
-
-    # Armor table
-    armor = parse_equipment_table(soup, r"armor and shields")
-    for a in armor:
-        name = clean_equipment_name(a.get(list(a.keys())[0], "") if a else "")
-        if not name or name == "—":
-            continue
-        a["_category"] = "armor"
-        a["name"] = name
-        a["slug"] = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
-        all_items.append(a)
-
-    # Goods and Services table
-    goods = parse_equipment_table(soup, r"goods and services")
-    for g in goods:
-        name = clean_equipment_name(g.get(list(g.keys())[0], "") if g else "")
-        if not name or name == "—":
-            continue
-        g["_category"] = "goods"
-        g["name"] = name
-        g["slug"] = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
-        all_items.append(g)
-
-    return all_items
+    soup = load_soup(RULES_DIR / "equipment.html")
+    items = []
+    # Le righe identiche ripetute (es. frecce sotto ogni arco) si tengono una volta sola
+    for item in [*parse_weapons(soup), *parse_armor(soup), *parse_goods(soup)]:
+        if item not in items:
+            items.append(item)
+    return items
 
 
 # ---------------------------------------------------------------------------

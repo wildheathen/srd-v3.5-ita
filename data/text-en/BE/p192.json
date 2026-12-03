@@ -1,0 +1,11 @@
+{
+ "book_id": "BE",
+ "page_pdf": 192,
+ "page_printed": null,
+ "language": "en",
+ "engine": "pymupdf 2.2",
+ "date": "2026-12-02",
+ "text_raw": "Book of Exalted Deeds Errata \n2/6/06 \nVersion 02062006 \n \nPage 1 \n©2006 Wizards of the Coast, Inc., a subsidiary of Hasbro, Inc. All rights reserved. \nBook of Exalted Deeds Errata \n \nErrata Rule: Primary Sources \nWhen you find a disagreement between two D&D \nrules sources, unless an official errata file says \notherwise, the primary source is correct. One example \nof a primary/secondary source is text taking \nprecedence over a table entry. An individual spell \ndescription takes precedence when the short \ndescription in the beginning of the spells chapter \ndisagrees. A monster’s statistics block supersedes the \ndescriptive text. \nAnother example of primary vs. secondary sources \ninvolves book and topic precedence. The Player’s \nHandbook, for example, gives all the rules for playing \nthe game, for PC races, and the base class descriptions. \nIf you find something on one of those topics from the \nDungeon Master’s Guide or the Monster Manual that \ndisagrees with the Player’s Handbook, you should \nassume the Player’s Handbook is the primary source. \nThe Dungeon Master’s Guide is the primary source for \ntopics such as magic item descriptions, special material \nconstruction rules, and so on. The Monster Manual is \nthe primary source for monster descriptions, templates, \nand supernatural, extraordinary, and spell-like abilities.  \nPage 165: Asura \nRemove “polymorph (self only; humanoid forms \nonly)” from spell-like abilities. \nAdd the following entry: \nChange Shape (Su): An asura can assume the form of \nany Small or Medium humanoid. \nPage 170: Eladrin, Firre \nRemove polymorph from spell-like abilities. \nPage 175: Guardinal, Ursinal \nRemove polymorph from spell-like abilities. \n \n",
+ "flags": [],
+ "stato": "letta"
+}

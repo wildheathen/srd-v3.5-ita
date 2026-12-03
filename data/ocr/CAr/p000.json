@@ -1,0 +1,17 @@
+{
+ "book_id": "CAr",
+ "page_pdf": 0,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 55.0,
+ "output_tokens": 446,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons logo with a sword and the word 'Supplemento'.](9ec78537c543b5f27eccc933030c5a95_1_img.webp)The logo for Dungeons & Dragons is centered at the top. It features the word 'DUNGEONS' in a stylized red font above a silver sword, and 'DRAGONS' in a similar red font below it. To the right of the sword, the word 'Supplemento' is written in a smaller, black font. The entire logo is set within a gold-colored, ornate frame that looks like a metal plate with rivets.\n\n# PERFETTO ARCANISTA\n\nGuida alla magia arcana per tutte le classi\n\n![Illustration of an Arcane Wizard with a black cat on his shoulder, holding a spellbook.](9ec78537c543b5f27eccc933030c5a95_4_img.webp)A detailed illustration of an Arcane Wizard, a character from the Dungeons & Dragons universe. He is depicted with dark skin, a long white beard, and a purple headband with a white feather. He has glowing yellow eyes and a glowing yellow eye on his chest. He is wearing a brown robe with a purple collar and a black cat perched on his left shoulder. He holds a red spellbook in his right hand and has his left hand raised in a magical gesture. The illustration is framed by a gold-colored border with several colorful gemstones (red, green, blue, yellow) set into it.\n\nRichard Baker",
+ "raw_output": "<div data-bbox=\"232 58 843 178\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons logo with a sword and the word 'Supplemento'.\"/>The logo for Dungeons &amp; Dragons is centered at the top. It features the word 'DUNGEONS' in a stylized red font above a silver sword, and 'DRAGONS' in a similar red font below it. To the right of the sword, the word 'Supplemento' is written in a smaller, black font. The entire logo is set within a gold-colored, ornate frame that looks like a metal plate with rivets.</div><div data-bbox=\"253 195 817 326\" data-label=\"Section-Header\"><h1>PERFETTO<br/>ARCANISTA</h1></div><div data-bbox=\"253 332 820 361\" data-label=\"Text\"><p>Guida alla magia arcana per tutte le classi</p></div><div data-bbox=\"213 354 820 839\" data-label=\"Image\"><img alt=\"Illustration of an Arcane Wizard with a black cat on his shoulder, holding a spellbook.\"/>A detailed illustration of an Arcane Wizard, a character from the Dungeons &amp; Dragons universe. He is depicted with dark skin, a long white beard, and a purple headband with a white feather. He has glowing yellow eyes and a glowing yellow eye on his chest. He is wearing a brown robe with a purple collar and a black cat perched on his left shoulder. He holds a red spellbook in his right hand and has his left hand raised in a magical gesture. The illustration is framed by a gold-colored border with several colorful gemstones (red, green, blue, yellow) set into it.</div><div data-bbox=\"436 885 636 908\" data-label=\"Text\"><p>Richard Baker</p></div>"
+}

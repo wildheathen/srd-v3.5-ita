@@ -1,0 +1,17 @@
+{
+ "book_id": "CAd",
+ "page_pdf": 31,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 21.9,
+ "output_tokens": 233,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "*Kalva,  \nun inquisitore  \nanatema  \ndelle ombre*\n\n*Farsi, una cacciatrice  \nanatema delle ombre*",
+ "raw_output": "<div data-bbox=\"218 382 304 432\" data-label=\"Caption\"><img alt=\"A dramatic fantasy illustration of two characters in a dark, swirling environment. In the center, a figure in ornate brown and gold armor, identified as Kalva, stands on a set of stairs, holding a long, glowing blue sword. In the foreground, a figure in a dark hooded cloak, identified as Farsi, is crouched and holding a large, dark, club-like weapon. The background is a dark, swirling vortex of light and shadow, suggesting a magical or infernal setting.\" data-bbox=\"0 0 1000 1000\"/><p><i>Kalva,<br/>un inquisitore<br/>anatema<br/>delle ombre</i></p></div><div data-bbox=\"422 931 549 958\" data-label=\"Caption\"><p><i>Farsi, una cacciatrice<br/>anatema delle ombre</i></p></div>"
+}

@@ -1,0 +1,17 @@
+{
+ "book_id": "CAr",
+ "page_pdf": 2,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 44.2,
+ "output_tokens": 285,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons logo featuring a sword and the text 'DUNGEONS & DRAGONS®' in a stylized font.](72077aca42dd2e4660dd503f511b819c_1_img.webp)The logo for Dungeons & Dragons is centered at the top. It consists of a horizontal banner with a metallic, riveted appearance. A sword is positioned horizontally across the banner, with its blade pointing to the right. The word 'DUNGEONS' is written in a red, serif font above the sword's blade, and the word 'DRAGONS®' is written in a similar red font below it. The entire logo is set against a light yellow background.\n\n# PERFETTO ARCANISTA\n\nGuida alla magia arcana per tutte le classi\n\nRichard Baker",
+ "raw_output": "<div data-bbox=\"249 184 763 289\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons logo featuring a sword and the text 'DUNGEONS &amp; DRAGONS®' in a stylized font.\"/>The logo for Dungeons &amp; Dragons is centered at the top. It consists of a horizontal banner with a metallic, riveted appearance. A sword is positioned horizontally across the banner, with its blade pointing to the right. The word 'DUNGEONS' is written in a red, serif font above the sword's blade, and the word 'DRAGONS®' is written in a similar red font below it. The entire logo is set against a light yellow background.</div><div data-bbox=\"218 348 774 467\" data-label=\"Section-Header\"><h1>PERFETTO<br/>ARCANISTA</h1></div><div data-bbox=\"314 483 697 505\" data-label=\"Text\"><p>Guida alla magia arcana per tutte le classi</p></div><div data-bbox=\"427 773 585 793\" data-label=\"Text\"><p>Richard Baker</p></div>"
+}

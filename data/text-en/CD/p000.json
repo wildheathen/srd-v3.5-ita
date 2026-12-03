@@ -1,0 +1,17 @@
+{
+ "book_id": "CD",
+ "page_pdf": 0,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 29.8,
+ "output_tokens": 451,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons Supplement logo](5ff96fe352cab463c5aaa8c91de3046d_1_img.webp)The logo for the Dungeons & Dragons Supplement. It features a golden sword with a red and black hilt, positioned horizontally. The word \"DUNGEONS\" is written in a stylized, red, serif font above the sword, and \"DRAGONS\" is written below it in the same style. The word \"Supplement\" is written in a smaller, black, sans-serif font to the right of the sword. The entire logo is set against a dark brown, textured background that resembles leather.\n\n# COMPLETE DIVINE™\n\nA Player's Guide to Divine Magic for All Classes\n\n![Illustration of a divine magic user](5ff96fe352cab463c5aaa8c91de3046d_4_img.webp)A detailed illustration of a male divine magic user, possibly a cleric or paladin, depicted in a dynamic pose. He is wearing a white robe with gold trim and a gold belt with a circular buckle. He has a determined expression and is holding a golden orb of light in his right hand, from which several golden lightning bolts or rays of energy are emanating. In his left hand, he holds a long, thin staff with a blue and gold head. The background is a vibrant blue with glowing light effects. The entire illustration is framed by a golden, ornate border with several colored gemstones (red, blue, green, purple) set into it. The frame is set against the dark brown leather background of the book cover.\n\nDavid Noonan",
+ "raw_output": "<div data-bbox=\"201 86 811 213\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons Supplement logo\"/>The logo for the Dungeons &amp; Dragons Supplement. It features a golden sword with a red and black hilt, positioned horizontally. The word \"DUNGEONS\" is written in a stylized, red, serif font above the sword, and \"DRAGONS\" is written below it in the same style. The word \"Supplement\" is written in a smaller, black, sans-serif font to the right of the sword. The entire logo is set against a dark brown, textured background that resembles leather.</div><div data-bbox=\"151 270 879 336\" data-label=\"Section-Header\"><h1>COMPLETE DIVINE™</h1></div><div data-bbox=\"163 338 863 370\" data-label=\"Text\"><p>A Player's Guide to Divine Magic for All Classes</p></div><div data-bbox=\"197 371 812 929\" data-label=\"Image\"><img alt=\"Illustration of a divine magic user\"/>A detailed illustration of a male divine magic user, possibly a cleric or paladin, depicted in a dynamic pose. He is wearing a white robe with gold trim and a gold belt with a circular buckle. He has a determined expression and is holding a golden orb of light in his right hand, from which several golden lightning bolts or rays of energy are emanating. In his left hand, he holds a long, thin staff with a blue and gold head. The background is a vibrant blue with glowing light effects. The entire illustration is framed by a golden, ornate border with several colored gemstones (red, blue, green, purple) set into it. The frame is set against the dark brown leather background of the book cover.</div><div data-bbox=\"410 936 613 960\" data-label=\"Text\"><p>David Noonan</p></div>"
+}

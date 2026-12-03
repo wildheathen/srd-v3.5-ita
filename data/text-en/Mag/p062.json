@@ -1,0 +1,17 @@
+{
+ "book_id": "Mag",
+ "page_pdf": 62,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 9.6,
+ "output_tokens": 423,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "# MAGE FAIR\n\n![A detailed black and white map of a 'MAGE FAIR' layout. The map shows a large, irregularly shaped area enclosed by a tiered, stone-like border. Inside this border, several distinct zones are labeled: 'AMPHITHEATER' in the upper left, 'MAGNIFICENT MANSIONS AND SECURE SHELTERS' in the upper right, 'WARES BOOTHs' in the center, and 'MAGEDUEL ARENA' in the lower left. The 'WARES BOOTHs' are depicted as several rectangular structures with a series of vertical supports. The 'MAGEDUEL ARENA' is a large, oval-shaped area with diagonal hatching. The 'MAGNIFICENT MANSIONS AND SECURE SHELTERS' are represented by several small, square buildings with tiled roofs. The entire map is rendered in a detailed, engraved style.](3270162a805c1170dec1896c32079cf2_2_img.webp)\n\n![A compass rose indicating cardinal directions: N (North) at the top, S (South) at the bottom, E (East) on the right, and W (West) on the left. The compass is circular with a central dot and eight points.](3270162a805c1170dec1896c32079cf2_3_img.webp)\n\n![A scale bar showing distances in feet. It is marked with 0, 10, 20, 30, and 40. Below the bar, the text '1 FEET' is written, indicating the scale of the map.](3270162a805c1170dec1896c32079cf2_4_img.webp)",
+ "raw_output": "<div data-bbox=\"720 26 959 61\" data-label=\"Section-Header\"><h1>MAGE FAIR</h1></div><div data-bbox=\"47 73 995 951\" data-label=\"Image\"><img alt=\"A detailed black and white map of a 'MAGE FAIR' layout. The map shows a large, irregularly shaped area enclosed by a tiered, stone-like border. Inside this border, several distinct zones are labeled: 'AMPHITHEATER' in the upper left, 'MAGNIFICENT MANSIONS AND SECURE SHELTERS' in the upper right, 'WARES BOOTHs' in the center, and 'MAGEDUEL ARENA' in the lower left. The 'WARES BOOTHs' are depicted as several rectangular structures with a series of vertical supports. The 'MAGEDUEL ARENA' is a large, oval-shaped area with diagonal hatching. The 'MAGNIFICENT MANSIONS AND SECURE SHELTERS' are represented by several small, square buildings with tiled roofs. The entire map is rendered in a detailed, engraved style.\"/></div><div data-bbox=\"823 781 955 881\" data-label=\"Image\"><img alt=\"A compass rose indicating cardinal directions: N (North) at the top, S (South) at the bottom, E (East) on the right, and W (West) on the left. The compass is circular with a central dot and eight points.\"/></div><div data-bbox=\"753 933 912 974\" data-label=\"Figure\"><img alt=\"A scale bar showing distances in feet. It is marked with 0, 10, 20, 30, and 40. Below the bar, the text '1 FEET' is written, indicating the scale of the map.\"/></div>"
+}

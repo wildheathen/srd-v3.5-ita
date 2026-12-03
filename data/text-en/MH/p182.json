@@ -1,0 +1,11 @@
+{
+ "book_id": "MH",
+ "page_pdf": 182,
+ "page_printed": null,
+ "language": "en",
+ "engine": "pymupdf 2.2",
+ "date": "2026-12-02",
+ "text_raw": "Rubble Room\n©2003 Wizards of the Coast, Inc. Permission granted to photocopy this page for personal use.\n     \n                         Rubble Room\nDifficult Terrain: It costs 2 squares to move into a square containing difficult terrain (3 squares if moving diagonally). \nStatue: It costs 2 squares to move into a square containing a statue (3 squares if moving diagonally).\n A creature can’t end its movement in a square containing a statue. A statue provides cover to creatures\n behind it but does not block line of sight.\nWall: Walls block movement, line of sight, and line of effect. A creature can’t move diagonally past a corner or end of a wall.\n Count around walls to see if a commander is close enough to influence the creatures in its warband. \nRubble Room\n",
+ "flags": [],
+ "stato": "letta"
+}

@@ -1,0 +1,11 @@
+{
+ "book_id": "CAd",
+ "page_pdf": 205,
+ "page_printed": 1,
+ "language": "en",
+ "engine": "pymupdf 2.2",
+ "date": "2026-12-02",
+ "text_raw": "Complete Adventurer Errata \n1 \n08/02/2005 \n©2005 Wizards of the Coast, Inc., a subsidiary of Hasbro, Inc. All rights reserved. \nComplete Adventurer Errata \n \n \nWhen the text within a product contradicts itself, our \ngeneral policy is that the primary source (actual rules \ntext) is correct and any secondary reference (such as a \ntable or character's statistics block) is incorrect. \nExceptions to the rule will be called out specifically. \nPage 11: Scout’s Class Skills \nAdd Disable Device to the scout’s list of class skills. \n(This addition fits with the flavor of the class.) \nPage 12: Skirmish (class feature) \nThe second sentence of the skirmish class feature \nshould read as follows (new text indicated in red): She \ndeals an extra 1d6 points of damage on all attacks she \nmakes during any round in which she moves at least 10 \nfeet away from where she was at the start of her turn. \nThe extra damage applies only to attacks made after the \nscout has moved at least 10 feet. The skirmish ability \ncannot be used while mounted. \nThis update should be made wherever the skirmish \nability description is presented (see also pages 31, 56, \nand 177). \nPage 59: Improved Wild Shape (class \nfeature) \nAdd the following text to the end of the improved wild \nshape ability description: The master of many forms’ \nclass levels stack with other class levels that grant wild \nshape for the purpose of determining the maximum Hit \nDice of a form. \nPage 110: Leap Attack \nThe second sentence of the Benefit paragraph should \nread as follows: \nIf you cover at least 10 feet of horizontal distance with \nyour jump, and you end your jump in a square from \nwhich you threaten your target, you deal +100% the \nnormal bonus damage from your use of the Power \nAttack feat. \nPage 111: Natural Bond \nIf a character has multiple animal companions, the \nbonus granted by this feat applies to one of them. \nPage 117: Broadblade Short Sword \nThe dodge bonus to AC should be +1, not +2. \n",
+ "flags": [],
+ "stato": "letta"
+}

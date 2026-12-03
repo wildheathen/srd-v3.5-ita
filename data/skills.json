@@ -20,7 +20,11 @@
     "source_url": "https://dndtools.net/skills/alchemy/",
     "edition": "3.0",
     "source_site": "dndtools.net",
-    "source": "PHB3.0"
+    "source": "PHB3.0",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PHB3.0",
+    "page_printed_en": 63
   },
   {
     "name": "Animal Empathy",
@@ -43,7 +47,9 @@
     "source_url": "https://dndtools.net/skills/animal-empathy/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": ""
+    "source": "",
+    "language": "en",
+    "text_origin": "unknown"
   },
   {
     "name": "Appraise",
@@ -70,7 +76,11 @@
     "source_url": "https://dndtools.net/skills/appraise/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 67
   },
   {
     "name": "Autohypnosis",
@@ -95,7 +105,11 @@
     "source_url": "https://dndtools.net/skills/autohypnosis/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "XPH"
+    "source": "XPH",
+    "language": "en",
+    "text_origin": "official_en",
+    "book_id": "XPH",
+    "page_printed_en": 36
   },
   {
     "name": "Balance",
@@ -132,7 +146,11 @@
     "source_url": "https://dndtools.net/skills/balance/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 67
   },
   {
     "name": "Bluff",
@@ -168,7 +186,11 @@
     "source_url": "https://dndtools.net/skills/bluff/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 67
   },
   {
     "name": "Climb",
@@ -203,7 +225,11 @@
     "source_url": "https://dndtools.net/skills/climb/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 69
   },
   {
     "name": "Concentration",
@@ -247,7 +273,11 @@
     "source_url": "https://dndtools.net/skills/concentration/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 69
   },
   {
     "name": "Control Shape",
@@ -270,7 +300,11 @@
     "source_url": "https://dndtools.net/skills/control-shape/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "monster-manual-v35"
+    "source": "monster-manual-v35",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "MM",
+    "page_printed_en": 303
   },
   {
     "name": "Craft",
@@ -309,7 +343,11 @@
     "source_url": "https://dndtools.net/skills/craft/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 70
   },
   {
     "name": "Decipher Script",
@@ -332,7 +370,11 @@
     "source_url": "https://dndtools.net/skills/decipher-script/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 71
   },
   {
     "name": "Diplomacy",
@@ -359,7 +401,11 @@
     "source_url": "https://dndtools.net/skills/diplomacy/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 71
   },
   {
     "name": "Disable Device",
@@ -384,7 +430,11 @@
     "source_url": "https://dndtools.net/skills/disable-device/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 72
   },
   {
     "name": "Disguise",
@@ -411,7 +461,11 @@
     "source_url": "https://dndtools.net/skills/disguise/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 72
   },
   {
     "name": "Escape Artist",
@@ -441,7 +495,11 @@
     "source_url": "https://dndtools.net/skills/escape-artist/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 73
   },
   {
     "name": "Forgery",
@@ -464,7 +522,11 @@
     "source_url": "https://dndtools.net/skills/forgery/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 74
   },
   {
     "name": "Gather Information",
@@ -487,7 +549,11 @@
     "source_url": "https://dndtools.net/skills/gather-information/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 74
   },
   {
     "name": "Handle Animal",
@@ -517,7 +583,11 @@
     "source_url": "https://dndtools.net/skills/handle-animal/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 74
   },
   {
     "name": "Heal",
@@ -551,7 +621,11 @@
     "source_url": "https://dndtools.net/skills/heal/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 75
   },
   {
     "name": "Hide",
@@ -587,7 +661,11 @@
     "source_url": "https://dndtools.net/skills/hide/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 76
   },
   {
     "name": "Iaijutsu Focus",
@@ -610,7 +688,11 @@
     "source_url": "https://dndtools.net/skills/iaijutsu-focus/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "OA"
+    "source": "OA",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "OA",
+    "page_printed_en": 58
   },
   {
     "name": "Innuendo",
@@ -633,7 +715,11 @@
     "source_url": "https://dndtools.net/skills/innuendo/",
     "edition": "3.0",
     "source_site": "dndtools.net",
-    "source": "PHB3.0"
+    "source": "PHB3.0",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PHB3.0",
+    "page_printed_en": 70
   },
   {
     "name": "Intimidate",
@@ -672,7 +758,11 @@
     "source_url": "https://dndtools.net/skills/intimidate/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 76
   },
   {
     "name": "Intuit Direction",
@@ -695,7 +785,11 @@
     "source_url": "https://dndtools.net/skills/intuit-direction/",
     "edition": "3.0",
     "source_site": "dndtools.net",
-    "source": "PHB3.0"
+    "source": "PHB3.0",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PHB3.0",
+    "page_printed_en": 70
   },
   {
     "name": "Jump",
@@ -739,7 +833,11 @@
     "source_url": "https://dndtools.net/skills/jump/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 77
   },
   {
     "name": "Knowledge",
@@ -765,7 +863,11 @@
     "source_url": "https://dndtools.net/skills/knowledge/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 78
   },
   {
     "name": "Knowledge (arcana)",
@@ -809,7 +911,11 @@
     "source_url": "https://dndtools.net/skills/knowledge-arcana/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 78
   },
   {
     "name": "Knowledge (architecture and engineering)",
@@ -834,7 +940,11 @@
     "source_url": "https://dndtools.net/skills/knowledge-architecture-and-engineering/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 78
   },
   {
     "name": "Knowledge (barbarian lore)",
@@ -857,7 +967,11 @@
     "source_url": "https://dndtools.net/skills/knowledge-barbarian-lore/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "OA"
+    "source": "OA",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "OA",
+    "page_printed_en": 57
   },
   {
     "name": "Knowledge (code of martial honor)",
@@ -880,7 +994,11 @@
     "source_url": "https://dndtools.net/skills/knowledge-code-martial-honor/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "sword-and-fist-a-guidebook-to-monks-and-fighters"
+    "source": "sword-and-fist-a-guidebook-to-monks-and-fighters",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "SF",
+    "page_printed_en": 29
   },
   {
     "name": "Knowledge (dungeoneering)",
@@ -909,7 +1027,11 @@
     "source_url": "https://dndtools.net/skills/knowledge-dungeoneering/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 78
   },
   {
     "name": "Knowledge (geography)",
@@ -934,7 +1056,11 @@
     "source_url": "https://dndtools.net/skills/knowledge-geography/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 78
   },
   {
     "name": "Knowledge (history)",
@@ -968,7 +1094,11 @@
     "source_url": "https://dndtools.net/skills/knowledge-history/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 78
   },
   {
     "name": "Knowledge (law)",
@@ -991,7 +1121,9 @@
     "source_url": "https://dndtools.net/skills/knowledge-law/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": ""
+    "source": "",
+    "language": "en",
+    "text_origin": "unknown"
   },
   {
     "name": "Knowledge (local)",
@@ -1017,7 +1149,11 @@
     "source_url": "https://dndtools.net/skills/knowledge-local/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 78
   },
   {
     "name": "Knowledge (nature)",
@@ -1060,7 +1196,11 @@
     "source_url": "https://dndtools.net/skills/knowledge-nature/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 78
   },
   {
     "name": "Knowledge (nobility and royalty)",
@@ -1083,7 +1223,11 @@
     "source_url": "https://dndtools.net/skills/knowledge-nobility-and-royalty/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 78
   },
   {
     "name": "Knowledge (psionics)",
@@ -1108,7 +1252,10 @@
     "source_url": "https://dndtools.net/skills/knowledge-psionics/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "web"
+    "source": "web",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "W"
   },
   {
     "name": "Knowledge (religion)",
@@ -1152,7 +1299,11 @@
     "source_url": "https://dndtools.net/skills/knowledge-religion/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 78
   },
   {
     "name": "Knowledge (Shadowlands)",
@@ -1175,7 +1326,11 @@
     "source_url": "https://dndtools.net/skills/knowledge-shadowlands/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "OA"
+    "source": "OA",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "OA",
+    "page_printed_en": 57
   },
   {
     "name": "Knowledge (spirits)",
@@ -1198,7 +1353,9 @@
     "source_url": "https://dndtools.net/skills/knowledge-spirits/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": ""
+    "source": "",
+    "language": "en",
+    "text_origin": "unknown"
   },
   {
     "name": "Knowledge (tactics)",
@@ -1221,7 +1378,9 @@
     "source_url": "https://dndtools.net/skills/knowledge-tactics/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": ""
+    "source": "",
+    "language": "en",
+    "text_origin": "unknown"
   },
   {
     "name": "Knowledge (the planes)",
@@ -1265,7 +1424,11 @@
     "source_url": "https://dndtools.net/skills/knowledge-the-planes/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 78
   },
   {
     "name": "Knowledge (War)",
@@ -1288,7 +1451,11 @@
     "source_url": "https://dndtools.net/skills/knowledge-war/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "OA"
+    "source": "OA",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "OA",
+    "page_printed_en": 57
   },
   {
     "name": "Knowledge (weaponry)",
@@ -1311,7 +1478,9 @@
     "source_url": "https://dndtools.net/skills/knowledge-weaponry/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": ""
+    "source": "",
+    "language": "en",
+    "text_origin": "unknown"
   },
   {
     "name": "Listen",
@@ -1341,7 +1510,11 @@
     "source_url": "https://dndtools.net/skills/listen/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 78
   },
   {
     "name": "Lucid Dreaming",
@@ -1364,7 +1537,11 @@
     "source_url": "https://dndtools.net/skills/lucid-dreaming/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "manual-of-the-planes"
+    "source": "manual-of-the-planes",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "MP",
+    "page_printed_en": 203
   },
   {
     "name": "Martial Lore",
@@ -1387,7 +1564,11 @@
     "source_url": "https://dndtools.net/skills/martial-lore/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "ToB"
+    "source": "ToB",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "ToB",
+    "page_printed_en": 28
   },
   {
     "name": "Move Silently",
@@ -1410,11 +1591,15 @@
     ],
     "desc_html": "<h4>Description</h4>\n<p>You can use this skill to sneak up behind an enemy or to slink away without being noticed.</p>\n\n<h4>Check</h4>\n<p>Your Move Silently check is opposed by the Listen check of anyone who might hear you. You can move up to one-half your normal speed at no penalty. When moving at a speed greater than one-half but less than your full speed, you take a ?5 penalty. It&#39;s practically impossible (?20 penalty) to move silently while running or charging. </p>\n\n\n\n\t<p>Noisy surfaces, such as bogs or undergrowth, are tough to move silently across. When you try to sneak across such a surface, you take a penalty on your Move Silently check as indicated below. </p>\n\n\n\n\t<table>\n\n\t\t<tr>\n\n\t\t\t<th>Surface </th>\n\n\t\t\t<th>Check Modifier </th>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> Noisy (scree, shallow or deep bog, undergrowth, dense rubble) </td>\n\n\t\t\t<td> ?2 </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> Very noisy (dense undergrowth, deep snow) </td>\n\n\t\t\t<td> ?5 </td>\n\n\t\t</tr>\n\n\t</ta\n\n<h4>Action</h4>\n<p>None. A Move Silently check is included in your move-ment or other activity, so it is part of another action.</p>\n\n<h4>Special</h4>\n<p>The master of a cat familiar (see the Familiars sidebar, page 52) gains a +3 bonus on Move Silently checks. </p>\n\n\n\n\t<p>A halfling has a +2 racial bonus on Move Silently checks because halflings are nimble. </p>\n\n\n\n\t<p>If you have the Stealthy feat, you get a +2 bonus on Move Silently checks.</p>",
     "source_book": "Player's Handbook v.3.5",
-    "source_page": "78",
+    "source_page": "79",
     "source_url": "https://dndtools.net/skills/move-silently/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 79
   },
   {
     "name": "Open Lock",
@@ -1440,7 +1625,11 @@
     "source_url": "https://dndtools.net/skills/open-lock/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 79
   },
   {
     "name": "Perform",
@@ -1484,7 +1673,11 @@
     "source_url": "https://dndtools.net/skills/perform/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 79
   },
   {
     "name": "Pick Pocket",
@@ -1507,7 +1700,9 @@
     "source_url": "https://dndtools.net/skills/pick-pocket/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": ""
+    "source": "",
+    "language": "en",
+    "text_origin": "unknown"
   },
   {
     "name": "Profession",
@@ -1537,7 +1732,11 @@
     "source_url": "https://dndtools.net/skills/profession/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 80
   },
   {
     "name": "Psicraft",
@@ -1560,7 +1759,11 @@
     "source_url": "https://dndtools.net/skills/psicraft/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "XPH"
+    "source": "XPH",
+    "language": "en",
+    "text_origin": "official_en",
+    "book_id": "XPH",
+    "page_printed_en": 38
   },
   {
     "name": "Read Lips",
@@ -1583,7 +1786,11 @@
     "source_url": "https://dndtools.net/skills/read-lips/",
     "edition": "3.0",
     "source_site": "dndtools.net",
-    "source": "PHB3.0"
+    "source": "PHB3.0",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PHB3.0",
+    "page_printed_en": 72
   },
   {
     "name": "Ride",
@@ -1623,7 +1830,11 @@
     "source_url": "https://dndtools.net/skills/ride/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 80
   },
   {
     "name": "Scry",
@@ -1646,7 +1857,11 @@
     "source_url": "https://dndtools.net/skills/scry/",
     "edition": "3.0",
     "source_site": "dndtools.net",
-    "source": "PHB3.0"
+    "source": "PHB3.0",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PHB3.0",
+    "page_printed_en": 73
   },
   {
     "name": "Search",
@@ -1671,7 +1886,11 @@
     "source_url": "https://dndtools.net/skills/search/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 81
   },
   {
     "name": "Sense Motive",
@@ -1697,7 +1916,11 @@
     "source_url": "https://dndtools.net/skills/sense-motive/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 81
   },
   {
     "name": "Sleight of Hand",
@@ -1729,7 +1952,11 @@
     "source_url": "https://dndtools.net/skills/sleight-of-hand/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 81
   },
   {
     "name": "Speak Language",
@@ -1756,7 +1983,11 @@
     "source_url": "https://dndtools.net/skills/speak-language/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 82
   },
   {
     "name": "Spellcraft",
@@ -1800,7 +2031,11 @@
     "source_url": "https://dndtools.net/skills/spellcraft/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "official_en",
+    "book_id": "PH",
+    "page_printed_en": 82
   },
   {
     "name": "Spot",
@@ -1837,7 +2072,11 @@
     "source_url": "https://dndtools.net/skills/spot/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 83
   },
   {
     "name": "Survival",
@@ -1867,7 +2106,11 @@
     "source_url": "https://dndtools.net/skills/survival/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 83
   },
   {
     "name": "Swim",
@@ -1896,7 +2139,11 @@
     "source_url": "https://dndtools.net/skills/swim/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 84
   },
   {
     "name": "Truespeak",
@@ -1935,7 +2182,11 @@
     "source_url": "https://dndtools.net/skills/truespeak/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "tome-of-magic"
+    "source": "tome-of-magic",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "TM",
+    "page_printed_en": 195
   },
   {
     "name": "Tumble",
@@ -1979,7 +2230,11 @@
     "source_url": "https://dndtools.net/skills/tumble/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 84
   },
   {
     "name": "Use Magic Device",
@@ -2010,7 +2265,11 @@
     "source_url": "https://dndtools.net/skills/use-magic-device/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 85
   },
   {
     "name": "Use Psionic Device",
@@ -2028,12 +2287,14 @@
     "untrained": null,
     "required_for_feats": [],
     "desc_html": "<h4>Description</h4>\n<p>Use this skill to activate psionic devices, including power stones (chunks of crystal that store specific powers) and dorjes (slender crystal wands charged with several uses of the same power), that otherwise you could not activate.</p>\n\n<h4>Check</h4>\n<p>You can use this skill to address a power stone (to learn what powers are encoded on it) or to activate a psionic item. This skill lets you use a psionic item as if you had the manifesting ability or class features of another class, as if you were a different race, or as if you were a different alignment.</p>\n\n\n\n\t<p>You make Use Psionic Device checks each time you activate a device such as a dorje. If you are using the check to emulate an alignment or some other quality in an ongoing manner, you need to make the relevant emulation checks once per hour.</p>\n\n\n\n\t<p>You must consciously choose what to emulate. That is, you must know what you are trying to emulate when you make an emulation check. The DCs for various tasks involving Use Psionic Device are summarized on the table below.</p>\n\n\n\n\t<table>\n\n\t\t<tr>\n\n\t\t\t<th>Use Psionic Device DC </th>\n\n\t\t\t<th>Task </th>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> 25 </td>\n\n\t\t\t<td> Activate blindly </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> 25 + power level </td>\n\n\t\t\t<td> Address a power stone </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> See text </td>\n\n\t\t\t<td> Emulate an ability score </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> 30 </td>\n\n\t\t\t<td> Emulate an alignment </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> 20 </td>\n\n\t\t\t<td> Emulate a class feature </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> 25 </td>\n\n\t\t\t<td> Emulate a race </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> 20 </td>\n\n\t\t\t<td> Use a dorje </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> 20 + manifester level </td>\n\n\t\t\t<td> Use a power stone </td>\n\n\t\t</tr>\n\n\t</table>\n\n\n\n\t<p><em>Activate Blindly</em>: Some psionic items are activated by special specific thoughts or conceptions. You can activate such items as if you were using the activation method, even if you&#39;re not and even if you don&#39;t know it. You do have to use something equivalent. You have to wave the item around or otherwise attempt to get it to activate. You get a special +2 bonus if you&#39;ve activated the item at least once before.</p>\n\n\n\n\t<p>If you fail the check by 10 or more, you suffer brainburn. This brainburn affects you in the same way as brainburn that can occur when you attempt to manifest a power from a power stone (see page 168), except that the damage is 1d4 points per power level instead of 1d6. Brainburn damage from activating blindly is in addition to brainburn damage from manifesting a power from a power stone.</p>\n\n\n\n\t<p><em>Address a Power Stone</em>: Successfully addressing a power stone allows you to find out what power or powers it contains. Doing this requires 1 minute of concentration.</p>\n\n\n\n\t<p><em>Emulate an Ability Score</em>: To manifest a power from a power stone, you need a high ability score in the appropriate ability (Intelligence for a psion, for instance). Your effective ability score (appropriate to the class you&#39;re emulating when you try to manifest the power from the power stone) is your check result minus 15. If you already have a high enough score in the appropriate ability, you don&#39;t need to make this check.</p>\n\n\n\n\t<p><em>Emulate an Alignment</em>: Some psionic items have positive or negative effects based on your alignment. Use Psionic Device lets you use these items as if you were of an alignment of your choice. You can emulate only one alignment at a time.</p>\n\n\n\n\t<p><em>Emulate a Class Feature</em>: Sometimes you need to use a class feature to activate a psionic item. Your effective level in the emulated class equals your check result minus 20.</p>\n\n\n\n\t<p>This skill does not let you use the class feature of another class. It just lets you activate items as if you had the class feature.</p>\n\n\n\n\t<p>If the class whose feature you are emulating has an alignment requirement, you must meet it, either honestly or by emulating an appropriate alignment as a separate check (see above).</p>\n\n\n\n\t<p><em>Emulate a Race</em>: Some psionic items work only for certain races, or work better for those of certain races. You can use such an item as if you were a race of your choice. You can emulate only one race at a time.</p>\n\n\n\n\t<p><em>Use a Dorje</em>: Normally, to use a dorje, you must have the dorje&#39;s power on your class power list. This use of the skill allows you to use a dorje as if you had a particular power on your class power list. This use of the skill applies to other power trigger psionic items, if applicable.</p>\n\n\n\n\t<p><em>Use a Power Stone</em>: Normally, to manifest a power from a power stone, you must have the power stone&#39;s power on your class power list. This use of the skill allows you to use a power stone as if you had a particular power on your class power list. The DC is equal to 20 + the manifester level of the power you are trying to manifest from the power stone. For instance, to manifest a 2nd-level psion power from a power stone, you would need to roll a 23 or higher since the manifester level for a 2nd-level psion power is 3rd level. <em>Note</em>: Before you use a power stone, you must first have addressed it to determine what powers it contains.</p>\n\n\n\n\t<p>In addition, manifesting a power from a power stone requires a minimum score (10 + power level) in the appropriate ability. If you don&#39;t have a high enough score, you must emulate the ability score with a separate check (see above). This use of the skill applies to other power completion psionic items.</p>\n\n<h4>Action</h4>\n<p>None. The Use Psionic Device check is made as part of the action (if any) required to activate the psionic item. (See page 158 for discussions of how psionic items are normally activated.)</p>\n\n<h4>Try Again</h4>\n<p>Yes, but if you ever roll a natural 1 while attempting to activate an item and you fail, you can&#39;t try to activate it again for a day.</p>\n\n<h4>Special</h4>\n<p>You cannot take 10 with this skill.</p>\n\n\n\n\t<p>You can&#39;t aid another on Use Psionic Device checks. Only the user of the item can attempt such a check.</p>\n\n\n\n\t<p>A character with the Psionic Affinity feat gets a +2 bonus on Use Psionic Device checks.</p>\n\n<h4>Synergy</h4>\n<p>If you have 5 or more ranks in Psicraft, you get a +2 bonus on Use Magic Device checks related to power stones.</p>\n\n\n\n\t<p>If you have 5 or more ranks in Use Psionic Device, you get a +2 bonus on Psicraft checks to address power stones.</p>",
-    "source_book": "Player's Handbook v.3.5",
-    "source_page": "38",
+    "source_book": "System Reference Document v3.5",
     "source_url": "https://dndtools.net/skills/use-psionic-device/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "SRD",
+    "language": "en",
+    "text_origin": "official_en",
+    "book_id": "SRD"
   },
   {
     "name": "Use Rope",
@@ -2058,7 +2319,11 @@
     "source_url": "https://dndtools.net/skills/use-rope/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "PH"
+    "source": "PH",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PH",
+    "page_printed_en": 86
   },
   {
     "name": "Wilderness Lore",
@@ -2081,7 +2346,11 @@
     "source_url": "https://dndtools.net/skills/wilderness-lore/",
     "edition": "3.0",
     "source_site": "dndtools.net",
-    "source": "PHB3.0"
+    "source": "PHB3.0",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "PHB3.0",
+    "page_printed_en": 76
   },
   {
     "name": "Acrobatic Backstab",
@@ -2098,7 +2367,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/acrobatic-backstab--3275/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 84
   },
   {
     "name": "Assume Quirk",
@@ -2115,7 +2388,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/assume-quirk--3276/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 85
   },
   {
     "name": "Back on Your Feet",
@@ -2132,7 +2409,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/back-your-feet--3277/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 85
   },
   {
     "name": "Clarity of Vision",
@@ -2149,7 +2430,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/clarity-vision--3278/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 85
   },
   {
     "name": "Clever Improviser",
@@ -2166,7 +2451,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/clever-improviser--3279/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 85
   },
   {
     "name": "Collector of Stories",
@@ -2183,7 +2472,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/collector-stories--3280/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 85
   },
   {
     "name": "Conceal Spellcasting",
@@ -2200,7 +2493,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/conceal-spellcasting--3281/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 85
   },
   {
     "name": "Corner Perch",
@@ -2217,7 +2514,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/corner-perch--3282/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 85
   },
   {
     "name": "Dismount Attack",
@@ -2234,7 +2535,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/dismount-attack--3283/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 86
   },
   {
     "name": "Easy Escape",
@@ -2251,7 +2556,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/easy-escape--3284/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 86
   },
   {
     "name": "Escape Attack",
@@ -2268,7 +2577,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/escape-attack--3285/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 86
   },
   {
     "name": "Extreme Leap",
@@ -2285,7 +2598,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/extreme-leap--3286/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 86
   },
   {
     "name": "False Theurgy",
@@ -2302,7 +2619,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/false-theurgy--3287/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 86
   },
   {
     "name": "Group Fake-Out",
@@ -2319,7 +2640,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/group-fake-out--3288/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 87
   },
   {
     "name": "Healing Hands",
@@ -2336,7 +2661,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/healing-hands--3289/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 87
   },
   {
     "name": "Hidden Blade",
@@ -2353,7 +2682,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/hidden-blade--3290/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 87
   },
   {
     "name": "Leaping Climber",
@@ -2370,11 +2703,15 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/leaping-climber--3291/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 87
   },
   {
     "name": "Listen to This",
-    "slug": "listen",
+    "slug": "listen-to-this",
     "category": "skill_trick",
     "key_ability": null,
     "trained_only": null,
@@ -2387,7 +2724,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/listen--3292/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 87
   },
   {
     "name": "Magical Appraisal",
@@ -2404,7 +2745,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/magical-appraisal--3293/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 87
   },
   {
     "name": "Mosquito's Bite",
@@ -2421,7 +2766,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/mosquitos-bite--3294/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 87
   },
   {
     "name": "Never Outnumbered",
@@ -2438,7 +2787,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/never-outnumbered--3295/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 87
   },
   {
     "name": "Nimble Charge",
@@ -2455,7 +2808,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/nimble-charge--3296/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 87
   },
   {
     "name": "Nimble Stand",
@@ -2472,7 +2829,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/nimble-stand--3297/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 88
   },
   {
     "name": "Opening Tap",
@@ -2489,7 +2850,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/opening-tap--3298/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 88
   },
   {
     "name": "Point it Out",
@@ -2506,7 +2871,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/point-it-out--3299/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 88
   },
   {
     "name": "Quick Escape",
@@ -2523,7 +2892,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/quick-escape--3300/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 88
   },
   {
     "name": "Quick Swimmer",
@@ -2540,7 +2913,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/quick-swimmer--3301/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 88
   },
   {
     "name": "Second Impression",
@@ -2557,7 +2934,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/second-impression--3302/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 88
   },
   {
     "name": "Shrouded Dance",
@@ -2574,7 +2955,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/shrouded-dance--3303/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 89
   },
   {
     "name": "Slipping Past",
@@ -2591,7 +2976,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/slipping-past--3305/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 89
   },
   {
     "name": "Social Recovery",
@@ -2608,7 +2997,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/social-recovery--3304/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 89
   },
   {
     "name": "Speedy Ascent",
@@ -2625,7 +3018,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/speedy-ascent--3306/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 89
   },
   {
     "name": "Spot the Weak Point",
@@ -2642,7 +3039,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/spot-weak-point--3307/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 89
   },
   {
     "name": "Sudden Draw",
@@ -2659,7 +3060,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/sudden-draw--3308/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 89
   },
   {
     "name": "Swift Concentration",
@@ -2676,7 +3081,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/swift-concentration--3309/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 90
   },
   {
     "name": "Timely Misdirection",
@@ -2693,7 +3102,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/timely-misdirection--3310/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 90
   },
   {
     "name": "Tumbling Crawl",
@@ -2710,7 +3123,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/tumbling-crawl--3311/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 90
   },
   {
     "name": "Twisted Charge",
@@ -2727,7 +3144,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/twisted-charge--3312/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 90
   },
   {
     "name": "Up the Hill",
@@ -2744,7 +3165,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/up-the-hill--3313/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 90
   },
   {
     "name": "Walk the Walls",
@@ -2761,7 +3186,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/walk-walls--3314/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 90
   },
   {
     "name": "Wall Jumper",
@@ -2778,7 +3207,11 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/wall-jumper--3315/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 90
   },
   {
     "name": "Whip Climber",
@@ -2795,6 +3228,10 @@
     "source_url": "https://dndtools.net/feats/complete-scoundrel--60/whip-climber--3316/",
     "edition": "3.5",
     "source_site": "dndtools.net",
-    "source": "Ci"
+    "source": "CS",
+    "language": "en",
+    "text_origin": "unknown",
+    "book_id": "CS",
+    "page_printed_en": 90
   }
 ]

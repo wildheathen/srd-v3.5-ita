@@ -1,0 +1,17 @@
+{
+ "book_id": "CAd",
+ "page_pdf": 93,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 24.3,
+ "output_tokens": 275,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "Beasley \"Predatore Notturno\" Bigums,  \nun vigilante\n\n![A dark fantasy illustration of a vigilante figure, Beasley 'Predatore Notturno' Bigums, standing atop a large, roaring, green-skinned creature. The figure wears a wide-brimmed hat and ornate, spiked armor, holding a sword and a whip. The background features a dark, atmospheric cityscape with tall towers and a large, glowing blue moon in the sky.](046a9186f022bb923ad6826e05bf90bd_2_img.webp)A dark fantasy illustration of a vigilante figure, Beasley \"Predatore Notturno\" Bigums, standing atop a large, roaring, green-skinned creature. The figure wears a wide-brimmed hat and ornate, spiked armor, holding a sword and a whip. The background features a dark, atmospheric cityscape with tall towers and a large, glowing blue moon in the sky.\n\nhudnut",
+ "raw_output": "<div data-bbox=\"98 116 318 146\" data-label=\"Caption\"><p>Beasley \"Predatore Notturno\" Bigums,<br/>un vigilante</p></div><div data-bbox=\"104 59 980 910\" data-label=\"Image\"><img alt=\"A dark fantasy illustration of a vigilante figure, Beasley 'Predatore Notturno' Bigums, standing atop a large, roaring, green-skinned creature. The figure wears a wide-brimmed hat and ornate, spiked armor, holding a sword and a whip. The background features a dark, atmospheric cityscape with tall towers and a large, glowing blue moon in the sky.\"/>A dark fantasy illustration of a vigilante figure, Beasley \"Predatore Notturno\" Bigums, standing atop a large, roaring, green-skinned creature. The figure wears a wide-brimmed hat and ornate, spiked armor, holding a sword and a whip. The background features a dark, atmospheric cityscape with tall towers and a large, glowing blue moon in the sky.</div><div data-bbox=\"32 900 138 926\" data-label=\"Text\"><p>hudnut</p></div>"
+}

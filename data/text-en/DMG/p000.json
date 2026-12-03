@@ -1,0 +1,17 @@
+{
+ "book_id": "DMG",
+ "page_pdf": 0,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 23.9,
+ "output_tokens": 326,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons Dragons logo featuring a sword and the words 'DUNGEONS' and 'DRAGONS' in a stylized font.](babbb8c3e79adebcd22169163fcbc731_1_img.webp)The logo consists of a horizontal sword with a red and gold hilt, positioned behind the word 'DUNGEONS' in a red, serif font. Below the sword, the word 'DRAGONS' is written in a similar red, serif font. The entire logo is set within a gold-colored rectangular frame with decorative corner pieces.\n\n# DUNGEON MASTER'S GUIDE\n\n![A central image of a globe showing the continents of North and South America, set within a circular frame.](babbb8c3e79adebcd22169163fcbc731_3_img.webp)A detailed illustration of a weathered, metallic globe showing the continents of North and South America. The globe is set within a circular frame that is part of a larger, ornate metal structure. The structure is decorated with several blue gemstones and rivets.\n\nCORE RULEBOOK II  \nv.3.5",
+ "raw_output": "<div data-bbox=\"240 65 720 165\" data-label=\"Image\"><img alt=\"Dungeons Dragons logo featuring a sword and the words 'DUNGEONS' and 'DRAGONS' in a stylized font.\"/>The logo consists of a horizontal sword with a red and gold hilt, positioned behind the word 'DUNGEONS' in a red, serif font. Below the sword, the word 'DRAGONS' is written in a similar red, serif font. The entire logo is set within a gold-colored rectangular frame with decorative corner pieces.</div><div data-bbox=\"240 160 720 370\" data-label=\"Section-Header\"><h1>DUNGEON<br/>MASTER'S<br/>GUIDE</h1></div><div data-bbox=\"270 430 680 750\" data-label=\"Image\"><img alt=\"A central image of a globe showing the continents of North and South America, set within a circular frame.\"/>A detailed illustration of a weathered, metallic globe showing the continents of North and South America. The globe is set within a circular frame that is part of a larger, ornate metal structure. The structure is decorated with several blue gemstones and rivets.</div><div data-bbox=\"280 810 690 905\" data-label=\"Text\"><p>CORE RULEBOOK II<br/>v.3.5</p></div>"
+}
