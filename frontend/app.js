@@ -989,9 +989,11 @@ function vsCreateRow(displayIdx, prepared, learned, q) {
   const isLearned = currentTab === 'feats' && learned[item.slug];
   let tagHtml = '';
   if (currentTab === 'spells' && item.school) {
-    tagHtml = `<span class="row-tag" title="${esc(item.school)}">${esc(schoolAbbr(item.school))}</span>`;
+    tagHtml = `<span class="row-tag abbr" data-tip="school:${esc(item.school)}">${esc(schoolAbbr(item.school))}<span class="sr-only"> ${esc(item.school)}</span></span>`;
   } else if (currentTab === 'monsters' && item.challenge_rating) {
-    tagHtml = `<span class="row-tag" title="${t('detail.monster.cr')}">${esc(item.challenge_rating)}</span>`;
+    // "Varies" and other words do not fit the 40px tag: "?" there, the full value is in the meta line
+    const cr = String(item.challenge_rating);
+    tagHtml = `<span class="row-tag abbr" data-tip="term:gs"><span class="sr-only">${t('meta.cr')} </span>${/^[\d/]{1,4}$/.test(cr) ? esc(cr) : '?'}</span>`;
   }
   const nameHtml = q ? highlightText(item.name, q) : esc(item.name);
   const enNameHtml = item._name_en ? `<span class="name-en" lang="en">${q ? highlightText(item._name_en, q) : esc(item._name_en)}</span>` : '';
@@ -1216,7 +1218,7 @@ function renderPreparedItem(p, editing, compact) {
     `<i class="pip${i < free ? '' : ' used'}"></i>`).join('') + (p.prepared > 9 ? '<span class="pip-more">+</span>' : '');
   const slug = esc(p.slug);
   let html = `<div class="prepared-item ${allUsed ? 'all-used' : ''}${compact ? ' compact' : ''}" data-slug="${slug}" style="--sc:${color}">
-    ${p.school ? `<span class="row-tag" title="${esc(p.school)}">${esc(schoolAbbr(p.school))}</span>` : '<span></span>'}
+    ${p.school ? `<span class="row-tag abbr" data-tip="school:${esc(p.school)}">${esc(schoolAbbr(p.school))}<span class="sr-only"> ${esc(p.school)}</span></span>` : '<span></span>'}
     <button type="button" class="prep-info" title="${esc(p.name)}">
       <span class="prep-name">${esc(p.name)}</span>${p._name_en && !compact ? `<span class="name-en" lang="en">${esc(p._name_en)}</span>` : ''}
     </button>
@@ -1434,6 +1436,8 @@ function showDetail(item, overrideTab) {
     });
   }
   splitCard(detailPanel.querySelector('.card'));
+  markAbilityTypes(detailPanel.querySelector('.card'));
+  focusableAbbrs(detailPanel.querySelector('.card'));
   refreshDetailActions();
   detailPanel.querySelector('.detail-close').addEventListener('click', () => closeDetail());
   detailPanel.querySelector('.detail-back').addEventListener('click', () => closeDetail());
@@ -1676,18 +1680,19 @@ function renderEquipment(e) {
 function renderMonster(m) {
   const num = (s) => { const x = String(s || '').match(/^\s*([+\-–]?\d+)/); return x ? x[1].replace('–', '−') : ''; };
   const cells = [];
-  const cell = (label, value, sub) => {
+  const cell = (label, value, sub, tip) => {
     if (!value) return;
-    cells.push(`<div class="stat"><dt>${esc(label)}</dt><dd>${esc(value)}</dd>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</div>`);
+    const dt = tip ? `<abbr class="abbr" data-tip="term:${tip}">${esc(label)}</abbr>` : esc(label);
+    cells.push(`<div class="stat"><dt>${dt}</dt><dd>${esc(value)}</dd>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</div>`);
   };
   const used = new Set(['type']);  // the type is in the card band
   // Armour class: "16 (–1 size, +2 Dex, +5 natural), touch 11, flat-footed 14"
   const ac = num(m.armor_class);
-  if (ac) { cell(t('mon.ac'), ac, String(m.armor_class).replace(/^\s*[+\-–]?\d+\s*/, '')); used.add('armor_class'); }
+  if (ac) { cell(t('mon.ac'), ac, String(m.armor_class).replace(/^\s*[+\-–]?\d+\s*/, ''), 'ca'); used.add('armor_class'); }
   // Hit points: "6d8+36 (63 hp)"
   const hp = String(m.hit_dice || '').match(/\((\d+)\s*(?:hp|pf)\)/i);
-  if (hp) { cell(t('mon.hp'), hp[1], String(m.hit_dice).replace(/\s*\(.*$/, '')); used.add('hit_dice'); }
-  if (m.initiative && String(m.initiative).length <= 12) { cell(t('mon.init'), m.initiative); used.add('initiative'); }
+  if (hp) { cell(t('mon.hp'), hp[1], String(m.hit_dice).replace(/\s*\(.*$/, ''), 'pf'); used.add('hit_dice'); }
+  if (m.initiative && String(m.initiative).length <= 12) { cell(t('mon.init'), m.initiative, '', 'init'); used.add('initiative'); }
   if (m.speed) {
     const sp = String(m.speed).match(/^\s*([^,(]+?)\s*(?:\(([^)]*)\))?\s*(?:,(.*))?$/);
     if (sp) { cell(t('mon.speed'), sp[1], [sp[2], sp[3]].filter(Boolean).join(' · ').trim()); used.add('speed'); }
@@ -1696,12 +1701,12 @@ function renderMonster(m) {
   const sv = String(m.saves || '');
   const fort = sv.match(/Fort\s*([+\-–]?\d+)/i), ref = sv.match(/Ref\s*([+\-–]?\d+)/i), will = sv.match(/Will\s*([+\-–]?\d+)/i);
   if (fort && ref && will) {
-    cell(t('mon.fort'), fort[1].replace('–', '−')); cell(t('mon.ref'), ref[1].replace('–', '−')); cell(t('mon.will'), will[1].replace('–', '−'));
+    cell(t('mon.fort'), fort[1].replace('–', '−'), '', 'fort'); cell(t('mon.ref'), ref[1].replace('–', '−'), '', 'ref'); cell(t('mon.will'), will[1].replace('–', '−'), '', 'will');
     used.add('saves');
   }
   // Base attack / grapple: "+4/+14"
   const bg = String(m.base_attack_grapple || '').match(/^\s*([+\-–]?\d+)\s*\/\s*([+\-–]?\d+)\s*$/);
-  if (bg) { cell(t('mon.grapple'), bg[2].replace('–', '−'), `${t('mon.bab')} ${bg[1].replace('–', '−')}`); used.add('base_attack_grapple'); }
+  if (bg) { cell(t('mon.grapple'), bg[2].replace('–', '−'), `${t('mon.bab')} ${bg[1].replace('–', '−')}`, 'grapple'); used.add('base_attack_grapple'); }
 
   let html = renderDetailTitle(m);
   if (cells.length) html += `<dl class="stats combat">${cells.join('')}</dl>`;
@@ -1719,16 +1724,16 @@ function renderMonster(m) {
   }
 
   // Abilities: "Str 23, Dex 14, Con 23, Int 6, Wis 9, Cha 6"
-  const abKeys = [['Str', 'abil.str'], ['Dex', 'abil.dex'], ['Con', 'abil.con'], ['Int', 'abil.int'], ['Wis', 'abil.wis'], ['Cha', 'abil.cha']];
-  const ab = abKeys.map(([k, key]) => {
+  const abKeys = [['Str', 'abil.str', 'str'], ['Dex', 'abil.dex', 'dex'], ['Con', 'abil.con', 'con'], ['Int', 'abil.int', 'int'], ['Wis', 'abil.wis', 'wis'], ['Cha', 'abil.cha', 'cha']];
+  const ab = abKeys.map(([k, key, tip]) => {
     const x = String(m.abilities || '').match(new RegExp(`\\b${k}\\s*([\\d—–-]+)`, 'i'));
-    return x ? [t(key), x[1]] : null;
+    return x ? [t(key), x[1], tip] : null;
   });
   if (ab.every(Boolean)) {
-    html += `<dl class="abil">${ab.map(([l, v]) => {
+    html += `<dl class="abil">${ab.map(([l, v, tip]) => {
       const n = parseInt(v, 10);
       const mod = isNaN(n) ? '' : (n >= 10 ? '+' : '−') + Math.abs(Math.floor((n - 10) / 2));
-      return `<div><dt>${esc(l)}</dt><dd>${esc(v)}${mod ? ` <span>${mod}</span>` : ''}</dd></div>`;
+      return `<div><dt><abbr class="abbr" data-tip="term:${tip}">${esc(l)}</abbr></dt><dd>${esc(v)}${mod ? ` <span>${mod}</span>` : ''}</dd></div>`;
     }).join('')}</dl>`;
     used.add('abilities');
   }
@@ -1778,12 +1783,12 @@ function renderDetailTitle(item) {
     .filter(Boolean).join(' ') || item.type || '';
   let token = '';
   if (item.challenge_rating) {
-    token = `<div class="token"><span class="token-n">${esc(String(item.challenge_rating))}</span><span class="token-l">${t('token.cr')}</span></div>`;
+    token = `<div class="token abbr" data-tip="term:gs"><span class="token-n">${esc(String(item.challenge_rating))}</span><span class="token-l">${t('token.cr')}</span></div>`;
   } else if (item.school && item.level) {
     const lv = [...new Set((String(item.level).match(/\d+/g) || []).map(Number))].sort((a, b) => a - b);
     if (lv.length) {
       const n = lv.length === 1 ? String(lv[0]) : `${lv[0]}–${lv[lv.length - 1]}`;
-      token = `<div class="token"><span class="token-n">${n}</span><span class="token-l">${t('token.level')}</span></div>`;
+      token = `<div class="token abbr" data-tip="term:lvl"><span class="token-n">${n}</span><span class="token-l">${t('token.level')}</span></div>`;
     }
   }
   let html = `<header class="band${token ? ' has-token' : ''}">`;
@@ -1833,11 +1838,11 @@ function resolveSourceAbbr(item) {
 function renderSourceBadge(item) {
   const info = resolveSourceAbbr(item);
   if (!info) return '';
-  let html = `<span class="source-badge">${esc(info.label)}</span>`;
+  let html = `<span class="source-badge abbr" data-tip="src:${esc(info.key)}">${esc(info.label)}</span>`;
   if (item.edition) {
     const editions = item.edition.split(',').map(e => e.trim());
     for (const ed of editions) {
-      html += `<span class="edition-badge edition-${ed === '3.0' ? '30' : '35'}">${esc(ed)}</span>`;
+      html += `<span class="edition-badge edition-${ed === '3.0' ? '30' : '35'} abbr" data-tip="term:${ed === '3.0' ? 'ed30' : 'ed35'}">${esc(ed)}</span>`;
     }
   }
   return html;
@@ -2479,6 +2484,179 @@ async function renderSidePanel() {
   bindPreparedView(el.querySelector('.sp-body'));
 }
 
+// ── Hints on abbreviations (manuals, schools, rule terms) ────────────────
+// Any element with class "abbr" and data-tip="kind:value" gets a hint on hover (mouse), focus (keyboard)
+// or tap (touch): full Italian and English name and, for rule terms, one line of explanation.
+// kinds: src (sources.json key), school (school name as in the data), term (term.* keys in i18n).
+// Settings → "Suggerimenti sulle sigle" turns them off.
+
+const SCHOOL_KEYS = {
+  abiurazione: 'abj', abjuration: 'abj', evocazione: 'con', conjuration: 'con', divinazione: 'div', divination: 'div',
+  ammaliamento: 'enc', enchantment: 'enc', invocazione: 'evo', evocation: 'evo', illusione: 'ill', illusion: 'ill',
+  necromanzia: 'nec', necromancy: 'nec', trasmutazione: 'tra', transmutation: 'tra', universale: 'uni', universal: 'uni',
+};
+const TERM_SHORT = { gs: 'meta.cr', ca: 'mon.ac', pf: 'mon.hp', fort: 'mon.fort', ref: 'mon.ref', will: 'mon.will', grapple: 'mon.grapple', init: 'mon.init' };
+
+function schoolKey(school) {
+  if (!school) return '';
+  return SCHOOL_KEYS[school.split(/[\/(]/)[0].trim().toLowerCase()] || '';
+}
+
+function tipsOn() { return loadSettings().tips; }
+
+// Title (current language), the other language's name, and an explanation
+function tipContent(spec) {
+  const i = spec.indexOf(':');
+  const kind = spec.slice(0, i);
+  const val = spec.slice(i + 1);
+  const en = getCurrentLang() === 'en';
+  // the same name in the other language (from the other UI file)
+  const other = (key) => { const d = en ? uiItalian : uiEnglish; return d && d[key] && d[key] !== t(key) ? d[key] : ''; };
+  if (kind === 'src') {
+    const src = sourcesData && sourcesData[val];
+    if (!src) return { title: val, desc: /\./.test(val) ? t('tip.site') : '' };
+    const abbr = en ? src.abbreviation : (src.abbreviation_it || src.abbreviation);
+    const it = src.name_it || src.name_en;
+    return { title: `${abbr} · ${en ? src.name_en : it}`, sub: en ? (src.name_it && src.name_it !== src.name_en ? src.name_it : '') : (src.name_en && src.name_en !== it ? src.name_en : ''), desc: t('tip.manual') };
+  }
+  if (kind === 'school') {
+    const k = schoolKey(val);
+    if (!k) return { title: val, desc: t('tip.school') };
+    const name = t(`abbr.school.${k}.name`);
+    return { title: name, sub: other(`abbr.school.${k}.name`), desc: t(`abbr.school.${k}.desc`) };
+  }
+  if (kind === 'term') {
+    const name = t(`abbr.term.${val}.name`);
+    if (name === `abbr.term.${val}.name`) return null;
+    const desc = t(`abbr.term.${val}.desc`);
+    return { title: name, sub: other(`abbr.term.${val}.name`), desc: desc === `abbr.term.${val}.desc` ? '' : desc };
+  }
+  return null;
+}
+
+// The other language's names come from the other UI file, loaded once
+let uiEnglish = null;
+let uiItalian = null;
+async function loadOtherUiStrings() {
+  try {
+    const [en, it] = await Promise.all(['en', 'it'].map((l) => fetch(`frontend/i18n/${l}.json`).then((r) => (r.ok ? r.json() : {}))));
+    uiEnglish = en; uiItalian = it;
+  } catch {}
+}
+
+let tipFor = null;
+
+function showTip(el) {
+  const tip = document.getElementById('tip');
+  if (!tip || !tipsOn()) return;
+  const c = tipContent(el.dataset.tip || '');
+  if (!c) return;
+  const other = c.sub;
+  tip.innerHTML = `<strong>${esc(c.title)}</strong>${other ? `<span class="tip-sub" lang="${getCurrentLang() === 'en' ? 'it' : 'en'}">${esc(other)}</span>` : ''}${c.desc ? `<span class="tip-desc">${esc(c.desc)}</span>` : ''}`;
+  tip.hidden = false;
+  if (tipFor && tipFor !== el) tipFor.removeAttribute('aria-describedby');
+  tipFor = el;
+  el.setAttribute('aria-describedby', 'tip');
+  const r = el.getBoundingClientRect();
+  const w = tip.offsetWidth;
+  const h = tip.offsetHeight;
+  const left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+  let top = r.top - h - 8;
+  if (top < 8) top = r.bottom + 8;
+  tip.style.left = `${left}px`;
+  tip.style.top = `${top}px`;
+}
+
+function hideTip() {
+  const tip = document.getElementById('tip');
+  if (tip) tip.hidden = true;
+  if (tipFor) tipFor.removeAttribute('aria-describedby');
+  tipFor = null;
+}
+
+function initTips() {
+  loadOtherUiStrings();
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const a = e.target.closest && e.target.closest('.abbr');
+    if (a) showTip(a);
+  });
+  document.addEventListener('pointerout', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const a = e.target.closest && e.target.closest('.abbr');
+    if (a && !(e.relatedTarget && a.contains(e.relatedTarget)) && document.activeElement !== a) hideTip();
+  });
+  document.addEventListener('focusin', (e) => {
+    const a = e.target.closest && e.target.closest('.abbr');
+    if (a) showTip(a); else if (tipFor) hideTip();
+  });
+  // Touch (and click): the tap shows the hint instead of opening the row behind it
+  document.addEventListener('click', (e) => {
+    if (!tipsOn() || e.pointerType === 'mouse') return;  // with the mouse the hint is already open on hover
+    const a = e.target.closest && e.target.closest('.abbr');
+    if (a) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (tipFor === a) hideTip(); else showTip(a);
+    } else if (tipFor) {
+      hideTip();
+    }
+  }, true);
+  window.addEventListener('scroll', () => { if (tipFor) hideTip(); }, true);
+  window.addEventListener('resize', () => { if (tipFor) hideTip(); });
+}
+
+// (Ex), (Su), (Sp) and the Italian (Str), (Sop), (Mag) in the texts of the card
+function markAbilityTypes(root) {
+  const re = /\((Ex|Su|Sp|Str|Sop|Mag)\)/g;
+  const map = { Ex: 'ex', Str: 'ex', Su: 'su', Sop: 'su', Sp: 'sp', Mag: 'sp' };
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (re.test(n.nodeValue) && !n.parentElement.closest('.abbr') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    const text = node.nodeValue;
+    text.replace(re, (m, k, i) => {
+      frag.appendChild(document.createTextNode(text.slice(last, i)));
+      const ab = document.createElement('abbr');
+      ab.className = 'abbr';
+      ab.tabIndex = 0;
+      ab.dataset.tip = `term:${map[k]}`;
+      ab.textContent = m;
+      frag.appendChild(ab);
+      last = i + m.length;
+      return m;
+    });
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+}
+
+// In the card, hint triggers are reachable from the keyboard
+function focusableAbbrs(root) {
+  root.querySelectorAll('.abbr:not([tabindex])').forEach((a) => { a.tabIndex = 0; });
+}
+
+// Legend in Settings: schools with colour, and the rule terms
+function renderLegend() {
+  const schools = ['abj', 'con', 'div', 'enc', 'evo', 'ill', 'nec', 'tra', 'uni'];
+  const colorOf = { abj: '#2456a6', con: '#8a5a12', div: '#0e6f86', enc: '#a32a62', evo: '#b8320b', ill: '#5a3f9e', nec: '#3f4b46', tra: '#2a7034', uni: '#5b6670' };
+  const terms = ['gs', 'ca', 'pf', 'ts', 'fort', 'ref', 'will', 'init', 'grapple', 'ex', 'su', 'sp'];
+  let html = `<h3 class="legend-h">${t('legend.schools')}</h3><dl class="legend">`;
+  for (const k of schools) {
+    const name = t(`abbr.school.${k}.name`);
+    html += `<div><dt><span class="row-tag" style="--sc:${colorOf[k]}">${esc(schoolAbbr(name))}</span> ${esc(name)}</dt><dd>${esc(t(`abbr.school.${k}.desc`))}</dd></div>`;
+  }
+  html += `</dl><h3 class="legend-h">${t('legend.terms')}</h3><dl class="legend">`;
+  for (const k of terms) {
+    html += `<div><dt>${esc(t(`abbr.term.${k}.name`))}</dt><dd>${esc(t(`abbr.term.${k}.desc`))}</dd></div>`;
+  }
+  return html + '</dl>';
+}
+
 // ── Settings (crystalball_settings): theme, text size, tips, index, defaults ──
 // The side panel keeps its own key (crystalball_panel) and full-text search its own (crystalball_fulltext).
 
@@ -2607,6 +2785,7 @@ function initHistory() {
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
+    if (tipFor) { hideTip(); return; }
     if (document.body.classList.contains('more-open')) { setMoreOpen(false); return; }
     if (document.body.classList.contains('panel-drawer-open')) { setDrawer(false); return; }
     if (!detailPanel.classList.contains('hidden')) closeDetail();
@@ -2619,6 +2798,7 @@ async function initApp() {
   await loadI18n();
   await loadSources();
   initSettings();
+  initTips();
   updateTabLabels();
   updateStaticLabels();
   searchInput.placeholder = t('search.placeholder');
