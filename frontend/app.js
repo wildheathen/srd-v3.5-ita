@@ -1696,7 +1696,10 @@ function renderRace(r) {
   if (r.ability_adjustments) fields.push([t('detail.race.ability_adj'), r.ability_adjustments]);
   if (r.level_adjustment) fields.push([t('detail.race.level_adj'), r.level_adjustment]);
   let html = renderDetailTitle(r) + renderFields(fields);
-  if (r.traits && r.traits.length) {
+  // the dndtools texts already list the traits under "Racial Traits": do not show them twice
+  const plain = (h) => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const inText = r.traits && r.traits.length && plain(r.desc_html).includes(plain(r.traits[0]).trim().slice(0, 30));
+  if (r.traits && r.traits.length && !inText) {
     html += '<div class="desc-html"><ul>';
     html += r.traits.map((tr) => `<li>${tr}</li>`).join('');
     html += '</ul></div>';
@@ -1710,15 +1713,12 @@ function renderEquipment(e) {
   let html = renderDetailTitle(e);
   const cat = e._category || e.category || '';
   const catLabel = cat === 'weapon' ? t('cat.weapon') : cat === 'armor' ? t('cat.armor') : cat === 'goods' ? t('cat.goods') : cat;
-  html += `<div class="field"><span class="field-label">${t('detail.equip.category')}</span><div class="field-value">${esc(catLabel)}</div></div>`;
 
   const skip = new Set(['name', 'slug', '_category', 'category', 'desc_html', 'source']);
   const entries = Object.entries(e).filter(([k]) => !skip.has(k) && !k.startsWith('_'));
-  for (const [key, val] of entries) {
-    if (val) {
-      html += `<div class="field"><span class="field-label">${esc(key)}</span><div class="field-value">${esc(String(val))}</div></div>`;
-    }
-  }
+  // the data keys are English column names: show the Italian label when there is one
+  const label = (key) => { const k = 'equip.' + key; const v = t(k); return v === k ? key : v; };
+  html += renderFields([[t('detail.equip.category'), catLabel], ...entries.filter(([, v]) => v).map(([k, v]) => [label(k), String(v)])]);
   return html;
 }
 
@@ -2272,12 +2272,14 @@ async function exportStatusCSV(catName, statusData) {
 
 // ── Render helpers ───────────────────────────────────────────────────────
 
+// Short values sit side by side; long ones (benefit, special, class skills...) take the whole width
 function renderFields(fields) {
   const rows = fields
     .filter(([, v]) => v)
-    .map(([label, value]) =>
-      `<div class="field"><span class="field-label">${esc(label)}</span><div class="field-value">${escAllowInline(String(value))}</div></div>`
-    )
+    .map(([label, value]) => {
+      const long = String(value).replace(/<[^>]+>/g, '').length > 48;
+      return `<div class="field${long ? ' field--long' : ''}"><span class="field-label">${esc(label)}</span><div class="field-value">${escAllowInline(String(value))}</div></div>`;
+    })
     .join('');
   return rows ? `<div class="fields-grid">${rows}</div>` : '';
 }
