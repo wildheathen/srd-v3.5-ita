@@ -7,6 +7,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 ## [Non rilasciato]
 
 ### Aggiunto
+- Mockup della direzione A: tre varianti in più (colori pieni, scure col bordo, icone delle scuole) e pannello laterale del desktop con i Preparati fissati e lo spazio per la futura chat MCP, mostrato a 2560×1080, 1920×1080 e 1440×900. L'idea della chat è in `docs/design/idee-future.md`.
 - Mockup statici delle tre direzioni visive, con due varianti ciascuna, in `docs/design/mockup/`: lista degli incantesimi, Palla di Fuoco, Troll e Preparati, su telefono e desktop, con gli screenshot.
 - Critica dell'interfaccia (`docs/design/critica-2026-12-03.md`), descrizione del prodotto per il design (`PRODUCT.md`) e tre direzioni visive proposte per il restyling (`docs/design/direzioni-2026-12-03.md`).
 - `scripts/fix_books.py`: corregge libro e pagina delle voci attribuite al manuale sbagliato, solo con una prova nel testo dei manuali letti. (#32)

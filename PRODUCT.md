@@ -31,6 +31,7 @@ Italiano prima di tutto, con l'inglese come riserva dichiarata: ogni voce mostra
 - Funzioni da preservare: ricerca per nome e nel testo con evidenziazione, filtri per scheda, virtual scrolling a righe di altezza fissa, cambio lingua IT/EN con overlay per slug, incantesimi preparati e talenti appresi in `localStorage`, selezione mantenuta al cambio lingua.
 - I testi descrittivi sono HTML formattato (`desc_html`), con tabelle anche larghe (tabelle delle classi).
 - Dati grandi (spells ~9 MB, monsters ~11 MB): il primo caricamento di una scheda pesa.
+- Sviluppo futuro, non ancora deciso: una chat interna nel pannello laterale del desktop, collegata al connettore MCP di Crystal Ball, con risposte che citano manuale e pagina. Per ora c'è solo lo spazio nel layout (vedi `docs/design/idee-future.md`).
 
 ## Brand Commitments
 

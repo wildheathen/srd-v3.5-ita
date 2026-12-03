@@ -158,6 +158,9 @@ main { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   body[data-screen="troll"] .topbar { display: none; }
 }
 
+/* Pannello laterale e varianti: solo la direzione A li disegna */
+.panel-toggle, .sidepanel, .scrim { display: none; }
+
 /* B · Scheda del personaggio — carta, riquadri a filetto, inchiostro, penna blu per ciò che è tuo */
 :root {
   --paper: #f6f7f5; --paper-2: #eceeeb; --ink: #141619; --ink-2: #555b61; --rule: #141619; --hair: #c9cdd0;
@@ -292,6 +295,18 @@ body.v2 .toast button { color: #1d4fbf; }
   <symbol id="i-feat" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></symbol>
   <symbol id="i-class" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="s-abi" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8-7 9.5C8 19 5 15.6 5 11V6z"/></symbol>
+  <symbol id="s-amm" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></symbol>
+  <symbol id="s-div" viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="s-evo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></symbol>
+  <symbol id="s-ill" viewBox="0 0 24 24"><path d="M4 6.5c3.5 1.3 12.5 1.3 16 0 0 7-2.6 12-8 12s-8-5-8-12z"/><path d="M8 11.5l2 .8M16 11.5l-2 .8M9.5 15.2c1.6.8 3.4.8 5 0"/></symbol>
+  <symbol id="s-inv" viewBox="0 0 24 24"><path d="M13.5 2.5L5.5 13.5h6l-1 8 8-11h-6z"/></symbol>
+  <symbol id="s-nec" viewBox="0 0 24 24"><path d="M7 21V10a5 5 0 0 1 10 0v11M4.5 21h15M12 11v5M10 13h4"/></symbol>
+  <symbol id="s-tra" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 13.2-4.9M19.5 12a7.5 7.5 0 0 1-13.2 4.9"/><path d="M18 3.5v4h-4M6 20.5v-4h4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3.5h6l-1 6 3.5 3.5h-11L10 9.5zM12 13v7.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-7-6 16-3-6.5z"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M14.5 4.5v15"/></symbol>
 </svg>
 
 <div class="app">
@@ -317,6 +332,7 @@ body.v2 .toast button { color: #1d4fbf; }
       <input type="search" placeholder="Cerca incantesimi, mostri, regole…" autocomplete="off">
       <span class="search-scope">nel nome</span>
     </label>
+    <button class="panel-toggle" type="button" aria-controls="sidepanel" aria-expanded="false"><svg class="icon"><use href="#i-panel"/></svg><span>Preparati</span><span class="nav-count">5/12</span></button>
     <button class="lang" type="button" aria-label="Lingua: italiano">IT</button>
   </header>
 
@@ -577,6 +593,56 @@ body.v2 .toast button { color: #1d4fbf; }
         </footer>
       </div>
     </article>
+    <!-- ── Pannello laterale (desktop) ───────────────── -->
+    <aside class="sidepanel" id="sidepanel" aria-label="Pannello laterale">
+      <div class="sp-head">
+        <div class="sp-tabs" role="tablist">
+          <button role="tab" type="button" data-sp="prep" aria-selected="true"><svg class="icon"><use href="#i-prepared"/></svg>Preparati <span class="nav-count">5/12</span></button>
+          <button role="tab" type="button" data-sp="chat" aria-selected="false"><svg class="icon"><use href="#i-chat"/></svg>Chiedi <span class="soon">presto</span></button>
+        </div>
+        <button class="sp-close" type="button" aria-label="Chiudi pannello"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+
+      <div class="sp-body sp-prep" role="tabpanel">
+        <div class="sp-bar">
+          <span class="sp-pinned"><svg class="icon"><use href="#i-pin"/></svg>Fissato · 5 slot liberi su 12</span>
+          <button class="btn sp-dawn" type="button"><svg class="icon"><use href="#i-dawn"/></svg>Nuovo giorno</button>
+        </div>
+        <div class="sp-level">
+          <h2 class="sp-level-h"><span>Livello 1</span><span>2 liberi su 4</span></h2>
+          <div class="sp-item" data-school="inv"><span class="tag">Inv</span><a class="sp-name" href="#fuoco">Dardo Incantato</a><span class="pips" aria-label="1 libero su 2"><i class="pip used"></i><i class="pip"></i></span><button class="cast" type="button">Lancia</button></div>
+          <div class="sp-item" data-school="abi"><span class="tag">Abi</span><a class="sp-name" href="#fuoco">Scudo</a><span class="pips" aria-label="1 libero su 1"><i class="pip"></i></span><button class="cast" type="button">Lancia</button></div>
+          <div class="sp-item is-spent" data-school="evo"><span class="tag">Evo</span><a class="sp-name" href="#fuoco">Armatura Magica</a><span class="pips" aria-label="esaurito"><i class="pip used"></i></span><span class="spent">Esaurito</span></div>
+        </div>
+        <div class="sp-level">
+          <h2 class="sp-level-h"><span>Livello 2</span><span>2 liberi su 3</span></h2>
+          <div class="sp-item" data-school="inv"><span class="tag">Inv</span><a class="sp-name" href="#fuoco">Raggio Rovente</a><span class="pips" aria-label="1 libero su 1"><i class="pip"></i></span><button class="cast" type="button">Lancia</button></div>
+          <div class="sp-item is-spent" data-school="ill"><span class="tag">Ill</span><a class="sp-name" href="#fuoco">Immagine Speculare</a><span class="pips" aria-label="esaurito"><i class="pip used"></i></span><span class="spent">Esaurito</span></div>
+          <div class="sp-item" data-school="ill"><span class="tag">Ill</span><a class="sp-name" href="#fuoco">Invisibilità</a><span class="pips" aria-label="1 libero su 1"><i class="pip"></i></span><button class="cast" type="button">Lancia</button></div>
+        </div>
+        <div class="sp-level">
+          <h2 class="sp-level-h"><span>Livello 3</span><span>1 libero su 2</span></h2>
+          <div class="sp-item is-spent" data-school="inv"><span class="tag">Inv</span><a class="sp-name" href="#fuoco">Palla di Fuoco</a><span class="pips" aria-label="esaurito"><i class="pip used"></i></span><span class="spent">Esaurito</span></div>
+          <div class="sp-item" data-school="tra"><span class="tag">Tra</span><a class="sp-name" href="#fuoco">Volare</a><span class="pips" aria-label="1 libero su 1"><i class="pip"></i></span><button class="cast" type="button">Lancia</button></div>
+        </div>
+      </div>
+
+      <div class="sp-body sp-chat" role="tabpanel" hidden>
+        <p class="chat-preview">Anteprima: la chat non è ancora attiva. Risponderà con i dati di Crystal Ball attraverso il connettore MCP, citando manuale e pagina.</p>
+        <div class="chat-log">
+          <p class="msg me">Il troll rigenera anche i danni da fuoco?</p>
+          <div class="msg bot"><p>No. La <b>Rigenerazione 5</b> del troll non vale contro fuoco e acido: quei danni restano normali. Un arto perso ricresce in 3d6 minuti.</p><a class="cite" href="#troll"><svg class="icon"><use href="#i-monster"/></svg>Troll · SRD 3.5</a></div>
+          <p class="msg me">Quanti danni fa la mia Palla di Fuoco al 5° livello?</p>
+          <div class="msg bot"><p><b>5d6</b> danni da fuoco (1d6 per livello dell’incantatore, massimo 10d6). Tiro salvezza su Riflessi per dimezzare.</p><a class="cite" href="#fuoco"><svg class="icon"><use href="#s-inv"/></svg>Palla di Fuoco · MdG pag. 266</a></div>
+        </div>
+        <form class="chat-input" onsubmit="return false">
+          <label class="sr-only" for="chat-q">Domanda</label>
+          <input id="chat-q" type="text" placeholder="Chiedi una regola, un mostro, un incantesimo…" disabled>
+          <button type="submit" class="btn primary icon-only" aria-label="Invia" disabled><svg class="icon"><use href="#i-send"/></svg></button>
+        </form>
+      </div>
+    </aside>
+    <div class="scrim" aria-hidden="true"></div>
   </main>
 
   <nav class="bottombar" aria-label="Sezioni">
@@ -591,8 +657,42 @@ body.v2 .toast button { color: #1d4fbf; }
 <script>
   (function () {
     var SCREENS = { lista: "spells", fuoco: "spells", mostri: "monsters", troll: "monsters", preparati: "prepared" };
+    var NOMI = { abi: 'Abiurazione', amm: 'Ammaliamento', div: 'Divinazione', evo: 'Evocazione', ill: 'Illusione', inv: 'Invocazione', nec: 'Necromanzia', tra: 'Trasmutazione' };
     var params = new URLSearchParams(location.search);
-    if (params.get('v') === '2') document.body.classList.add('v2');
+    var v = params.get('v') || '1';
+    document.body.classList.add('v' + v);
+    if (v === '5') {
+      document.querySelectorAll('[data-school] > .tag').forEach(function (t) {
+        var k = t.parentElement.dataset.school;
+        t.innerHTML = '<svg class="icon"><use href="#s-' + k + '"/></svg><span class="sr-only">' + NOMI[k] + '</span>';
+        t.title = NOMI[k];
+      });
+    }
+    var toggle = document.querySelector('.panel-toggle');
+    function setPanel(open) {
+      document.body.classList.toggle('panel-open', open);
+      if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function setTab(name) {
+      document.querySelectorAll('.sp-tabs [role=tab]').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.sp === name ? 'true' : 'false'); });
+      document.querySelector('.sp-prep').hidden = name !== 'prep';
+      document.querySelector('.sp-chat').hidden = name !== 'chat';
+    }
+    var panel = params.get('pannello');
+    if (panel === 'chat') setTab('chat');
+    if (panel === 'aperto' || panel === 'chat') setPanel(true);
+    if (panel === 'chiuso') document.body.classList.add('panel-hidden');
+    if (toggle) toggle.addEventListener('click', function () {
+      if (window.matchMedia('(min-width: 1680px)').matches) document.body.classList.toggle('panel-hidden');
+      else setPanel(!document.body.classList.contains('panel-open'));
+    });
+    document.querySelector('.sp-close').addEventListener('click', function () {
+      if (window.matchMedia('(min-width: 1680px)').matches) document.body.classList.add('panel-hidden');
+      setPanel(false);
+    });
+    document.querySelector('.scrim').addEventListener('click', function () { setPanel(false); });
+    document.querySelectorAll('.sp-tabs [role=tab]').forEach(function (b) { b.addEventListener('click', function () { setTab(b.dataset.sp); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setPanel(false); });
     function show() {
       var s = (location.hash || '#lista').slice(1);
       if (!SCREENS[s]) s = 'lista';

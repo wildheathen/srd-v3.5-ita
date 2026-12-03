@@ -147,3 +147,6 @@ main { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   body[data-screen="fuoco"] .topbar,
   body[data-screen="troll"] .topbar { display: none; }
 }
+
+/* Pannello laterale e varianti: solo la direzione A li disegna */
+.panel-toggle, .sidepanel, .scrim { display: none; }

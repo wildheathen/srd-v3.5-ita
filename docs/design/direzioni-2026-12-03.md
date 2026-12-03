@@ -83,3 +83,13 @@ Il sorteggio ha assegnato la 4. La 1 è la scelta di Impeccable. La terza è lo 
   - niente font da scaricare, quindi più veloce;
   - nessuna atmosfera D&D.
 - **Rischio:** anonimo, intercambiabile con qualunque altro strumento.
+
+## Scelta di Davide (2026-12-03)
+
+Direzione **A · Carte sul tavolo**: gli piacciono i colori, le icone e le carte col bordo, su telefono e su desktop. C gli sembra austera, B col bianco non gli piace.
+
+Altre richieste:
+- tre varianti in più di A (3 colori pieni, 4 scure col bordo, 5 icone e compatta);
+- sul desktop largo, un pannello laterale con i Preparati fissati e lo spazio per la futura chat MCP (`idee-future.md`).
+
+I mockup sono in `mockup/index.html`. La variante finale **aspetta la scelta di Davide**.

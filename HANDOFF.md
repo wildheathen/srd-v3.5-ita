@@ -11,6 +11,7 @@ Restyling dell'app guidato dalla skill Impeccable. Passi: critica e brief (fatti
 - Critica: `docs/design/critica-2026-12-03.md` (19/40, 22 rilievi; quelli sui dati e sui comportamenti nuovi sono segnati "no" o "decide Davide").
 - Prodotto: `PRODUCT.md`. Direzioni proposte: `docs/design/direzioni-2026-12-03.md` (A carte sul tavolo, B scheda del personaggio, C strumento moderno pulito).
 - Mockup delle tre direzioni, ciascuna con due varianti, in `docs/design/mockup/` (aprire `index.html`). Sono generati da `_genera.py` a partire da `_body.html`, `_base.css` e `_<direzione>.css`; gli screenshot stanno in `shots/`. Davide li guarda e sceglie: **in attesa di Davide**. Ha già detto sì ai comportamenti nuovi più utili: Indietro ed Esc chiudono il dettaglio; nei Preparati «Lancia» con gli slot rimasti, Annulla e «Nuovo giorno»; «Prepara» nel dettaglio.
+- 2026-12-03, più tardi: Davide ha scelto **A · Carte sul tavolo**. Ci sono cinque varianti di A e il pannello laterale del desktop (Preparati fissati, scheda «Chiedi» per la futura chat MCP; idea in `docs/design/idee-future.md`). Screenshot con `_screenshot.sh`. **In attesa di Davide:** quale variante di A; poi DESIGN.md e restyling dell'app.
 - Il motore di Impeccable si usa con `DO_NOT_TRACK=1` e `IMPECCABLE_NO_UPDATE_CHECK=1`; niente hook, login, upload, `npx`.
 
 ## Macchine Colab accese (2026-12-03, 19:50) — come riprendere se una si spegne
