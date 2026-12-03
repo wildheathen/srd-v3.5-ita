@@ -19,6 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from provenance import MAIN_TEXT, mark_unverified, refresh_after_import, text_fields  # noqa: E402
+from fix_mojibake import repair_obj  # noqa: E402
 
 TRANSLATABLE_FIELDS = {
     "skills":    ["name", "source_book", "check", "action", "special", "synergy", "try_again", "restriction", "untrained", "benefit", "desc_html"],
@@ -95,7 +96,7 @@ def import_translations(lang_code):
 
         # Carica flat JSON da Crowdin
         with open(crowdin_path, encoding="utf-8") as f:
-            flat = json.load(f)
+            flat = repair_obj(json.load(f))  # Crowdin ha ancora i testi corrotti di prima della #34
 
         # Carica array esistente (se presente) per preservare metadati
         existing, end_of_file = {}, ""

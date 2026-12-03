@@ -172,6 +172,9 @@ python scripts/migrate_provenance.py --check   # solo conteggi; senza --check sc
 # ── Libro e pagina delle voci (idempotente; dopo migrate_provenance) ──
 python scripts/fix_books.py --check
 
+# ── Caratteri corrotti (mojibake: "Â-", "FaerÃ»n"; idempotente, dopo ogni import) ──
+python scripts/fix_mojibake.py --check
+
 # ── Import JSON → SQLite ──
 python scripts/import_to_db.py
 
@@ -254,6 +257,7 @@ python -m pytest tests/ -v
 - `test_provenance.py` — Regole della provenienza e della migrazione, su dati di prova
 - `test_data_schema.py` — Dati veri contro `schemas/`, frontend e Crowdin invariati
 - `test_fix_books.py` — Libro e pagina cambiano solo con una prova nel testo
+- `test_mojibake.py` — Nessun carattere corrotto nei JSON; riparazione e import non lo reintroducono
 - `test_equipment.py` — Equipaggiamento: valori nella colonna giusta, nessun titolo di gruppo
 - `test_i18n_overlay.py` — Integrita overlay traduzioni (slug validi, no orfani, merge corretto, fallback EN)
 

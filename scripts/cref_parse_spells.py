@@ -10,7 +10,11 @@ Usage:
 import json
 import re
 import html
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fix_mojibake import repair_obj  # noqa: E402  caratteri corrotti delle fonti (issue #34)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
@@ -68,7 +72,7 @@ def clean_description(text):
 def parse_spells():
     print(f'Loading: {SOURCE}')
     with open(SOURCE, 'r', encoding='utf-8') as f:
-        raw = json.load(f)
+        raw = repair_obj(json.load(f))
 
     spells = flatten_nested(raw)
     print(f'Flattened: {len(spells)} spells')
