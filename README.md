@@ -30,7 +30,7 @@ L'app carica i JSON da `data/` e non richiede backend.
 | Classi | 753 | SRD (31) + dndtools.net (568) + complete-reference.com (154); 618 di prestigio |
 | Razze | 42 | SRD (7) + dndtools.net (35) |
 | Mostri | 2,154 | SRD (275) + complete-reference.com (1,856) + dndtools.net (23) |
-| Equipaggiamento | 276 | SRD |
+| Equipaggiamento | 269 | SRD |
 | Regole | 19 pagine | SRD |
 | Manuali | 140 | Catalogo manuali EN/IT con abbreviazioni |
 

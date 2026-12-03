@@ -33,7 +33,7 @@ I dati del progetto provengono da diverse fonti, tutte relative al contenuto Ope
 | Classi | `classes.json` | 753 | SRD (31) + dndtools.net (568) + complete-reference.com (154); 618 di prestigio |
 | Razze | `races.json` | 42 | SRD (7) + dndtools.net (35) |
 | Mostri | `monsters.json` | 2,154 | SRD (275) + complete-reference.com (1,856) + dndtools.net (23) |
-| Equipaggiamento | `equipment.json` | 276 | SRD |
+| Equipaggiamento | `equipment.json` | 269 | SRD |
 | Regole | `rules.json` | 19 pagine | SRD |
 | Manuali | `sources.json` | 140 | Catalogo manuali EN/IT |
 

@@ -40,6 +40,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - L'importazione da Crowdin (`scripts/crowdin_sync.py`) salta i testi uguali a una traduzione automatica non revisionata: così non diventano testo ufficiale senza etichetta. (#32)
 
 ### Corretto
+- Equipaggiamento riletto dalle tabelle dell'SRD (276 → 269 voci): ogni valore è nella sua colonna (per esempio il peso di `bolts-5` e la gittata di `net`), le armature hanno le loro statistiche, i 170 oggetti di "Goods and Services" hanno prezzo, peso e gruppo, le armi dicono se sono semplici, da guerra o esotiche. Tolte 14 righe che erano titoli di gruppo ("Light armor", "Lock"); le righe generiche hanno un nome completo ("Lock, good") e uno slug nuovo, 7 che si perdevano sono tornate. I numeri di nota non stanno più attaccati ai valori ("1d23" era 1d2 con la nota 3): il testo della nota è in `Notes`. (#32)
 - App, in italiano: 119 talenti mostravano le regole in inglese anche se il testo italiano c'era. Ora si vede quello italiano; un campo inglese resta solo se il testo italiano non ha quella parte (30 righe, quasi tutte "A fighter may select..."). Negli incantesimi tradotti sparisce il riassunto inglese sopra la descrizione. (#32)
 - Provenienza: 35 abilità tradotte solo in parte non risultano più italiane; `awesome-blow` non risulta più testo ufficiale (contiene quello di un altro talento). Un testo è ufficiale solo se sta sotto il titolo giusto nell'SRD. (#32)
 - Import da Crowdin: le chiavi vecchie di "Listen to This" non si mescolano più con l'abilità Ascoltare. (#32)
@@ -66,7 +67,6 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 
 ### Problemi noti
 - Connettore MCP: la revisione del 2026-12-02 ha trovato provenienza errata in molti casi (testo inglese etichettato come italiano, libro e pagina da campi diversi) e un avvio fragile con file anomali; correzioni in corso sul ramo `fix/mcp-revisione`. Non esporre il connettore online prima di quelle correzioni.
-- Equipaggiamento: gli oggetti generici (per esempio serratura, locanda, pasti, selle) non hanno prezzo né gruppo, persi dal parser.
 - `scripts/parse_srd_spells_it.py` abbina male due incantesimi (*Rifugio* e *Trasformazione*): vedi `docs/glossario-conflitti.md`.
 - Nell'overlay italiano delle razze `traits` è un testo, mentre l'app si aspetta un elenco.
 - L'overlay italiano degli incantesimi marcato `translation_source: ocr` non coincide con il testo ufficiale dell'SRD italiano (somiglianza mediana 0,62 su 498 voci).
