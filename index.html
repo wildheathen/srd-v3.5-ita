@@ -2,51 +2,95 @@
 <html lang="it">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#08372b" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#071a15" media="(prefers-color-scheme: dark)" />
   <title>Crystal Ball — D&D 3.5 SRD</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="frontend/style.css" />
 </head>
-<body>
-  <header id="app-header">
-    <button id="header-toggle" title="Nascondi intestazione">▲</button>
-    <h1>Crystal Ball</h1>
-    <p class="subtitle">D&D 3.5 System Reference Document</p>
-    <select id="lang-switcher" title="Language">
-      <option value="it">IT</option>
-      <option value="en">EN</option>
-    </select>
-  </header>
+<body data-tab="spells">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-dawn" viewBox="0 0 24 24"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v4M5.2 9.2l1.6 1.6M18.8 9.2l-1.6 1.6M9 7l3-3 3 3"/></symbol>
+    <symbol id="i-spells" viewBox="0 0 24 24"><path d="M12 3l1.9 5 5.1 1.9-5.1 1.9L12 17l-1.9-5.2L5 9.9 10.1 8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+    <symbol id="i-prepared" viewBox="0 0 24 24"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-monster" viewBox="0 0 24 24"><path d="M12 3.5a7.5 7.5 0 0 0-7.5 7.5v2.5L7 16v3.5h2.5V18h5v1.5H17V16l2.5-2.5V11A7.5 7.5 0 0 0 12 3.5z"/><circle cx="9" cy="11.5" r="1.6"/><circle cx="15" cy="11.5" r="1.6"/></symbol>
+    <symbol id="i-rules" viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M14.5 4.5v15"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-7-6 16-3-6.5z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3.5h6l-1 6 3.5 3.5h-11L10 9.5zM12 13v7.5"/></symbol>
+  </svg>
 
-  <nav id="tabs">
-    <button class="tab active" data-tab="spells">Incantesimi</button>
-    <button class="tab" data-tab="prepared">Preparati</button>
-    <button class="tab" data-tab="feats">Talenti</button>
-    <button class="tab" data-tab="learned">Appresi</button>
-    <button class="tab" data-tab="skills">Abilità</button>
-    <button class="tab" data-tab="classes">Classi</button>
-    <button class="tab" data-tab="races">Razze</button>
-    <button class="tab" data-tab="equipment">Equipaggiamento</button>
-    <button class="tab" data-tab="monsters">Mostri</button>
-    <button class="tab" data-tab="rules">Regole</button>
-    <button class="tab" data-tab="translation-status">Stato Traduzioni</button>
-  </nav>
+  <div class="app">
+    <header id="app-header" class="topbar">
+      <span class="brand">Crystal Ball</span>
+      <div class="search-wrapper">
+        <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="sr-only" for="search" id="search-label">Cerca</label>
+        <input type="search" id="search" placeholder="Cerca per nome..." autocomplete="off" enterkeyhint="search" />
+        <button id="search-clear" class="search-clear hidden" type="button" aria-label="Svuota ricerca"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <button id="panel-toggle" class="panel-toggle" type="button" aria-controls="side-panel" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-panel"/></svg><span id="panel-toggle-text">Preparati</span><span class="nav-count" id="panel-toggle-count"></span>
+      </button>
+      <select id="lang-switcher" aria-label="Lingua / Language">
+        <option value="it">IT</option>
+        <option value="en">EN</option>
+      </select>
+    </header>
 
-  <div id="search-bar">
-    <div class="search-wrapper">
-      <input type="text" id="search" placeholder="Cerca per nome..." autocomplete="off" />
-      <button id="search-clear" class="search-clear hidden" type="button" aria-label="Svuota ricerca">&times;</button>
+    <nav id="tabs" role="tablist" aria-label="Sezioni">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="spells">Incantesimi</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="prepared">Preparati</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="feats">Talenti</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="learned">Appresi</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="skills">Abilità</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="classes">Classi</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="races">Razze</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="equipment">Equipaggiamento</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="monsters">Mostri</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="rules">Regole</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="translation-status">Stato Traduzioni</button>
+    </nav>
+
+    <div id="search-bar">
+      <button id="filters-toggle" class="filters-toggle" type="button" aria-controls="filters" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg><span id="filters-toggle-text">Filtri</span><span class="filter-n" id="filters-n" hidden></span>
+      </button>
       <label class="fulltext-toggle" id="fulltext-label"><input type="checkbox" id="search-fulltext"> <span id="fulltext-text">Cerca nella descrizione</span></label>
+      <div id="filters"></div>
     </div>
-    <div id="filters"></div>
+
+    <main>
+      <div id="results-list"></div>
+      <div id="detail-panel" class="hidden"></div>
+      <div id="detail-empty" class="detail-empty"></div>
+      <aside id="side-panel" class="side-panel" aria-label="Pannello laterale"></aside>
+      <div id="side-scrim" class="side-scrim" aria-hidden="true"></div>
+    </main>
+
+    <nav id="bottombar" class="bottombar" aria-label="Sezioni">
+      <button type="button" data-go="spells"><svg class="icon" aria-hidden="true"><use href="#i-spells"/></svg><span data-i18n="tab.spells">Incantesimi</span></button>
+      <button type="button" data-go="prepared"><svg class="icon" aria-hidden="true"><use href="#i-prepared"/></svg><span data-i18n="tab.prepared">Preparati</span></button>
+      <button type="button" data-go="monsters"><svg class="icon" aria-hidden="true"><use href="#i-monster"/></svg><span data-i18n="tab.monsters">Mostri</span></button>
+      <button type="button" data-go="rules"><svg class="icon" aria-hidden="true"><use href="#i-rules"/></svg><span data-i18n="tab.rules">Regole</span></button>
+      <button type="button" data-go="more" aria-controls="tabs" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n="nav.more">Altro</span></button>
+    </nav>
   </div>
 
-  <main>
-    <div id="results-list"></div>
-    <div id="detail-panel" class="hidden"></div>
-  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="frontend/i18n.js"></script>
   <script src="frontend/app.js"></script>

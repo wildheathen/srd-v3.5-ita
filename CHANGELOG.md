@@ -6,7 +6,38 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 
 ## [Non rilasciato]
 
+### Cambiato
+- Nuovo aspetto dell'app, direzione «Carte sul tavolo» (variante colori pieni; regole in `DESIGN.md`):
+  - panno verde e carte con la banda del colore della scuola o del tipo; sigla della scuola scritta nella riga; gettone con livello o GS;
+  - tema scuro quando lo chiede il sistema;
+  - controlli da 44 px, focus visibile, contrasto AA;
+  - righe, livelli e voci apribili da tastiera; menu dei filtri con etichetta.
+- Telefono:
+  - barra in basso con «Altro»;
+  - filtri dietro il pulsante «Filtri», che mostra quanti sono attivi;
+  - dettaglio a tutto schermo con testata fissa e ritorno alla lista;
+  - le tabelle delle classi scorrono di lato invece di essere tagliate.
+- Il blocco statistiche dei mostri mostra in testa CA, PF, Iniziativa, Velocità, Temp, Rifl, Vol e Lotta, poi gli attacchi e le caratteristiche; il resto è ripiegato.
+- Righe della lista virtuale da 56 px (carta da 52 più 4 di stacco), intestazioni da 40 (`VS_ROW_HEIGHT`, `VS_HEADER_HEIGHT`).
+- «GS» al posto di «CR» in italiano; stringhe che erano fisse in inglese («Skill Trick», «Yes/No», «(trained)», errore dello stato traduzioni) passate a i18n.
+
 ### Aggiunto
+- Bozze delle issue rimaste fuori dal restyling (`docs/issue-bozze/`): caratteri corrotti nei dati, doppioni nei filtri, link alle voci, indice delle Regole, uso offline, valori dei campi in inglese, rimandi tra incantesimi, filtri persi al cambio sezione, rilievi minori.
+- Il tasto Indietro del telefono ed Esc chiudono il dettaglio.
+- Preparati:
+  - pallini degli slot liberi, «Lancia» ed «Esaurito»;
+  - «Nuovo giorno»;
+  - «Modifica», che mostra − uso, ± preparati, rimuovi e «Cancella tutti»;
+  - messaggio con «Annulla» dopo Lancia, rimozione, Nuovo giorno e svuotamento. Il formato in `localStorage` non cambia.
+- «Prepara» e «Appreso» nella testata del dettaglio.
+- Desktop largo (da 1680 px): pannello laterale con i Preparati fissati e la scheda «Chiedi», anteprima non attiva della futura chat MCP. Sotto quella larghezza si apre a cassetto.
+- Su schermi larghi la carta di dettaglio va su due colonne: dati a sinistra, testo a destra.
+- Testo ancora in inglese segnalato con «Testo ancora in inglese» e `lang="en"`.
+
+### Aggiunto
+- Mockup della direzione A: tre varianti in più (colori pieni, scure col bordo, icone delle scuole) e pannello laterale del desktop con i Preparati fissati e lo spazio per la futura chat MCP, mostrato a 2560×1080, 1920×1080 e 1440×900. L'idea della chat è in `docs/design/idee-future.md`.
+- Mockup statici delle tre direzioni visive, con due varianti ciascuna, in `docs/design/mockup/`: lista degli incantesimi, Palla di Fuoco, Troll e Preparati, su telefono e desktop, con gli screenshot.
+- Critica dell'interfaccia (`docs/design/critica-2026-12-03.md`), descrizione del prodotto per il design (`PRODUCT.md`) e tre direzioni visive proposte per il restyling (`docs/design/direzioni-2026-12-03.md`).
 - `scripts/fix_books.py`: corregge libro e pagina delle voci attribuite al manuale sbagliato, solo con una prova nel testo dei manuali letti. (#32)
 - `docs/crowdin-da-correggere.csv` (da `scripts/crowdin_dubbi.py`): 2.416 pagine "pag. N" e nomi di manuali da controllare su Crowdin, con il valore giusto dove c'è la prova. (#32)
 - *Faerun Update 1* (`FRUpd`) nel catalogo `data/sources.json`. (#32)

@@ -4,6 +4,23 @@ Stato del lavoro per chi riprende (persona o agente). Aggiornato a ogni passaggi
 
 Ultimo aggiornamento: 2026-12-03 sera, ramo `feat/crystal-ball-mcp` (commit locali, **niente push** senza l'ok di Davide).
 
+## Revamp grafico (ramo `feat/revamp-grafico`, 2026-12-03, commit locali)
+
+Restyling dell'app guidato dalla skill Impeccable. Passi: critica e brief (fatti), scelta della direzione (**aspetta Davide**), poi DESIGN.md e restyling di `index.html`, `frontend/style.css` e del markup generato da `frontend/app.js`, senza toccare dati, filtri, ricerca, virtual scrolling, i18n e `localStorage`.
+
+- Critica: `docs/design/critica-2026-12-03.md` (19/40, 22 rilievi; quelli sui dati e sui comportamenti nuovi sono segnati "no" o "decide Davide").
+- Prodotto: `PRODUCT.md`. Direzioni proposte: `docs/design/direzioni-2026-12-03.md` (A carte sul tavolo, B scheda del personaggio, C strumento moderno pulito).
+- Mockup delle tre direzioni, ciascuna con due varianti, in `docs/design/mockup/` (aprire `index.html`). Sono generati da `_genera.py` a partire da `_body.html`, `_base.css` e `_<direzione>.css`; gli screenshot stanno in `shots/`. Davide li guarda e sceglie: **in attesa di Davide**. Ha già detto sì ai comportamenti nuovi più utili: Indietro ed Esc chiudono il dettaglio; nei Preparati «Lancia» con gli slot rimasti, Annulla e «Nuovo giorno»; «Prepara» nel dettaglio.
+- 2026-12-03, più tardi: Davide ha scelto **A · Carte sul tavolo**. Ci sono cinque varianti di A e il pannello laterale del desktop (Preparati fissati, scheda «Chiedi» per la futura chat MCP; idea in `docs/design/idee-future.md`). Screenshot con `_screenshot.sh`. **In attesa di Davide:** quale variante di A; poi DESIGN.md e restyling dell'app.
+- 2026-12-03, sera: Davide ha scelto la **variante 3 (colori pieni)**, senza icone, con tema scuro dal sistema e pannello aperto da 1680 px. `DESIGN.md` è scritto e il restyling è fatto (`index.html`, `frontend/style.css`, `frontend/app.js`, stringhe nuove in `frontend/i18n/*.json`).
+  - pytest: 507 passati, 8 saltati (overlay automatico non ancora generato).
+  - Verificato nel browser a 390, 1440 e 1920 px, tema scuro e chiaro.
+  - Rilevatore di Impeccable: restano tre avvisi. Due sono falsi positivi (il contrasto delle righe, il cui fondo sta in uno pseudo-elemento, e il grigio su colore a 5,8:1); il terzo è solo un consiglio sulla spaziatura.
+  - **In attesa di Davide:** prova dell'app e push.
+  - Da fare dopo, fuori dal restyling: dati (codifica «Â-», doppioni nei filtri), routing con link alle voci, indice delle pagine di Regole, uso offline.
+- Bozze delle issue (non pubblicate) in `docs/issue-bozze/` (9 file, uno per argomento). **In attesa:** sì di Davide, poi le pubblica il coordinatore.
+- Il motore di Impeccable si usa con `DO_NOT_TRACK=1` e `IMPECCABLE_NO_UPDATE_CHECK=1`; niente hook, login, upload, `npx`.
+
 ## Prossimi lavori decisi con Davide (2026-12-03 sera)
 
 1. **Glossario nella traduzione** (ramo `feat/mt-glossario`, agente al lavoro): il modello riceve i termini ufficiali ma non li usa (Flame Strike -> "colpo di fiamma" invece di "Colpo Infuocato"; "(Su)" invece di "(Sop)"). Correzione: pre-sostituzione dei termini nel testo inglese, abbreviazioni dei poteri corrette dopo, ritraduzione solo dei campi segnati. Prova prima/dopo sulla GPU prima del lotto.
