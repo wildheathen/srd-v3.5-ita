@@ -113,8 +113,8 @@ def test_slugs_are_unique_and_the_overlay_follows():
     assert len(base) == len(set(base))
     for rel in ('i18n/it/equipment.json',):
         assert [e['slug'] for e in load(rel)] == base
-    for lang in ('en', 'it'):
-        assert set(load(f'i18n/crowdin/{lang}/equipment.json')) == {f'{s}.name' for s in base}
+    # solo il file inglese: quello italiano lo scrive Crowdin e può avere ancora le chiavi vecchie
+    assert set(load('i18n/crowdin/en/equipment.json')) == {f'{s}.name' for s in base}
 
 
 def test_parser_output_is_the_committed_file():

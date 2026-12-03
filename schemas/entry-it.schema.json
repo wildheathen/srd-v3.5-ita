@@ -113,6 +113,27 @@
     {
       "if": {
         "properties": {
+          "translation_source": {
+            "const": "ocr"
+          }
+        },
+        "required": [
+          "translation_source"
+        ]
+      },
+      "then": {
+        "properties": {
+          "text_origin": {
+            "not": {
+              "const": "official_it"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
           "language": {
             "const": "en"
           }
@@ -169,7 +190,11 @@
         ],
         "properties": {
           "text_origin": {
-            "const": "mixed"
+            "enum": [
+              "mixed",
+              "machine_from_en",
+              "community"
+            ]
           }
         }
       },

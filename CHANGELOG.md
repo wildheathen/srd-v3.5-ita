@@ -7,6 +7,9 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 ## [Non rilasciato]
 
 ### Aggiunto
+- `scripts/fix_books.py`: corregge libro e pagina delle voci attribuite al manuale sbagliato, solo con una prova nel testo dei manuali letti. (#32)
+- `docs/crowdin-da-correggere.csv` (da `scripts/crowdin_dubbi.py`): 2.415 pagine "pag. N" e nomi di manuali da controllare su Crowdin, con il valore giusto dove c'è la prova. (#32)
+- *Faerun Update 1* (`FRUpd`) nel catalogo `data/sources.json`. (#32)
 - Modello dati 1.0.0 (tappa 2 della issue #32): ogni voce dichiara la lingua del testo (`language`), da dove viene (`text_origin`), il libro (`book_id`, `book_id_it`) e la pagina, separata per l'edizione inglese e quella italiana (`page_printed_en`, `page_printed_it`). Le regole sono in `schemas/`, la versione in `data/schema-version.json`. (#32) `language` vale `mixed` se il testo è tradotto solo in parte, con l'elenco in `translated_fields`.
 - `scripts/migrate_provenance.py`: riempie i campi nuovi dai dati già presenti, senza inventare. Si può rilanciare; `--check` mostra i conteggi senza scrivere. (#32)
 - Distribuzione del connettore MCP: guida di installazione e uso in `mcp-server/README.md` (Claude Desktop, Claude Code, modalità HTTP), guida facoltativa all'esposizione con ngrok e relativi rischi (`docs/esporre-online.md`), configurazioni di esempio in `mcp-server/examples/`, script `mcp-server/publish.ps1` e `publish.sh` per creare l'eseguibile autonomo a file singolo (win-x64, linux-x64). Non esiste un'istanza centrale: ognuno avvia la propria. (#32)
@@ -28,6 +31,8 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Accesso a Drive con **rclone** e scope `drive.file` (il token vede solo i file creati da rclone, non il resto del Drive): remote `cbdrive`, cartella "Crystal Ball (rclone)"; copia dei manuali dal PC con `scripts/colab/rclone_copia_manuali.sh` (riprende da dove si era fermata).
 
 ### Modificato
+- L'import da Crowdin non perde più niente: un export parziale non cancella voci, testi o pagine, e il file cambia solo quando quello nuovo è completo. Le chiavi di voci che non esistono si ignorano. (#32)
+- Se Crowdin cambia il testo di una voce, `reviewed` torna `false` e `translation_source` sparisce. L'etichetta della traduzione automatica resta finché un campo è ancora tradotto così. (#32)
 - Recuperate da Crowdin (`origin/l10n_master`) 1.693 traduzioni di campi brevi: 1.591 negli incantesimi (1.199 scuole, 235 livelli, 153 manuali, 4 nomi), 81 manuali dei talenti, 21 delle classi. Sono **da verificare**: ogni voce elenca i campi nel nuovo `unverified_fields`. Nessun testo è diventato ufficiale. (#32)
 - L'import da Crowdin segna in `unverified_fields` i campi brevi che cambia e scrive il file nell'ordine che aveva: senza novità il file resta identico. (#32)
 - L'import da Crowdin (`scripts/crowdin_sync.py`) conserva i campi di provenienza. Se Crowdin cambia il testo di una voce, la sua origine torna `unknown`. (#32)
@@ -41,7 +46,10 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 
 ### Corretto
 - Equipaggiamento riletto dalle tabelle dell'SRD (276 → 269 voci): ogni valore è nella sua colonna (per esempio il peso di `bolts-5` e la gittata di `net`), le armature hanno le loro statistiche, i 170 oggetti di "Goods and Services" hanno prezzo, peso e gruppo, le armi dicono se sono semplici, da guerra o esotiche. Tolte 14 righe che erano titoli di gruppo ("Light armor", "Lock"); le righe generiche hanno un nome completo ("Lock, good") e uno slug nuovo, 7 che si perdevano sono tornate. I numeri di nota non stanno più attaccati ai valori ("1d23" era 1d2 con la nota 3): il testo della nota è in `Notes`. (#32)
-- App, in italiano: 119 talenti mostravano le regole in inglese anche se il testo italiano c'era. Ora si vede quello italiano; un campo inglese resta solo se il testo italiano non ha quella parte (30 righe, quasi tutte "A fighter may select..."). Negli incantesimi tradotti sparisce il riassunto inglese sopra la descrizione. (#32)
+- App, in italiano: 119 talenti mostravano le regole in inglese anche se il testo italiano c'era. Ora si vede quello italiano; le regole inglesi stanno in un riquadro da aprire ("Testo inglese"), perché a volte sono più complete. Negli incantesimi tradotti sparisce il riassunto inglese sopra la descrizione. (#32)
+- Libro e pagina inglesi di 272 voci: 47 con il testo dell'SRD attribuite a un altro manuale (*Barbarian* a Eberron, *Acrobatic* a Song and Silence) e 225 incantesimi con il nome di un libro e la pagina dello Spell Compendium. **Nel filtro per manuale questi 225 incantesimi passano sotto Spell Compendium.** (#32)
+- `awesome-blow` (*Colpo Terrificante*) ha il suo testo, preso dall'SRD italiano. Il dettaglio di 23 razze in italiano non va più in errore: i tratti sono di nuovo un elenco, anche dopo un import da Crowdin. (#32)
+- Lingua dei testi: 11 voci inglesi risultavano miste per colpa di "Con" (Constitution) e altre parole; 10 incantesimi "italiani" con una tabella ancora in inglese ora sono misti. (#32)
 - Provenienza: 35 abilità tradotte solo in parte non risultano più italiane; `awesome-blow` non risulta più testo ufficiale (contiene quello di un altro talento). Un testo è ufficiale solo se sta sotto il titolo giusto nell'SRD. (#32)
 - Import da Crowdin: le chiavi vecchie di "Listen to This" non si mescolano più con l'abilità Ascoltare. (#32)
 - Connettore MCP, testi e provenienza (#32):
@@ -66,12 +74,12 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Conteggi delle voci in `README.md` e `CLAUDE.md`. (#32)
 
 ### Problemi noti
+- 323 incantesimi hanno libro e pagina inglesi senza conferma: per 234 il libro non è stato letto, per 89 il testo non si ritrova alla pagina indicata.
+- L'SRD convertito (`sources/pdf-ita/05-talenti/talentielenco.html`) ha il titolo di *Colpo Terrificante* sopra il testo di *Creare Costrutto*. Il testo italiano di *Autorità* (`leadership`) è più corto di quello inglese.
 - Connettore MCP: la revisione del 2026-12-02 ha trovato provenienza errata in molti casi (testo inglese etichettato come italiano, libro e pagina da campi diversi) e un avvio fragile con file anomali; correzioni in corso sul ramo `fix/mcp-revisione`. Non esporre il connettore online prima di quelle correzioni.
 - `scripts/parse_srd_spells_it.py` abbina male due incantesimi (*Rifugio* e *Trasformazione*): vedi `docs/glossario-conflitti.md`.
-- Nell'overlay italiano delle razze `traits` è un testo, mentre l'app si aspetta un elenco.
 - L'overlay italiano degli incantesimi marcato `translation_source: ocr` non coincide con il testo ufficiale dell'SRD italiano (somiglianza mediana 0,62 su 498 voci).
 - Il glossario Crowdin in alcuni termini contraddice l'SRD italiano (es. *Range* = "Gittata" contro "Raggio di azione").
 - Il "pag. N" negli overlay italiani spesso non è una pagina italiana: la memoria di traduzione di Crowdin ha sostituito "p. 11" con lo stesso "pag. 106" in libri diversi (tutti i 183 riferimenti distinti dei talenti hanno una sola resa). `page_printed_it` usa solo le pagine confermate da 5clone.com.
 - 302 descrizioni italiane di mostri e classi sono in inglese (282) o miste (20): per lo più sono tradotte solo le etichette.
-- Il dettaglio di 23 razze in italiano va in errore: l'import da Crowdin ha trasformato `traits` da elenco a testo.
 - Le pagine con mappe non sono lette correttamente da nessun modello OCR provato.

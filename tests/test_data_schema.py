@@ -119,6 +119,8 @@ BAD_OVERLAYS = [
     ({'slug': 'a', 'language': 'it', 'text_origin': 'mixed', 'translated_fields': ['check']}, 'origine mista su italiano'),
     ({'slug': 'a', 'language': 'mixed', 'text_origin': 'mixed'}, 'misto senza elenco dei campi'),
     ({'slug': 'a', 'language': 'unknown', 'text_origin': 'official_it'}, 'lingua ignota ma ufficiale'),
+    ({'slug': 'a', 'language': 'it', 'text_origin': 'official_it', 'translation_source': 'ocr'}, 'ocr ma ufficiale'),
+    ({'slug': 'a', 'language': 'mixed', 'text_origin': 'machine_from_en', 'translated_fields': ['check']}, 'mista automatica senza modello'),
     ({'name': 'A'}, 'senza slug'),
 ]
 
@@ -126,6 +128,12 @@ BAD_OVERLAYS = [
 @pytest.mark.parametrize('bad,why', BAD_OVERLAYS, ids=[w for _, w in BAD_OVERLAYS])
 def test_overlay_schema_rejects(bad, why):
     assert errors(validator('entry-it.schema.json'), bad, why)
+
+
+def test_overlay_schema_accepts_partial_machine_translation():
+    ok = {'slug': 'a', 'language': 'mixed', 'text_origin': 'machine_from_en', 'translated_fields': ['check'],
+          'translated_from': 'en', 'translation_model': 'm', 'translation_date': '2026-12-02'}
+    assert not errors(validator('entry-it.schema.json'), ok, 'ok')
 
 
 def test_overlay_schema_accepts_complete_machine_translation():
@@ -209,8 +217,9 @@ def test_every_overlay_with_text_declares_language(cat):
     assert not missing, missing[:10]
 
 
-def test_ocr_spells_are_not_official():
-    bad = [e['slug'] for e in load(DATA / 'i18n/it/spells.json')
+@pytest.mark.parametrize('cat', prov.CATEGORIES)
+def test_ocr_text_is_not_official(cat):
+    bad = [e['slug'] for e in load(DATA / f'i18n/it/{cat}.json')
            if e.get('translation_source') == 'ocr' and e.get('text_origin') == 'official_it']
     assert not bad, bad[:10]
 
@@ -261,7 +270,7 @@ SRD_BOOKS = {'PH', 'DMG', 'MM', 'SRD', 'XPH'}
 
 @pytest.mark.parametrize('cat', ['feats', 'classes', 'spells'])
 def test_srd_text_is_not_attributed_to_another_book(cat):
-    """Barbarian risultava di Eberron p. 33, Acrobatic di Song and Silence. Si corregge con scripts/fix_srd_books.py."""
+    """Barbarian risultava di Eberron p. 33, Acrobatic di Song and Silence. Si corregge con scripts/fix_books.py."""
     bad = [(e['slug'], e['book_id']) for e in load(DATA / f'{cat}.json')
            if e['text_origin'] == 'official_en' and e.get('source') in ('SRD', 'PH') and e['book_id'] not in SRD_BOOKS]
     assert not bad, bad
@@ -345,11 +354,13 @@ def test_app_shows_the_italian_text_of_feats_and_not_the_english_fields(tmp_path
     shown = render(tmp_path, *[['feats', {**base[e['slug']], **e}] for e in feats])
     for e, html in zip(feats, shown):
         assert e['desc_html'] in html, e['slug']
-        assert 'detail.feat.benefit=' not in html, e['slug']
-        for section, field in (('Normale:', 'normal'), ('Speciale:', 'special'), ('Prerequisiti:', 'prerequisites')):
-            # il campo inglese resta solo se il testo italiano non ha quella parte: così non si perde niente
-            has_english = f'detail.feat.{field}=' in html
-            assert has_english == (bool(base[e['slug']].get(field)) and section not in e['desc_html']), (e['slug'], field)
+        main, _, english = html.partition('<details')
+        assert e['desc_html'] in main and 'detail.english_text' in english, e['slug']
+        for field in ('benefit', 'normal', 'special', 'prerequisites'):
+            assert f'detail.feat.{field}=' not in main, (e['slug'], field)
+            # nessuna regola inglese si perde: sta nel riquadro a parte
+            value = base[e['slug']].get(field)
+            assert not value or f'detail.feat.{field}={value}' in english, (e['slug'], field)
 
 
 @pytest.mark.skipif(not shutil.which('node'), reason='node non installato')
@@ -508,11 +519,40 @@ def test_overlay_fields_have_the_type_of_the_english_field(crowdin_copy, monkeyp
                         assert isinstance(v, type(base[e['slug']][f])), (cat, e['slug'], f)
 
 
-def test_race_traits_have_as_many_lines_as_in_english():
-    base = {e['slug']: e for e in load(DATA / 'races.json')}
-    over = [e for e in load(DATA / 'i18n/it/races.json') if e.get('traits')]
-    assert len(over) == 23
-    assert all(len(e['traits']) == len(base[e['slug']]['traits']) and all(e['traits']) for e in over)
+def test_crowdin_partial_export_loses_nothing(crowdin_copy, monkeypatch):
+    """Un export parziale non deve cancellare voci, testi e pagine; una chiave di una voce che non esiste si ignora."""
+    p = crowdin_copy / 'data/i18n/crowdin/it/spells.json'
+    flat = load(p)
+    want = load(crowdin_copy / 'data/i18n/it/spells.json')
+    partial = {k: v for k, v in flat.items() if not k.startswith('fireball.')}
+    partial.update({'aid.desc_html': None, 'voce-sparita.name': 'Nome'})
+    p.write_text(json.dumps(partial, ensure_ascii=False), encoding='utf-8')
+    module('crowdin_sync', crowdin_copy, monkeypatch).import_translations('it')
+    assert load(crowdin_copy / 'data/i18n/it/spells.json') == want
+
+
+def test_crowdin_import_keeps_texts_that_crowdin_does_not_have(crowdin_copy, monkeypatch):
+    """Il testo delle regole è troppo lungo per Crowdin: un testo italiano già presente non va cancellato."""
+    p = crowdin_copy / 'data/i18n/it/rules.json'
+    d = load(p)
+    d[0]['desc_html'] = '<p>Il testo della regola che non sta su Crowdin.</p>'
+    p.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')
+    module('crowdin_sync', crowdin_copy, monkeypatch).import_translations('it')
+    assert load(p)[0]['desc_html'] == d[0]['desc_html']
+
+
+def test_crowdin_import_that_fails_leaves_the_file_whole(crowdin_copy, monkeypatch):
+    sync = module('crowdin_sync', crowdin_copy, monkeypatch)
+    p = crowdin_copy / 'data/i18n/it/skills.json'  # la prima categoria importata
+    before = p.read_bytes()
+
+    def broken(*a, **k):
+        raise RuntimeError('interrotto')
+    monkeypatch.setattr(sync.json, 'dumps', broken)
+    monkeypatch.setattr(sync.json, 'dump', broken)
+    with pytest.raises(RuntimeError):
+        sync.import_translations('it')
+    assert p.read_bytes() == before
 
 
 def old_crowdin_listen_keys(root):

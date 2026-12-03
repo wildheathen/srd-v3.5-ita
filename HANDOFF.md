@@ -2,37 +2,67 @@
 
 Stato del lavoro per chi riprende (persona o agente). Aggiornato a ogni passaggio; la cronologia sta in `CHANGELOG.md`, gli obiettivi e le decisioni nella issue #32.
 
-Ultimo aggiornamento: 2026-12-02, ramo `feat/mcp-distribuzione` (commit locali, **niente push** senza l'ok di Davide).
+Ultimo aggiornamento: 2026-12-03, ramo `feat/pendenze-dati` (commit locali, **niente push** senza l'ok di Davide).
 
 ## Pendenze sui dati (2026-12-03, ramo `feat/pendenze-dati`, commit locali)
 
-### 1. Tappa 2: verifica dei 4 punti bloccanti
+### Aspetta Davide
 
-Il testo della revisione non sta nella issue né nei commit: è nel messaggio delle 22:25 UTC del 2026-12-02 all'agente di `feat/modello-dati`.
+1. **Nome italiano di 4 manuali.** Crowdin e il catalogo `data/sources.json` non sono d'accordo, e nel repo non c'è una prova certa:
+
+   | Manuale | Crowdin (ora nell'overlay) | Catalogo |
+   |---|---|---|
+   | Complete Mage (207 campi) | Perfetto Mago | Mago Completo |
+   | Miniatures Handbook (45) | Manuale Delle Miniature | Manuale delle Miniature (così anche nel *Perfetto Arcanista* letto con l'OCR) |
+   | Sandstorm (2, altri 62 in inglese) | Tempesta di sabbia | Sabbia e Polvere |
+   | Oriental Adventures (1) | Cronache Orientali | Oriental Adventures (*Perfetto Sacerdote*, OCR `p012`: "Avventure Orientali") |
+
+2. **Correggere su Crowdin** (`docs/crowdin-da-correggere.csv`, 2.415 righe): 929 nomi di un altro libro e 312 pagine sbagliate (con il valore giusto), 1.174 pagine senza prova. Più il testo di `awesome-blow.desc_html`.
+3. **Titolo inglese di FRUpd**: nel catalogo c'è solo il nome del file, "Faerun Update 1".
+4. **Push**: tutto è in commit locali.
+
+### 1. Tappa 2: i 4 punti bloccanti
+
+Il testo della revisione non è nella issue né nei commit: è nel messaggio delle 22:25 UTC del 2026-12-02 all'agente di `feat/modello-dati`.
 
 | Punto | Stato | Misura |
 |---|---|---|
 | 1. la CI non installa `jsonschema` | risolto | test completi con le sole librerie della CI (le altre bloccate): 393 superati |
 | 2. import Crowdin rotto senza file inglese | risolto | i 2 test falliscono col codice di prima, passano ora |
-| 3. testo inglese marcato italiano | **era risolto solo per le abilità**, ora anche per talenti e incantesimi | 117 talenti "italiani" mostravano le regole in inglese: il testo italiano c'era, l'app lo nascondeva. Corretta l'app, con test |
-| 4. `official_it` sul talento sbagliato | risolto | controllo indipendente (somiglianza con tutte le sezioni dell'SRD italiano): 118 ufficiali, 0 sospetti |
+| 3. inglese marcato italiano | **era risolto solo per le abilità** | 117 talenti "italiani" mostravano le regole inglesi: corretta l'app. 10 incantesimi avevano tabelle inglesi: ora `mixed` |
+| 4. `official_it` sul talento sbagliato | risolto | controllo indipendente su tutte le sezioni dell'SRD italiano: 118 ufficiali, 0 sospetti |
 
-Con il codice di prima di `8c87413` falliscono 18 test; con quello attuale nessuno. Limite noto: `summon-monster-ix` è `it` ma ha una nota di tabella in inglese.
+Con il codice di prima di `8c87413` falliscono 18 test.
 
-### 2. Traduzioni di Crowdin recuperate
+**Seconda revisione (Gemini 4 Neon, su `af1ddb66`): "non unire", 11 punti.** Tutti misurati prima di accettarli:
 
-- Entrati **1.693 campi**, tutti in `unverified_fields`. Prima erano inglesi 1.692; **1 conflitto** vero. Persi: 0. Le chiavi vecchie di `listen` le ha separate `split_old_listen_keys`.
-- Conflitto: `classes/akodo-champion`, manuale. C'era "Perfetto Arcanista" (libro sbagliato: è *Oriental Adventures*), Crowdin ora dice "Cronache Orientali". Tenuto il nuovo, da verificare.
-- Scuole: una sola resa per scuola, uguale a quella già usata. Livelli: 235 su 235 hanno le stesse classi e gli stessi numeri dell'inglese.
+| Punto | Esito |
+|---|---|
+| 1. libro e pagina falsi negli incantesimi | vero (225 misurati, più i 47 con testo dell'SRD): corretto |
+| 2. etichetta automatica persa | vero nel codice, 0 voci colpite oggi: corretto |
+| 3. `reviewed` resta vero se cambia il testo | vero nel codice, 0 voci colpite: corretto |
+| 4. l'app nasconde regole inglesi più complete | vero: ora stanno in un riquadro da aprire |
+| 5. export parziale cancella voci; file scritto a metà | vero: corretto |
+| 6. "Con" sembra italiano; tabelle inglesi | vero: corretto |
+| 7. pagina di un libro su un altro | vero nel codice: corretto |
+| 8. `language: it` su voce senza testo | vero nel codice: corretto |
+| 9. `listen` con chiavi vecchie e nuove insieme | **respinto**: `listen.benefit` non è più nel file inglese, quindi Crowdin toglie insieme tutte le chiavi vecchie |
+| 10. schemi | accettato per la voce italiana; **rinviato** per `page` e `ocr-progress`: quei file li sta scrivendo il coordinatore |
+| 11. test deboli | accettato in parte; `is_machine_text` un test ce l'ha (`test_machine_translation.py`) |
 
-**Aspetta Davide: il nome italiano di 4 manuali.** Crowdin e `data/sources.json` non sono d'accordo, e nel repo non c'è una prova:
+Le correzioni successive ad `af1ddb66` non hanno avuto un'altra revisione indipendente.
 
-| Manuale | Crowdin (ora nell'overlay) | Catalogo |
-|---|---|---|
-| Complete Mage (207 campi) | Perfetto Mago | Mago Completo |
-| Miniatures Handbook (45) | Manuale Delle Miniature | Manuale delle Miniature (così anche nel *Perfetto Arcanista* letto con l'OCR) |
-| Sandstorm (2, altri 62 in inglese) | Tempesta di sabbia | Sabbia e Polvere |
-| Oriental Adventures (1) | Cronache Orientali | Oriental Adventures (*Perfetto Sacerdote*, OCR p. 12: "Avventure Orientali") |
+### 2. Traduzioni di Crowdin
+
+- Entrati **1.693 campi**, tutti in `unverified_fields`: 1.591 incantesimi, 81 talenti, 21 classi. Persi: 0. Le chiavi vecchie di `listen` le ha separate `split_old_listen_keys`.
+- **1 conflitto** con una traduzione già presente: `classes/akodo-champion`, manuale. C'era "Perfetto Arcanista" (libro sbagliato), tenuto "Cronache Orientali", da verificare. Gli altri 1.692 erano ancora in inglese.
+- Scuole: una sola resa per scuola, uguale a quella già usata. Livelli: 235 su 235 con le stesse classi e gli stessi numeri dell'inglese.
+
+### 3. Pulizia dei dati
+
+- **Equipaggiamento**: 269 voci, si rigenera con `python scripts/parse_srd.py equipment`. 22 slug nuovi (es. `lock-good`) e 29 tolti: **su Crowdin vanno aggiornati**; finché arrivano le chiavi vecchie, l'import le ignora e tiene le traduzioni nuove.
+- **Libri**: `python scripts/fix_books.py --check`. Dopo un merge dei dati va rilanciato, prima di `migrate_provenance.py`.
+- **Da guardare**: 323 incantesimi con libro e pagina senza conferma; `source_url` di `barbarian` e simili punta ancora alla pagina dndtools del libro vecchio.
 
 ## Tappa 6, distribuzione (ramo `feat/mcp-distribuzione`)
 
@@ -52,8 +82,7 @@ Con il codice di prima di `8c87413` falliscono 18 test; con quello attuale nessu
 - **Per la traduzione automatica**: il connettore legge `data/i18n/it-machine/<categoria>.json`, stesso formato di `data/i18n/it/`.
 - **Problemi nei dati, non nel codice**:
   - `listen` usato da due abilità: già risolto su `feat/modello-dati`;
-  - colonne spostate nell'equipaggiamento (es. `bolts-5`: il peso sta in "Range Increment") e oggetti senza dati (es. `light-armor`);
-  - `barbarian`: testo dell'SRD ma `book_id` Eberron, p. 33; `acrobatic`: libro inglese *Song and Silence*, libro italiano *Manuale del Giocatore*;
+  - equipaggiamento, `barbarian` e `acrobatic`: corretti il 2026-12-03;
   - livelli italiani meno completi degli inglesi (es. `accelerated-movement` perde Ranger e Vigilante).
 - **Non provato**: ngrok vero (Host e `X-Forwarded-For` provati solo con richieste costruite a mano), eseguibile linux-x64 dopo le modifiche.
 
@@ -108,12 +137,12 @@ Resta da fare:
 1. Connettore MCP: legge già i campi nuovi; può usare anche `language: mixed` e `translated_fields` (oggi riconosce i testi misti da solo).
 2. Pagine italiane dall'OCR: al momento vengono da 5clone, da confrontare con i manuali letti. Un valore già presente non viene sovrascritto dalla migrazione.
 3. `page_pdf_en` e `page_pdf_it` sono nello schema ma ancora vuoti.
-4. Aggiungere `FRUpd` a `data/sources.json` (è l'unico libro letto che manca).
+4. ~~Aggiungere `FRUpd` a `data/sources.json`~~ fatto il 2026-12-03.
 5. Decidere dove vanno i manuali inglesi letti con OCR: `data/ocr/CW` e `data/ocr-progress/CW.json` sono già dell'edizione italiana, quindi si sovrascriverebbero. Proposta: `data/text-en/`.
 6. Origine `community`: i file di Crowdin non dicono quali traduzioni sono approvate. Da decidere nella tappa 4.
-7. Equipaggiamento: rileggere la tabella "Goods and Services" con prezzo e gruppo. Le righe doppie tolte ("Good", "Military", ecc.) erano identiche solo perché questi dati mancano.
+7. ~~Equipaggiamento: rileggere la tabella "Goods and Services"~~ fatto il 2026-12-03.
 8. Crowdin: `origin/l10n_master` ha ancora le chiavi vecchie di `listen`. L'import le separa da solo (`split_old_listen_keys`), ma vanno aggiornate su Crowdin. Alla prima sincronizzazione controllare che `listen.*` e `listen-to-this.*` abbiano i testi giusti (il testo inglese di `listen.name` è cambiato).
-9. Correggere i 23 `traits` delle razze e i "pag. N" sbagliati su Crowdin.
+9. ~~Correggere i 23 `traits` delle razze~~ fatto il 2026-12-03. I "pag. N" su Crowdin: elenco pronto in `docs/crowdin-da-correggere.csv`.
 
 ## Agenti al lavoro (Paseo, worktree separati)
 
@@ -137,8 +166,7 @@ I profili Paseo adattati al progetto ("CB · …") sono in `~/.paseo/config.json
 
 ## Problemi nei dati trovati dalla revisione
 
-- `feats/awesome-blow`: l'overlay italiano contiene il testo di un altro talento (creazione di costrutti).
-- `feats/acrobatic`: due manuali diversi tra base (SRD) e overlay (Perfetto Avventuriero).
+- ~~`feats/awesome-blow`, `feats/acrobatic`~~ corretti il 2026-12-03 (su Crowdin restano da correggere).
 - ~1.391 incantesimi senza pagina, 1.856 mostri (complete-reference.com) senza manuale.
 ## Archivio web WotC (ramo `feat/scraper-archivio-wotc`)
 

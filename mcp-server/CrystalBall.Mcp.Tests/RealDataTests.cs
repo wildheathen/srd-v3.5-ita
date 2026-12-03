@@ -53,7 +53,8 @@ public class RealDataTests
     {
         if (Voce("feats", "acrobatic") is not { } r) return;
         Assert.DoesNotContain("213", r);
-        Assert.Contains("Song and Silence", r);
+        Assert.Contains("Manuale: Manuale del Giocatore 3.5 (PH) | Pagina: pag. 89", r);
+        Assert.DoesNotContain("Song and Silence", r);
     }
 
     [Fact]

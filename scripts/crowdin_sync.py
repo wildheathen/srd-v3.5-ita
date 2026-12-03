@@ -18,10 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from provenance import MAIN_TEXT, OVERLAY_FIELDS, mark_unverified, refresh_after_import  # noqa: E402
-
-# Campi non traducibili da conservare. La provenienza si azzera se Crowdin cambia il testo.
-METADATA_FIELDS = ["translation_source", "reviewed"] + OVERLAY_FIELDS
+from provenance import MAIN_TEXT, mark_unverified, refresh_after_import  # noqa: E402
 
 TRANSLATABLE_FIELDS = {
     "skills":    ["name", "source_book", "check", "action", "special", "synergy", "try_again", "restriction", "untrained", "benefit", "desc_html"],
@@ -131,27 +128,22 @@ def import_translations(lang_code):
             with open(base_path, encoding="utf-8") as f:
                 base = {e["slug"]: e for e in json.load(f) if e.get("slug")}
 
-        # Costruisci nuovo array
+        # Costruisci nuovo array: si parte da quello che c'è, e un campo che Crowdin non manda resta com'è
         new_entries = []
         translated_count = 0
         machine = load_machine(lang_code, name)
         machine_skipped = 0
-        for slug, translations in by_slug.items():
-            entry = {"slug": slug}
-            # Preserva metadati esistenti
-            if slug in existing:
-                for meta_key in METADATA_FIELDS:
-                    if meta_key in existing[slug]:
-                        entry[meta_key] = existing[slug][meta_key]
-            # Aggiorna campi tradotti
+        for slug in dict.fromkeys([*existing, *by_slug]):
+            if base and slug not in base:  # chiave vecchia di una voce che non c'è più
+                continue
+            translations = by_slug.get(slug, {})
+            entry = dict(existing.get(slug, {"slug": slug}))
             for field in fields:
-                if field in translations and translations[field].strip():
+                if (translations.get(field) or "").strip():
                     # Crowdin può esportare anche i suggerimenti non approvati: non devono diventare
                     # testo ufficiale senza etichetta. Si tiene il valore che c'era.
                     if is_machine_text(machine, slug, field, translations[field]):
                         machine_skipped += 1
-                        if existing.get(slug, {}).get(field):
-                            entry[field] = existing[slug][field]
                         continue
                     entry[field] = like_base(translations[field], base.get(slug, {}).get(field))
                     translated_count += 1
@@ -162,11 +154,10 @@ def import_translations(lang_code):
             if len(entry) > 1:  # ha almeno un campo oltre slug
                 new_entries.append(keep_order(entry, existing.get(slug, {})))
 
-        position = {slug: i for i, slug in enumerate(existing)}
-        new_entries.sort(key=lambda e: position.get(e["slug"], len(position)))
-        with open(app_path, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(new_entries, f, indent=2, ensure_ascii=False)
-            f.write(end_of_file)
+        text = json.dumps(new_entries, indent=2, ensure_ascii=False) + end_of_file
+        with open(app_path + ".tmp", "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        os.replace(app_path + ".tmp", app_path)  # il file vero cambia solo quando quello nuovo è completo
         print(f"[{lang_code.upper()}] {name}.json: {len(new_entries)} entries, {translated_count} campi tradotti")
         if machine_skipped:
             print(f"  {machine_skipped} campi saltati: traduzione automatica non revisionata")

@@ -1354,21 +1354,22 @@ function renderSpell(s) {
 
 function renderFeat(f) {
   const italian = hasItalianText(f);
-  // English field, unless the Italian text already has that section
-  const field = (value, section) => (italian && f.desc_html.includes(section) ? '' : value);
-  const fields = [
-    [t('detail.feat.type'), f.type],
-    [t('detail.feat.prerequisites'), field(f.prerequisites, 'Prerequisiti:')],
-    [t('detail.feat.benefit'), italian ? '' : f.benefit],
-    [t('detail.feat.normal'), field(f.normal, 'Normale:')],
-    [t('detail.feat.special'), field(f.special, 'Speciale:')],
+  const type = [[t('detail.feat.type'), f.type]];
+  const rules = [
+    [t('detail.feat.prerequisites'), f.prerequisites],
+    [t('detail.feat.benefit'), f.benefit],
+    [t('detail.feat.normal'), f.normal],
+    [t('detail.feat.special'), f.special],
   ];
+  const fields = italian ? type : [...type, ...rules];
   if (f.required_for && f.required_for.length) {
     fields.push([t('detail.feat.required_for'), f.required_for.join(', ')]);
   }
   let html = renderDetailTitle(f) + renderFields(fields);
   // Only show desc_html if structured fields are absent (avoids duplication)
   if ((italian || !f.benefit) && f.desc_html) html += renderDesc(f.desc_html);
+  // The Italian text can be shorter than the English one: keep the English rules, folded
+  if (italian) html += `<details class="english-text"><summary>${t('detail.english_text')}</summary>${renderFields(rules)}</details>`;
   html += renderSourceFooter(f);
   return html;
 }

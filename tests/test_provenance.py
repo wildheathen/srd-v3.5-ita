@@ -334,6 +334,64 @@ def test_refresh_does_nothing_on_categories_without_provenance():
     assert new == {'slug': 'a', 'desc_html': IT_TEXT}
 
 
+def skill_refresh(old, **new):
+    base = {'slug': 'a', 'check': EN_TEXT, 'action': EN_TEXT + ' z'}
+    e = {**old, **new}
+    prov.refresh_after_import(e, old, base, 'skills')
+    return e
+
+
+MACHINE = {'language': 'mixed', 'text_origin': 'machine_from_en', 'translated_fields': ['check'], 'translated_from': 'en',
+           'translation_model': 'm', 'translation_date': '2026-12-02'}
+
+
+def test_machine_label_survives_when_crowdin_changes_another_field():
+    """Se resta anche un solo campo tradotto in automatico, l'etichetta non si può perdere."""
+    e = skill_refresh({'slug': 'a', 'check': IT_TEXT, **MACHINE}, action=SRD_IT_TEXT)
+    assert (e['text_origin'], e['translation_model'], e['language']) == ('machine_from_en', 'm', 'it')
+    e = skill_refresh({'slug': 'a', 'check': IT_TEXT, **MACHINE}, action=EN_TEXT + ' z')
+    assert (e['text_origin'], e['language'], e['translated_fields']) == ('machine_from_en', 'mixed', ['check'])
+
+
+def test_changed_text_is_not_reviewed_any_more():
+    old = {'slug': 'a', 'desc_html': SRD_IT_TEXT, 'language': 'it', 'text_origin': 'unknown',
+           'translation_source': 'ocr', 'reviewed': True}
+    new = dict(old, desc_html=IT_TEXT)
+    prov.refresh_after_import(new, old, BASE, 'spells')
+    assert new['reviewed'] is False and 'translation_source' not in new
+    same = dict(old, name='Nome')
+    prov.refresh_after_import(same, old, BASE, 'spells')
+    assert same['reviewed'] is True and same['translation_source'] == 'ocr'
+
+
+def test_declared_entry_without_text_gets_no_language(repo):
+    e = {'slug': 'lost', 'name': 'Perduto', 'text_origin': 'machine_from_en'}
+    prov.set_text_provenance(e, {'slug': 'lost', 'desc_html': EN_TEXT}, 'spells')
+    assert 'language' not in e
+
+
+def test_page_of_one_book_is_never_put_on_another(repo):
+    p = repo / 'data/feats.json'
+    d = read(p)
+    d[0].update(book_id='PH')
+    dump(p, d)
+    mig.migrate(repo)
+    e = entry(repo, 'feats.json', 'bold')
+    assert e['book_id'] == 'PH' and 'page_printed_en' not in e, 'la pagina 33 è di PG'
+
+
+def test_english_ability_names_do_not_look_italian():
+    """'Con' è anche Constitution: 10 mostri inglesi risultavano misti."""
+    assert prov.text_language('Str 9, Dex 13, Con 10, poison DC 10 Con 11, Con 12 of the round') == 'en'
+
+
+def test_italian_text_with_an_english_table_is_mixed():
+    table = '<table><tr><td>Type of tree</td><td>oak, ash, yew, large pine, any other tree</td></tr></table>'
+    base = {'desc_html': EN_TEXT + table}
+    assert prov.overlay_language({'desc_html': IT_TEXT * 4 + table}, base, 'spells')[0] == 'mixed'
+    assert prov.overlay_language({'desc_html': IT_TEXT * 4}, base, 'spells')[0] == 'it'
+
+
 # ── Campi brevi importati da Crowdin ─────────────────────────────────────
 
 SPELL = {'slug': 'a', 'name': 'Aid', 'school': 'Evocation', 'level': 'Cleric 3', 'manual_name': 'Complete Mage'}

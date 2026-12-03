@@ -85,7 +85,7 @@ def migrate_base(entry, cat, catalog, srd):
     if book:
         entry.setdefault("book_id", book)
         page = page_number(entry.get("source_page")) or page_number(entry.get("reference"), r"p\. \d+")
-        if page:
+        if page and entry["book_id"] == book:  # mai la pagina di un libro sul libro dichiarato
             entry.setdefault("page_printed_en", page)
 
 
