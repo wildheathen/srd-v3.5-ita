@@ -256,26 +256,113 @@ function clearAllDataCache() {
 
 // ── Tab switching ────────────────────────────────────────────────────────
 
-document.querySelectorAll('.tab').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const prev = document.querySelector('.tab.active');
-    prev.classList.remove('active');
-    prev.setAttribute('aria-selected', 'false');
-    btn.classList.add('active');
-    btn.setAttribute('aria-selected', 'true');
-    currentTab = btn.dataset.tab;
-    document.body.dataset.tab = currentTab;
-    searchInput.value = '';
-    searchClear.classList.add('hidden');
-    detailPanel.classList.add('hidden');
-    forgetDetailHistory();
-    setMoreOpen(false);
-    syncBottomBar();
-    const hideSearch = currentTab === 'prepared' || currentTab === 'learned' || currentTab === 'translation-status';
-    searchInput.closest('.search-wrapper').style.display = hideSearch ? 'none' : '';
-    buildFilters();
-    renderResults();
+// Each section keeps its own state (search text, filters, collapsed levels, scroll position, open entry)
+// while the user visits another one. It is also kept in sessionStorage: it survives a reload or a browser
+// that drops the page in the background, but not a closed tab, so nobody finds yesterday's filters on
+// opening the app (localStorage would do that).
+const TAB_STATE_KEY = 'crystalball_tabstate';
+let tabStates = {};
+try { tabStates = JSON.parse(sessionStorage.getItem(TAB_STATE_KEY)) || {}; } catch (e) { tabStates = {}; }
+let tabSwitchSeq = 0;       // a newer switch makes an older, still waiting one give up
+
+function filterControlKey(el) {
+  return el.id || (el.closest('#filter-levels') ? 'lv' + el.value : '');
+}
+
+function captureTabState() {
+  const controls = {};
+  filtersDiv.querySelectorAll('select, input[type=checkbox]').forEach((el) => {
+    const key = filterControlKey(el);
+    if (key) controls[key] = el.tagName === 'SELECT' ? el.value : el.checked;
   });
+  const hasList = !!resultsList.querySelector('.vs-spacer');
+  return {
+    q: searchInput.value,
+    controls,
+    collapsed: [...vsCollapsedLevels],
+    scroll: hasList ? resultsList.scrollTop : (tabStates[currentTab] || {}).scroll || 0,
+    detail: detailPanel.classList.contains('hidden') ? null : (detailPanel.dataset.activeSlug || null),
+  };
+}
+
+function saveTabState() {
+  tabStates[currentTab] = captureTabState();
+  try { sessionStorage.setItem(TAB_STATE_KEY, JSON.stringify(tabStates)); } catch (e) { /* private mode, full */ }
+}
+
+// Puts search text and filters back. A select value that no longer exists (other language) stays on "All".
+// Call it after buildFilters() has resolved: the menus are filled by then.
+function restoreTabState(tab) {
+  const st = tabStates[tab];
+  if (!st) return;
+  searchInput.value = st.q || '';
+  searchClear.classList.toggle('hidden', !searchInput.value);
+  filtersDiv.querySelectorAll('select, input[type=checkbox]').forEach((el) => {
+    const key = filterControlKey(el);
+    if (!key || !(key in (st.controls || {}))) return;
+    const v = st.controls[key];
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else {
+      el.checked = !!v;
+    }
+  });
+  updateFilterCount();
+}
+
+// After the list is drawn: closed level groups, scroll position, open entry
+function restoreTabView(tab, { detail = true } = {}) {
+  const st = tabStates[tab];
+  if (!st || tab !== currentTab) return;
+  if (vsFilteredData.length && resultsList.querySelector('.vs-spacer')) {
+    if (st.collapsed && st.collapsed.length && tab === 'spells') {
+      vsCollapsedLevels = new Set(st.collapsed);
+      vsRebuildDisplayMap();
+    }
+  }
+  resultsList.scrollTop = st.scroll || 0;
+  vsLastRange = null;
+  if (vsDisplayMap.length && resultsList.querySelector('.vs-spacer')) vsRenderVisible();
+  if (detail && st.detail) {
+    const item = vsFilteredData.find((d) => d.slug === st.detail);
+    if (item) {
+      showDetail(item);
+      const row = resultsList.querySelector(`[data-data-idx="${vsFilteredData.indexOf(item)}"]`);
+      if (row) row.classList.add('selected');
+    }
+  }
+}
+
+async function switchTab(btn) {
+  const seq = ++tabSwitchSeq;
+  const prev = document.querySelector('.tab.active');
+  saveTabState();
+  prev.classList.remove('active');
+  prev.setAttribute('aria-selected', 'false');
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
+  currentTab = btn.dataset.tab;
+  document.body.dataset.tab = currentTab;
+  searchInput.value = '';
+  searchClear.classList.add('hidden');
+  detailPanel.classList.add('hidden');
+  detailItem = null;
+  detailTab = null;
+  forgetDetailHistory();
+  setMoreOpen(false);
+  syncBottomBar();
+  const hideSearch = currentTab === 'prepared' || currentTab === 'learned' || currentTab === 'translation-status';
+  searchInput.closest('.search-wrapper').style.display = hideSearch ? 'none' : '';
+  await buildFilters();
+  if (seq !== tabSwitchSeq) return;
+  restoreTabState(currentTab);
+  await renderResults();
+  if (seq !== tabSwitchSeq) return;
+  restoreTabView(currentTab);
+}
+
+document.querySelectorAll('.tab').forEach((btn) => {
+  btn.addEventListener('click', () => { switchTab(btn); });
 });
 
 // ── Search ───────────────────────────────────────────────────────────────
@@ -311,7 +398,9 @@ function initLangSwitcher() {
     searchInput.placeholder = t('search.placeholder');
     const ftLabel = document.getElementById('fulltext-text');
     if (ftLabel) ftLabel.textContent = t('search.fulltext');
-    buildFilters();
+    saveTabState();
+    await buildFilters();
+    restoreTabState(currentTab);   // values missing in the new language fall back to "All"
     await renderResults();
     renderSidePanel();
     // Re-select same item after language switch
@@ -392,8 +481,10 @@ function getSpellSortLevel(item, filterCls) {
 
 // ── Filters ──────────────────────────────────────────────────────────────
 
+// Returns a promise that resolves when the menus are filled (the populate* functions are asynchronous)
 function buildFilters() {
   filtersDiv.innerHTML = '';
+  let ready = null;
 
   if (currentTab === 'spells') {
     filtersDiv.innerHTML = `
@@ -414,7 +505,7 @@ function buildFilters() {
       </label>
       <span id="result-count"></span>
     `;
-    populateSpellFilters();
+    ready = populateSpellFilters();
     filtersDiv.querySelector('#filter-show-30').addEventListener('change', renderResults);
     filtersDiv.querySelector('#filter-school').addEventListener('change', renderResults);
     filtersDiv.querySelector('#filter-class').addEventListener('change', () => {
@@ -447,7 +538,7 @@ function buildFilters() {
       <label class="edition-toggle"><input type="checkbox" id="filter-show-30"> ${t('filter.show_3.0')}</label>
       <span id="result-count"></span>
     `;
-    populateFeatTypeFilter();
+    ready = populateFeatTypeFilter();
     filtersDiv.querySelector('select').addEventListener('change', renderResults);
     filtersDiv.querySelector('#filter-show-30').addEventListener('change', renderResults);
   } else if (currentTab === 'equipment') {
@@ -455,7 +546,7 @@ function buildFilters() {
       <select id="filter-category"><option value="">${t('filter.all_categories')}</option></select>
       <span id="result-count"></span>
     `;
-    populateEquipCategoryFilter();
+    ready = populateEquipCategoryFilter();
     filtersDiv.querySelector('select').addEventListener('change', renderResults);
   } else if (currentTab === 'monsters') {
     filtersDiv.innerHTML = `
@@ -464,7 +555,7 @@ function buildFilters() {
       <label class="edition-toggle"><input type="checkbox" id="filter-show-30"> ${t('filter.show_3.0')}</label>
       <span id="result-count"></span>
     `;
-    populateMonsterFilters();
+    ready = populateMonsterFilters();
     filtersDiv.querySelectorAll('select').forEach((s) =>
       s.addEventListener('change', renderResults)
     );
@@ -481,7 +572,7 @@ function buildFilters() {
       <label class="edition-toggle"><input type="checkbox" id="filter-show-30"> ${t('filter.show_3.0')}</label>
       <span id="result-count"></span>
     `;
-    populateSkillFilters();
+    ready = populateSkillFilters();
     filtersDiv.querySelector('#filter-skill-category').addEventListener('change', renderResults);
     filtersDiv.querySelector('#filter-ability').addEventListener('change', renderResults);
     filtersDiv.querySelector('#filter-trained').addEventListener('change', renderResults);
@@ -533,6 +624,7 @@ function buildFilters() {
     filtersDiv.innerHTML = '<span id="result-count"></span>';
   }
   afterBuildFilters();
+  return Promise.resolve(ready);
 }
 
 // The result count stays visible next to the "Filters" button, also when the filters are folded away
@@ -717,19 +809,19 @@ function isFullTextSearch() {
 async function renderResults() {
   // Special handling for prepared tab
   if (currentTab === 'prepared') {
-    renderPreparedList();
+    await renderPreparedList();
     return;
   }
 
   // Special handling for learned feats tab
   if (currentTab === 'learned') {
-    renderLearnedList();
+    await renderLearnedList();
     return;
   }
 
   // Special handling for translation status tab
   if (currentTab === 'translation-status') {
-    renderTranslationStatus();
+    await renderTranslationStatus();
     return;
   }
 
@@ -2586,11 +2678,14 @@ async function initApp() {
   initFiltersToggle();
   initSidePanel();
   initHistory();
-  buildFilters();
+  await buildFilters();
+  restoreTabState(currentTab);
   await renderResults();
+  restoreTabView(currentTab);
   renderSidePanel();
   updateContentHeight();
   window.addEventListener('resize', updateContentHeight);
 }
 
+window.addEventListener('pagehide', saveTabState);
 initApp();

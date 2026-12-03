@@ -22,6 +22,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - «GS» al posto di «CR» in italiano; stringhe che erano fisse in inglese («Skill Trick», «Yes/No», «(trained)», errore dello stato traduzioni) passate a i18n.
 
 ### Aggiunto
+- Ogni sezione conserva il suo stato quando si va su un'altra e si torna (#41): testo cercato, menu, livelli spuntati, «Includi edizione 3.0», livelli chiusi, posizione di scorrimento e voce aperta. Lo stato sta anche in `sessionStorage` (chiave `crystalball_tabstate`): sopravvive al ricaricamento ma non alla chiusura della scheda del browser, così il giorno dopo l'app si apre pulita. Cambiando lingua i filtri restano; un valore che non esiste nell'altra lingua torna a «Tutti». «Cerca nella descrizione» resta una preferenza unica, in `localStorage`.
 - Bozze delle issue rimaste fuori dal restyling (`docs/issue-bozze/`): caratteri corrotti nei dati, doppioni nei filtri, link alle voci, indice delle Regole, uso offline, valori dei campi in inglese, rimandi tra incantesimi, filtri persi al cambio sezione, rilievi minori.
 - Il tasto Indietro del telefono ed Esc chiudono il dettaglio.
 - Preparati:
