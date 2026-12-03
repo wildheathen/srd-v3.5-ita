@@ -800,7 +800,7 @@ monsters,type,1,"Merfolk, 1st-Level Warrior"
 monsters,type,1,"Orc, 1st-Level Warrior"
 monsters,hit_dice,17,Increase all current and future Hit Dice to d12s.
 monsters,hit_dice,2,Increase to d12.
-monsters,hit_dice,2,Â½d8 (2 hp)
+monsters,hit_dice,2,½d8 (2 hp)
 monsters,hit_dice,1,1HD (7hp)
 monsters,hit_dice,1,1d8+1(5hp)
 monsters,hit_dice,1,1d8+5 (9 hps)
@@ -812,10 +812,10 @@ monsters,hit_dice,1,"Change all current and future Hit Dice to d10s. As a constr
 monsters,hit_dice,1,Current and future Hit Dice are unchanged.
 monsters,hit_dice,1,"Drop all class Hit Dice from the base creature. The number of Hit Dice is assigned at the time of their creation (in conjunction with the spell-like ability of the gem eye, see below). However, gem eyes always have at least 3 HD or the base creature's HD, whichever is greater. The create undead spell cannot create gem eyes of more than 20 HD. Gem eyes have d12 Hit Dice."
 monsters,hit_dice,1,"Drop any Hit Dice from class levels (to a minimum of 1), and raise them to d12s."
-monsters,hit_dice,1,"Drop any Hit Dice from class levels (to a minimum of 1), double the number of Hit Dice left, and raise them to d12s. If the base creature has more than 10 Hit Dice (not counting those gained with experience), it canÂt be made into a zombie with the"
+monsters,hit_dice,1,"Drop any Hit Dice from class levels (to a minimum of 1), double the number of Hit Dice left, and raise them to d12s. If the base creature has more than 10 Hit Dice (not counting those gained with experience), it can't be made into a zombie with the"
 monsters,hit_dice,1,Drop any Hit Dice from class levels (to a minimum of 1).
 monsters,hit_dice,1,Drop any Hit Dice from class levels (to a minimum of 1). Change all Hit Dice to d8.
-monsters,hit_dice,1,"Drop any Hit Dice gained from class levels and keep only racial Hit Dice (to a minimum of 1). Increase this number of HD by three and raise Hit Dice to d12s. If the creature has more than 20 Hit Dice, it canÂt be made into a dry bones by the"
+monsters,hit_dice,1,"Drop any Hit Dice gained from class levels and keep only racial Hit Dice (to a minimum of 1). Increase this number of HD by three and raise Hit Dice to d12s. If the creature has more than 20 Hit Dice, it can't be made into a dry bones by the"
 monsters,hit_dice,1,"If the base creature has 2 or more HD, multiply the base creature's Hit Dice by 8. For Mystaran gargantua with fewer than 2 HD, the gargantua will have 12 HD if the base creature has 1 HD and 8 HD if the base creature has less than 1 HD. This template only applies to a creature's racial Hit Dice."
 monsters,hit_dice,1,Increase by +2 HD
 monsters,hit_dice,1,Increase the creature's Hit Dice by 10.
@@ -825,11 +825,11 @@ monsters,hit_dice,1,"Same as the base creature plus those of the base animal. To
 monsters,hit_dice,1,"The base creature gains 3 additional Hit Dice. Modify base attack bonus, saving throws, skills, and feats accordingly."
 monsters,hit_dice,1,"The base creature gains 3 additional Hit Dice. Warden beasts have a magical beast's d10 Hit Dice, recalculate the hit points accordingly."
 monsters,hit_dice,1,"The number of hit dice is 1/4 of the base creature, rounded down. If the base creature had 2-3 HD,"
-monsters,hit_dice,1,Â¼d10 (2 hp)
-monsters,hit_dice,1,Â½d10 (2 hp)
-monsters,hit_dice,1,Â½d12+3 (6 hp)
-monsters,hit_dice,1,Â½d6+1 (2 hp)
-monsters,hit_dice,1,Â½d8+1 (3 hp)
+monsters,hit_dice,1,¼d10 (2 hp)
+monsters,hit_dice,1,½d10 (2 hp)
+monsters,hit_dice,1,½d12+3 (6 hp)
+monsters,hit_dice,1,½d6+1 (2 hp)
+monsters,hit_dice,1,½d8+1 (3 hp)
 monsters,speed,10,0 ft. (immobile)
 monsters,speed,4,30 ft. in hide armor (6 squares); base speed 40 ft.
 monsters,speed,2,20 ft. in scale mail (4 squares); base speed 30 ft.
@@ -879,7 +879,7 @@ monsters,speed,1,"Musical spirits have the ability to fly, with Good maneuverabi
 monsters,speed,1,"Replace with fly 90 ft. (perfect) or the lich's supernatural (not natural) fly speed, whichever is better."
 monsters,speed,1,Same as base creature -10 ft. (minimum 10 ft.)
 monsters,speed,1,"Same as the base creature in either form or 30 feet, whichever is higher. If the base creature has any other type of movement (flight, swim), the animal lord retains that movement rate in animal form only."
-monsters,speed,1,"Same as the base creature or base animal, depending on which form the dire lycanthrope is using. Hybrids use the base creatureÂs speed."
+monsters,speed,1,"Same as the base creature or base animal, depending on which form the dire lycanthrope is using. Hybrids use the base creature's speed."
 monsters,speed,1,"Same as the base creature or base animal, depending on which form the ghuuna is using."
 monsters,speed,1,"Same as the base creature. If the base creature has a swim speed, the drow vampire retains the ability to swim and is not vulnerable to immersion in running water (see below)."
 monsters,speed,1,Same as the base creature. The creature may gain a swim speed and/or climb speed.
@@ -889,18 +889,18 @@ monsters,speed,1,Speed: 40 ft.; on the Ethereal Plane 50 ft.
 monsters,speed,1,The base speed of a manikin given a walker chassis is unchanged. A manikin with a roller chassis or ground-effect drifter chassis gain modifications to speed as detailed in special qualities.
 monsters,speed,1,The natural speed and movement forms of the skin puppet are unchanged.
 monsters,speed,1,The speed and movement forms of the Subsumed subsumed mind are unchanged.
-monsters,speed,1,"The speed is 2/3 of the base creatureÂs speed, rounded up to the nearest increment of 10."
+monsters,speed,1,"The speed is 2/3 of the base creature's speed, rounded up to the nearest increment of 10."
 monsters,speed,1,"Watchghosts have a base speed of 20 ft, and also have a fly speed of 20 ft, with average maneuverabi"
-monsters,speed,1,"Winged dry bones canÂt use their wings to fly. If the base creature flew magically, so can the dry bones."
-monsters,speed,1,"Winged gem eyes canÂt use their wings to fly. If the base creature flew magically, so can the gem eye. Other speeds are unchanged."
-monsters,speed,1,"due to the quick zombie's haste ability (see below), all of the base creature's modes of movement increase by 30 ft., to a maximum of twice the subjectÂs normal speed using that form of movement."
+monsters,speed,1,"Winged dry bones can't use their wings to fly. If the base creature flew magically, so can the dry bones."
+monsters,speed,1,"Winged gem eyes can't use their wings to fly. If the base creature flew magically, so can the gem eye. Other speeds are unchanged."
+monsters,speed,1,"due to the quick zombie's haste ability (see below), all of the base creature's modes of movement increase by 30 ft., to a maximum of twice the subject's normal speed using that form of movement."
 monsters,armor_class,4,"22 (+1 Dex, +5 natural, +6 masterwork banded mail), touch 11, flat-footed 21"
 monsters,armor_class,2,"15 (+1 Dex, +3 studded leather, +1 light shield), touch 11, flat-footed 14"
 monsters,armor_class,2,"15 (+1 size, +1 Dex, +1 natural, +2 leather), touch 12, flat-footed 14"
 monsters,armor_class,2,"16 (+4 scale mail, +2 heavy shield), touch 10, flat-footed 16"
 monsters,armor_class,2,"16 (-1 size, -1 Dex, +5 natural, +3 hide armor), touch 8, flat-footed 16"
 monsters,armor_class,2,"17 (-1 size, -1 Dex, +6 natural, +3 hide)"
-monsters,armor_class,2,The base creatureÂs natural armor bonus improves by +6.
+monsters,armor_class,2,The base creature's natural armor bonus improves by +6.
 monsters,armor_class,1,"119 (-8 size, +7 Dex, +60 natural, +20 insight, +30 divine), touch 59, flat-footed 112"
 monsters,armor_class,1,"12 [18] (-1 size, +2 Dex, +1 deflection bonus, [+7 natural vs. ethereal opponents])"
 monsters,armor_class,1,"13 (+1 Dex, +2 leather), touch 11, flat-footed 12"
@@ -986,21 +986,21 @@ monsters,armor_class,1,"40 (-1 size, +7 Dex, +12 natural, +12 +4 full plate, tou
 monsters,armor_class,1,"42 (+10 Dex, +10 Wis, +4 AC bonus, +8 natural), touch 34, flat-footed 32"
 monsters,armor_class,1,"7 (+5 natural, +2 heavy wooden shield), touch 10, flat-footed 17"
 monsters,armor_class,1,A Netherese zombie's natural armor bonus improves by +4.
-monsters,armor_class,1,"A burnbones has a +2 natural armor bonus or the base creatureÂs natural armor bonus, whichever is better."
-monsters,armor_class,1,"A ch'ing shih has a +6 natural armor bonus or the base creatureÂs natural armor bonus, whichever is better."
+monsters,armor_class,1,"A burnbones has a +2 natural armor bonus or the base creature's natural armor bonus, whichever is better."
+monsters,armor_class,1,"A ch'ing shih has a +6 natural armor bonus or the base creature's natural armor bonus, whichever is better."
 monsters,armor_class,1,A crystal skeleton's natural armor bonus is 1 less than a standard skeleton.
-monsters,armor_class,1,"A dark lord has a +8 natural armor bonus or the base creatureÂs natural armor bonus, whichever is better. It also has a profane bonus to Armor Class equal to its Charisma modifier."
+monsters,armor_class,1,"A dark lord has a +8 natural armor bonus or the base creature's natural armor bonus, whichever is better. It also has a profane bonus to Armor Class equal to its Charisma modifier."
 monsters,armor_class,1,A dust skeleton's natural armor bonus is 2 less than a standard skeleton.
 monsters,armor_class,1,A goblin vampire's natural armor bonus improves by +4.
-monsters,armor_class,1,"A greater shadowrath has a +3 natural armor bonus or the base creatureÂs natural armor bonus, whichever is better."
-monsters,armor_class,1,"A master lich has a +5 natural armor bonus or the base creatureÂs natural armor bonus, whichever is better."
+monsters,armor_class,1,"A greater shadowrath has a +3 natural armor bonus or the base creature's natural armor bonus, whichever is better."
+monsters,armor_class,1,"A master lich has a +5 natural armor bonus or the base creature's natural armor bonus, whichever is better."
 monsters,armor_class,1,"A megalman's gains a natural armor bonus equal to its generation (e.g. second generation megalofolk gain +2 natural armor). If the base creature lacks natural armor, it gains natural armor equal to its generation."
 monsters,armor_class,1,A per wears
 monsters,armor_class,1,A quick zombie gains a +1 dodge bonus due to its haste ability (see below). Its natural armor bonus increases by a number based on the quick zombie's size:
-monsters,armor_class,1,"A skelter has a +3 natural armor bonus or the base creatureÂs natural armor bonus, whichever is better."
+monsters,armor_class,1,"A skelter has a +3 natural armor bonus or the base creature's natural armor bonus, whichever is better."
 monsters,armor_class,1,A wraith-king gains a deflection bonus equal to its Charisma modifier.
 monsters,armor_class,1,"A wyrd gains a deflection bonus equal to its Charisma modifier or +1, whichever is higher."
-monsters,armor_class,1,"A zombire has a +3 natural armor bonus or the base creatureÂs natural armor bonus, whichever is better."
+monsters,armor_class,1,"A zombire has a +3 natural armor bonus or the base creature's natural armor bonus, whichever is better."
 monsters,armor_class,1,"AC 23 (+5 Dex, +1 natural, +6+3 studded leather,+1ring of protection +1), touch 16, flat-footed 18"
 monsters,armor_class,1,Add +3 to the base creature's natural armor bonus.
 monsters,armor_class,1,"An air dragon loses any natural armor bonus it possessed, but gains a deflection bonus equal to its previous natural armor bonus."
@@ -1008,16 +1008,16 @@ monsters,armor_class,1,An undead unseelie faerie gains a deflection bonus equal 
 monsters,armor_class,1,"If the master naga increases in size, adjust its natural armor according to the Changes to Statistics by Size Table as detailed in the Monster Manual."
 monsters,armor_class,1,Increase the base creature's natural armor according to the Mystaran Gargantua Modifiers Table (below). This includes the improvement for the creature's size increase.
 monsters,armor_class,1,Natural Armor improves by +4.
-monsters,armor_class,1,Natural armor bonus changes to a number based on the dry bonesÂs size:
-monsters,armor_class,1,Natural armor bonus changes to a number based on the skeletonÂs size:
-monsters,armor_class,1,"Natural armor is the same as the base creatureÂs but applies only to ethereal encounters. When the spectral wizard manifests (see below), its natural armor bonus is +0, but it gains a deflection bonus equal to its Charisma modifier or +1, whichever is higher."
+monsters,armor_class,1,Natural armor bonus changes to a number based on the dry bones's size:
+monsters,armor_class,1,Natural armor bonus changes to a number based on the skeleton's size:
+monsters,armor_class,1,"Natural armor is the same as the base creature's but applies only to ethereal encounters. When the spectral wizard manifests (see below), its natural armor bonus is +0, but it gains a deflection bonus equal to its Charisma modifier or +1, whichever is higher."
 monsters,armor_class,1,"Same as base creature, +1 natural for a Small humanoid, +2 natural for a Medium-size humanoid, and +3 natural for a Large or larger humanoid."
 monsters,armor_class,1,Same as the base animal and natural armor increases by +2. This bonus stacks with the bonus gained from the increase in size
+monsters,armor_class,1,The base creature's natural armor bonus improves by +4.
+monsters,armor_class,1,"The base creature's natural armor bonus increases by +2 in all forms. In hybrid form, the dire lycanthrope's natural armor bonus is equal to the natural armor bonus of the base animal or the base creature, whichever is better."
+monsters,armor_class,1,The base creature's natural armor bonus increases by +2 in both forms.
 monsters,armor_class,1,The base creature's natural armor increases by +2.
-monsters,armor_class,1,The base creatureÂs natural armor bonus improves by +4.
-monsters,armor_class,1,"The base creatureÂs natural armor bonus increases by +2 in all forms. In hybrid form, the dire lycanthropeÂs natural armor bonus is equal to the natural armor bonus of the base animal or the base creature, whichever is better."
-monsters,armor_class,1,The base creatureÂs natural armor bonus increases by +2 in both forms.
-monsters,armor_class,1,"The base creatureÂs nature armor improves by +2. Although a hungry dead may carry a shield it used in life, it is incapable of using it defensively, and gains no AC benefit from it"
+monsters,armor_class,1,"The base creature's nature armor improves by +2. Although a hungry dead may carry a shield it used in life, it is incapable of using it defensively, and gains no AC benefit from it"
 monsters,armor_class,1,The character's natural armor increases by +5. Wendigo's shed manmade armor and never use shields.
 monsters,armor_class,1,"The creature's armor class modifier for size increases according to the chart on page 12 of the Monster Manual, although its natural armor may decrease."
 monsters,armor_class,1,"The musical spirit has a +4 natural or the character's natural armor, whichever is better."
@@ -1037,8 +1037,8 @@ monsters,base_attack_grapple,1,A bole-undead has a base attack bonus equal to 1/
 monsters,base_attack_grapple,1,A quick zombie has a base attack bonus equal to 1/2 its Hit Dice.
 monsters,base_attack_grapple,1,"A skin puppet has a base attack bonus as normal for a plant of its hit dice (Base attack bonus equal to 3/4 total Hit Dice, as cleric)."
 monsters,base_attack_grapple,1,A subsumed mind has a base attack bonus as normal for a creature of its type and hit dice.
-monsters,base_attack_grapple,1,Add the base attack bonus for the base animal to the base attack bonus for the base creature. The dire lycanthropeÂs grapple bonus uses its attack bonus and modifiers for Strength and size depending on the lycanthropeÂs form.
-monsters,base_attack_grapple,1,Add the base attack bonus for the base animal to the base attack bonus for the base creature. The ghuunaÂs grapple bonus uses its attack bonus and modifiers for Strength and size depending on the ghuunaÂs form.
+monsters,base_attack_grapple,1,Add the base attack bonus for the base animal to the base attack bonus for the base creature. The dire lycanthrope's grapple bonus uses its attack bonus and modifiers for Strength and size depending on the lycanthrope's form.
+monsters,base_attack_grapple,1,Add the base attack bonus for the base animal to the base attack bonus for the base creature. The ghuuna's grapple bonus uses its attack bonus and modifiers for Strength and size depending on the ghuuna's form.
 monsters,base_attack_grapple,1,Increase the creature's base attack bonus and grapple as normal for a Huge aberration of its Hit Dice.
 monsters,attack,4,Horn +11 melee (1d8+8)
 monsters,attack,2,Horn +10 melee (1d6+8)
@@ -1080,13 +1080,13 @@ monsters,attack,1,9 tentacle slaps +6 melee; or bite +6 melee
 monsters,attack,1,"A Netherese zombie retains all the natural weapons, manufactured weapon attacks, and weapon proficiencies of the base creature. A creature with hands gains one claw attack per hand; the Netherese zombie can strike with each of its claw attacks at its full attack bonus."
 monsters,attack,1,"A burnbones has a searing touch attack that it can use once per round. If the base creature can use weapons, the burnbones retains this ability. A creature with natural weapons retains those natural weapons. A burnbones fighting without weapons uses either its touch attack or its primary natural weapon (if it has any). A burnbones armed with a weapon uses its touch or a weapon, as it desires."
 monsters,attack,1,"A ch'ing shih retains all the natural weapons, manufactured weapon attacks, and weapon proficiencies of the base creature. A creature with hands gains one claw attack per hand; the ch'ing shih can strike with each of its claw attacks at its full attack bonus."
-monsters,attack,1,"A drow vampire retains all the attacks of the base creature and also gains two claw attacks if it didnÂt already have them. If the base creature can use weapons, the vampire retains this ability. A creature with natural weapons retains those natural weapons. A drow vampire fighting without weapons uses either a claw attack or its primary natural weapon (if it has any). A drow vampire armed with a weapon uses its claw or a weapon, as it desires."
-monsters,attack,1,"A dry bones retains all the natural weapons, manufactured weapon attacks, and weapon proficiencies of the base creature, except for attacks that canÂt work without flesh. A creature with hands gains one claw attack per hand; the dry bones can strike with each of its claw attacks at its full attack bonus. A dry bonesÂs base attack bonus is equal to 1/2 its Hit Dice."
-monsters,attack,1,"A dust skeleton's claw attacks deal damage as if the skeleton were two size categories smaller than normal (to a minimum of 1 point of damage). If the base creature's natural attacks iinclude claw attacks, use the dust skeleton claw damage if itÂs better. Reduce the damage of any other natural attacks possessed by the base creature as if it were one size category smaller."
-monsters,attack,1,"A gem eye retains all the natural weapons, manufactured weapon attacks, and weapon proficiencies of the base creature, except for attacks that canÂt work without flesh. A creature with hands gains one claw attack per hand; the gem eye can strike with each of its claw attacks at its full attack bonus. A gem eyeÂs base attack bonus is equal to one-half its Hit Dice."
+monsters,attack,1,"A drow vampire retains all the attacks of the base creature and also gains two claw attacks if it didn't already have them. If the base creature can use weapons, the vampire retains this ability. A creature with natural weapons retains those natural weapons. A drow vampire fighting without weapons uses either a claw attack or its primary natural weapon (if it has any). A drow vampire armed with a weapon uses its claw or a weapon, as it desires."
+monsters,attack,1,"A dry bones retains all the natural weapons, manufactured weapon attacks, and weapon proficiencies of the base creature, except for attacks that can't work without flesh. A creature with hands gains one claw attack per hand; the dry bones can strike with each of its claw attacks at its full attack bonus. A dry bones's base attack bonus is equal to 1/2 its Hit Dice."
+monsters,attack,1,"A dust skeleton's claw attacks deal damage as if the skeleton were two size categories smaller than normal (to a minimum of 1 point of damage). If the base creature's natural attacks iinclude claw attacks, use the dust skeleton claw damage if it's better. Reduce the damage of any other natural attacks possessed by the base creature as if it were one size category smaller."
+monsters,attack,1,"A gem eye retains all the natural weapons, manufactured weapon attacks, and weapon proficiencies of the base creature, except for attacks that can't work without flesh. A creature with hands gains one claw attack per hand; the gem eye can strike with each of its claw attacks at its full attack bonus. A gem eye's base attack bonus is equal to one-half its Hit Dice."
 monsters,attack,1,"A goblin vampire has two claw attacks and a bite attack, and the claws are the primary natural weapon. If the base creature can use weapons, the goblin vampire retains this ability. A goblin vampire fighting without weapons uses a claw when making an attack action. When it has a weapon, it usually uses the weapon instead."
 monsters,attack,1,"A greater shadowrath a touch attack that it can use once per round. If the base creature can use weapons, the lich retains this ability. A creature with natural weapons retains those natural weapons. A greater shadowrath fighting without weapons uses either its touch attack or its primary natural weapon (if it has any). A greater shadowrath armed with a weapon uses its touch or a weapon, as it desires."
-monsters,attack,1,"A king-wight retains all the attacks of the base creature and also gains a slam attack if it didnÂt already have one. If the base creature can use weapons, the king-wight retains this ability. A creature with natural weapons retains those natural weapons. A king-wight fighting without weapons uses either its slam attack or its primary natural weapon (if it has any). A king-wight armed with a weapon uses its slam or a weapon, as it desires."
+monsters,attack,1,"A king-wight retains all the attacks of the base creature and also gains a slam attack if it didn't already have one. If the base creature can use weapons, the king-wight retains this ability. A creature with natural weapons retains those natural weapons. A king-wight fighting without weapons uses either its slam attack or its primary natural weapon (if it has any). A king-wight armed with a weapon uses its slam or a weapon, as it desires."
 monsters,attack,1,"A master lich has a touch attack that it can use once per round. If the base creature can use weapons, the lich retains this ability. A creature with natural weapons retains those natural weapons. A lich fighting without weapons uses either its touch attack or its primary natural weapon (if it has any). A lich armed with a weapon uses its touch or a weapon, as it desires."
 monsters,attack,1,"A master naga gains six additional heads, and as a result, gains six additional bite attacks."
 monsters,attack,1,"A megalofolk retains all the attacks of the base creature and also gains a slam attack if it didn't already have one. If the base creature has proficiency in any weapons, the megalofolk retains this ability. A creature with natural weapons retains those natural weapons. A megalofolk fighting without weapons uses either its slam attack or its primary natural weapon (if it has any). A megalofolk armed with a weapon uses its slam or a weapon, as it desires."
@@ -1098,7 +1098,7 @@ monsters,attack,1,"A spectral wizard retains all the attacks of the base creatur
 monsters,attack,1,"A subsumed mind retains all the natural weapons, manufactured weapon attacks, and weapon proficiencies of the base creature. These attacks are subject to a -1 insight penalty."
 monsters,attack,1,"A voracious creature has two claw attacks. If the base creature can use weapons, the voracious creature retains this ability. A voracious creature fighting without weapons uses a claw when making an attack action. When it has a weapon, it usually uses the weapon instead."
 monsters,attack,1,"A warden beast retains all the natural weapons of the base creature. In addition, all of a warden beast's natural attacks gain a +2 enhancement bonus to attack rolls and damage."
-monsters,attack,1,"A web-spectre retains all the attacks of the base creature and also gains a slam attack if it didnÂt already have one. If the base creature can use weapons, the web-spectre retains this ability. A creature with natural weapons retains those natural weapons. A web-spectre fighting without weapons uses either its slam attack or its primary natural weapon (if it has any). A web-spectre armed with a weapon uses its slam or a weapon, as it desires."
+monsters,attack,1,"A web-spectre retains all the attacks of the base creature and also gains a slam attack if it didn't already have one. If the base creature can use weapons, the web-spectre retains this ability. A creature with natural weapons retains those natural weapons. A web-spectre fighting without weapons uses either its slam attack or its primary natural weapon (if it has any). A web-spectre armed with a weapon uses its slam or a weapon, as it desires."
 monsters,attack,1,"A zombire has a slam attack that it can use once per round. If the base creature can use weapons, the zombire retains this ability. A creature with natural weapons retains those natural weapons. A zombire fighting without weapons uses either its slam attack or its primary natural weapon (if it has any). A zombire armed with a weapon uses its slam or a weapon, as it desires."
 monsters,attack,1,Acid squirt +19 ranged touch (20d4 acid plus 5d4 acid splash)
 monsters,attack,1,An air dragon loses all natural attacks possessed by the base creature.
@@ -1137,7 +1137,7 @@ monsters,attack,1,Bite +2 melee (1d8+1 plus 1d3 Str) or anesthetizing spittle +3
 monsters,attack,1,Bite +26 melee (4d6+12) or tail slap +26 melee (2d8+18) or quill volley +15 ranged (3d6+12 plus poison)
 monsters,attack,1,Bite +3 melee (1d3 plus crystallization)
 monsters,attack,1,Bite +3 melee (1d6 plus curse of the ovis mortis)
-monsters,attack,1,Bite +3 melee (1d6+2) or longsword +3 melee (1d8+3/19-20) or spear +3 melee (1d8+3/x3) or spear +3 ranged (1d8+2/x3) or blowpipe +3 ranged (1 plus poison)
+monsters,attack,1,Bite +3 melee (1d6+2) or longsword +3 melee (1d8+3/19-20) or spear +3 melee (1d8+3/×3) or spear +3 ranged (1d8+2/×3) or blowpipe +3 ranged (1 plus poison)
 monsters,attack,1,Bite +3 melee (1d6-3) or stinger +3 melee (1d2-3 plus dragonbane venom)
 monsters,attack,1,Bite +33 melee (2d10+11) or 4 magic bolts +29 ranged (3d6+2 force)
 monsters,attack,1,Bite +33 melee (2d8+12 plus insanity venom)
@@ -1298,7 +1298,7 @@ monsters,attack,1,Lightning bolt +7 ranged
 monsters,attack,1,Lightstrike +15 melee touch (1d12)
 monsters,attack,1,Longspear +13 melee (2d6+7/x3) or slam +12 melee (1d4+7) or spit +4 ranged touch (3d8 acid)
 monsters,attack,1,Longsword +4 melee (1d8 plus 2d6 fire/19-20) or slam +4 melee (1d4 plus 2d6 fire) or magma missile +5 ranged (2d4 plus 2d6 fire)
-monsters,attack,1,Longsword +4 melee (1d8+1/19-20) or composite longbow (+1 Str bonus) +7 ranged (1d8+1/x3)
+monsters,attack,1,Longsword +4 melee (1d8+1/19-20) or composite longbow (+1 Str bonus) +7 ranged (1d8+1/×3)
 monsters,attack,1,Longsword +6 melee (1d8+1/19-20) or arcane arrow +7 ranged touch (1d6+1 force)
 monsters,attack,1,Longsword +7 melee (1d8+3 plus 2d6 fire/19-20) or slam +6 melee (1d4+2 plus 2d6 fire) or magma missile +5 ranged (2d4+2 plus 2d6 fire)
 monsters,attack,1,Longsword +7 melee (2d6+6/19-20) or composite longbow (+4 Str bonus) +5 ranged (2d6+4/x3)
@@ -1328,7 +1328,7 @@ monsters,attack,1,Razor-disc +14 melee (3d4+7/18-20/x3)
 monsters,attack,1,Right hoof +36 melee (1d10+12/19-20 plus curse of decrepitude) or left hoof +36 melee (1d10+12/19-20 plus disease)
 monsters,attack,1,Root +15 melee (1d8+12) or 6 thorns +4 ranged (1d4+12) or fruit +3 ranged (see text)
 monsters,attack,1,"Same as base creature, plus it gains 2 slam attacks with a melee bonus equal to its base attack bonus plus its Size modifier plus its Strength modifier."
-monsters,attack,1,"Same as the base creature or base animal, depending on which form the dire lycanthrope is using. A lycanthrope in hybrid form gains two claw attacks and a bite attack as natural weapons. These weapons deal damage based on the hybrid formÂs size. A hybrid may attack with a weapon and a bite, or may attack with its natural weapons. The bite attack of a hybrid is a secondary attack."
+monsters,attack,1,"Same as the base creature or base animal, depending on which form the dire lycanthrope is using. A lycanthrope in hybrid form gains two claw attacks and a bite attack as natural weapons. These weapons deal damage based on the hybrid form's size. A hybrid may attack with a weapon and a bite, or may attack with its natural weapons. The bite attack of a hybrid is a secondary attack."
 monsters,attack,1,"Same as the base creature or base animal, depending on which form the ghuuna is using."
 monsters,attack,1,Same as the character. Each per wields a
 monsters,attack,1,Sandsword +5 melee (1d10+6/19-20)
@@ -1395,7 +1395,7 @@ monsters,attack,1,Spark +16 ranged touch (1d4 electricity)
 monsters,attack,1,Spear +10 melee (1d8+4/x3) or nose-saw +14 melee (2d4+3) or fish dart +15 ranged (1d6+3 plus poison)
 monsters,attack,1,Spear +15 melee (2d6+12/x3) or claw +14 melee (1d6+8) or kna crossbow +7 ranged (2d6/19-20)
 monsters,attack,1,Spear +2 melee (1d8-1/x3) or rear hooves +2 melee (1d6-1) or shortbow +6 ranged (1d6/x3)
-monsters,attack,1,Spear +3 melee (1d6+1/x3) or shortsword +3 melee (1d6+1/19-20x3) or bite +3 melee (1d6+1) or composite shortbow (+1 Str bonus) +3 ranged (1d4+1/x3 plus poison) or spear +2 ranged (1d6+1/x3)
+monsters,attack,1,Spear +3 melee (1d6+1/×3) or shortsword +3 melee (1d6+1/19-20×3) or bite +3 melee (1d6+1) or composite shortbow (+1 Str bonus) +3 ranged (1d4+1/×3 plus poison) or spear +2 ranged (1d6+1/×3)
 monsters,attack,1,Spear-shoot +8 melee (1d6+2/x3 plus attach) or 4 shoots +8 ranged (1d6+2/x3)
 monsters,attack,1,Spell +8 melee or spell +11 ranged
 monsters,attack,1,Spiked club +13 melee; or 2 claws +12 melee; or rock +6 ranged
@@ -1641,7 +1641,6 @@ monsters,full_attack,1,6 slams +15 melee (1d8+10 plus poison) or 6 needles +5 ra
 monsters,full_attack,1,6 spines +5 melee (1d4+3) and 7 tentacles +0 melee (1d4+1)
 monsters,full_attack,1,6 strands +11 ranged touch (drag) and bite +13 melee (2d6+6)
 monsters,full_attack,1,6 strands +7 ranged touch (1d6 fire plus drag) and bite +7 melee (1d8+3 plus 1d6 fire)
-monsters,full_attack,1,6 tentacles +12 melee (1d4+6) and bite +7 melee (2d8+9/18-20x3)
 monsters,full_attack,1,6 tentacles +8 melee (1d6+3) and 6 plasma needles +4 ranged touch (1d4+1 fire)
 monsters,full_attack,1,7 tentacle slaps +45 melee (2d6+15) and 2 slams +42 melee (2d6+7) or wakizashi +43 melee (4d6+15/19-20x2) and 6 wakizashis +43 melee (4d6+7/19-20x2) and 2 slams +42 melee (2d6+7)
 monsters,full_attack,1,7 tentacle slaps +46 melee (2d6+16) and 2 slams +43 melee (2d6+8) or wakizashi +44 melee (4d6+16/19-20x2) and 6 wakizashis +44 melee (4d6+8/19-20x2) and 2 slams +43 melee (2d6+8)
@@ -1698,7 +1697,7 @@ monsters,full_attack,1,Bite +26 melee (4d6+12) and tail slap +24 melee (2d8+18) 
 monsters,full_attack,1,Bite +3 melee (1d3 plus crystallization)
 monsters,full_attack,1,Bite +3 melee (1d6 plus curse of the ovis mortis)
 monsters,full_attack,1,Bite +3 melee (1d6+1) or oil +2 ranged touch
-monsters,full_attack,1,Bite +3 melee (1d6+2) or longsword +3 melee (1d8+3/19-20) or spear +3 melee (1d8+3/x3) or spear +3 ranged (1d8+2/x3) or blowpipe +3 ranged (1 plus poison)
+monsters,full_attack,1,Bite +3 melee (1d6+2) or longsword +3 melee (1d8+3/19-20) or spear +3 melee (1d8+3/×3) or spear +3 ranged (1d8+2/×3) or blowpipe +3 ranged (1 plus poison)
 monsters,full_attack,1,Bite +3 melee (1d6-3) or stinger +3 melee (1d2-3 plus dragonbane venom)
 monsters,full_attack,1,Bite +33 melee (2d10+11) and 2 hooves +28 melee (1d10+5) or 4 magic bolts +29 ranged (3d6+2 force)
 monsters,full_attack,1,Bite +33 melee (2d8+12 plus insanity venom) and 2 tail slaps +31 melee (4d6+6)
@@ -1813,7 +1812,7 @@ monsters,full_attack,1,Lightstrike +15 melee touch (1d12)
 monsters,full_attack,1,Longspear +13/+8 melee (2d6+7/x3) or 2 slams +12 melee (1d4+7) or spit +4 ranged touch (3d8 acid)
 monsters,full_attack,1,Longsword +20/+15/+10 (2d6+8/17-20) and 3 longswords +20 (2d6+4/17-20); or 4 slams +20 (1d10+8); or 4 throwing axes +17 ranged (1d8+8)
 monsters,full_attack,1,Longsword +4 melee (1d8 plus 2d6 fire/19-20) or 2 slams +4 melee (1d4 plus 2d6 fire) or magma missile +5 ranged (2d4 plus 2d6 fire)
-monsters,full_attack,1,Longsword +4 melee (1d8+1/19-20) or composite longbow (+1 Str bonus) +7 ranged (1d8+1/x3)
+monsters,full_attack,1,Longsword +4 melee (1d8+1/19-20) or composite longbow (+1 Str bonus) +7 ranged (1d8+1/×3)
 monsters,full_attack,1,Longsword +6 melee (1d8+1/19-20) or 3 arcane arrows +7 ranged touch (1d6+1 force)
 monsters,full_attack,1,Longsword +7 melee (1d8+3 plus 2d6 fire/19-20) or 2 slams +6 melee (1d4+2 plus 2d6 fire) or magma missile +5 ranged (2d4+2 plus 2d6 fire)
 monsters,full_attack,1,Longsword +7 melee (2d6+6/19-20) and 2 hooves +3 melee (1d6+2); or composite longbow (+4 Str bonus) +5 ranged (2d6+4/x3)
@@ -1821,7 +1820,7 @@ monsters,full_attack,1,Longsword +9 melee (2d6+6/19-20) and 2 hooves +5 melee (1
 monsters,full_attack,1,Mandible slash +7 melee (1d12+3)
 monsters,full_attack,1,Masterwork bastard sword +8 melee (1d10+2 plus 1 holy)
 monsters,full_attack,1,Masterwork greatsword +5 melee (2d6+3/19-20) or 2 claws +4 melee (1d4+2) or javelin +5 ranged (1d6+2)
-monsters,full_attack,1,Masterwork halberd +6 melee (1d10+4/x3) and gore +1 melee (1d8+2)
+monsters,full_attack,1,Masterwork halberd +6 melee (1d10+4/×3) and gore +1 melee (1d8+2)
 monsters,full_attack,1,Masterwork katana +12/+7 melee (1d10+3/19-20) and masterwork wakizashi +12/+7 melee (1d6+1/19-20)
 monsters,full_attack,1,Masterwork katana +13/+8 melee (1d10+4/19-20) and masterwork wakizashi +13/+8 melee (1d6+1/19-20)
 monsters,full_attack,1,Masterwork katana +14/+9 melee (1d10+5/19-20) and masterwork wakizashi +14/+9 melee (1d6+2/19-20)
@@ -1880,7 +1879,7 @@ monsters,full_attack,1,Spear +10/+5 melee (1d8+4/x3) and nose-saw +9 melee (2d4+
 monsters,full_attack,1,Spear +15/+10 melee (2d6+12/x3) or 2 claws +14 melee (1d6+8) and bite +9 melee (1d8+4) or kna crossbow +7/+2 ranged (2d6/19-20)
 monsters,full_attack,1,Spear +19/+14 melee (3d6+13/x3) or 2 slams +18 melee (1d6+9) or 2 spears +10 ranged (3d6+9/x3)
 monsters,full_attack,1,Spear +2 melee (1d8-1/x3) or rear hooves +2 melee (1d6-1) or shortbow +6 ranged (1d6/x3)
-monsters,full_attack,1,Spear +3 melee (1d6+1/x3) or shortsword +3 melee (1d6+1/19-20x3) or bite +3 melee (1d6+1) or composite shortbow (+1 Str bonus) +3 ranged (1d4+1/x3 plus poison) or spear +2 ranged (1d6+1/x3)
+monsters,full_attack,1,Spear +3 melee (1d6+1/×3) or shortsword +3 melee (1d6+1/19-20×3) or bite +3 melee (1d6+1) or composite shortbow (+1 Str bonus) +3 ranged (1d4+1/×3 plus poison) or spear +2 ranged (1d6+1/×3)
 monsters,full_attack,1,Spell +8 melee or spell +11 ranged
 monsters,full_attack,1,Spine +1 melee (1d4)
 monsters,full_attack,1,Spine slam +5 melee (2d6+2)
@@ -1941,11 +1940,11 @@ monsters,full_attack,1,mwk rapier +5 (1d6+1/18-20) or +1 shortbow +7 (1d6 x3)
 monsters,space_reach,41,5 ft by 5 ft/5 ft
 monsters,space_reach,14,5 ft by 5 ft/10 ft
 monsters,space_reach,12,2 1/2 ft by 2 1/2 ft/0 ft
-monsters,space_reach,10,2Â½ ft./0 ft.
+monsters,space_reach,10,2½ ft./0 ft.
 monsters,space_reach,9,30 ft./20 ft. (30 ft. with bite)
 monsters,space_reach,8,5 ft by 5 ft/ 5ft
 monsters,space_reach,7,5 ft by 10 ft/5 ft
-monsters,space_reach,6,2 Â½ ft/0 ft
+monsters,space_reach,6,2 ½ ft/0 ft
 monsters,space_reach,5,10 ft./5 ft. (10 ft. with bite)
 monsters,space_reach,5,15 ft./10 ft. (15 ft. with bite)
 monsters,space_reach,5,2 1/2 ft. by 2 1/2 ft./2 1/2 ft.
@@ -1981,7 +1980,6 @@ monsters,space_reach,1,10 ft by 10 ft/0 ft (15 ft with vine)
 monsters,space_reach,1,10 ft by 10 ft/5 ft
 monsters,space_reach,1,10 ft. by 10 ft./10 ft.
 monsters,space_reach,1,10 ft. by 10 ft./5 ft. (10 ft. with tail slam)
-monsters,space_reach,1,10 ft. x 10 ft./10 ft.
 monsters,space_reach,1,10 ft./0 ft. (20 ft. with tendril)
 monsters,space_reach,1,10 ft./10 ft. (15 ft. w/claws)
 monsters,space_reach,1,10 ft./10 ft. (15 ft. with psiforged blade)
@@ -2016,7 +2014,7 @@ monsters,space_reach,1,15 ft/15 ft (30 ft with tongue)
 monsters,space_reach,1,2 1/2 ft by 2 1/2 ft/ 0ft
 monsters,space_reach,1,2 1/2 ft. by 2 1/2 ft./0 ft.
 monsters,space_reach,1,2 1/2 ft. by 2 1/2 ft./2 /2 ft.
-monsters,space_reach,1,2 Â½ ft/2 Â½ ft
+monsters,space_reach,1,2 ½ ft/2 ½ ft
 monsters,space_reach,1,2-1/2 ft./0 ft. (5 ft. with tail)
 monsters,space_reach,1,20 ft by 40 ft/10 ft
 monsters,space_reach,1,20 ft./15 ft. (30 ft. with bite)
@@ -2027,8 +2025,8 @@ monsters,space_reach,1,20 ft./20 ft. (60 ft. with tentacles)
 monsters,space_reach,1,20 ft/15 ft (20 with bite)
 monsters,space_reach,1,20 ft/15 ft (40 ft with tentacles)
 monsters,space_reach,1,20 ft/20 ft (40 ft with tongue)
-monsters,space_reach,1,2Â½ ft. by 2Â½ ft./2Â½ ft.
-monsters,space_reach,1,2Â½ ft./0 ft. (5 ft. w/tendril)
+monsters,space_reach,1,2½ ft. by 2½ ft./2½ ft.
+monsters,space_reach,1,2½ ft./0 ft. (5 ft. w/tendril)
 monsters,space_reach,1,30 ft by 300 ft (coiled)/15 ft
 monsters,space_reach,1,30 ft./20 ft. (60 ft. with tentacles)
 monsters,space_reach,1,"30 ft./20 ft. (90 ft. with tentacle, 50 ft. with arm)"
@@ -2070,9 +2068,9 @@ monsters,space_reach,1,5 ft/5 ft (15 ft with tentacles)
 monsters,space_reach,1,50 ft./40 ft. (80 ft. w/tail)
 monsters,space_reach,1,A master naga's space/reach is 15 ft./10 ft.
 monsters,space_reach,1,First and second generation megalofolk have the standard reach of a tall creature of their size category. Third generation megalofolk have the reach of a tall creature of their size category plus an additional 5 feet of reach.
-monsters,space_reach,1,Â½ ft/0 ft
+monsters,space_reach,1,½ ft/0 ft
 monsters,special_attacks,6,Stampede
-monsters,special_attacks,5,A greater vampire retains all the special attacks of the base creature and gains those described below. Saves have a DC of 10 + 1/2 vampireÂs HD + vampireÂs Cha modifier unless noted otherwise.
+monsters,special_attacks,5,A greater vampire retains all the special attacks of the base creature and gains those described below. Saves have a DC of 10 + 1/2 vampire's HD + vampire's Cha modifier unless noted otherwise.
 monsters,special_attacks,5,Electrical discharge
 monsters,special_attacks,5,Expend magic
 monsters,special_attacks,4,"Adhesive, crush"
@@ -2145,44 +2143,44 @@ monsters,special_attacks,2,Swarmfighting
 monsters,special_attacks,1,A Megalofolk retains all the special attacks of the base creature.
 monsters,special_attacks,1,"A Mystaran gargantua retains all of the base creature's special attacks, and may gain additional special attacks as follows. The DCs of its special attacks are recalculated according to its new Hit Dice and ability scores."
 monsters,special_attacks,1,A Netherese zombie retains all the special attacks of the base creature and gains those described below. Saves have a DC of 10 + 1/2 Netherese zombie's HD + Netherese zombie's Cha modifier unless noted otherwise.
-monsters,special_attacks,1,A bole-undead retains all the base creatureÂs special attacks and gains those described below. Save DCs are equal to 10 + 1/2 bole-undead's HD + bole-undead's Cha modifier unless otherwise noted.
-monsters,special_attacks,1,A burnbones retains all the base creatureÂs special attacks and gains those described below. Save DCs are equal to 10 + 1/2 burnbones's HD + burnbones's Cha modifier unless otherwise noted.
+monsters,special_attacks,1,A bole-undead retains all the base creature's special attacks and gains those described below. Save DCs are equal to 10 + 1/2 bole-undead's HD + bole-undead's Cha modifier unless otherwise noted.
+monsters,special_attacks,1,A burnbones retains all the base creature's special attacks and gains those described below. Save DCs are equal to 10 + 1/2 burnbones's HD + burnbones's Cha modifier unless otherwise noted.
 monsters,special_attacks,1,"A canopic corpse retains all the extraordinary and supernatural special attacks of the base creature, but loses any spell-like abilities or spellcasting. It also gains the following."
-monsters,special_attacks,1,A ch'ing shih retains all special attacks of the base creature and gains the special attacks described below. The DC of the saving throw for any of its special attacks is equal to 10 + Â½ ch'ing shih's HD + ch'ing shih's Cha modifier.
+monsters,special_attacks,1,A ch'ing shih retains all special attacks of the base creature and gains the special attacks described below. The DC of the saving throw for any of its special attacks is equal to 10 + ½ ch'ing shih's HD + ch'ing shih's Cha modifier.
 monsters,special_attacks,1,A crystal skeleton gains the following special attacks.
-monsters,special_attacks,1,A dark lord retains all the base creatureÂs special attacks and gains those described below. Save DCs are equal to 10 + 1/2 dark lord's HD + dark lord's Cha modifier unless otherwise noted.
+monsters,special_attacks,1,A dark lord retains all the base creature's special attacks and gains those described below. Save DCs are equal to 10 + 1/2 dark lord's HD + dark lord's Cha modifier unless otherwise noted.
 monsters,special_attacks,1,"A dire animal retains all the base animal's special attacks. The damage of its special attacks is adjusted upwards for the increased size and ability scores, where applicable"
 monsters,special_attacks,1,"A dire lycanthrope retains the special attacks of the base creature or base animal, depending on which form it is using, and also gains the special attacks described below."
-monsters,special_attacks,1,A drow vampire retains all the special attacks of the base creature and gains those described below. Saves have a DC of 10 + 1/2 vampireÂs HD + vampireÂs Cha modifier unless noted otherwise.
-monsters,special_attacks,1,A dry bones retains none of the base creatureÂs special attacks.
+monsters,special_attacks,1,A drow vampire retains all the special attacks of the base creature and gains those described below. Saves have a DC of 10 + 1/2 vampire's HD + vampire's Cha modifier unless noted otherwise.
+monsters,special_attacks,1,A dry bones retains none of the base creature's special attacks.
 monsters,special_attacks,1,A dust skeleton gains the following special attacks.
-monsters,special_attacks,1,A false Keraptis retains all the base creatureÂs special attacks and gains those described below. Save DCs are equal to 10 + 1/2 false Keraptis's HD + false Keraptis's Cha modifier unless otherwise noted.
-monsters,special_attacks,1,A gem eye retains none of the base creatureÂs special attacks. It gains the following special attack.
-monsters,special_attacks,1,A ghast-lord retains all the base creature's special attacks and gains those listed below. Saves for abilities listed below have a DC of 10 + Â½ the ghast-lord's HD + the ghast-lord's Charisma modifier unless noted otherwise in the ability's description.
+monsters,special_attacks,1,A false Keraptis retains all the base creature's special attacks and gains those described below. Save DCs are equal to 10 + 1/2 false Keraptis's HD + false Keraptis's Cha modifier unless otherwise noted.
+monsters,special_attacks,1,A gem eye retains none of the base creature's special attacks. It gains the following special attack.
+monsters,special_attacks,1,A ghast-lord retains all the base creature's special attacks and gains those listed below. Saves for abilities listed below have a DC of 10 + ½ the ghast-lord's HD + the ghast-lord's Charisma modifier unless noted otherwise in the ability's description.
 monsters,special_attacks,1,"A ghuuna retains the special attacks of the base creature or base animal, depending on which form it is using, and also gains the special attacks described below."
-monsters,special_attacks,1,A goblin vampire retains all the base creatureÂs special attacks and gains those described below. Save DCs are equal to 10 + 1/2 goblin vampire's HD + goblin vampire's Cha modifier unless otherwise noted.
+monsters,special_attacks,1,A goblin vampire retains all the base creature's special attacks and gains those described below. Save DCs are equal to 10 + 1/2 goblin vampire's HD + goblin vampire's Cha modifier unless otherwise noted.
 monsters,special_attacks,1,A greater shadowrath retains the base creature's extraordinary special attacks and loses all the base creature's other special attacks and gains those described below. Save DCs are equal to 10 + 1/2 abysskin's HD + abysskin's Cha modifier unless otherwise noted.
 monsters,special_attacks,1,A headless horseman retains all the special attacks of the base creature and gains the following attack.
-monsters,special_attacks,1,A king-wight retains all special attacks of the base creature and gains the special attacks described below. The DC of the saving throw for any of its special attacks is equal to 10 + Â½ king-wight's HD + king-wight's Cha modifier.
-monsters,special_attacks,1,A knight terror retains all the base creatureÂs special attacks and gains those described below.
+monsters,special_attacks,1,A king-wight retains all special attacks of the base creature and gains the special attacks described below. The DC of the saving throw for any of its special attacks is equal to 10 + ½ king-wight's HD + king-wight's Cha modifier.
+monsters,special_attacks,1,A knight terror retains all the base creature's special attacks and gains those described below.
 monsters,special_attacks,1,A life-bane duplicate retains all special attacks of the base creature and gains the special attacks described below.
-monsters,special_attacks,1,A manikin retains all the base creatureÂs special attacks and gains those described below.
-monsters,special_attacks,1,A master lich retains all the base creatureÂs special attacks and gains those described below. Save DCs are equal to 10 + 1/2 lichÂs HD + lichÂs Cha modifier unless otherwise noted.
-monsters,special_attacks,1,A master naga retains all the base creatureÂs special attacks and gains those described below.
+monsters,special_attacks,1,A manikin retains all the base creature's special attacks and gains those described below.
+monsters,special_attacks,1,A master lich retains all the base creature's special attacks and gains those described below. Save DCs are equal to 10 + 1/2 lich's HD + lich's Cha modifier unless otherwise noted.
+monsters,special_attacks,1,A master naga retains all the base creature's special attacks and gains those described below.
 monsters,special_attacks,1,"A musical spirit has the special attacks of the base creature, plus the following:"
-monsters,special_attacks,1,A quick zombie retains none of the base creatureÂs special attacks.
+monsters,special_attacks,1,A quick zombie retains none of the base creature's special attacks.
 monsters,special_attacks,1,A shock bones gains the following special attacks.
-monsters,special_attacks,1,A skelter retains all the base creatureÂs special attacks and gains those described below. Save DCs are equal to 10 + 1/2 skelter's HD + skelter's Cha modifier unless otherwise noted.
+monsters,special_attacks,1,A skelter retains all the base creature's special attacks and gains those described below. Save DCs are equal to 10 + 1/2 skelter's HD + skelter's Cha modifier unless otherwise noted.
 monsters,special_attacks,1,"A skin puppet retains the base creature's Ex special attacks except for those gained from class abilities. It loses all Su, Sp, and Ps special attacks. It also gains the following special attacks."
-monsters,special_attacks,1,A spectral wizard retains all the base creatureÂs special attacks and gains those described below. Save DCs are equal to 10 + 1/2 spectral wizard's HD + spectral wizard's Cha modifier unless otherwise noted.
+monsters,special_attacks,1,A spectral wizard retains all the base creature's special attacks and gains those described below. Save DCs are equal to 10 + 1/2 spectral wizard's HD + spectral wizard's Cha modifier unless otherwise noted.
 monsters,special_attacks,1,"A subsumed mind retains the base creature's Ex special attacks except for those gained from class abilities. It loses all Su, Sp, and Ps special attacks. It also gains the following special attacks."
-monsters,special_attacks,1,A voracious creature retains all the base creatureÂs special attacks except those gained from class abilities. It also gains those described below. Save DCs are equal to 10 + 1/2 voracious creature's HD + voracious creature's Cha modifier unless otherwise noted.
+monsters,special_attacks,1,A voracious creature retains all the base creature's special attacks except those gained from class abilities. It also gains those described below. Save DCs are equal to 10 + 1/2 voracious creature's HD + voracious creature's Cha modifier unless otherwise noted.
 monsters,special_attacks,1,A watchghost retains all the attacks of the base creature and also gains a touch attack which causes a
-monsters,special_attacks,1,A web-spectre retains all the base creatureÂs special attacks and gains those described below. Save DCs are equal to 10 + 1/2 web-spectre's HD + web-spectre's Cha modifier unless otherwise noted.
+monsters,special_attacks,1,A web-spectre retains all the base creature's special attacks and gains those described below. Save DCs are equal to 10 + 1/2 web-spectre's HD + web-spectre's Cha modifier unless otherwise noted.
 monsters,special_attacks,1,"A wendigo has the special attacks of the character, plus the following:"
-monsters,special_attacks,1,A wraith-king retains all special attacks of the base creature and gains the special attacks described below. The DC of the saving throw for any of its special attacks is equal to 10 + Â½ wraith-king\'s HD + wraith-king\'s Cha modifier.
-monsters,special_attacks,1,A wyrd retains all the base creatureÂs special attacks and gains those described below. Save DCs are equal to 10 + 1/2 wyrd's HD + wyrd's Cha modifier unless otherwise noted.
-monsters,special_attacks,1,A zombire retains all the base creatureÂs special attacks and gains those described below. Save DCs are equal to 10 + 1/2 zombire's HD + zombire's Cha modifier unless otherwise noted.
+monsters,special_attacks,1,A wraith-king retains all special attacks of the base creature and gains the special attacks described below. The DC of the saving throw for any of its special attacks is equal to 10 + ½ wraith-king\'s HD + wraith-king\'s Cha modifier.
+monsters,special_attacks,1,A wyrd retains all the base creature's special attacks and gains those described below. Save DCs are equal to 10 + 1/2 wyrd's HD + wyrd's Cha modifier unless otherwise noted.
+monsters,special_attacks,1,A zombire retains all the base creature's special attacks and gains those described below. Save DCs are equal to 10 + 1/2 zombire's HD + zombire's Cha modifier unless otherwise noted.
 monsters,special_attacks,1,"Abduction, aura of simian command, aura of simian undeath, piercing scream, pounce, spell-like abilities, summon tanar'ri"
 monsters,special_attacks,1,"Ability drain, possession, unnerving fade"
 monsters,special_attacks,1,Ability score damage
@@ -2871,7 +2869,7 @@ monsters,special_attacks,1,"Improved grab, paralyzing touch, create spawn"
 monsters,special_attacks,1,"Improved grab, pilfering strike"
 monsters,special_attacks,1,"Improved grab, pin down, powerful charge"
 monsters,special_attacks,1,"Improved grab, pin down, trample 1d10+6"
-monsters,special_attacks,1,"Improved grab, poison, spell-like abilities, summon tanarÂri"
+monsters,special_attacks,1,"Improved grab, poison, spell-like abilities, summon tanar'ri"
 monsters,special_attacks,1,"Improved grab, poison, swallow whole, tail sweep"
 monsters,special_attacks,1,"Improved grab, poisonous flesh, swallow whole"
 monsters,special_attacks,1,"Improved grab, pounce, powerful bite, rake 1d4+3"
@@ -3094,7 +3092,7 @@ monsters,special_attacks,1,"Spell-like abilities, reopen wounds"
 monsters,special_attacks,1,"Spell-like abilities, spells, light ray, summon archons"
 monsters,special_attacks,1,"Spell-like abilities, spells, positive energy"
 monsters,special_attacks,1,"Spell-like abilities, sting of cancellation, submission gaze, suggestion"
-monsters,special_attacks,1,"Spell-like abilities, striderÂs charm"
+monsters,special_attacks,1,"Spell-like abilities, strider's charm"
 monsters,special_attacks,1,"Spell-like abilities, stun"
 monsters,special_attacks,1,"Spell-like abilities, stunning strike"
 monsters,special_attacks,1,"Spell-like abilities, summon huge water elemental"
@@ -3138,9 +3136,9 @@ monsters,special_attacks,1,Symbiotic spellcasting
 monsters,special_attacks,1,Telekinesis
 monsters,special_attacks,1,"Telekinetics, trample 1d8+9"
 monsters,special_attacks,1,Tentacle parry
-monsters,special_attacks,1,"The hungry dead retains only the natural attacks of the base creature and also gains 2 slams and a bite attacks if it didnÂt already have them. Recalculate the hungry deadÂs melee attack bonuses based on its new type (undead) and ability scores. The slams are the primary attack, and the bite is the secondary attack."
-monsters,special_attacks,1,The save DC against a special attack is equal to 10 + 1/2 ghost-stoneÂs HD + ghost-stoneÂs Cha modifier unless otherwise noted.
-monsters,special_attacks,1,The semilich retains all the lich's special attacks and also gains those described below. Save DCs are equal to 10 + 1/2 semilichÂs HD + semilichÂs Cha modifier unless otherwise noted.
+monsters,special_attacks,1,"The hungry dead retains only the natural attacks of the base creature and also gains 2 slams and a bite attacks if it didn't already have them. Recalculate the hungry dead's melee attack bonuses based on its new type (undead) and ability scores. The slams are the primary attack, and the bite is the secondary attack."
+monsters,special_attacks,1,The save DC against a special attack is equal to 10 + 1/2 ghost-stone's HD + ghost-stone's Cha modifier unless otherwise noted.
+monsters,special_attacks,1,The semilich retains all the lich's special attacks and also gains those described below. Save DCs are equal to 10 + 1/2 semilich's HD + semilich's Cha modifier unless otherwise noted.
 monsters,special_attacks,1,"Thorns, acid"
 monsters,special_attacks,1,"Thunderous snap, trample 4d8+18"
 monsters,special_attacks,1,"Thunderous snap, trample 8d8+15"
@@ -3230,45 +3228,45 @@ monsters,special_qualities,1,"60 ft., immunity to fire, mind-affecting spells or
 monsters,special_qualities,1,A Megalofolk retains all the special attacks of the base creature and gains those described below.
 monsters,special_qualities,1,A Mystaran gargantua retains all the base creature's special qualities. Any fast healing or regeneration it possesses is doubled in value.
 monsters,special_qualities,1,A Netherese zombie retains all the special qualities of the base creature and gains those described below.
-monsters,special_qualities,1,A bole-undead retains all the base creatureÂs special qualities and gains those described below.
-monsters,special_qualities,1,A burnbones retains all the base creatureÂs special qualities and gains those described below.
+monsters,special_qualities,1,A bole-undead retains all the base creature's special qualities and gains those described below.
+monsters,special_qualities,1,A burnbones retains all the base creature's special qualities and gains those described below.
 monsters,special_qualities,1,"A canopic corpse retains all the special qualities of the base creature, and gains the following."
-monsters,special_qualities,1,A caveling retains all the base creatureÂs special qualities and gains those described below.
+monsters,special_qualities,1,A caveling retains all the base creature's special qualities and gains those described below.
 monsters,special_qualities,1,A ch'ing shih retains all special qualities of the base creature and gains the special qualities described below.
-monsters,special_qualities,1,A dark lord retains all the base creatureÂs special qualities and gains those described below.
+monsters,special_qualities,1,A dark lord retains all the base creature's special qualities and gains those described below.
 monsters,special_qualities,1,"A dire animal retains all the base animal's special qualities. These special qualities are adjusted upwards for the increased size and ability scores, where applicable"
 monsters,special_qualities,1,"A dire lycanthrope retains all the special qualities of the base creature and the base animal, and also gains those described below."
 monsters,special_qualities,1,A drow vampire retains all the special qualities of the base creature and gains those described below.
 monsters,special_qualities,1,A dry bones loses most special qualities of the base creature. It retains any extraordinary special qualities that improve its melee or ranged attacks. A dry bones gains the following special qualities.
-monsters,special_qualities,1,A false Keraptis retains all the base creatureÂs special qualities and gains those described below.
-monsters,special_qualities,1,A fiend knight retains all the base creatureÂs special qualities and gains those described below.
+monsters,special_qualities,1,A false Keraptis retains all the base creature's special qualities and gains those described below.
+monsters,special_qualities,1,A fiend knight retains all the base creature's special qualities and gains those described below.
 monsters,special_qualities,1,A gem eye loses most special qualities of the base creature. It retains any extraordinary special qualities that improve its melee or ranged attacks. A gem eye gains the following extraordinary special qualities.
 monsters,special_qualities,1,A ghast-lord retains all the base creature's special qualities and gains those listed below.
 monsters,special_qualities,1,"A ghost-stone has all the special qualities of the base creature, as well as those described below."
 monsters,special_qualities,1,"A ghuuna retains all the special qualities of the base creature and the base animal, and also gains those described below."
-monsters,special_qualities,1,A goblin vampire retains all the base creatureÂs special qualities and gains those described below.
-monsters,special_qualities,1,A greater shadowrath retains all the base creatureÂs special qualities and gains those described below.
+monsters,special_qualities,1,A goblin vampire retains all the base creature's special qualities and gains those described below.
+monsters,special_qualities,1,A greater shadowrath retains all the base creature's special qualities and gains those described below.
 monsters,special_qualities,1,A headless horseman retains all the special qualities of the base creature and gains immunity to cold and the special qualities described below.
 monsters,special_qualities,1,A king-wight retains all special qualities of the base creature and gains the special qualities described below.
-monsters,special_qualities,1,A knight terror retains all the base creatureÂs special qualities and gains darkvision 60 ft. and those described below.
+monsters,special_qualities,1,A knight terror retains all the base creature's special qualities and gains darkvision 60 ft. and those described below.
 monsters,special_qualities,1,A life-bane duplicate retains all special qualities of the base creature and gains the special qualities described below.
-monsters,special_qualities,1,A manikin retains all the base creatureÂs special qualities and gains those described below.
-monsters,special_qualities,1,A master lich retains all the base creatureÂs special qualities and gains those described below.
-monsters,special_qualities,1,A master naga retains all the base creatureÂs special qualities and gains those described below.
+monsters,special_qualities,1,A manikin retains all the base creature's special qualities and gains those described below.
+monsters,special_qualities,1,A master lich retains all the base creature's special qualities and gains those described below.
+monsters,special_qualities,1,A master naga retains all the base creature's special qualities and gains those described below.
 monsters,special_qualities,1,A pseudo-undead gains darkvision to a range of 60 feet.
 monsters,special_qualities,1,A quick zombie loses most special qualities of the base creature. It retains any extraordinary special qualities that improve its melee or ranged attacks. A zombie gains the following special quality.
 monsters,special_qualities,1,"A rock totem retains the special qualities of the base creature, and also gains the following qualities."
-monsters,special_qualities,1,A skelter retains all the base creatureÂs special qualities and gains those described below.
+monsters,special_qualities,1,A skelter retains all the base creature's special qualities and gains those described below.
 monsters,special_qualities,1,"A skin puppet retains the base creature's Ex special qualities except for those gained from class abilities. It loses all Su, Sp, and Ps special attacks. It also gains the following special qualities."
-monsters,special_qualities,1,A spectral wizard retains all the base creatureÂs special qualities and gains those described below.
+monsters,special_qualities,1,A spectral wizard retains all the base creature's special qualities and gains those described below.
 monsters,special_qualities,1,"A subsumed mind retains the base creature's Ex special qualities except for those gained from class abilities. It loses all Su, Sp, and Ps special attacks. It also gains the following special qualities."
-monsters,special_qualities,1,"A voracious creature retains all the base creatureÂs special qualities,except for those that come from class abilities. It also gains those described below."
+monsters,special_qualities,1,"A voracious creature retains all the base creature's special qualities,except for those that come from class abilities. It also gains those described below."
 monsters,special_qualities,1,"A watchghost has all the special qualities of the base creature and those listed below, and gains the undead type."
-monsters,special_qualities,1,A web-spectre retains all the base creatureÂs special qualities and gains those described below.
+monsters,special_qualities,1,A web-spectre retains all the base creature's special qualities and gains those described below.
 monsters,special_qualities,1,"A wendigo has the special qualities of the character, plus the following:"
 monsters,special_qualities,1,A wraith-king retains all special qualities of the base creature and gains the special qualities described below.
-monsters,special_qualities,1,A wyrd retains all the base creatureÂs special qualities and gains those described below.
-monsters,special_qualities,1,A zombire retains all the base creatureÂs special qualities and gains those described below.
+monsters,special_qualities,1,A wyrd retains all the base creature's special qualities and gains those described below.
+monsters,special_qualities,1,A zombire retains all the base creature's special qualities and gains those described below.
 monsters,special_qualities,1,"AC bonus, darkvision 60 ft., evasion, Ki strike (magic), monklike, +4 turn resistance, undead traits, wholeness of body (20 points)"
 monsters,special_qualities,1,"AC bonus, darkvision 60 ft., evasion, immunity to mind-influencing abilities, spell resistance 37"
 monsters,special_qualities,1,"AC bonus, darkvision 60 ft., immunity to mind-affecting spells and abilities, low-light vision, tongues, true seeing"
@@ -3589,9 +3587,9 @@ monsters,special_qualities,1,"Camouflage, plant traits, tremorsense 10 ft."
 monsters,special_qualities,1,"Camouflage, tremorsense 60 ft."
 monsters,special_qualities,1,"Camouflage, vermin"
 monsters,special_qualities,1,"Can't be tripped, darkvision 60 ft., immunity to electricity, low-light vision, scent"
+monsters,special_qualities,1,"Can't be tripped, darkvision 60 ft., immunity to electricity, low-light vision, scent, spell resistance 15"
 monsters,special_qualities,1,"Canine empathy, low-light vision, scent"
 monsters,special_qualities,1,"Cannot cross water, damage reduction 5/-, darkvision 60 ft., elemental traits, immunity to fire, vulnerability to cold"
-monsters,special_qualities,1,"CanÂt be tripped, darkvision 60 ft., immunity to electricity, low-light vision, scent, spell resistance 15"
 monsters,special_qualities,1,"Carapace, damage reduction 15/epic, immunity to fire, poison, disease, energy drain, and ability damage, regeneration 40, scent, spell resistance 32"
 monsters,special_qualities,1,"Care for dragon, darkvision 60 ft., low-light vision, scent"
 monsters,special_qualities,1,"Caveborn, damage reduction 10/slashing or piercing, darkvision 60 ft., low-light vision"
@@ -4273,7 +4271,7 @@ monsters,saves,1,"A bole-undead's base saving throws are as follows: Fort and Re
 monsters,saves,1,"A skin puppet has base save bonuses appropriate for a plant of its hit dice (good Fortitude saves, poor Will and Reflex saves)."
 monsters,saves,1,"A warden beast gains all good saves, like a dire animal."
 monsters,saves,1,Add the base save bonuses of the base animal to the base save bonuses of the base creature.
-monsters,saves,1,All saves are Good (+12 on all for Outsider). Animal lords gain a +2 insight bonus to Reflex saves (from the foresight ability).
+monsters,saves,1,All saves are Good (+12 on all for “Outsider”). Animal lords gain a +2 insight bonus to Reflex saves (from the foresight ability).
 monsters,saves,1,"Base save bonuses are Fort +1/3 HD, Ref +1/3 HD, and Will +1/2 HD + 2. A quick zombie gains a +1 bonus on its Reflex saves due to its haste ability (see above)."
 monsters,saves,1,"Fort +10 (+14 against poison), Ref +10, Will +11"
 monsters,saves,1,"Fort +10 (+14 against poison), Ref +11, Will +10"
@@ -4315,25 +4313,25 @@ monsters,saves,1,"Fort Fort +6 (+10 against poison), Ref +8, Will +6"
 monsters,saves,1,"Increase the creature's base saving throw bonuses as normal for an aberration of its Hit Dice. Additionally, adjust its saving throw modifiers by its increased ability score modifiers (see Abilities)."
 monsters,saves,1,Recalculate saves based on new Hit Dice and ability scores
 monsters,saves,1,Recalculate the saves with all values high
-monsters,saves,1,"Same as base creature, except Fortitude. Being undead that thus having no Constitution score, the zombie-lords Fortitude save is figured only from its hit dice."
+monsters,saves,1,"Same as base creature, except Fortitude. Being undead that thus having no Constitution score, the zombie-lord's Fortitude save is figured only from its hit dice."
 monsters,saves,1,"Same as the character, except for Fortitude, adjusted to reflect the change in Constitution."
 monsters,saves,1,The creature's saving throws decrease as its ability scores and Hit Dice change. (see below)
 monsters,saves,1,The subsumed mind has base save bonuses appropriate for its hit dice and type.
 monsters,abilities,2,"Increase from the base creature as follows: Str +2, Cha +2."
 monsters,abilities,2,"Increase from the base creature as follows: Str +4, Cha +2."
 monsters,abilities,1,"A Mystaran gargantua's ability scores are increased according to the Mystaran Gargantua Modifiers Table. If the base creature has the incorporeal subtype, it uses the Incorporeal Mystaran Gargantua Modifiers Table instead (see below). These tables include the improvement for the creature's size increase."
-monsters,abilities,1,A crystal skeletonÂs Intelligence score changes to 4.
-monsters,abilities,1,"A dry bonesÂs Dexterity increases by +2, it has no Constitution or Intelligence score, its Wisdom changes to 10, and its Charisma changes to 1."
+monsters,abilities,1,A crystal skeleton's Intelligence score changes to 4.
+monsters,abilities,1,"A dry bones's Dexterity increases by +2, it has no Constitution or Intelligence score, its Wisdom changes to 10, and its Charisma changes to 1."
 monsters,abilities,1,"A gem eye's Dexterity increases by +2, it has no Constitution score, and its Intelligence changes to 3, Wisdom to 10, and Cha to 14."
 monsters,abilities,1,"A master naga's Strength, Dexterity, and Constitution are all adjusted according to the Changes to Statistics by Size Table as detailed in the Monster Manual. (+8 Str, -2 Dex, +4 Con for a Large base naga, and +16 Str, -4 Dex, +8 Con for a Medium base naga). A master naga's Intelligence, Wisdom, and Charisma each increase by +6. Note that a master naga gains ability score increases as usual for its increased Hit Dice. Master nagas often put these ability score increases into Dexterity, to offset the size penalty."
-monsters,abilities,1,"A quick zombieÂs Strength increases by +2, its Dexterity increases by +4, it has no Constitution or Intelligence score, its Wisdom changes to 10, and its Charisma changes to 1."
+monsters,abilities,1,"A quick zombie's Strength increases by +2, its Dexterity increases by +4, it has no Constitution or Intelligence score, its Wisdom changes to 10, and its Charisma changes to 1."
 monsters,abilities,1,"A skeleton warrior gains +4 to Strength and +2 to Wisdom and Charisma, but being undead, has no Constitution score."
 monsters,abilities,1,"A warden beast gains a +8 racial bonus to Intelligence (if the base creature lacks an intelligence score the Warden Beast has Int 8), a +6 racial bonus to Charisma, and a +4 racial bonus to Strength, Dexterity, Constitution and Wisdom."
 monsters,abilities,1,"Adjust from the base creature as follows: Int -4. Being undead, a voracious creature has no Constitution score."
 monsters,abilities,1,"Adjust from the base creature as follows: Str +2, Dex +2, Int +4, Cha +4. As undead creatures, skelters have no Constitution score."
 monsters,abilities,1,"Adjust from the base creature as follows: Str +4, Dex +2, Wis +2, Cha +4. As undead creatures, headless horsemen have no Constitution score."
 monsters,abilities,1,"Adjust from the base creature as follows: Str +4, Int +2, Cha +4. As undead creatures, zombires have no Constitution score."
-monsters,abilities,1,"All dire lycanthropes gain +2 to Wisdom. In addition, when in animal form, a lycanthropeÂs physical ability scores improve according to its kind, as set out in the table below. These adjustments are equal to the animalÂs normal ability scores -10 or -11. A lycanthrope in hybrid form modifies its physical ability scores by the same amount."
+monsters,abilities,1,"All dire lycanthropes gain +2 to Wisdom. In addition, when in animal form, a lycanthrope's physical ability scores improve according to its kind, as set out in the table below. These adjustments are equal to the animal's normal ability scores -10 or -11. A lycanthrope in hybrid form modifies its physical ability scores by the same amount."
 monsters,abilities,1,"All ghuuna gain +2 to Wisdom. In addition, when in animal form, a ghuuna\'s physical ability scores improve as follows: Str +12, Dex +6, and Con +8. In addition, a ghuuna may also gain an additiona"
 monsters,abilities,1,"Change from the base creature as follows: Str +6, Dex +6, Int +2, Wis +6, Cha +6. As an undead creature, a ghast-lord has no Constitution score."
 monsters,abilities,1,"Dire animals gain the following ability score increases: Str +4, Dex +2, and Con +2. These bonuses stack with any bonuses gained from a size increase (see the MM)"
@@ -4394,10 +4392,10 @@ monsters,skills,1,*When using its
 monsters,skills,1,33 (see below)
 monsters,skills,1,A Mystaran gargantua retains the class skills of the base creature. Recalculate its skills according to its increased hit dice.
 monsters,skills,1,A cave moray receives a +4 bonus to Hide skills when in rocky or stony surroundings due to its coloration.
-monsters,skills,1,"A dire lycanthrope gains skill points equal to (2 + Int modifier, minimum 1) per Hit Die of its animal form, as if it had multiclassed into the animal type. (Animal is never its first Hit Die, though, and it does not gain quadruple skill points for any animal Hit Die.) Any skill given in the animalÂs description is a class skill for the lycanthropeÂs animal levels. In any form, a lycanthrope also has any racial skill bonuses of the base creature and of the base animal, although conditional skill bonuses only apply in the associated form."
+monsters,skills,1,"A dire lycanthrope gains skill points equal to (2 + Int modifier, minimum 1) per Hit Die of its animal form, as if it had multiclassed into the animal type. (Animal is never its first Hit Die, though, and it does not gain quadruple skill points for any animal Hit Die.) Any skill given in the animal's description is a class skill for the lycanthrope's animal levels. In any form, a lycanthrope also has any racial skill bonuses of the base creature and of the base animal, although conditional skill bonuses only apply in the associated form."
 monsters,skills,1,A dry bones has no skills.
 monsters,skills,1,A fiend knight gains a +4 racial bonus on Intimidate checks.
-monsters,skills,1,"A ghuuna gains skill points equal to (2 + Int modifier, minimum 1) per hit dice (5) of its animal form, as if it had multiclassed into the animal type. (Animal is never its first Hit Die, though, and it does not gain quadruple skill points for any animal Hit Die.) Any skill given in the animalÂs description (Hide, Listen, and Spot) is a class skill for the ghuunaÂs animal form. In any form, a ghuuna also has any racial skill bonuses of the base creature and of the base animal. In hyaenodon form, a ghuuna has a +4 racial bonus on Hide checks in areas of tall grass or heavy undergrowth."
+monsters,skills,1,"A ghuuna gains skill points equal to (2 + Int modifier, minimum 1) per hit dice (5) of its animal form, as if it had multiclassed into the animal type. (Animal is never its first Hit Die, though, and it does not gain quadruple skill points for any animal Hit Die.) Any skill given in the animal's description (Hide, Listen, and Spot) is a class skill for the ghuuna's animal form. In any form, a ghuuna also has any racial skill bonuses of the base creature and of the base animal. In hyaenodon form, a ghuuna has a +4 racial bonus on Hide checks in areas of tall grass or heavy undergrowth."
 monsters,skills,1,"A master naga gains additional skill points equal to (2 + Int mod) x 10. Master nagas have a +2 racial bonus on Listen and Spot checks, thanks to their multiple heads."
 monsters,skills,1,A quick zombie has no skills.
 monsters,skills,1,"A rock totem loses any bonuses to Hide checks due to natural coloration of the base creature, unless the bonus applied to areas of rock or stone."
@@ -4979,7 +4977,7 @@ monsters,skills,1,"Same as base animal, adjusted for increased ability scores, w
 monsters,skills,1,Same as the base creature. Amazons gain a +4 racial bonus to Spot checks.
 monsters,skills,1,"Semiliches have a +12 racial bonus on Hide, Listen, Move Silently, Search, Sense Motive, and Spot checks. Otherwise, same as the lich (this overlaps with the previous racial bonus gained by the lich; it does not stack)."
 monsters,skills,1,Shadowraths have a +2 racial bonus on Hide and Move Silently checks. *Shadowraths have a +6 circumstance bonus on Hide checks when in shadowy areas. Otherwise same as the base creature.
-monsters,skills,1,"Since a crystal skeleton is not mindless, it gains skills as normal for a creature of its type and Hit Dice. A crystal skeletonÂs class skills are Hide, Listen, Move Silently, Spot, and Tumble. *A crystal skeleton has a +8 racial bonus on Hide checks in areas of ice or snow."
+monsters,skills,1,"Since a crystal skeleton is not mindless, it gains skills as normal for a creature of its type and Hit Dice. A crystal skeleton's class skills are Hide, Listen, Move Silently, Spot, and Tumble. *A crystal skeleton has a +8 racial bonus on Hide checks in areas of ice or snow."
 monsters,skills,1,"Skeleton warriors gain a +8 racial bonus to Intimidate checks and a +6 racial bonus to Sense Motive and Spot checks. Otherwise, same as character."
 monsters,skills,1,"Skills: Appraise, Autohypnosis, and Psicraft are considered class skills for crystal drakes."
 monsters,skills,1,"Skills: Bluff, Hide, and Move Silently are considered class skills for demon drakes."
@@ -4995,13 +4993,13 @@ monsters,skills,1,"The bole-undead gains skill points equal to (4 + Int modifier
 monsters,skills,1,"The gem eye has HD+3 skill ranks, all of which are assigned to Concentration."
 monsters,skills,1,The hungry dead looses all skills
 monsters,skills,1,The iron cobra receives a +8 racial bonus to Hide checks and a +4 racial bonus to Move Silently checks.
-monsters,skills,1,The kakkuus coloration gives it a +8 racial bonus to Hide checks.
-monsters,skills,1,The lycosidiliths coloration gives it a +8 racial bonus to Hide checks.
-monsters,skills,1,The phisarazus coloration gives it a +8 racial bonus to Hide checks.
+monsters,skills,1,The kakkuu's coloration gives it a +8 racial bonus to Hide checks.
+monsters,skills,1,The lycosidilith's coloration gives it a +8 racial bonus to Hide checks.
+monsters,skills,1,The phisarazu's coloration gives it a +8 racial bonus to Hide checks.
 monsters,skills,1,The piercer receives a +8 racial bonus to Listen checks. *The piercer receives a +15 racial bonus to Hide checks when against a background of natural stone.
-monsters,skills,1,The raklupis coloration gives it a +8 racial bonus to Hide checks.
+monsters,skills,1,The raklupis' coloration gives it a +8 racial bonus to Hide checks.
 monsters,skills,1,"The skin of a troglodyte changes color somewhat, allowing it to blend in with its surroundings like a chameleon and providing a +4 racial bonus on Hide checks. *In rocky or underground settings, this bonus improves to +8."
-monsters,skills,1,The spithrikus coloration gives it a +8 racial bonus to Hide checks.
+monsters,skills,1,The spithriku's coloration gives it a +8 racial bonus to Hide checks.
 monsters,skills,1,"Trappers receive a +8 racial bonus to Hide checks. *When it changes its color to appear as stone, the Hide bonus increases to +12."
 monsters,skills,1,"Vegepygmies receive a +4 racial bonus to Hide, Listen, Move Silently, and Spot checks. *They receive a +12 bonus to Hide checks when in a swampy or forested areas."
 monsters,skills,1,"Watchghosts receive a +8 racial bonus to Hide, Listen, Move Silently, Search, and Spot checks. Otherwise same as the base creature."
@@ -5171,7 +5169,7 @@ monsters,feats,1,"Ability Focus (spore cloud), Alertness, Stealthy, Weapon Focus
 monsters,feats,1,Ability Focus (spores)
 monsters,feats,1,"Ability Focus (steal breath), Improved Initiative, Stealthy"
 monsters,feats,1,"Ability Focus (sting of cancellation), Improved Critical (sting)"
-monsters,feats,1,"Ability Focus (striderÂs charm) (B), Alertness, Iron Will, Weapon Finesse"
+monsters,feats,1,"Ability Focus (strider's charm) (B), Alertness, Iron Will, Weapon Finesse"
 monsters,feats,1,"Ability Focus (stunning fists), Improved Sunder, Power Attack"
 monsters,feats,1,"Ability Focus (suggestion), Negotiator"
 monsters,feats,1,"Ability Focus (telexian fruit), Magical Aptitude"
@@ -5187,8 +5185,8 @@ monsters,feats,1,"Ability Focus (whine), Lightning Reflexes, Persuasive, Weapon 
 monsters,feats,1,"Ability Focus (whirlwind), Improved Initiative [B], Weapon Finesse [B]"
 monsters,feats,1,"Ability Focus (wirching), Iron Will, Multiattack"
 monsters,feats,1,"Ability focus (keen of despair), Alertness, Skill Focus (Search)"
-monsters,feats,1,"Add the base animalÂs feats (Alertness, Run, Track) to the base creatureÂs. If this results in a ghuuna having the same feat twice, the ghuuna gains no additional benefit unless the feat normally can be taken more once, in which case the duplicated feat works as noted in the feat description. This process may give the ghuuna more feats than a character of its total Hit Dice would normally be entitled to; if this occurs, any ÂextraÂ feats are denoted as bonus feats. ItÂs possible that a ghuuna cannot meet the prerequisites for all its feats when in humanoid form. If this occurs, the ghuuna still has the feats, but cannot use them when in humanoid form. A ghuuna receives Iron Will as a bonus feat."
-monsters,feats,1,"Add the base animalÂs feats to the base creatureÂs. If this results in a dire lycanthrope having the same feat twice, the lycanthrope gains no additional benefit unless the feat normally can be taken more once, in which case the duplicated feat works as noted in the feat description. This process may give the lycanthrope more feats than a character of its total Hit Dice would normally be entitled to; if this occurs, any ÂextraÂ feats are denoted as bonus feats."
+monsters,feats,1,"Add the base animal's feats (Alertness, Run, Track) to the base creature's. If this results in a ghuuna having the same feat twice, the ghuuna gains no additional benefit unless the feat normally can be taken more once, in which case the duplicated feat works as noted in the feat description. This process may give the ghuuna more feats than a character of its total Hit Dice would normally be entitled to; if this occurs, any “extra” feats are denoted as bonus feats. It's possible that a ghuuna cannot meet the prerequisites for all its feats when in humanoid form. If this occurs, the ghuuna still has the feats, but cannot use them when in humanoid form. A ghuuna receives Iron Will as a bonus feat."
+monsters,feats,1,"Add the base animal's feats to the base creature's. If this results in a dire lycanthrope having the same feat twice, the lycanthrope gains no additional benefit unless the feat normally can be taken more once, in which case the duplicated feat works as noted in the feat description. This process may give the lycanthrope more feats than a character of its total Hit Dice would normally be entitled to; if this occurs, any “extra” feats are denoted as bonus feats."
 monsters,feats,1,Agile
 monsters,feats,1,"Agile, Dodge (B)"
 monsters,feats,1,"Alertness (B), Combat Expertise, Combat Reflexes (B), Deflect Arrows, Dodge (B), Eyes in the Back of Your Head, Greater Weapon Focus (longsword), Greater Weapon Specialization (longsword), Improved Feint, Improved Grapple, Improved Initiative (B), Improved Trip, Improved Unarmed Strike, Iron Will (B), Knock Down, Lightning Reflexes (B), Mobility, Spring Attack, Stunning Fist, Superior Expertise, Weapon Focus (longsword), Weapon Specialization (longsword), Whirlwind Attack"
@@ -5255,7 +5253,7 @@ monsters,feats,1,"Animal lords have five feats, including any listed for its ani
 monsters,feats,1,"At every third level, a beljuril dragon gains Expanded Knowledge as a bonus feat, but may only select powers from psychometabolism discipline."
 monsters,feats,1,"Augment Summoning, Awesome Blow, Improved Critical (slam), Improved Sunder, Iron Will, Power Attack, Spell Focus (conjuration)"
 monsters,feats,1,"Automatic Quicken Spell (3), Empower Spell, Endurance, Epic Spellcasting, Extend Spell, Improved Metamagic, Improved Spell Capacity (x3), Intensify Spell, Maximize Spell, Power Attack, Quicken Spell, Spell Stowaway ("
-monsters,feats,1,"Automatic Quicken Spell (x3), Cleave, Combat Expertise, Combat Reflexes, Deflect Arrows, Devastating Critical (bite), Enlarge Spell, Epic Fortitude, Epic Prowess, Epic Reflexes, Epic Spellcasting, Epic Sunder, Epic Will, Exceptional Deflection, Great Cleave, Heighten Spell, Hold the Line, Improved Combat Reflexes, Improved Critical (bite), Improved Initiative, Improved Sunder, Improved Trip, Improved Unarmed Strike, Knock-Down, Overwhelming Critical (bite), Power Attack, Power Critical, Quicken Spell, Spellcasting Harrier, Superior Expertise, Superior Initiative, Weapon Focus (bite)"
+monsters,feats,1,"Automatic Quicken Spell (×3), Cleave, Combat Expertise, Combat Reflexes, Deflect Arrows, Devastating Critical (bite), Enlarge Spell, Epic Fortitude, Epic Prowess, Epic Reflexes, Epic Spellcasting, Epic Sunder, Epic Will, Exceptional Deflection, Great Cleave, Heighten Spell, Hold the Line, Improved Combat Reflexes, Improved Critical (bite), Improved Initiative, Improved Sunder, Improved Trip, Improved Unarmed Strike, Knock-Down, Overwhelming Critical (bite), Power Attack, Power Critical, Quicken Spell, Spellcasting Harrier, Superior Expertise, Superior Initiative, Weapon Focus (bite)"
 monsters,feats,1,"Automatic Quicken Spell, Epic Spell Focus (enchantment), Extend Spell, Greater Spell Focus (enchantment), Improved Metamagic, Improved Spell Capacity (x2), Point Blank Shot, Precise Shot, Quicken Spell, Skill Focus (Concentration), Spell Focus (enchantment), Weapon Finesse"
 monsters,feats,1,"Awesome Blow, Blind-Fight, Cleave, Devastating Critical (bite), Dire Charge, Epic Reflexes, Epic Will, Great Cleave, Improved Bull Rush, Improved Critical (bite), Improved Critical (claws), Improved Initiative, Improved Multiattack, Legendary Leaper, Multiattack, Overwhelming Critical (bite), Power Attack, Snatch, Stand Still,Superior Initiative, Track, Weapon Focus (bite)"
 monsters,feats,1,"Awesome Blow, Blind-Fight, Cleave, Improved Bull Rush, Improved Sunder, Power Attack, Quicken Spell-Like Ability (chain lightning)"
@@ -5267,7 +5265,7 @@ monsters,feats,1,"Awesome Blow, Cleave, Great Cleave, Improved Bull Rush, Improv
 monsters,feats,1,"Awesome Blow, Cleave, Improved Bull Rush, Improved Critical (slam), Improved Initiative, Power Attack, Quicken Spell-Like Ability (chain lightning), Quicken Spell-Like Ability (control winds), Superior Initiative"
 monsters,feats,1,"Awesome Blow, CleaveB, Great Cleave, Improved Bull Rush, Multiattack, Power Attack, Toughness"
 monsters,feats,1,"Awesome Blow, Combat Casting, Empower Spell, Epic Will, Improved Bull Rush, Improved Critical (slam), Improved Initiative, Intensify Spell, Maximize Spell, Power Attack, Superior Initiative"
-monsters,feats,1,"Awesome Blow, Epic Reflexes, Epic Skill Focus (Diplomacy), Epic Toughness (x4), Epic Will, Improved Bull Rush, Improved Sunder, Iron Will, Lightning Reflexes, Power Attack, Run"
+monsters,feats,1,"Awesome Blow, Epic Reflexes, Epic Skill Focus (Diplomacy), Epic Toughness (×4), Epic Will, Improved Bull Rush, Improved Sunder, Iron Will, Lightning Reflexes, Power Attack, Run"
 monsters,feats,1,"Awesome Blow, Epic Reflexes, Flyby Attack, Hover, Improved Bull Rush, Improved Initiative, Lightning Reflexes, Multiattack, Power Attack, Snatch, Superior Initiative, Wingover"
 monsters,feats,1,"Awesome Blow, Great Fortitude, Improved Bull Rush, Improved Critical (claw), Multiattack, Power Attack, Weapon Focus (claw), Weapon Focus (heat ray)"
 monsters,feats,1,"Awesome Blow, Improved Bull Rush, Iron Will, Power Attack, Stand Still"
@@ -5330,7 +5328,7 @@ monsters,feats,1,"Dodge, Eschew Material Components, Spell Focus (Illusion), Spe
 monsters,feats,1,"Dodge, Flyby Attack, Improved InitiativeB, Weapon FinesseB"
 monsters,feats,1,"Dodge, Improved Initiative, TrackB"
 monsters,feats,1,"DodgeB, Weapon Finesse"
-monsters,feats,1,"Drow vampires gain Alertness, Combat Reflexes, Dodge, Improved Initiative, and Lightning Reflexes, assuming the base creature meets the prerequisites and doesnÂt already have these feats."
+monsters,feats,1,"Drow vampires gain Alertness, Combat Reflexes, Dodge, Improved Initiative, and Lightning Reflexes, assuming the base creature meets the prerequisites and doesn't already have these feats."
 monsters,feats,1,"Each time the template is applied, an air dragon gains Epic Prowess as a bonus feat."
 monsters,feats,1,"Empower Spell, Energy Substitution, Maximize Spell, Spell Focus (evocation)"
 monsters,feats,1,"Empower Spell, Eschew Material Components, Maximize Spell, Weapon Focus (pincer)"
@@ -5357,7 +5355,7 @@ monsters,feats,1,"Flyby Attack, Multiattack, Quicken Spell-Like Ability (lightni
 monsters,feats,1,"Flyby Attack, Multiattack, TrackB, Weapon Focus (spikes)"
 monsters,feats,1,"Flyby Attack, Skill Focus (Knowledge [nature])"
 monsters,feats,1,"Flyby Attack, Skill Focus (Survival)"
-monsters,feats,1,"Ghast-lords gain Multiattack and Toughness, assuming the base creature meets the prerequisites and doesnÂt already have these feats."
+monsters,feats,1,"Ghast-lords gain Multiattack and Toughness, assuming the base creature meets the prerequisites and doesn't already have these feats."
 monsters,feats,1,Gloomwings receive Hover and Snatch as bonus feats.
 monsters,feats,1,Goblin vampires gain Multiattack as a bonus feat.
 monsters,feats,1,"Great Fortitude, Improved Critical (bite), Skill Focus (Hide), Stealthy"
@@ -5372,8 +5370,8 @@ monsters,feats,1,"Greater Spell Focus (enchantment), Greater Spell Focus (necrom
 monsters,feats,1,"Greater Spell Focus (illusion), Spell Focus (illusion), Two-Weapon Fighting, Weapon Finesse"
 monsters,feats,1,"Greater Spell Focus (necromancy), Greater Spell Penetration, Improved Critical (slam), Maximize Spell, Reach Spell, Spell Focus (necromancy), Spell Penetration"
 monsters,feats,1,"Greater Spell Focus, Greater Spell Penetration, Skill Focus (Spellcraft), Spell Focus, Spell Penetration"
-monsters,feats,1,"Greater shadowraths gain Improved Initiative as a bonus feat, assuming the base creature doesnÂt already have it."
-monsters,feats,1,"Headless horsemen gain Ride-by Attack, Spirited Charge, and Trample as bonus feats, assuming the base creature meets the prerequisites and doesnÂt already have these feats."
+monsters,feats,1,"Greater shadowraths gain Improved Initiative as a bonus feat, assuming the base creature doesn't already have it."
+monsters,feats,1,"Headless horsemen gain Ride-by Attack, Spirited Charge, and Trample as bonus feats, assuming the base creature meets the prerequisites and doesn't already have these feats."
 monsters,feats,1,"If the base creature was previously mindless, it gains 1 feat plus 1 additional feat per 3 Hit Dice."
 monsters,feats,1,"Improved Critcal (bite), Improved Initiative, Improved Natural Attack (bite), Iron Will, Mulitattack, Power Attack, Track"
 monsters,feats,1,"Improved Critical (bite), Iron Will, Lightning Reflexes, Open-Minded, Persuasive, Weapon Focus (bite)"
@@ -5432,7 +5430,7 @@ monsters,feats,1,"Rapid Metabolism, Weapon Finesse (B)"
 monsters,feats,1,"Reckless Offense, Weapon Finesse"
 monsters,feats,1,"Reckless Offense, Weapon Focus (claw)"
 monsters,feats,1,"Reckless Offense, Weapon Focus (incorporeal touch)"
-monsters,feats,1,Same as the character. A per also gains the Martial Weapons Proficiency (greatsword) feat if the character didnt already have it.
+monsters,feats,1,Same as the character. A per also gains the Martial Weapons Proficiency (greatsword) feat if the character didn't already have it.
 monsters,feats,1,"Self-Sufficient, Track [B], Two-Weapon Fighting, Weapon Focus (hand axe)"
 monsters,feats,1,"Since a crystal skeleton is not mindless, it gains feats as normal for a creature of its type and Hit Dice. Like normal skeletons, it also gains Improved Initiative as a bonus feat."
 monsters,feats,1,"Skill Focus (Concentration), Spell Focus (enchantment), Weapon Finesse (B)"
@@ -5790,7 +5788,7 @@ monsters,organization,1,Solitary or company (1 plus 3-20 humanoid fighters of 3r
 monsters,organization,1,"Solitary or conflagration (1 plus 1d8 jackals, jackalweres, gnolls, or hyenas in any combination)"
 monsters,organization,1,Solitary or congregation (12-48)
 monsters,organization,1,Solitary or cornet (2-12)
-monsters,organization,1,Solitary or cortÃ©ge (2-12 plus seraglio of 20-60 humanoids)
+monsters,organization,1,Solitary or cortége (2-12 plus seraglio of 20-60 humanoids)
 monsters,organization,1,Solitary or court (1 serpent lord plus 4-7 giant constrictor snakes plus 4-24 huge vipers)
 monsters,organization,1,Solitary or court (1 throne archon plus 1d4 sword archons and 1d4 owl archons)
 monsters,organization,1,Solitary or court (2-12)
@@ -6026,7 +6024,7 @@ monsters,organization,1,"Solitary, mounted (1, on nightmare), or covey (3, on ni
 monsters,organization,1,"Solitary, mygg (2-4 swarms), or scourge (5-20 swarms)"
 monsters,organization,1,"Solitary, nest (1-2 plus 2-4 mummies), congregation (1-2 plus 6-10 crocodiles plus 2-4 giant crocodiles plus 2-4 mummies), or divine council (3d4 composite mummies of various types)"
 monsters,organization,1,"Solitary, non-breeding male herd (3-10) or mixed herd (10-70)"
-monsters,organization,1,"Solitary, or retinue (32 baÂatun plus 4 wing sergeants plus 2 flight leaders plus 1 swarm leader)"
+monsters,organization,1,"Solitary, or retinue (32 ba'atun plus 4 wing sergeants plus 2 flight leaders plus 1 swarm leader)"
 monsters,organization,1,"Solitary, or squirm (2-16)"
 monsters,organization,1,"Solitary, orchestra (2-5), or symphony (6-1"
 monsters,organization,1,"Solitary, outbreak (2-20), or school (10-100)"
@@ -6419,7 +6417,7 @@ monsters,level_adjustment,1,- (+2 if sane)
 monsters,level_adjustment,1,CR: Same as the base creature +2
 monsters,level_adjustment,1,Same as the base creature +0 (roller and walker chassis); same as the base creature +1 (ground-effect drifter chassis).
 monsters,level_adjustment,1,"Same as the base creature +1 for 1st generation, +2 for 2nd or 3rd generation."
-monsters,level_adjustment,1,"Same as the base creature +2 (afflicted) or +3 (natural). In addition, a dire lycanthropeÂs character level is increased by the number of racial Hit Dice the base animal has."
+monsters,level_adjustment,1,"Same as the base creature +2 (afflicted) or +3 (natural). In addition, a dire lycanthrope's character level is increased by the number of racial Hit Dice the base animal has."
 monsters,level_adjustment,1,Same as the base creature +3 (lesser) or same as the base creature +5 (greater).
 monsters,level_adjustment,1,Same as the lich +4.
 monsters,level_adjustment,1,"Usually same as the base creature +1. If the base creature is particularly reliant upon spellcasting or spell-like abilities, LA is unchanged. If the base creature possesses no spellcasting or spell-like abilities, same as the base creature +2."

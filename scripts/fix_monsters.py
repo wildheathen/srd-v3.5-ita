@@ -16,6 +16,9 @@ import re
 import sys
 import os
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fix_mojibake import repair_obj, repair_text  # noqa: E402
+
 DATA_DIR = os.path.join(os.path.dirname(__file__), '..', 'data')
 MONSTERS_PATH = os.path.join(DATA_DIR, 'monsters.json')
 
@@ -96,10 +99,10 @@ def extract_fields_from_html(desc):
 
 def normalize_whitespace(text):
     """Collapse multiple spaces, strip, fix common artifacts."""
-    text = re.sub(r'\s+', ' ', text).strip()
-    # Fix common encoding artifacts
-    text = text.replace('\u0097', '-').replace('\u0096', '-')
+    # Prima la codifica: sostituire U+0097/U+0096 con "-" lasciava "Con \u00c2-" e "\u00c3-3" (issue #34)
+    text = repair_text(text)
     text = text.replace('\u00a0', ' ')  # nbsp
+    text = re.sub(r'\s+', ' ', text).strip()
     return text
 
 
@@ -161,7 +164,7 @@ def clean_cr(cr_value):
     """Normalize challenge rating values."""
     if not cr_value:
         return cr_value
-    cr = str(cr_value).strip()
+    cr = repair_text(str(cr_value)).strip()  # "Â½" -> "½" prima di sostituirlo (issue #34)
     # Remove leading zeros
     cr = re.sub(r'^0+(\d)', r'\1', cr)
     # Common fractions
@@ -204,7 +207,7 @@ def main():
     apply_mode = '--apply' in sys.argv
 
     with open(MONSTERS_PATH, 'r', encoding='utf-8') as f:
-        monsters = json.load(f)
+        monsters = repair_obj(json.load(f))  # caratteri corrotti di complete-reference.com (issue #34)
 
     total_before = len(monsters)
     print(f'Loaded {total_before} monsters')

@@ -181,6 +181,8 @@ python scripts/fix_books.py --check
 python scripts/build_class_names.py --check
 # ── Valori brevi dei campi in italiano (idempotente; regole in short_fields.py) ──
 python scripts/translate_short_fields.py --check
+# ── Caratteri corrotti (mojibake: "Â-", "FaerÃ»n"; idempotente, dopo ogni import) ──
+python scripts/fix_mojibake.py --check
 
 # ── Import JSON → SQLite ──
 python scripts/import_to_db.py
@@ -265,6 +267,7 @@ python -m pytest tests/ -v
 - `test_data_schema.py` — Dati veri contro `schemas/`, frontend e Crowdin invariati
 - `test_fix_books.py` — Libro e pagina cambiano solo con una prova nel testo
 - `test_short_fields.py` — Valori brevi in italiano: regole, controlli sui valori ufficiali, dati aggiornati, carte dell'app
+- `test_mojibake.py` — Nessun carattere corrotto nei JSON; riparazione e import non lo reintroducono
 - `test_equipment.py` — Equipaggiamento: valori nella colonna giusta, nessun titolo di gruppo
 - `test_i18n_overlay.py` — Integrita overlay traduzioni (slug validi, no orfani, merge corretto, fallback EN)
 

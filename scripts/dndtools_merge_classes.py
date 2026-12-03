@@ -21,6 +21,9 @@ import re
 import sys
 from difflib import SequenceMatcher
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fix_mojibake import repair_obj  # noqa: E402  caratteri corrotti delle fonti (issue #34)
+
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLASSES_JSON = os.path.join(REPO_ROOT, "data", "classes.json")
 DNDTOOLS_JSON = os.path.join(REPO_ROOT, "data", "dndtools", "classes_en_parsed.json")
@@ -259,7 +262,7 @@ def main():
     print(f"Existing classes: {len(existing)}")
 
     with open(input_file, "r", encoding="utf-8") as f:
-        dndtools = json.load(f)
+        dndtools = repair_obj(json.load(f))
     print(f"Dndtools classes: {len(dndtools)}")
 
     # Merge
