@@ -68,8 +68,9 @@ jobs:
           sed -e "s/style\.css\"/style.css?v=${CACHE_BUST}\"/" \
               -e "s/i18n\.js\"/i18n.js?v=${CACHE_BUST}\"/" \
               -e "s/app\.js\"/app.js?v=${CACHE_BUST}\"/" \
+              -e "s/text-index\.js\"/text-index.js?v=${CACHE_BUST}\"/" \
               index.html > _site/index.html
-          cp frontend/style.css frontend/app.js frontend/i18n.js _site/frontend/
+          cp frontend/style.css frontend/app.js frontend/i18n.js frontend/text-index.js _site/frontend/
           cp frontend/i18n/*.json _site/frontend/i18n/
           cp catalogo.html _site/ 2>/dev/null || true
           cp data/spells.json data/feats.json data/races.json data/equipment.json data/classes.json data/monsters.json data/rules.json data/skills.json data/sources.json data/translation-status.json data/translation-status-*.json data/translation-status-index.json _site/data/

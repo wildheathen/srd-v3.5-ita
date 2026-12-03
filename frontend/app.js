@@ -1427,7 +1427,7 @@ function showDetail(item, overrideTab) {
       <span class="detail-actions"></span>
       <button type="button" class="detail-close" aria-label="${t('detail.close')}" title="${t('detail.close')}"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <article class="card" style="--sc:${cardColor(item, tab)}">${renderDetail(item, tab)}</article>`;
+    <div class="detail-body"><article class="card" style="--sc:${cardColor(item, tab)}">${renderDetail(item, tab)}</article><aside class="text-index-slot"></aside></div>`;
   // a text still in English says so (with lang="en" for screen readers)
   if (getCurrentLang() !== 'en' && item.language === 'en') {
     detailPanel.querySelectorAll('.desc-html').forEach((d, i) => {
@@ -1438,6 +1438,7 @@ function showDetail(item, overrideTab) {
   splitCard(detailPanel.querySelector('.card'));
   markAbilityTypes(detailPanel.querySelector('.card'));
   focusableAbbrs(detailPanel.querySelector('.card'));
+  refreshTextIndex();
   refreshDetailActions();
   detailPanel.querySelector('.detail-close').addEventListener('click', () => closeDetail());
   detailPanel.querySelector('.detail-back').addEventListener('click', () => closeDetail());
@@ -1464,6 +1465,28 @@ function splitCard(card) {
   card.appendChild(side);
   if (main.children.length) card.appendChild(main);
   card.classList.toggle('card--split', !!main.querySelector('.desc-html'));
+}
+
+// Side index of the open card (frontend/text-index.js): titles of the text, current section highlighted.
+// Built when the setting is on; CSS shows it only when the detail is wide enough.
+let textIndex = null;
+function refreshTextIndex() {
+  if (textIndex) { textIndex.destroy(); textIndex = null; }
+  const body = detailPanel.querySelector('.detail-body');
+  if (!body) return;
+  body.classList.remove('has-index');
+  if (detailPanel.classList.contains('hidden') || !loadSettings().toc || typeof createTextIndex !== 'function') return;
+  const card = body.querySelector('.card');
+  textIndex = createTextIndex({
+    content: card.querySelector('.card-main') || card,
+    scrollRoot: detailPanel,
+    mount: body.querySelector('.text-index-slot'),
+    minEntries: 2,
+    offset: 72,
+    label: t('index.label'),
+    top: detailItem ? detailItem.name : '',
+  });
+  if (textIndex) body.classList.add('has-index');
 }
 
 // Buttons in the detail head: "Prepare" for spells, "Learned" for feats

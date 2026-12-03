@@ -321,5 +321,6 @@
   "tip.site": "Sito di provenienza dei dati, non un manuale",
   "tip.school": "Scuola di magia",
   "legend.schools": "Scuole di magia",
-  "legend.terms": "Termini di regola"
+  "legend.terms": "Termini di regola",
+  "index.label": "Indice del testo"
 }

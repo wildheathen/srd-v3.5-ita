@@ -321,5 +321,6 @@
   "tip.site": "Source website of the data, not a book",
   "tip.school": "School of magic",
   "legend.schools": "Schools of magic",
-  "legend.terms": "Rule terms"
+  "legend.terms": "Rule terms",
+  "index.label": "Text index"
 }
