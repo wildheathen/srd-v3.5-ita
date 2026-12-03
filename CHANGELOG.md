@@ -7,6 +7,8 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 ## [Non rilasciato]
 
 ### Aggiunto
+- Traduzione automatica, nomi ufficiali: prima di mandare un testo al modello, `translate_batch.py` scrive in italiano i nomi del glossario riconosciuti con sicurezza (incantesimi negli elenchi e nei corsivi, talenti, abilità, classi e tipi di creatura con le iniziali maiuscole, "*X* spell") e le sigle delle capacità; regole e rischi in `mt_checks.presubstitute`. Il prompt dice di lasciarli come sono (`PROMPT_VERSION` 2). `scripts/mt_presub_report.py` misura l'effetto sul lotto senza chiamare il modello. (#32)
+- `translate_batch.py --retry-flagged [tipi]`: ritraduce solo i campi già da rivedere, anche solo per alcuni tipi di problema (per esempio `termine_mancante`); riprende dopo uno spegnimento, non tocca le voci ok e, se il nuovo tentativo è peggiore, tiene il vecchio. `mt_prepare.py --terms-only` rigenera solo `mt_terms.json`, che ora ha il tipo di ogni termine. (#32)
 - `scripts/fix_books.py`: corregge libro e pagina delle voci attribuite al manuale sbagliato, solo con una prova nel testo dei manuali letti. (#32)
 - `docs/crowdin-da-correggere.csv` (da `scripts/crowdin_dubbi.py`): 2.416 pagine "pag. N" e nomi di manuali da controllare su Crowdin, con il valore giusto dove c'è la prova. (#32)
 - *Faerun Update 1* (`FRUpd`) nel catalogo `data/sources.json`. (#32)
@@ -31,6 +33,8 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Accesso a Drive con **rclone** e scope `drive.file` (il token vede solo i file creati da rclone, non il resto del Drive): remote `cbdrive`, cartella "Crystal Ball (rclone)"; copia dei manuali dal PC con `scripts/colab/rclone_copia_manuali.sh` (riprende da dove si era fermata).
 
 ### Modificato
+- `mt_apply.py` corregge senza ritradurre le sigle delle capacità rimaste in inglese ((Su) -> (Sop), (Ex) -> (Str), (Sp) -> (Mag), sigle verificate nell'SRD italiano) e ricontrolla ogni campo con le regole di oggi: un termine sistemato dalla correzione non resta segnalato. (#32)
+- Controlli della traduzione automatica: il "3.5" di "Manuale del Giocatore 3.5" non conta più come numero in più; i nomi rovesciati del glossario ("Dispel Magic, Greater") si cercano nell'ordine del testo ("greater dispel magic") e non più a cavallo di due voci di un elenco; un nome di una parola seguito da un'altra maiuscola ("Mount Othrys") o attaccato con un trattino ("Wolf-Spider") non è più un termine obbligatorio. (#32)
 - Dashboard di catalogo: le pagine si contano per lingua rispetto alle pagine del PDF di quella lingua, con il modo di lettura (testo digitale o OCR) e le pagine con problema a parte. Un manuale ha il testo disponibile solo se è stata letta ogni lingua di cui c'è il PDF. Se in una lingua ci sono più PDF si vedono tutti. I dati rigenerati comprendono i testi inglesi e italiani arrivati il 2026-12-03. (#32)
 - L'import da Crowdin non perde più niente: un export parziale non cancella voci, testi o pagine, e il file cambia solo quando quello nuovo è completo. Le chiavi di voci che non esistono si ignorano. (#32)
 - Se Crowdin cambia il testo di una voce, `reviewed` torna `false` e `translation_source` sparisce. L'etichetta della traduzione automatica resta finché un campo è ancora tradotto così. (#32)

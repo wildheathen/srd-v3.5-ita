@@ -254,6 +254,20 @@ Decisioni che aspettano Davide:
 - includere o no 295 voci con testo misto (`--include-mixed`) e 397 voci dei manuali in OCR (`--skip-books`);
 - caricare i suggerimenti su Crowdin (`crowdin-suggestions.yml`), **mai** con l'approvazione automatica.
 
+### Nomi ufficiali e ritraduzione (ramo `feat/mt-glossario`, 2026-12-03, commit locali)
+
+Problema misurato dal coordinatore sulle prime 3.732 voci: 892 campi di testo su 2.045 da rivedere, il più frequente `termine_mancante` (1.336). Cambiato, senza chiamare il modello:
+- **Sigle** (Su)/(Ex)/(Sp) -> (Sop)/(Str)/(Mag) (verificate nel glossario dell'SRD italiano): le corregge `mt_apply.py`, che ricontrolla anche ogni campo con le regole attuali. Non serve ritradurre.
+- **Pre-sostituzione** (`mc.presubstitute`, prompt versione 2): i nomi del glossario riconosciuti con sicurezza vanno al modello già in italiano. Su `mt_batch.jsonl`: 4.934 voci su 8.950 hanno almeno una sostituzione (4.723 senza contare le sigle), 44.401 sostituzioni. Per regola: maiuscole 17.231, corsivo 13.892, sigle 11.729, "*X* spell" 785, elenchi "5th—" 764. 893 nomi si trovano solo al plurale e non si sostituiscono. Campione guardato a mano: 30 sostituzioni su 30 giuste, dopo aver corretto due regole che sbagliavano ("Undulating Displacement", "Wolf-Spider"). Si rimisura con `python -I scripts/mt_presub_report.py`.
+- **Controllo**: il "3.5" che viene dal glossario non è più un numero in più; via i falsi termini "Mount Othrys" e "Harm, Mass" (due voci di un elenco). Restano falsi positivi noti i **domini** (Evil, Plant: il glossario dà Malvagio e Pianta, il dominio è Male e Vegetale).
+
+Per usarlo sulle VM (in attesa del coordinatore):
+1. Sul PC `python scripts/mt_prepare.py --terms-only` (fatto in locale: 3.222 termini, 4 in più del file già copiato; ambiguo solo `Heal`). Poi copiare `inputs/mt_terms.json`, `mt_checks.py` e `translate_batch.py` sulla VM. Con il `mt_terms.json` vecchio (senza tipo) la pre-sostituzione vale solo per i nomi di più parole in corsivo o con le maiuscole.
+2. Finito il lotto, con le stesse opzioni (`--out`, `--skip-books`, parte): prima `python translate_batch.py ... --retry-flagged termine_mancante --dry-run`, poi senza `--dry-run`. Ritraduce solo i campi già da rivedere con un prompt vecchio; non tocca le voci ok; se si spegne, la stessa riga riprende. Senza tipi (`--retry-flagged`) riprova ogni problema.
+3. `python scripts/mt_apply.py --dry-run`, poi senza.
+
+Rischi: le sostituzioni seguono il glossario, quindi anche le decisioni ancora aperte (*Mage's Sword* = "Spada", i nomi dei maghi tolti, vedi `docs/glossario-conflitti.md`); il modello potrebbe ritoccare un nome già italiano (lo segnala `termine_mancante`); 7.798 sostituzioni sono nomi di una parola con la maiuscola (quasi tutte abilità prima di "check"), quelle con più margine d'errore.
+
 Attenzione: l'app non mostra ancora `it-machine` (tappa 7). Per i talenti mostra `benefit`, che l'overlay italiano non ha: anche i 119 talenti già tradotti dovrebbero quindi comparire in inglese (dedotto dal codice, non provato nell'app).
 
 ## Prossimi passi

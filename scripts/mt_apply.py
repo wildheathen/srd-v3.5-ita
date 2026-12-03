@@ -36,11 +36,20 @@ def write_json(p, data):
     p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
-def final_field(field, en_value):
-    """Valore finale di un campo e problemi. Le misure si ricalcolano con le regole attuali di mt_units."""
-    text, problems = mt_units.restore(field["it_ph"], field["misure"])
-    keep = [p for p in field["problemi"] if p["tipo"] not in {"misura_mancante", "misura_ripetuta", "segnaposto_inventato"}]
-    problems = keep + problems
+def final_field(field, en_value, index=None, name=False):
+    """Valore finale di un campo e problemi, con le regole attuali e senza ritradurre.
+
+    Le misure si ricalcolano con mt_units. Nei testi le sigle inglesi delle capacità diventano quelle italiane
+    ((Su) -> (Sop), (Ex) -> (Str), (Sp) -> (Mag)) e i controlli si rifanno da capo (mc.recheck): un termine
+    mancante che la correzione sistema non resta segnalato. Con index i termini obbligatori sono quelli del
+    glossario di oggi; senza, quelli già segnalati.
+    """
+    if name:
+        text, problems = mt_units.restore(field["it_ph"], field["misure"])
+        keep = [p for p in field["problemi"] if p["tipo"] not in {"misura_mancante", "misura_ripetuta", "segnaposto_inventato"}]
+        problems = keep + problems
+    else:
+        text, problems = mc.recheck(field, mc.as_text(en_value), index)
     value = text
     if isinstance(en_value, list):
         value = [x.strip() for x in text.strip().split("\n")]
@@ -49,8 +58,8 @@ def final_field(field, en_value):
     return value, problems, mc.unit_warnings(field["misure"])
 
 
-def apply_category(cat, base, official_overlay, machine, results, official=()):
-    """Ritorna (nuovo overlay automatico, conteggi). Non modifica gli argomenti."""
+def apply_category(cat, base, official_overlay, machine, results, official=(), index=None):
+    """Ritorna (nuovo overlay automatico, conteggi). Non modifica gli argomenti. index: mc.TermIndex o None."""
     bm, om = {}, {}
     for e in base:
         bm.setdefault(e["slug"], e)
@@ -79,7 +88,7 @@ def apply_category(cat, base, official_overlay, machine, results, official=()):
             elif not mc.needs_translation(b.get(f), it.get(f)) and not mc.is_mixed(b.get(f), it.get(f)):
                 n["gia_tradotto"] += 1
             else:
-                value, problems, warns = final_field(field, b.get(f))
+                value, problems, warns = final_field(field, b.get(f), index, f == "name")
                 if f == "name" and mc.norm(value) == mc.norm(b.get(f)):
                     n["nome_uguale"] += 1
                 elif any(p["tipo"] in BLOCCANTI for p in problems):
@@ -128,7 +137,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="mostra i numeri senza scrivere")
     ap.add_argument("--no-crowdin", action="store_true")
     a = ap.parse_args()
-    from mt_prepare import official_slugs
+    from mt_prepare import load_terms, official_slugs
+    index = mc.TermIndex(load_terms())
     i18n = ROOT / "data" / "i18n"
     for cat in mc.CAMPI:
         files = sorted((Path(a.results) / cat).glob("*.json"))
@@ -137,7 +147,7 @@ def main():
             continue
         results = [json.loads(p.read_text(encoding="utf-8")) for p in files]
         new, n = apply_category(cat, read_json(ROOT / "data" / f"{cat}.json"), read_json(i18n / "it" / f"{cat}.json", []),
-                                read_json(mpath, []), results, official_slugs(cat))
+                                read_json(mpath, []), results, official_slugs(cat), index)
         flat = {} if a.no_crowdin else crowdin_flat(cat, new, read_json(i18n / "crowdin" / "en" / f"{cat}.json", {}),
                                                     read_json(i18n / "crowdin" / "it" / f"{cat}.json", {}))
         print(f"{cat}: risultati {len(results)}, voci nell'overlay automatico {len(new)}, "

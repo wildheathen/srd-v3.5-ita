@@ -34,7 +34,8 @@ import mt_units  # noqa: E402
 MODEL = "google/gemma-4-31B-it-qat-w4a16-ct"
 VLLM_ARGS = ["--max-model-len", "8192", "--limit-mm-per-prompt", '{"image":0,"video":0}']
 SAMPLING = {"temperature": 1.0, "top_p": 0.95, "extra_body": {"top_k": 64}}
-PROMPT_VERSION = 1
+# 1: prima versione. 2: nomi ufficiali già scritti in italiano nel sorgente (mc.presubstitute) e regola nel prompt.
+PROMPT_VERSION = 2
 MAX_TOKENS = 4000
 STRUTTURA = {"troncata", "vuota", "tag_blocco", "tag_in_linea", "misura_mancante", "misura_ripetuta",
              "segnaposto_inventato", "misura_scritta_dal_modello", "numeri_mancanti", "numeri_in_piu",
@@ -46,6 +47,8 @@ Regole:
 - Conserva tutti i tag HTML, nello stesso ordine e con gli stessi attributi; traduci solo il testo. Il testo può essere un pezzo di una pagina più lunga: non chiudere e non aprire tag che non ci sono.
 - Usa lo stile del manuale italiano: terza persona ("l'incantatore", "il personaggio") al posto di "you".
 - Usa SEMPRE le traduzioni obbligatorie dei termini indicate, anche nei rimandi ad altri incantesimi o talenti.
+- Alcuni nomi di incantesimi, talenti, abilità, classi e creature sono già scritti in italiano dentro il testo inglese (per esempio "a colpo infuocato spell", "<i>dissolvi magie superiore</i>", "(Sop)"): sono i nomi ufficiali. Lasciali esattamente come sono, con le stesse parole e le stesse maiuscole; adatta solo la frase intorno ("un incantesimo colpo infuocato").
+- Le sigle delle capacità sono (Str) straordinaria, (Sop) soprannaturale, (Mag) magica: mai (Ex), (Su), (Sp).
 - I segnaposto come [[M1]] sono misure con la loro unità: copiali identici, una volta ciascuno, nel punto giusto della frase (per esempio "a [[M1]]-radius burst" -> "un'esplosione con raggio di [[M1]]"). Non scrivere altre misure e non convertire nulla.
 - Conserva identici numeri, dadi e modificatori (2d6, +4, CD 15).
 - Non aggiungere, togliere o spiegare regole. Rispondi solo con l'HTML tradotto."""
@@ -79,15 +82,20 @@ def build_user(text, found, proposed):
     return user + "Testo da tradurre:\n" + text
 
 
-def translate_field(en, complete, index, proposed_index=None, retries=1):
-    """Traduce un campo. complete(system, user, max_tokens) -> (testo, token, finish_reason)."""
+def translate_field(en, complete, index, proposed_index=None, retries=1, presub=True):
+    """Traduce un campo. complete(system, user, max_tokens) -> (testo, token, finish_reason).
+
+    Con presub i nomi ufficiali riconosciuti con sicurezza si scrivono in italiano nel sorgente prima di mandarlo
+    al modello (mc.presubstitute). I controlli guardano sempre il testo inglese originale.
+    """
     src = mc.compact(en)
     prot, items = mt_units.protect(src)
+    sent, subs = index.presubstitute(prot) if presub else (prot, [])
     best = None
     tokens = 0
     for _ in range(retries + 1):
         outs, finish = [], "stop"
-        for part in mc.split_html(prot):
+        for part in mc.split_html(sent):
             if not mc.strip_html(part):
                 outs.append(part)
                 continue
@@ -99,7 +107,7 @@ def translate_field(en, complete, index, proposed_index=None, retries=1):
                 finish = "length"
             lead, tail = re.match(r"\s*", part).group(0), re.search(r"\s*$", part).group(0)
             outs.append(lead + clean_output(out) + tail)
-        it_ph = "".join(outs)
+        it_ph = mc.fix_abbreviations("".join(outs))
         final, problems = mc.check_field(src, it_ph, items, index.find(prot, cap=400), finish)
         score = sum(p["tipo"] in STRUTTURA for p in problems)
         if best is None or score < best["_score"]:
@@ -107,7 +115,8 @@ def translate_field(en, complete, index, proposed_index=None, retries=1):
         if not score:
             break
     best.pop("_score")
-    best.update({"hash_sorgente": source_hash(en), "avvisi": mc.unit_warnings(items), "token": tokens})
+    best.update({"hash_sorgente": source_hash(en), "avvisi": mc.unit_warnings(items), "token": tokens,
+                 "prompt_version": PROMPT_VERSION, "sostituiti": sorted({f"{x['en']} = {x['it']}" for x in subs})})
     return best
 
 
@@ -123,12 +132,15 @@ def translate_name(entry, complete):
     if mc.numbers(name) != mc.numbers(it):
         problems.append({"tipo": "numeri_mancanti", "dettaglio": f"{name} -> {it}"})
     return {"it_ph": it, "it": it, "misure": [], "problemi": problems, "avvisi": [], "token": tok or 0,
-            "hash_sorgente": source_hash(entry["fields"]["name"])}
+            "hash_sorgente": source_hash(entry["fields"]["name"]), "prompt_version": PROMPT_VERSION}
 
 
 def record(entry, fields, seconds, previous=None):
     """File di una voce. I campi di provenienza sono quelli della issue #32."""
-    allf = {**((previous or {}).get("campi") or {}), **fields}
+    # i campi dei file vecchi hanno la versione del prompt solo nella voce: la si copia nel campo
+    old_pv = (previous or {}).get("prompt_version", 1)
+    allf = {f: {"prompt_version": old_pv, **d} for f, d in ((previous or {}).get("campi") or {}).items()}
+    allf.update(fields)
     flagged = any(f["problemi"] for f in allf.values())
     return {"category": entry["category"], "slug": entry["slug"], "name_en": entry["name_en"],
             "source_book": entry.get("source_book"), "stato": "da_rivedere" if flagged else "ok",
@@ -154,7 +166,37 @@ def load_rec(out, entry):
         return None  # file rovinato: si rifà
 
 
-def todo_fields(entry, rec, fields, retry_flagged=False):
+def field_version(rec, d):
+    """Versione del prompt dell'ultimo tentativo su un campo (i file vecchi la hanno solo nella voce)."""
+    return max(d.get("prompt_version", (rec or {}).get("prompt_version", 1)), d.get("ultimo_tentativo", 0))
+
+
+def current_problems(entry, f, d, index=None):
+    """Problemi di un campo già tradotto secondo le regole attuali (sigle corrette, controlli di oggi).
+
+    Con l'indice dei termini i campi di testo si ricontrollano da capo (mc.recheck); senza, si tolgono solo
+    i termini mancanti che la correzione delle sigle ha sistemato.
+    """
+    if index is None or f == "name":
+        return mc.residual_problems(d)
+    return mc.recheck(d, entry["fields"][f], index)[1]
+
+
+def needs_retry(entry, f, rec, d, retry, index=None):
+    """Un campo con problemi va ritradotto? retry: True = qualsiasi problema, oppure un insieme di tipi.
+
+    Solo se l'ultimo tentativo è di una versione del prompt precedente: rilanciare lo stesso comando dopo uno
+    spegnimento riprende, non rifà i campi già ritentati. I problemi che si correggono senza ritradurre
+    (le sigle (Su) -> (Sop), "3.5" che viene dal glossario) non contano. Un campo senza problemi nel file non si
+    ritraduce mai, anche se i controlli di oggi ne trovano uno: si ritraduce solo ciò che era già da rivedere.
+    """
+    if not retry or not d.get("problemi") or field_version(rec, d) >= PROMPT_VERSION:
+        return False
+    probs = current_problems(entry, f, d, index)
+    return bool(probs) if retry is True else any(p["tipo"] in retry for p in probs)
+
+
+def todo_fields(entry, rec, fields, retry_flagged=False, index=None):
     """Campi ancora da fare: mancanti, con l'inglese cambiato o (a richiesta) con problemi."""
     done = (rec or {}).get("campi") or {}
     res = []
@@ -162,16 +204,34 @@ def todo_fields(entry, rec, fields, retry_flagged=False):
         if f not in entry["fields"]:
             continue
         d = done.get(f)
-        if d is None or d["hash_sorgente"] != source_hash(entry["fields"][f]) or (retry_flagged and d["problemi"]):
+        if d is None or d["hash_sorgente"] != source_hash(entry["fields"][f]) \
+                or needs_retry(entry, f, rec, d, retry_flagged, index):
             res.append(f)
     return res
 
 
-def run_pass(label, entries, pick, work, out, workers, retry_flagged):
+def quality(probs):
+    """Più basso è meglio: prima i problemi di struttura, poi il numero di problemi."""
+    return sum(p["tipo"] in STRUTTURA for p in probs), len(probs)
+
+
+def keep_better(entry, f, old, new, rec, index=None):
+    """Dopo un nuovo tentativo tiene il campo migliore (a parità vince il nuovo).
+
+    Se il vecchio è migliore resta, con "ultimo_tentativo" = versione attuale: la ripresa non lo riprova.
+    """
+    if old is None or old.get("hash_sorgente") != new.get("hash_sorgente") \
+            or quality(new["problemi"]) <= quality(current_problems(entry, f, old, index)):
+        return new
+    return {"prompt_version": (rec or {}).get("prompt_version", 1), **old, "ultimo_tentativo": PROMPT_VERSION,
+            "token": old.get("token", 0) + new.get("token", 0)}
+
+
+def run_pass(label, entries, pick, work, out, workers, retry_flagged, index=None):
     todo = []
     for e in entries:
         rec = load_rec(out, e)
-        fs = todo_fields(e, rec, pick(e), retry_flagged)
+        fs = todo_fields(e, rec, pick(e), retry_flagged, index)
         if fs:
             todo.append((e, fs, sum(len(e["fields"][f]) for f in fs)))
     todo.sort(key=lambda t: -t[2])  # prima le lunghe: la GPU non resta quasi ferma alla fine
@@ -181,8 +241,10 @@ def run_pass(label, entries, pick, work, out, workers, retry_flagged):
 
     def one(e, fs):
         t = time.time()
-        fields = {f: work(e, f) for f in fs}
-        rec = record(e, fields, time.time() - t, load_rec(out, e))
+        prev = load_rec(out, e)
+        old = (prev or {}).get("campi") or {}
+        fields = {f: keep_better(e, f, old.get(f), work(e, f), prev, index) for f in fs}
+        rec = record(e, fields, time.time() - t, prev)
         write_json(out / e["category"] / f"{e['slug']}.json", rec)
         return rec["stato"]
 
@@ -246,6 +308,13 @@ def parse_shard(text):
     return i, n
 
 
+def parse_retry(text):
+    """"" -> False, "tutti" -> True, "a,b" -> {"a", "b"}."""
+    if not text:
+        return False
+    return True if text == "tutti" else {x.strip() for x in text.split(",") if x.strip()}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="/content/out/translate_batch")
@@ -255,12 +324,15 @@ def main():
     ap.add_argument("--skip-books", default="", help="sigle o nomi di manuali da saltare, separati da virgole")
     ap.add_argument("--limit", type=int, default=0, help="solo le prime N voci (prova)")
     ap.add_argument("--workers", type=int, default=32)
-    ap.add_argument("--retry-flagged", action="store_true", help="ritraduce i campi con problemi")
+    ap.add_argument("--retry-flagged", nargs="?", const="tutti", default="",
+                    help="ritraduce i campi con problemi tradotti con un prompt precedente; facoltativo un elenco "
+                         "di tipi separati da virgole (per esempio termine_mancante,tag_blocco)")
     ap.add_argument("--no-server", action="store_true", help="usa un server vLLM già acceso")
     ap.add_argument("--dry-run", action="store_true", help="non traduce: mostra quante voci restano e un prompt")
     ap.add_argument("--summary-only", action="store_true")
     a = ap.parse_args()
     out = Path(a.out)
+    a.retry_flagged = parse_retry(a.retry_flagged)
     if a.summary_only:
         return summarize(out)
     inp = Path(a.inputs)
@@ -282,12 +354,22 @@ def main():
     text_fields = lambda e: [f for f in e["fields"] if f != "name"]
 
     if a.dry_run:
-        n = sum(bool(todo_fields(e, load_rec(out, e), ["name"], a.retry_flagged)) for e in names)
-        t = sum(bool(todo_fields(e, load_rec(out, e), text_fields(e), a.retry_flagged)) for e in texts)
+        n = sum(bool(todo_fields(e, load_rec(out, e), ["name"], a.retry_flagged, index)) for e in names)
+        t = sum(bool(todo_fields(e, load_rec(out, e), text_fields(e), a.retry_flagged, index)) for e in texts)
         print(f"nomi da fare {n}, voci con testo da fare {t}, termini {len(terms)}")
+        if a.retry_flagged:
+            kinds = {}
+            for e in entries:
+                rec = load_rec(out, e)
+                for f, d in ((rec or {}).get("campi") or {}).items():
+                    if f in e["fields"] and needs_retry(e, f, rec, d, a.retry_flagged, index):
+                        for k in {p["tipo"] for p in current_problems(e, f, d, index)}:
+                            kinds[k] = kinds.get(k, 0) + 1
+            print("campi da ritradurre, per tipo di problema:", json.dumps(kinds, ensure_ascii=False))
         if texts:
             e = texts[0]
-            part = mc.split_html(mt_units.protect(mc.compact(e["fields"][text_fields(e)[0]]))[0])[0]
+            prot = mt_units.protect(mc.compact(e["fields"][text_fields(e)[0]]))[0]
+            part = mc.split_html(index.presubstitute(prot)[0])[0]
             print(SYSTEM, "\n-----\n", build_user(part, index.find(part), {}))
         return None
 
@@ -307,11 +389,11 @@ def main():
     errors = 0
     try:
         errors += run_pass("nomi", names, lambda e: ["name"], lambda e, f: translate_name(e, complete),
-                           out, a.workers, a.retry_flagged)
+                           out, a.workers, a.retry_flagged, index)
         prop = mc.TermIndex({k: v for k, v in proposed_names(entries, out).items() if k not in terms})
         errors += run_pass("testi", texts, text_fields,
                            lambda e, f: translate_field(e["fields"][f], complete, index, prop),
-                           out, a.workers, a.retry_flagged)
+                           out, a.workers, a.retry_flagged, index)
     finally:
         if proc:
             vllm_server.stop(proc)
