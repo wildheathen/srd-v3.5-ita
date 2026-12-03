@@ -114,6 +114,7 @@ Serve per le traduzioni IT incrementali senza toccare le tabelle principali.
 - Il parser legge i file HTML dalla root del repo (non da una sottocartella separata)
 - Il frontend legge i JSON statici da `data/` (non richiede backend)
 - Gli incantesimi preparati sono salvati in `localStorage` (chiave `crystalball_prepared`)
+- I manuali della campagna sono salvati in `localStorage` (chiave `crystalball_campaign_books`, id di `data/sources.json`); `getCampaignBooks()` / `setCampaignBooks(ids)` in `frontend/app.js`. Il manuale di una voce lo dà `itemBookKey(item)`
 
 ## Frontend
 
@@ -175,6 +176,9 @@ python scripts/migrate_provenance.py --check   # solo conteggi; senza --check sc
 
 # ── Libro e pagina delle voci (idempotente; dopo migrate_provenance) ──
 python scripts/fix_books.py --check
+
+# ── Nomi di classi e domini per i filtri (data/class-names.json; dopo un cambio del livello degli incantesimi) ──
+python scripts/build_class_names.py --check
 
 # ── Import JSON → SQLite ──
 python scripts/import_to_db.py

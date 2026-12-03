@@ -1,0 +1,408 @@
+{
+  "Adept": {
+    "kind": "base",
+    "it": "Adepto"
+  },
+  "Air": {
+    "kind": "domain",
+    "it": "Aria"
+  },
+  "Animal": {
+    "kind": "domain",
+    "it": "Animale"
+  },
+  "Apostle of Peace": {
+    "kind": "prestige"
+  },
+  "Artificer": {
+    "kind": "base"
+  },
+  "Assassin": {
+    "kind": "prestige",
+    "it": "Assassino"
+  },
+  "Bard": {
+    "kind": "base",
+    "it": "Bardo"
+  },
+  "Beastmaster": {
+    "kind": "prestige",
+    "it": "Ammaestratore"
+  },
+  "Beguiler": {
+    "kind": "base"
+  },
+  "Beloved of Valarian": {
+    "kind": "prestige",
+    "it": "Protetta di Valarian"
+  },
+  "Blackguard": {
+    "kind": "prestige",
+    "it": "Cavaliere Nero"
+  },
+  "Blighter": {
+    "kind": "prestige",
+    "it": "Rinnegato"
+  },
+  "Bone Collector": {
+    "kind": "prestige"
+  },
+  "Celerity": {
+    "kind": "domain",
+    "it": "Celerità"
+  },
+  "Celestial": {
+    "kind": "domain",
+    "it": "Celestiale"
+  },
+  "Champion of Gwynharwyf": {
+    "kind": "prestige",
+    "it": "Campione di Gwynharwyf"
+  },
+  "Chaos": {
+    "kind": "domain",
+    "it": "Caos"
+  },
+  "City": {
+    "kind": "domain",
+    "it": "Città",
+    "uncertain": true
+  },
+  "Cleric": {
+    "kind": "base",
+    "it": "Chierico"
+  },
+  "Cold": {
+    "kind": "domain",
+    "it": "Freddo"
+  },
+  "Corruption": {
+    "kind": "domain",
+    "it": "Corruzione"
+  },
+  "Courage": {
+    "kind": "domain",
+    "it": "Coraggio"
+  },
+  "Crusader": {
+    "kind": "base"
+  },
+  "Darkness": {
+    "kind": "domain",
+    "it": "Fosche Tenebre",
+    "uncertain": true
+  },
+  "Death": {
+    "kind": "domain",
+    "it": "Morte"
+  },
+  "Death Delver": {
+    "kind": "prestige",
+    "it": "Cacciatore di Morte"
+  },
+  "Deathbound": {
+    "kind": "domain",
+    "it": "Legame Mortale"
+  },
+  "Demonic": {
+    "kind": "domain",
+    "it": "Demoniaco"
+  },
+  "Demonologist": {
+    "kind": "prestige"
+  },
+  "Destruction": {
+    "kind": "domain",
+    "it": "Distruzione"
+  },
+  "Disciple of Thrym": {
+    "kind": "prestige"
+  },
+  "Dragon": {
+    "kind": "domain",
+    "it": "Drago"
+  },
+  "Dread Necromancer": {
+    "kind": "base",
+    "it": "Necromante del Terrore",
+    "aliases": [
+      "Negromante del Terrore"
+    ]
+  },
+  "Druid": {
+    "kind": "base",
+    "it": "Druido"
+  },
+  "Duskblade": {
+    "kind": "base"
+  },
+  "Earth": {
+    "kind": "domain",
+    "it": "Terra"
+  },
+  "Ebonmar Infiltrator": {
+    "kind": "prestige"
+  },
+  "Emissary of Barachiel": {
+    "kind": "prestige",
+    "it": "Emissario di Barachiel"
+  },
+  "Endurance": {
+    "kind": "domain",
+    "it": "Vigore",
+    "uncertain": true
+  },
+  "Entropy": {
+    "kind": "domain",
+    "it": "Entropia"
+  },
+  "Evil": {
+    "kind": "domain",
+    "it": "Male"
+  },
+  "Exalted Arcanist": {
+    "kind": "prestige"
+  },
+  "Fate": {
+    "kind": "domain",
+    "it": "Destino",
+    "uncertain": true
+  },
+  "Fey": {
+    "kind": "domain",
+    "it": "Folletti"
+  },
+  "Fire": {
+    "kind": "domain",
+    "it": "Fuoco"
+  },
+  "Fury": {
+    "kind": "domain",
+    "it": "Furia",
+    "uncertain": true
+  },
+  "Glory": {
+    "kind": "domain",
+    "it": "Gloria"
+  },
+  "Good": {
+    "kind": "domain",
+    "it": "Bene"
+  },
+  "Greed": {
+    "kind": "domain",
+    "it": "Bramosia",
+    "uncertain": true
+  },
+  "Harper Scout": {
+    "kind": "prestige"
+  },
+  "Hathran": {
+    "kind": "prestige"
+  },
+  "Hatred": {
+    "kind": "domain",
+    "it": "Rancore"
+  },
+  "Healer": {
+    "kind": "base"
+  },
+  "Healing": {
+    "kind": "domain",
+    "it": "Guarigione"
+  },
+  "Herald": {
+    "kind": "domain",
+    "it": "Araldi",
+    "uncertain": true
+  },
+  "Hexblade": {
+    "kind": "base",
+    "it": "Lama Iettatrice"
+  },
+  "Hunger": {
+    "kind": "domain",
+    "it": "Fame"
+  },
+  "Joy": {
+    "kind": "domain",
+    "it": "Gioia"
+  },
+  "Justice of Weald and Woe": {
+    "kind": "prestige"
+  },
+  "Knight of the Chalice": {
+    "kind": "prestige",
+    "it": "Cavaliere del Calice"
+  },
+  "Knight of the Weave": {
+    "kind": "prestige"
+  },
+  "Knowledge": {
+    "kind": "domain",
+    "it": "Conoscenza"
+  },
+  "Law": {
+    "kind": "domain",
+    "it": "Legge"
+  },
+  "Liberation": {
+    "kind": "domain",
+    "it": "Liberazione"
+  },
+  "Luck": {
+    "kind": "domain",
+    "it": "Fortuna"
+  },
+  "Madness": {
+    "kind": "domain",
+    "it": "Follia"
+  },
+  "Magic": {
+    "kind": "domain",
+    "it": "Magia"
+  },
+  "Merchant Prince": {
+    "kind": "prestige"
+  },
+  "Mind": {
+    "kind": "domain",
+    "it": "Mente"
+  },
+  "Mortal Hunter": {
+    "kind": "prestige"
+  },
+  "Nar Demonbinder": {
+    "kind": "prestige"
+  },
+  "Nentyar Hunter": {
+    "kind": "prestige"
+  },
+  "Pact": {
+    "kind": "domain",
+    "it": "Patto"
+  },
+  "Paladin": {
+    "kind": "base",
+    "it": "Paladino"
+  },
+  "Plant": {
+    "kind": "domain",
+    "it": "Vegetale"
+  },
+  "Pleasure": {
+    "kind": "domain",
+    "it": "Piacere"
+  },
+  "Protection": {
+    "kind": "domain",
+    "it": "Protezione"
+  },
+  "Purification": {
+    "kind": "domain",
+    "it": "Purificazione"
+  },
+  "Ranger": {
+    "kind": "base"
+  },
+  "Sha'ir": {
+    "kind": "base"
+  },
+  "Shaman": {
+    "kind": "base"
+  },
+  "Shugenja": {
+    "kind": "base"
+  },
+  "Slayer of Domiel": {
+    "kind": "prestige"
+  },
+  "Slime": {
+    "kind": "domain",
+    "it": "Melme"
+  },
+  "Sohei": {
+    "kind": "base"
+  },
+  "Sorcerer": {
+    "kind": "base",
+    "it": "Stregone"
+  },
+  "Sorcerer/Wizard Variant": {
+    "kind": "base"
+  },
+  "Strength": {
+    "kind": "domain",
+    "it": "Forza"
+  },
+  "Sun": {
+    "kind": "domain",
+    "it": "Sole"
+  },
+  "Swordsage": {
+    "kind": "base"
+  },
+  "Telflammar Shadowlord": {
+    "kind": "prestige"
+  },
+  "Temptation": {
+    "kind": "domain",
+    "it": "Tentazione"
+  },
+  "Thayan Slaver": {
+    "kind": "prestige"
+  },
+  "Travel": {
+    "kind": "domain",
+    "it": "Viaggio"
+  },
+  "Trickery": {
+    "kind": "domain",
+    "it": "Inganno"
+  },
+  "Urban Druid": {
+    "kind": "base"
+  },
+  "Vassal of Bahamut": {
+    "kind": "prestige"
+  },
+  "Vigilante": {
+    "kind": "prestige"
+  },
+  "Walker In the Waste": {
+    "kind": "prestige"
+  },
+  "War": {
+    "kind": "domain",
+    "it": "Guerra"
+  },
+  "Warblade": {
+    "kind": "base"
+  },
+  "Warlock": {
+    "kind": "base"
+  },
+  "Warmage": {
+    "kind": "base",
+    "it": "Mago Combattente"
+  },
+  "Water": {
+    "kind": "domain",
+    "it": "Acqua"
+  },
+  "Weather": {
+    "kind": "domain",
+    "it": "Tempo Atmosferico"
+  },
+  "Wizard": {
+    "kind": "base",
+    "it": "Mago"
+  },
+  "Wrath": {
+    "kind": "domain",
+    "it": "Collera"
+  },
+  "Wu Jen": {
+    "kind": "base"
+  }
+}
