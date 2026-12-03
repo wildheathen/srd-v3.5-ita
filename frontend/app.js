@@ -1455,8 +1455,9 @@ const TAB_LABEL_KEYS = {
 };
 let detailItem = null;      // item shown in the detail panel
 let detailTab = null;       // its section (spells, feats, ...)
+let detailDepth = 0;        // history entries added since the detail opened (1 + one per link followed)
 
-function showDetail(item, overrideTab) {
+function showDetail(item, overrideTab, { push = false, fromHistory = false } = {}) {
   const tab = overrideTab || currentTab;
   const wasHidden = detailPanel.classList.contains('hidden');
   detailItem = item;
@@ -1487,7 +1488,15 @@ function showDetail(item, overrideTab) {
   detailPanel.querySelector('.detail-back').addEventListener('click', () => closeDetail());
   detailPanel.scrollTop = 0;
   // The phone's Back button closes the detail instead of leaving the app
-  if (!(history.state && history.state.cbDetail)) history.pushState({ cbDetail: true }, '');
+  // (a link to another entry always adds one: Back returns to the previous entry)
+  if (!fromHistory && (push || !(history.state && history.state.cbDetail))) {
+    detailDepth = (history.state && history.state.cbDetail ? history.state.depth || 1 : 0) + 1;
+    history.pushState({ cbDetail: true, cat: tab, slug: item.slug, depth: detailDepth }, '', entryHash(tab, item.slug));
+  } else if (!fromHistory) {
+    // another row picked while the detail is open: the current history entry now stands for this one
+    history.replaceState({ cbDetail: true, cat: tab, slug: item.slug, depth: detailDepth || 1 }, '', entryHash(tab, item.slug));
+  }
+  linkDetailRefs();
   // On the phone the detail replaces the list: start at the top, focus the back button
   if (window.matchMedia('(max-width: 959px)').matches) {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1544,7 +1553,7 @@ function closeDetail({ viaHistory = false } = {}) {
   detailPanel.classList.add('hidden');
   detailItem = null;
   detailTab = null;
-  if (!viaHistory && history.state && history.state.cbDetail) history.back();
+  if (!viaHistory && history.state && history.state.cbDetail) history.go(-(history.state.depth || 1));
   if (!wasOpen) return;
   // After closing on the phone the list is visible again: vsRenderVisible may have been a no-op while hidden.
   vsLastRange = null;
@@ -2291,6 +2300,89 @@ function renderDesc(html) {
   return `<div class="desc-html">${highlighted}</div>`;
 }
 
+// ── Rimandi tra incantesimi (#40) ────────────────────────────────────────
+// I nomi in corsivo nelle descrizioni che coincidono esattamente con il nome di un incantesimo diventano link.
+
+// Nome per il confronto: senza maiuscole, accenti, punteggiatura finale e spazi doppi.
+function normRefName(s) {
+  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').replace(/^[\s.,;:!?"“”()]+|[\s.,;:!?"“”()]+$/g, '');
+}
+
+// Mappa nome normalizzato -> slug, dai nomi mostrati e da quelli inglesi (_name_en). Un nome che indica
+// due incantesimi diversi è ambiguo e non entra nella mappa.
+function buildRefMap(items) {
+  const map = new Map();
+  const ambiguous = new Set();
+  const add = (name, slug) => {
+    const k = normRefName(name);
+    if (!k) return;
+    if (map.has(k) && map.get(k) !== slug) ambiguous.add(k);
+    else map.set(k, slug);
+  };
+  for (const it of items) { add(it.name, it.slug); if (it._name_en) add(it._name_en, it.slug); }
+  ambiguous.forEach((k) => map.delete(k));
+  return map;
+}
+
+const REF_ITALIC_RE = /<i>([^<>]{3,60})<\/i>/g;
+
+// Trasforma in link i <i>nome</i> che corrispondono esattamente a un nome della mappa (mai a sé stessa).
+// Restituisce l'HTML nuovo; con stats = {linked, self, unresolved} conta anche i rimandi risolti, a sé stessa e non risolti.
+function linkSpellRefs(html, map, selfSlug, stats) {
+  if (!html || !map) return html;
+  return html.replace(REF_ITALIC_RE, (whole, name, offset, str) => {
+    // già dentro un link: non annidare
+    const before = str.slice(0, offset);
+    if (before.lastIndexOf('<a') > before.lastIndexOf('</a>')) return whole;
+    const slug = map.get(normRefName(name));
+    if (slug && slug === selfSlug) { if (stats) stats.self++; return whole; }
+    if (!slug) { if (stats) stats.unresolved++; return whole; }
+    if (stats) stats.linked++;
+    return `<a class="spell-ref" href="#/incantesimi/${esc(slug)}" data-ref-cat="spells" data-ref-slug="${esc(slug)}">${whole}</a>`;
+  });
+}
+
+// Indirizzo di una voce (stesso formato della #36): #/<categoria>/<slug>
+const ENTRY_HASH_CATS = {
+  spells: 'incantesimi', feats: 'talenti', skills: 'abilita', classes: 'classi', races: 'razze',
+  equipment: 'equipaggiamento', monsters: 'mostri', rules: 'regole',
+};
+function entryHash(category, slug) {
+  return `#/${ENTRY_HASH_CATS[category] || category}/${slug}`;
+}
+
+// Apre una voce nel dettaglio, con una nuova voce di cronologia: Indietro torna a quella di prima.
+async function openEntry(category, slug) {
+  const data = await loadData(category, { quiet: true });
+  const item = data && data.find((d) => d.slug === slug);
+  if (!item) return false;
+  showDetail(item, category, { push: true });
+  return true;
+}
+
+let refMapCache = { lang: null, map: null };
+async function getRefMap() {
+  const lang = getCurrentLang();
+  if (refMapCache.lang === lang && refMapCache.map) return refMapCache.map;
+  const spells = await loadData('spells', { quiet: true });
+  if (!spells) return null;
+  refMapCache = { lang, map: buildRefMap(spells) };
+  return refMapCache.map;
+}
+
+// Dopo aver mostrato la carta di un incantesimo: i rimandi nelle descrizioni diventano link.
+async function linkDetailRefs() {
+  const item = detailItem;
+  if (!item || detailTab !== 'spells') return;
+  const map = await getRefMap();
+  if (!map || detailItem !== item) return; // nel frattempo si è aperta un'altra voce
+  detailPanel.querySelectorAll('.desc-html').forEach((d) => {
+    const linked = linkSpellRefs(d.innerHTML, map, item.slug);
+    if (linked !== d.innerHTML) d.innerHTML = linked;
+  });
+}
+
 function escAllowInline(str) {
   if (!str) return '';
   return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -2559,9 +2651,25 @@ async function renderSidePanel() {
 
 function initHistory() {
   window.addEventListener('popstate', () => {
-    if (!detailPanel.classList.contains('hidden') && !(history.state && history.state.cbDetail)) {
+    const st = history.state;
+    if (st && st.cbDetail && st.cat && st.slug) {
+      // Indietro/Avanti tra voci aperte da un rimando: mostra quella della cronologia senza aggiungerne
+      if (detailItem && detailItem.slug === st.slug && detailTab === st.cat) return;
+      loadData(st.cat, { quiet: true }).then((data) => {
+        const item = data && data.find((d) => d.slug === st.slug);
+        if (item) { detailDepth = st.depth || 1; showDetail(item, st.cat, { fromHistory: true }); }
+      });
+      return;
+    }
+    if (!detailPanel.classList.contains('hidden') && !(st && st.cbDetail)) {
       closeDetail({ viaHistory: true });
     }
+  });
+  detailPanel.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a.spell-ref');
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openEntry(a.dataset.refCat, a.dataset.refSlug);
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;

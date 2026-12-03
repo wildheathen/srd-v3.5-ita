@@ -1435,3 +1435,7 @@ details.english-text { border-top: 1px solid var(--line); }
   font-size: 0.75rem;
   margin-top: 1rem;
 }
+
+/* Rimandi tra incantesimi (#40): il nome in corsivo resta com'è, sottolineato a puntini */
+.desc-html a.spell-ref { text-decoration: underline dotted; text-decoration-thickness: 2px; cursor: pointer; }
+.desc-html a.spell-ref:hover { text-decoration-style: solid; }
