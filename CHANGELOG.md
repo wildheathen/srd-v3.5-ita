@@ -7,6 +7,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 ## [Non rilasciato]
 
 ### Aggiunto
+- Glossario EN->IT ricavato dai manuali stampati (`data/glossary_manuali.csv`, da `scripts/build_glossary_manuali.py`): 1.073 nomi di incantesimi, talenti, abilità, classi e privilegi di classe presi affiancando l'edizione inglese e quella italiana di Player's Handbook, Complete Arcane, Adventurer, Divine e Warrior. Ogni riga ha libro, pagine inglese e italiana, metodo e prova dell'abbinamento; le coppie incerte sono scartate. Confronto con il glossario ufficiale (998 confermati, 61 nuovi, 14 conflitti) ed errori di OCR trovati in `docs/glossario-manuali-conflitti.md`. Il glossario usato dalla traduzione non cambia. (#32)
 - `scripts/fix_books.py`: corregge libro e pagina delle voci attribuite al manuale sbagliato, solo con una prova nel testo dei manuali letti. (#32)
 - `docs/crowdin-da-correggere.csv` (da `scripts/crowdin_dubbi.py`): 2.416 pagine "pag. N" e nomi di manuali da controllare su Crowdin, con il valore giusto dove c'è la prova. (#32)
 - *Faerun Update 1* (`FRUpd`) nel catalogo `data/sources.json`. (#32)
