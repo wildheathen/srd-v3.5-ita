@@ -657,7 +657,7 @@ details.more summary, details.english-text summary {
   border-bottom: 1px solid var(--line);
 }
 details.more summary::-webkit-details-marker, details.english-text summary::-webkit-details-marker { display: none; }
-details.english-text summary::after {
+details.english-text summary::after, .legend-box summary::after {
   content: '';
   width: 18px;
   height: 18px;
@@ -666,7 +666,7 @@ details.english-text summary::after {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
   transition: transform .2s var(--ease);
 }
-details[open] > summary .icon, details.english-text[open] > summary::after { transform: rotate(90deg); }
+details[open] > summary .icon, details.english-text[open] > summary::after, .legend-box[open] > summary::after { transform: rotate(90deg); }
 details.english-text { border-top: 1px solid var(--line); }
 
 .spell-summary { padding: 14px 20px 0; color: var(--ink-2); }
@@ -1504,7 +1504,7 @@ details.english-text { border-top: 1px solid var(--line); }
 .seg span { display: grid; place-items: center; min-height: 40px; padding: 0 8px; border-radius: 9px; font-weight: 600; text-align: center; }
 .seg input:checked + span { background: var(--ink); color: var(--card); }
 .seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
-.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 52px; padding: 6px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.switch-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 52px; padding: 6px 0; border-top: 1px solid var(--line); cursor: pointer; }
 .switch-row:first-of-type { border-top: 0; }
 .switch-text { display: flex; flex-direction: column; gap: 2px; font-weight: 600; }
 .switch-text small { color: var(--ink-2); font-size: 13px; font-weight: 400; }
@@ -1515,7 +1515,27 @@ details.english-text { border-top: 1px solid var(--line); }
 .switch-row input:checked + .switch::after { transform: translateX(20px); }
 .switch-row input:focus-visible + .switch { outline: 2px solid var(--focus); outline-offset: 2px; }
 .legend-box { margin-top: 12px; border-top: 1px solid var(--line); }
-.legend-box summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.legend-box summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; cursor: pointer; font-weight: 600; }
+.legend-box summary::-webkit-details-marker { display: none; }
+.legend-box summary::after { flex: none; }
+/* manuali della campagna */
+.cbook-count { margin-left: auto; padding: 3px 10px; border-radius: 999px; background: var(--card-2); color: var(--ink); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cbook-tools { display: flex; gap: 8px; margin-bottom: 8px; }
+.cbook-search { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid var(--ink-2); border-radius: 10px; background: var(--card); color: var(--ink); }
+.cbook-search::placeholder { color: var(--ink-2); opacity: 1; }
+.cbook-search:focus-visible { outline-offset: 0; }
+.cbook-clear { flex: none; border: 1px solid var(--line); }
+.cbook-list { max-height: min(340px, 44dvh); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 10px; scrollbar-color: var(--ink-2) transparent; }
+.cbook { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 12px; cursor: pointer; }
+.cbook[hidden], .cbook-none[hidden] { display: none; }
+.cbook + .cbook { border-top: 1px solid var(--line); }
+.cbook:hover { background: var(--card-2); }
+.cbook:has(input:checked) { background: color-mix(in srgb, #2a7034 12%, var(--card)); }
+.cbook input { flex: none; width: 20px; height: 20px; accent-color: #2a7034; }
+.cbook-name { flex: 1; min-width: 0; font-weight: 600; line-height: 1.25; }
+.cbook-name small { display: block; color: var(--ink-2); font-size: 13px; font-weight: 400; }
+.cbook-abbr { flex: none; color: var(--ink-2); font: 600 13px var(--f-cond); letter-spacing: .04em; }
+.cbook-none { padding: 14px 12px; color: var(--ink-2); }
 .settings-note { margin: 14px 0 10px; color: var(--ink-2); font-size: 14px; }
 .settings-reset { border: 1px solid var(--line); }
 @media (max-width: 959px) {

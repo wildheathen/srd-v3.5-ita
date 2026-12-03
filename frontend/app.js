@@ -2784,6 +2784,83 @@ function applySettings() {
   if (typeof refreshTextIndex === 'function') refreshTextIndex();
 }
 
+// Campaign books: the manuals the DM allows, an array of data/sources.json ids in localStorage.
+// getCampaignBooks/setCampaignBooks come with the book filters (#35); without them the key is used directly.
+const CAMPAIGN_BOOKS_KEY = 'crystalball_campaign_books';
+
+function readCampaignBooks() {
+  if (typeof getCampaignBooks === 'function') return getCampaignBooks();
+  let ids;
+  try { ids = JSON.parse(localStorage.getItem(CAMPAIGN_BOOKS_KEY) || '[]'); } catch { ids = []; }
+  return Array.isArray(ids) ? [...new Set(ids.filter((id) => typeof id === 'string' && (!sourcesData || sourcesData[id])))] : [];
+}
+
+function writeCampaignBooks(ids) {
+  if (typeof setCampaignBooks === 'function') { setCampaignBooks(ids); return; }
+  if (ids.length) localStorage.setItem(CAMPAIGN_BOOKS_KEY, JSON.stringify(ids));
+  else localStorage.removeItem(CAMPAIGN_BOOKS_KEY);
+}
+
+function campaignBooksCount(n) {
+  if (!n) return t('settings.books_all');
+  return n === 1 ? t('settings.books_one') : t('settings.books_n', { n });
+}
+
+// Search ignores case and accents, and looks in both names and both abbreviations
+function foldText(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+// The chosen manuals come first, then the others, by name
+function renderCampaignBooks() {
+  const en = getCurrentLang() === 'en';
+  const chosen = new Set(readCampaignBooks());
+  const books = Object.entries(sourcesData || {}).map(([id, b]) => ({
+    id,
+    name: (en ? b.name_en : b.name_it || b.name_en) || id,
+    other: en ? b.name_it : b.name_en,
+    abbr: (en ? b.abbreviation : b.abbreviation_it || b.abbreviation) || id,
+    search: foldText([id, b.name_en, b.name_it, b.abbreviation, b.abbreviation_it].join(' ')),
+  })).sort((a, b) => chosen.has(b.id) - chosen.has(a.id) || a.name.localeCompare(b.name));
+  const rows = books.map((b) => `<label class="cbook" data-search="${esc(b.search)}"><input type="checkbox" value="${esc(b.id)}" ${chosen.has(b.id) ? 'checked' : ''}>`
+    + `<span class="cbook-name">${esc(b.name)}${b.other && b.other !== b.name ? `<small lang="${en ? 'it' : 'en'}">${esc(b.other)}</small>` : ''}</span>`
+    + `<span class="cbook-abbr">${esc(b.abbr)}</span></label>`).join('');
+  return `<details class="legend-box campaign-books"><summary><span>${t('settings.books')}</span><span class="cbook-count" aria-live="polite">${campaignBooksCount(chosen.size)}</span></summary>
+    <p class="settings-note">${t('settings.books_hint')}</p>
+    <div class="cbook-tools"><input type="search" class="cbook-search" placeholder="${t('settings.books_search')}" aria-label="${t('settings.books_search')}" autocomplete="off">
+      <button type="button" class="btn cbook-clear" ${chosen.size ? '' : 'disabled'}>${t('settings.books_clear')}</button></div>
+    <div class="cbook-list" role="group" aria-label="${t('settings.books')}">${rows}<p class="cbook-none" hidden>${t('settings.books_none')}</p></div>
+  </details>`;
+}
+
+function bindCampaignBooks(dlg) {
+  const box = dlg.querySelector('.campaign-books');
+  if (!box) return;
+  const inputs = [...box.querySelectorAll('.cbook input')];
+  const clear = box.querySelector('.cbook-clear');
+  const search = box.querySelector('.cbook-search');
+  const save = () => {
+    const ids = inputs.filter((i) => i.checked).map((i) => i.value);
+    writeCampaignBooks(ids);
+    box.querySelector('.cbook-count').textContent = campaignBooksCount(ids.length);
+    clear.disabled = !ids.length;
+  };
+  inputs.forEach((i) => i.addEventListener('change', save));
+  clear.addEventListener('click', () => {
+    inputs.forEach((i) => { i.checked = false; });
+    save();
+    search.focus();
+  });
+  search.addEventListener('input', () => {
+    const q = foldText(search.value.trim());
+    let shown = 0;
+    box.querySelectorAll('.cbook').forEach((l) => { l.hidden = !l.dataset.search.includes(q); if (!l.hidden) shown++; });
+    box.querySelector('.cbook-none').hidden = shown > 0;
+  });
+  // Enter in the search would submit the form and close the settings
+  search.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+}
+
 function renderSettings() {
   const dlg = document.getElementById('settings');
   if (!dlg) return;
@@ -2820,12 +2897,14 @@ function renderSettings() {
         ${toggle('set-include30', s.include30, t('settings.include30'), t('settings.include30_hint'))}
         ${toggle('set-fulltext', localStorage.getItem('crystalball_fulltext') === '1', t('settings.fulltext'), '')}
       </fieldset>
+      ${renderCampaignBooks()}
       ${typeof renderLegend === 'function' ? `<details class="legend-box"><summary>${t('settings.legend')}</summary>${renderLegend()}</details>` : ''}
       <p class="settings-note">${t('settings.note')}</p>
       <button type="button" class="btn settings-reset">${t('settings.reset')}</button>
     </div>
   </form>`;
 
+  bindCampaignBooks(dlg);
   dlg.querySelectorAll('input[name=theme]').forEach((r) => r.addEventListener('change', () => saveSettings({ theme: r.value })));
   dlg.querySelectorAll('input[name=text]').forEach((r) => r.addEventListener('change', () => saveSettings({ text: r.value })));
   dlg.querySelectorAll('input[name=lang]').forEach((r) => r.addEventListener('change', () => {

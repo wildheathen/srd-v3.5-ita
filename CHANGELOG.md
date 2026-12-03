@@ -33,6 +33,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Desktop largo (da 1680 px): pannello laterale con i Preparati fissati e la scheda «Chiedi», anteprima non attiva della futura chat MCP. Sotto quella larghezza si apre a cassetto.
 - Su schermi larghi la carta di dettaglio va su due colonne: dati a sinistra, testo a destra.
 - Testo ancora in inglese segnalato con «Testo ancora in inglese» e `lang="en"`.
+- Impostazioni, «Manuali della campagna»: elenco a scelta multipla con ricerca, conteggio e «Azzera». La scelta resta salvata; le liste la useranno con i filtri della #35.
 - Link diretto a una sezione o a una voce: `#/<sezione>/<voce>`, per esempio `#/spells/fireball`. Vale all'apertura della pagina.
 
 ### Aggiunto
