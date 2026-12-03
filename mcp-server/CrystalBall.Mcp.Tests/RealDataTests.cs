@@ -5,21 +5,27 @@ using Xunit;
 namespace CrystalBall.Mcp.Tests;
 
 /// <summary>
-/// Prove sui dati veri del repository (o su quelli in CB_TEST_DATA_PATH). Facoltative: senza la cartella non controllano niente.
-/// Valgono sia prima sia dopo la migrazione dei campi di provenienza.
+/// Prove sui dati veri del repository (o su quelli in CB_TEST_DATA_PATH). Se i dati non si trovano i test falliscono:
+/// prima passavano senza controllare niente. Per saltarli apposta (per esempio fuori dal repository) si imposta
+/// CB_SKIP_REAL_DATA=1. Valgono sia prima sia dopo la migrazione dei campi di provenienza.
 /// </summary>
 public class RealDataTests
 {
     private static readonly Lazy<(DataStore Store, LexicalIndex Index)?> Real = new(() =>
     {
-        if (DataPath() is not { } path) return null;
+        if (Skip) return null;
+        var path = DataPath() ?? throw new InvalidOperationException(
+            "Dati veri non trovati (data/i18n/it/monsters.json): impostare CB_TEST_DATA_PATH, o CB_SKIP_REAL_DATA=1 per saltare questi test.");
         var store = new DataStore(path);
         return (store, new LexicalIndex(store));
     });
 
-    private static string? DataPath()
+    internal static bool Skip => Environment.GetEnvironmentVariable("CB_SKIP_REAL_DATA") == "1";
+
+    internal static string? DataPath()
     {
-        if (Environment.GetEnvironmentVariable("CB_TEST_DATA_PATH") is { Length: > 0 } p) return p;
+        if (Environment.GetEnvironmentVariable("CB_TEST_DATA_PATH") is { Length: > 0 } p)
+            return File.Exists(Path.Combine(p, "i18n", "it", "monsters.json")) ? p : null;
         for (var d = new DirectoryInfo(AppContext.BaseDirectory); d is not null; d = d.Parent)
             if (File.Exists(Path.Combine(d.FullName, "data", "i18n", "it", "monsters.json"))) return Path.Combine(d.FullName, "data");
         return null;
@@ -27,6 +33,14 @@ public class RealDataTests
 
     private static string? Voce(string cat, string slug, string lang = "it") =>
         Real.Value is { } r ? DndTools.LeggiVoce(r.Store, cat, slug, lang) : null;
+
+    [Fact]
+    public void I_dati_veri_ci_sono()
+    {
+        if (Skip) return;
+        Assert.True(DataPath() is not null, "dati veri non trovati: i test qui sotto non controllerebbero niente");
+        Assert.True(Real.Value!.Value.Store.ByCategory["spells"].Count > 3000);
+    }
 
     [Fact]
     public void Aboleth_non_e_in_italiano()

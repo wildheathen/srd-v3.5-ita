@@ -62,7 +62,8 @@ async function loadDataOverlay(category) {
 }
 
 // Fields whose original EN value must be preserved when overlay replaces them
-const _PRESERVE_BASE_FIELDS = ['manual_name', 'reference'];
+// (manual_name for spells, source_book for the other categories: the book of the English citation)
+const _PRESERVE_BASE_FIELDS = ['manual_name', 'source_book', 'reference'];
 
 function applyOverlay(data, overlayMap) {
   if (!overlayMap) return data;

@@ -2,7 +2,7 @@
 
 Stato del lavoro per chi riprende (persona o agente). Aggiornato a ogni passaggio; la cronologia sta in `CHANGELOG.md`, gli obiettivi e le decisioni nella issue #32.
 
-Ultimo aggiornamento: 2026-12-03, ramo `feat/pendenze-dati` (commit locali, **niente push** senza l'ok di Davide).
+Ultimo aggiornamento: 2026-12-03 sera, ramo `feat/pendenze-dati` (commit locali, **niente push** senza l'ok di Davide).
 
 ## Pendenze sui dati (2026-12-03, ramo `feat/pendenze-dati`, commit locali)
 
@@ -17,7 +17,7 @@ Ultimo aggiornamento: 2026-12-03, ramo `feat/pendenze-dati` (commit locali, **ni
    | Sandstorm (2, altri 62 in inglese) | Tempesta di sabbia | Sabbia e Polvere |
    | Oriental Adventures (1) | Cronache Orientali | Oriental Adventures (*Perfetto Sacerdote*, OCR `p012`: "Avventure Orientali") |
 
-2. **Correggere su Crowdin** (`docs/crowdin-da-correggere.csv`, 2414 righe): 928 nomi di un altro libro e 312 pagine sbagliate (con il valore giusto), 1174 pagine senza prova. Più il testo di `awesome-blow.desc_html`.
+2. **Correggere su Crowdin** (`docs/crowdin-da-correggere.csv`, 2416 righe): 930 nomi di un altro libro e 312 pagine sbagliate (con il valore giusto), 1174 pagine senza prova. Più il testo di `awesome-blow.desc_html`.
 3. **Titolo inglese di FRUpd**: nel catalogo c'è solo il nome del file, "Faerun Update 1".
 4. **Push**: tutto è in commit locali.
 
@@ -50,7 +50,23 @@ Con il codice di prima di `8c87413` falliscono 18 test.
 | 10. schemi | accettato per la voce italiana; **rinviato** per `page` e `ocr-progress`: quei file li sta scrivendo il coordinatore |
 | 11. test deboli | accettato in parte; `is_machine_text` un test ce l'ha (`test_machine_translation.py`) |
 
-Le correzioni successive ad `af1ddb66` non hanno avuto un'altra revisione indipendente.
+**Terza revisione (Revisore Gemini, sui 6 commit fino a `869272e7`): nessuna provenienza falsata né dati persi, 14 difetti.** Tutti verificati e corretti, ognuno con un test che falliva sul codice e sui dati di `869272e7` (provato in un worktree temporaneo). I test deboli 11-14 sono stati provati anche rompendo il dato in una copia: il test vecchio passava, il nuovo fallisce.
+
+| Punto | Esito | Misura |
+|---|---|---|
+| 1. testo dichiarato automatico ma inglese marcato `it` | corretto | `language` misurato anche per le origini dichiarate |
+| 2. Crowdin: voce nuova senza `unverified_fields`; `table_html` come campo breve | corretto | `table_html` sta in `MAIN_TEXT`: 0 voci cambiano lingua o origine |
+| 3. `fix()` cancella tutti gli `unverified_fields`; KeyError senza `page_printed_it` | corretto | |
+| 4. `fix_reprints` sceglieva il libro della pagina, non il più simile | corretto | 15 incantesimi cambiano `book_id` |
+| 5. pagina di un altro libro su `book_id` | corretto | incantesimi: prima 18 pagine di un altro libro, ora 0; talenti 8 pagine corrette e 20 aggiunte, 1 classe, 2 abilità, 1 razza |
+| 6. citazione incoerente | corretto | prima 71 citazioni con la pagina di un altro libro letto e 25 con il titolo altrove; ora 1 (*Scent*: il titolo sta a p. 180 di due libri, non si sceglie) |
+| 7. un libro di una pagina; titoli in Title Case; `RotW` | corretto | |
+| 8. `source_book` tradotto sotto "EN" | corretto | un `source_book` non tradotto (2.205 talenti) si comporta come prima |
+| 9. riassunto inglese sopra gli incantesimi `mixed` | corretto come chiesto | 18 voci; 12 sono italiane oltre il 64% |
+| 10. riquadro "Testo inglese" vuoto | corretto | 0 casi oggi |
+| 11-14. test deboli | rafforzati | |
+
+Le correzioni successive a `869272e7` non hanno avuto un'altra revisione indipendente.
 
 ### 2. Traduzioni di Crowdin
 
@@ -74,7 +90,21 @@ Le correzioni successive ad `af1ddb66` non hanno avuto un'altra revisione indipe
 
 Se il testo sta in più libri vince quello a cui somiglia di più; a parità resta quello che c'è. Se il testo dell'SRD sta nel Player's Handbook, il libro è `PH`: delle 151 voci con `source` SRD e un `book_id` diverso da SRD, quelle davvero sbagliate erano 29 (più 18 incantesimi).
 
-- **Da guardare**: 1.336 incantesimi di libri non letti e 31 con il testo non ritrovato (gli altri 2.236 sono provati, 20 sono troppo corti); `source_url` di `barbarian` e simili punta ancora alla pagina dndtools del libro vecchio.
+Come la applica `scripts/fix_books.py` (dettagli nella sua docstring):
+- **prova del titolo**: il titolo della voce su quella pagina del libro letto, in maiuscolo o in Title Case, anche a rovescio ("Status, Greater" = "Greater Status"). Se il titolo sta su due pagine vicine (tabella dei talenti, intestazione di una classe) vale quella dove comincia il testo della voce, e almeno metà delle sue prime 6 sequenze di parole deve stare lì o sulla pagina dopo;
+- **pagina**: cambia solo se quella dichiarata non ha il titolo; si toglie solo con una prova contro (oltre l'ultima pagina, o è la pagina del titolo in un altro libro);
+- **libro**: da un libro non letto ci si sposta solo se il testo sta nel libro di `source` o in quello della citazione. Se il libro dichiarato ha il titolo ma non il testo, e l'altro non ha il titolo, il testo è di un'altra voce: non si sposta niente (*Improved Enlarge* ha il testo di *Enlarge Person*);
+- **citazione**: se il titolo non sta alla pagina citata e sta a quella pagina di un solo altro libro letto, cambia il nome del libro; se il libro citato è letto e il titolo sta su una sola pagina, cambia la pagina. La citazione italiana dell'overlay segue solo se era il nome inglese non tradotto;
+- la regola del libro più simile vale solo per gli incantesimi. Per talenti e classi cambia solo la pagina.
+
+- **Da guardare**: 1.336 incantesimi di libri non letti e 31 con il testo non ritrovato (gli altri 2.236 sono provati, 20 sono troppo corti; conteggi del 2026-12-03 mattina, non rifatti); `source_url` di `barbarian` e simili punta ancora alla pagina dndtools del libro vecchio.
+- **Da guardare dopo la terza revisione** (misurati, non corretti):
+  - *Improved Enlarge* e *Improved Reduce* (Savage Species, titolo a p. 67) hanno un testo che nel Savage Species non c'è e nel PH sì (0,88 e 0,91): per *Improved Enlarge* è quello di *Enlarge Person*, l'altro non l'ho controllato a mano. Va ripreso il testo giusto;
+  - *Lion's Roar*: a p. 92 del Tome of Battle c'è il titolo ma non il testo (somiglianza sotto 0,3): con ogni probabilità è la manovra omonima, quindi la citazione "Tome of Battle p. 92" è sbagliata (il libro ora è lo Spell Compendium, p. 133);
+  - *Scent*: titolo a p. 180 sia nel Book of Exalted Deeds sia nello Spell Compendium, citazione "Serpent Kingdoms p. 180" lasciata;
+  - 264 incantesimi hanno in `reference` (inglese) un "pag. N": sembrano pagine italiane, la migrazione non le usa;
+  - (misure fatte con il primo prototipo dello script, prima delle ultime regole sui titoli) 3 talenti somigliano di più a un altro libro letto (*Deft Strike* Draconomicon 0,85 contro Complete Adventurer 0,80; *Tactile Trapsmith* Complete Scoundrel 1,00 contro 0,74; *Sunder* 3.0 Psionics Handbook 0,66): la regola del libro più simile non è applicata ai talenti;
+  - 15 talenti citano un libro non letto con la pagina del titolo in un libro letto (es. *Daunting Presence*, Libris Mortis p. 25 = Miniatures Handbook p. 25): non corretti, la correzione della citazione vale solo per gli incantesimi.
 
 ## Tappa 6, distribuzione (ramo `feat/mcp-distribuzione`)
 

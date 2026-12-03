@@ -214,6 +214,7 @@ manuale di un altro libro,skills,knowledge-barbarian-lore.source_book,Oriental A
 manuale di un altro libro,skills,knowledge-shadowlands.source_book,Oriental Adventures,Perfetto Arcanista,Oriental Adventures,libro della voce: OA
 manuale di un altro libro,skills,knowledge-war.source_book,Oriental Adventures,Perfetto Arcanista,Oriental Adventures,libro della voce: OA
 manuale di un altro libro,spells,acid-breath.manual_name,Spell Compendium,Perfetto Avventuriero,Compendio degli Incantesimi,libro della voce: SpC
+manuale di un altro libro,spells,acid-orb-lesser.manual_name,Miniatures Handbook,Manuale Delle Miniature,Perfetto Arcanista,libro della voce: CAr
 manuale di un altro libro,spells,acid-orb.manual_name,Tome and Blood: A Guidebook to Wizards and Sorcerers,Perfetto Arcanista,Tome and Blood,libro della voce: TB
 manuale di un altro libro,spells,acid-sheath.manual_name,Spell Compendium,Perfetto Avventuriero,Compendio degli Incantesimi,libro della voce: SpC
 manuale di un altro libro,spells,acid-storm.manual_name,Spell Compendium,Perfetto Avventuriero,Compendio degli Incantesimi,libro della voce: SpC
@@ -289,7 +290,7 @@ manuale di un altro libro,spells,bombardment.manual_name,Spell Compendium,Perfet
 manuale di un altro libro,spells,bonefiddle.manual_name,Spell Compendium,Perfetto Avventuriero,Compendio degli Incantesimi,libro della voce: SpC
 manuale di un altro libro,spells,breath-of-the-jungle.manual_name,Spell Compendium,Perfetto Avventuriero,Compendio degli Incantesimi,libro della voce: SpC
 manuale di un altro libro,spells,bridge-of-sound.manual_name,Savage Species,Liber Mortis,Specie Selvagge,libro della voce: SS
-manuale di un altro libro,spells,brilliant-aura.manual_name,Magic of Faerun,Manuale del Giocatore 3.5,Perfetto Sacerdote,libro della voce: CD
+manuale di un altro libro,spells,brilliant-aura.manual_name,Spell Compendium,Manuale del Giocatore 3.5,Perfetto Sacerdote,libro della voce: CD
 manuale di un altro libro,spells,bristle.manual_name,Spell Compendium,Perfetto Avventuriero,Compendio degli Incantesimi,libro della voce: SpC
 manuale di un altro libro,spells,buoyant-lifting.manual_name,Spell Compendium,Perfetto Avventuriero,Compendio degli Incantesimi,libro della voce: SpC
 manuale di un altro libro,spells,burial-blessing.manual_name,Defenders of the Faith: A Guidebook to Clerics and Paladins,Libro delle Imprese Eroiche,Defenders of the Faith,libro della voce: DF
@@ -346,7 +347,7 @@ manuale di un altro libro,spells,crescendo.manual_name,Song and Silence: A Guide
 manuale di un altro libro,spells,curse-of-ill-fortune-mass.manual_name,Spell Compendium,Perfetto Avventuriero,Compendio degli Incantesimi,libro della voce: SpC
 manuale di un altro libro,spells,curse-of-impending-blades-mass.manual_name,Spell Compendium,Perfetto Avventuriero,Compendio degli Incantesimi,libro della voce: SpC
 manuale di un altro libro,spells,curse-of-impending-blades.manual_name,Spell Compendium,Perfetto Avventuriero,Compendio degli Incantesimi,libro della voce: SpC
-manuale di un altro libro,spells,curse-of-lycanthropy.manual_name,Defenders of the Faith: A Guidebook to Clerics and Paladins,Libro delle Imprese Eroiche,Perfetto Sacerdote,libro della voce: CD
+manuale di un altro libro,spells,curse-of-lycanthropy.manual_name,Spell Compendium,Libro delle Imprese Eroiche,Perfetto Sacerdote,libro della voce: CD
 manuale di un altro libro,spells,curse-of-the-brute.manual_name,Defenders of the Faith: A Guidebook to Clerics and Paladins,Libro delle Imprese Eroiche,Defenders of the Faith,libro della voce: DF
 manuale di un altro libro,spells,cutting-hand.manual_name,Spell Compendium,Perfetto Avventuriero,Compendio degli Incantesimi,libro della voce: SpC
 manuale di un altro libro,spells,cyclonic-blast.manual_name,Spell Compendium,Perfetto Avventuriero,Compendio degli Incantesimi,libro della voce: SpC
@@ -648,6 +649,7 @@ manuale di un altro libro,spells,one-mind-greater.manual_name,Spell Compendium,P
 manuale di un altro libro,spells,one-mind-lesser.manual_name,Spell Compendium,Perfetto Avventuriero,Compendio degli Incantesimi,libro della voce: SpC
 manuale di un altro libro,spells,one-mind.manual_name,Spell Compendium,Perfetto Avventuriero,Compendio degli Incantesimi,libro della voce: SpC
 manuale di un altro libro,spells,one-with-the-land.manual_name,Spell Compendium,Perfetto Avventuriero,Compendio degli Incantesimi,libro della voce: SpC
+manuale di un altro libro,spells,otilukes-dispelling-screen.manual_name,Complete Arcane,Perfetto Arcanista,Compendio degli Incantesimi,libro della voce: SpC
 manuale di un altro libro,spells,ottos-resistible-dance.manual_name,Song and Silence: A Guidebook to Bards and Rogues,Perfetto Avventuriero,Song and Silence,libro della voce: SaS
 manuale di un altro libro,spells,owls-insight.manual_name,Spell Compendium,Perfetto Avventuriero,Compendio degli Incantesimi,libro della voce: SpC
 manuale di un altro libro,spells,panacea.manual_name,Spell Compendium,Perfetto Avventuriero,Compendio degli Incantesimi,libro della voce: SpC
@@ -1126,7 +1128,7 @@ pagina sbagliata,feats,monkey-grip.reference,p. 7,pag. 95,pag. 104,"5clone.com, 
 pagina sbagliata,feats,moradins-smile.reference,p. 142,pag. 150,pag. 146,"5clone.com, RS"
 pagina sbagliata,feats,mountain-warrior.reference,p. 142,pag. 150,pag. 142,"5clone.com, RS"
 pagina sbagliata,feats,mounted-archery.reference,p. 98,pag. 96,pag. 101,"5clone.com, PH"
-pagina sbagliata,feats,mounted-combat.reference,p. 83,pag. 143,pag. 93,"5clone.com, PH"
+pagina sbagliata,feats,mounted-combat.reference,p. 98,pag. 143,pag. 93,"5clone.com, PH"
 pagina sbagliata,feats,natural-heavyweight.reference,p. 40,pag. 113,pag. 41,"5clone.com, PlH"
 pagina sbagliata,feats,nemesis.reference,p. 44,pag. 156,pag. 44,"5clone.com, BE"
 pagina sbagliata,feats,neraph-charge.reference,p. 40,pag. 113,pag. 38,"5clone.com, PlH"
@@ -1519,7 +1521,7 @@ pagina senza prova,feats,dreadful-wrath.reference,p. 38,pag. 213,,
 pagina senza prova,feats,driving-attack.reference,p. 78,pag. 70,,
 pagina senza prova,feats,drow-eyes.reference,p. 162,pag. 119,,
 pagina senza prova,feats,drow-skirmisher.reference,p. 109,pag. 210,,
-pagina senza prova,feats,drowning-glance.reference,p. 42,pag. 101,,
+pagina senza prova,feats,drowning-glance.reference,p. 41,pag. 101,,
 pagina senza prova,feats,duergar-mindshaper.reference,p. 162,pag. 119,,
 pagina senza prova,feats,dust-cloud.reference,p. 33,pag. 108,,
 pagina senza prova,feats,duulora-ancestor.reference,p. 83,pag. 143,,
@@ -1626,7 +1628,7 @@ pagina senza prova,feats,forester.reference,p. 39,pag. 78,,
 pagina senza prova,feats,forgeheart.reference,p. 39,pag. 78,,
 pagina senza prova,feats,freezing-touch.reference,p. 33,pag. 108,,
 pagina senza prova,feats,frightful-moan.reference,p. 33,pag. 108,,
-pagina senza prova,feats,frightful-presence.reference,p. 33,pag. 108,,
+pagina senza prova,feats,frightful-presence.reference,p. 106,pag. 108,,
 pagina senza prova,feats,frostfell-prodigy.reference,p. 48,pag. 99,,
 pagina senza prova,feats,frozen-berserker.reference,p. 48,pag. 99,,
 pagina senza prova,feats,frozen-magic.reference,p. 48,pag. 99,,
@@ -2010,7 +2012,7 @@ pagina senza prova,feats,transfer-legacy.reference,p. 16,pag. 156,,
 pagina senza prova,feats,trap-sensitivity.reference,p. 46,pag. 111,,
 pagina senza prova,feats,travel-devotion.reference,p. 62,pag. 62,,
 pagina senza prova,feats,treetopper.reference,p. 46,pag. 111,,
-pagina senza prova,feats,trigger-power.reference,p. 145,pag. 163,,
+pagina senza prova,feats,trigger-power.reference,p. 30,pag. 163,,
 pagina senza prova,feats,trophy-collector.reference,p. 83,pag. 143,,
 pagina senza prova,feats,truebond.reference,p. 232,pag. 291,,
 pagina senza prova,feats,truename-rebuttal.reference,p. 229,pag. 234,,
@@ -2386,8 +2388,8 @@ pagina senza prova,spells,wall-of-chaos.reference,p. 233,pag. 237,,
 pagina senza prova,spells,wall-of-dispel-magic.reference,p. 233,pag. 237,,
 pagina senza prova,spells,wall-of-evil.reference,p. 233,pag. 237,,
 pagina senza prova,spells,wall-of-good.reference,p. 233,pag. 237,,
-pagina senza prova,spells,wall-of-greater-dispel-magic.reference,p. 233,pag. 237,,
-pagina senza prova,spells,wall-of-law.reference,p. 233,pag. 237,,
+pagina senza prova,spells,wall-of-greater-dispel-magic.reference,p. 234,pag. 237,,
+pagina senza prova,spells,wall-of-law.reference,p. 234,pag. 237,,
 pagina senza prova,spells,wall-of-limbs.reference,p. 234,pag. 236,,
 pagina senza prova,spells,wall-of-sand.reference,p. 235,pag. 220,,
 pagina senza prova,spells,wall-of-smoke.reference,p. 235,pag. 220,,

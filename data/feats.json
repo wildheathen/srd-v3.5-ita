@@ -2863,14 +2863,15 @@
     "desc_html": "<p>You can create alchemical items and substances that are much more powerful than normal.</p>\n<p><strong>Prerequisite:</strong> Craft (Alchemy) 24 ranks, INT 21,</p>\n<p><strong>Benefit:</strong></p>\n<p>Whenever creating an alchemical item or substance (not including poisons), you can choose to make it more powerful than normal by adding 20 to the DC required to create it and multiplying its price by 5.</p>\n\n\n\n\t<p>An augmented alchemical item or substance deals double normal damage (if it deals damage), has twice the normal duration (if it has a duration), adds 2 to the save DC (if it has a save DC), and affects an area twice as wide as normal (if it has an area). If the item or substance doesn&#39;t fit any of these categories, then it cannot be affected by this feat.</p>\n\n\n\n\t<p>For example, an augmented flask of alchemist&#39;s fire deals 2d6 points of damage (or 2 points of splash damage to all targets within 10 feet) and burns for 2 additional rounds after striking the target (rather than 1). The save DC to extinguish the flames is 17.</p>",
     "source": "dndtools",
     "source_book": "Complete Adventurer",
-    "source_page": "",
+    "source_page": "191",
     "source_url": "https://dndtools.net/feats/complete-adventurer--54/augmented-alchemy--3766/",
     "edition": "3.5",
     "source_site": "dndtools.net",
     "required_for": [],
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "CAd"
+    "book_id": "CAd",
+    "page_printed_en": 191
   },
   {
     "name": "Auspicious Marking",
@@ -3306,7 +3307,7 @@
     "desc_html": "<p>You can channel incarnum to enhance your ability to heal. When you use your incarnum-infused healing class feature, your hands glow bright blue.</p>\n<p><strong>Prerequisite:</strong> CON 13, lay on hands or wholeness of body class feature,</p>\n<p><strong>Benefit:</strong></p>\n<p>Once per day, you can invest essentia into this feat. Add the invested essentia to your class level to determine the amount of healing available to you from your lay on hands or wholeness of body class features. If you have both class features, the benefi t applies to both. Once the amount of essentia invested is chosen, it cannot be altered and remains invested for 24 hours. You gain 1 point of essentia.</p>",
     "source": "dndtools",
     "source_book": "Magic of Incarnum",
-    "source_page": "34",
+    "source_page": "35",
     "source_url": "https://dndtools.net/feats/magic-of-incarnum--74/azure-touch--168/",
     "edition": "3.5",
     "source_site": "dndtools.net",
@@ -3314,7 +3315,7 @@
     "language": "en",
     "text_origin": "unknown",
     "book_id": "MoI",
-    "page_printed_en": 34
+    "page_printed_en": 35
   },
   {
     "name": "Azure Toughness",
@@ -13280,14 +13281,15 @@
     "desc_html": "<p>You can directly deplete your foe's power point total with psionic attacks.</p>\n<p><strong>Prerequisite:</strong> Mental Adversary (PsH3_) , CHA 13,</p>\n<p><strong>Benefit:</strong></p>\n<p>You deplete a number of power points equal to your Charisma modifier x 4 from your opponent on any psionic attack that deals 1 or more ability damage, after accounting for your opponent&#39;s mental hardness. To use this feat, you must pay power points equal to the cost of the psionic attack + 3. You decide whether or not to pay the extra cost after discovering the failure or success of your psionic attack to deal ability damage.</p>",
     "source": "dndtools",
     "source_book": "Psionics Handbook 3.0",
-    "source_page": "0",
+    "source_page": "25",
     "source_url": "https://dndtools.net/feats/psionics-handbook-30--46/disarm-mind--624/",
     "edition": "3.0",
     "source_site": "dndtools.net",
     "required_for": [],
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "PsiHB"
+    "book_id": "PsiHB",
+    "page_printed_en": 25
   },
   {
     "name": "Disciple of Darkness",
@@ -16532,16 +16534,16 @@
     "desc_html": "<p>With a look, you create a small but incapacitating amount of water in the subject's lungs.</p>\n<p><strong>Prerequisite:</strong> Ability to cast 4th-level spells,</p>\n<p><strong>Benefit:</strong></p>\n<p>As long as you have a water spell of 4th level or higher available to cast, you can use a standard action to transform a small portion of the air in a living creature&#39;s lungs to water, making it difficult for the creature to breathe. The subject must be within 30 feet. The target becomes exhausted for 1 round; if it succeeds on a Fortitude save, it is instead fatigued for 1 round. Whether or not a targeted creature successfully saves, it is immune to any further uses of your drowning glance for 24 hours. Creatures that can breathe water (or who don&#39;t breathe) are immune to this effect. As a secondary benefit, you gain a +1 competence bonus to your caster level when casting water spells.</p>",
     "source": "dndtools",
     "source_book": "Complete Mage",
-    "source_page": "42",
+    "source_page": "41",
     "source_url": "https://dndtools.net/feats/complete-mage--58/drowning-glance--768/",
     "edition": "3.5",
     "source_site": "dndtools.net",
     "required_for": [],
-    "reference": "p. 42",
+    "reference": "p. 41",
     "language": "en",
     "text_origin": "unknown",
     "book_id": "CM",
-    "page_printed_en": 42
+    "page_printed_en": 41
   },
   {
     "name": "Druuth Slayer",
@@ -18531,14 +18533,15 @@
     "desc_html": "<p>, Psionic] You can create power stones, from which you or another psion can manifest the powers stored therein (see Chapter 7: Psionic Items for rules on power stones).</p>\n<p><strong>Prerequisite:</strong> Manifester level 1st+,</p>\n<p><strong>Benefit:</strong></p>\n<p>You can create a power stone of any power that you know. Encoding a power stone takes one day for each 1,000 gp in its base price. The base price of a power stone is the level of the stored psionic power x its manifester level x 25 gp (treat a o-level power as one-half level). To encode a power stone, you must spend 1/25 of this base price in XP and use up raw materials costing half of this base price. Any power stone that stores a psionic power with an XP cost also carries a commensurate cost. In addition to the costs derived from the base price, you must pay the XP when encoding the stone.</p>",
     "source": "dndtools",
     "source_book": "Psionics Handbook 3.0",
-    "source_page": "0",
+    "source_page": "25",
     "source_url": "https://dndtools.net/feats/psionics-handbook-30--46/encode-stone--861/",
     "edition": "3.0",
     "source_site": "dndtools.net",
     "required_for": [],
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "PsiHB"
+    "book_id": "PsiHB",
+    "page_printed_en": 25
   },
   {
     "name": "Endurance",
@@ -21275,14 +21278,15 @@
     "desc_html": "<p>You can convert your breath weapon into a spread effect thatcan be used at range.</p>\n<p><strong>Prerequisite:</strong> Shape Breath (Dr) , Spreading Breath (Dr) , CON 15, breath weapon, Small or larger,</p>\n<p><strong>Benefit:</strong></p>\n<p>You can modify your breath weapon so that it fills a spread centered anywhere within a short distance of your head. The range and size of the spread depends on your size, as shown below.</p>\n\n\n\n\t<table>\n\n\t\t<tr>\n\n\t\t\t<th>Dragon Size </th>\n\n\t\t\t<th>Spread Radius </th>\n\n\t\t\t<th>Spread Range </th>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> Small </td>\n\n\t\t\t<td> 10 ft. </td>\n\n\t\t\t<td> 40 ft. </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> Medium </td>\n\n\t\t\t<td> 15 ft. </td>\n\n\t\t\t<td> 60 ft. </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> Large </td>\n\n\t\t\t<td> 20 ft. </td>\n\n\t\t\t<td> 80 ft. </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> Huge </td>\n\n\t\t\t<td> 25 ft. </td>\n\n\t\t\t<td> 100 ft. </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> Gargantuan </td>\n\n\t\t\t<td> 30 ft. </td>\n\n\t\t\t<td> 120 ft. </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> Colossal </td>\n\n\t\t\t<td> 35 ft. </td>\n\n\t\t\t<td> 140 ft. </td>\n\n\t\t</tr>\n\n\t</table>\n\n\n\n\t<p>When you use this feat, add +2 to the number of rounds you must wait before using your breath weapon again.</p>",
     "source": "dndtools",
     "source_book": "Draconomicon",
-    "source_page": "",
+    "source_page": "70",
     "source_url": "https://dndtools.net/feats/draconomicon--92/extend-spreading-breath--3222/",
     "edition": "3.5",
     "source_site": "dndtools.net",
     "required_for": [],
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "Dr"
+    "book_id": "Dr",
+    "page_printed_en": 70
   },
   {
     "name": "Extend Supernatural Ability",
@@ -24972,16 +24976,16 @@
     "desc_html": "<p>Like a dragon, your mere presence can terrify those around you.</p>\n<p><strong>Prerequisite:</strong> Intimidate 9 ranks, CHA 15,</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain the use of the frightful presence ability. Whenever you attack or charge, all opponents within a radius of 30 feet who have fewer levels or Hit Dice than you become shaken for a number of rounds equal to 1d6 + your Cha modifier. The effect is negated by a Will save (DC 10 + 1/2 your character level + your Cha modifier). A successful save indicates that the opponent is immune to your frightful presence for 24 hours. This ability can&#39;t affect creatures with an Intelligence of 3 or lower, nor does it have any effect on dragons.</p>",
     "source": "dndtools",
     "source_book": "Draconomicon",
-    "source_page": "105",
+    "source_page": "106",
     "source_url": "https://dndtools.net/feats/draconomicon--92/frightful-presence--3261/",
     "edition": "3.5",
     "source_site": "dndtools.net",
     "required_for": [],
-    "reference": "p. 33",
+    "reference": "p. 106",
     "language": "en",
     "text_origin": "unknown",
     "book_id": "Dr",
-    "page_printed_en": 105
+    "page_printed_en": 106
   },
   {
     "name": "From Smite to Song",
@@ -26881,15 +26885,16 @@
     "desc_html": "<p>You can sense the stress points on others' weapons.</p>\n<p><strong>Prerequisite:</strong> Power Attack (PH) , Sunder (PH) , STR 13, reserve power points 5+,</p>\n<p><strong>Benefit:</strong></p>\n<p>When you strike at an opponent&#39;s weapon, you ignore half of the weapon&#39;s total hardness (round down). &#39;Total hardness&#39; includes any magical or psionic enhancements possessed by the weapon that normally add to its hardness. However, to strike and do any damage 10 a magically or psionically enhanced weapon, you still need a weapon of equal or better enhancement.</p>\n<p><strong>Special:</strong> You can also sense the stress points in any hard construction, such as wooden doors or stone walls, and can ignore half of the object's total hardness (round down) when attacking that object.</p>",
     "source": "dndtools",
     "source_book": "Psionics Handbook 3.0",
-    "source_page": "0",
+    "source_page": "26",
     "source_url": "https://dndtools.net/feats/psionics-handbook-30--46/great-sunder--1271/",
     "edition": "3.0",
     "source_site": "dndtools.net",
     "required_for": [],
-    "reference": "p. 0",
+    "reference": "p. 26",
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "PsiHB"
+    "book_id": "PsiHB",
+    "page_printed_en": 26
   },
   {
     "name": "Great Teamwork",
@@ -27367,15 +27372,16 @@
     "desc_html": "<p>Your powers within your primary discipline have even greater potency.</p>\n<p><strong>Benefit:</strong></p>\n<p>Add +4 to the DC for all saving throws against powers from within your discipline if you&#39;ve already taken the Psionic Focus feat for the selected discipline. This bonus overlaps (does not stack with) the bonus from Psionic Focus.</p>\n<p><strong>Special:</strong> You can gain this feat multiple times. Its effects do not stack. Each time you take this feat, it applies to a new discipline, but a psion must choose her primary discipline the first time she takes this feat.</p>",
     "source": "dndtools",
     "source_book": "Psionics Handbook 3.0",
-    "source_page": "0",
+    "source_page": "26",
     "source_url": "https://dndtools.net/feats/psionics-handbook-30--46/greater-psionic-focus--1293/",
     "edition": "3.0",
     "source_site": "dndtools.net",
     "required_for": [],
-    "reference": "p. 0",
+    "reference": "p. 26",
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "PsiHB"
+    "book_id": "PsiHB",
+    "page_printed_en": 26
   },
   {
     "name": "Greater Psionic Shot",
@@ -29013,14 +29019,15 @@
     "desc_html": "<p>You can manifest a power as if it were higher level than it actually is.</p>\n<p><strong>Benefit:</strong></p>\n<p>A heightened power has a higher psionic power level than normal (up to 9th level). Unlike other metapsionic feats, Heighten Power actually increases the effective level of the power that it modifies. All effects dependent on power level (such as saving throw DCs and ability to penetrate a minor dead psionics zone or a minor globe of invulnerability) are calculated according to the heightened level. The heightened power costs as many power points as a power of its effective level</p>",
     "source": "dndtools",
     "source_book": "Psionics Handbook 3.0",
-    "source_page": "0",
+    "source_page": "26",
     "source_url": "https://dndtools.net/feats/psionics-handbook-30--46/heighten-power--1369/",
     "edition": "3.0",
     "source_site": "dndtools.net",
     "required_for": [],
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "PsiHB"
+    "book_id": "PsiHB",
+    "page_printed_en": 26
   },
   {
     "name": "Heighten Spell",
@@ -29411,15 +29418,16 @@
     "desc_html": "<p>You can manifest powers without a telltale display.</p>\n<p><strong>Benefit:</strong></p>\n<p>A psionic power can be manifested without one associated display characteristic chosen by you when you take the feat: auditory, material, mental, olfactory, or visual (See Chapter 4: Psionics.) The hidden power costs a number of power points equal to the standard cost + 2.</p>\n<p><strong>Special:</strong> You can take this feat multiple times, each time choosing a different display characteristic to hide while manifesting a given power.</p>",
     "source": "dndtools",
     "source_book": "Psionics Handbook 3.0",
-    "source_page": "0",
+    "source_page": "26",
     "source_url": "https://dndtools.net/feats/psionics-handbook-30--46/hide-power--1388/",
     "edition": "3.0",
     "source_site": "dndtools.net",
     "required_for": [],
-    "reference": "p. 0",
+    "reference": "p. 26",
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "PsiHB"
+    "book_id": "PsiHB",
+    "page_printed_en": 26
   },
   {
     "name": "High Sword Low Axe",
@@ -30265,14 +30273,15 @@
     "desc_html": "<p>, Racial] Your acceptance of your illithid heritage is so encompassing that you have learned how to extract the train of a helpless victim.</p>\n<p><strong>Prerequisite:</strong> Illithid Heritage (CP) , Illithid Grapple (CP) (4) ,</p>\n<p><strong>Benefit:</strong></p>\n<p>You have fully embraced your illithid heritage and have developed a taste for the brains of other living creatures. You can extract the brain of a helpless or stunned victim once you have established a hold  on its head with all four of your tentacles. You must begin your turn with all four tentacles attached. As  a full-round action that provokes attacks of opportunity, you must then make a grapple check. If your grapple check is successful, your victim takes 2d4 points of Intelligence damage and grants you  a number of temporary power points equal to the amount of Intelligence damage you deal. Any  creature reduced to Intelligence 0 by this attack is instantly slain.</p>\n\n\n\n\t<p>Temporary power points gained with this feat last for 1 hour, and power points granted by this feat do  not stack with each other.</p>\n\n\n\n\t<p>This ability is useless against constructs, elementals, oozes, plants, and undead. It is not instantly fatal to opponents with multiple heads, such as ettins and hydras.</p>",
     "source": "dndtools",
     "source_book": "Complete Psionic",
-    "source_page": "",
+    "source_page": "61",
     "source_url": "https://dndtools.net/feats/complete-psionic--59/illithid-extraction--3408/",
     "edition": "3.5",
     "source_site": "dndtools.net",
     "required_for": [],
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "CP"
+    "book_id": "CP",
+    "page_printed_en": 61
   },
   {
     "name": "Illithid Grapple",
@@ -30748,7 +30757,7 @@
     "desc_html": "<p><strong>Prerequisites:</strong> Str 13, Power Attack.</p>\n<p>\n<strong>Benefit:</strong> When you perform a bull rush you do not provoke an attack of opportunity from the\n      defender. You also gain a +4 bonus on the opposed Strength check you make to push back the defender.\n    </p>\n<p><strong>Special:</strong> A fighter may select Improved Bull Rush as one of his fighter bonus feats.</p>",
     "source": "SRD",
     "source_book": "Player's Handbook v.3.5",
-    "source_page": "82",
+    "source_page": "95",
     "source_url": "https://dndtools.net/feats/players-handbook-v35--6/improved-bull-rush--1451/",
     "edition": "3.5",
     "source_site": "dndtools.net",
@@ -30766,11 +30775,11 @@
       "Shock Trooper",
       "Three Mountains"
     ],
-    "reference": "p. 82",
+    "reference": "p. 95",
     "language": "en",
     "text_origin": "official_en",
     "book_id": "PH",
-    "page_printed_en": 82
+    "page_printed_en": 95
   },
   {
     "name": "Improved Cohort",
@@ -33481,14 +33490,15 @@
     "desc_html": "<p>Your mind instinctively generates a field of protective energy.</p>\n<p><strong>Prerequisite:</strong> Reserve power points 1+,</p>\n<p><strong>Benefit:</strong></p>\n<p>While you retain 1 or more power points, your mind automatically generates a tangible field of force that provides a +4 armor bonus to AC. unlike mundane armor, Inertial Armor entails no armor check penalty or speed reduction. Because inertial armor is composed of psychokinetic force, incorporeal creatures can&#39;t bypass it the way the do normal armor. Your inertial armor can be invisible 0r appear as a colored glow, at your option. The armor bonus provided by Inertial Armor does not stack with the armor bonus provided by a shield or regular armor.</p>",
     "source": "dndtools",
     "source_book": "Psionics Handbook 3.0",
-    "source_page": "0",
+    "source_page": "26",
     "source_url": "https://dndtools.net/feats/psionics-handbook-30--46/inertial-armor--1610/",
     "edition": "3.0",
     "source_site": "dndtools.net",
     "required_for": [],
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "PsiHB"
+    "book_id": "PsiHB",
+    "page_printed_en": 26
   },
   {
     "name": "Infernal Bargainer",
@@ -34377,7 +34387,7 @@
     "desc_html": "<p>You have more power points than normal.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain +1 power points.</p>\n<p><strong>Special:</strong> A character may gain this feat multiple times, each time gaining a number of power points equal to the previous Inner Strength gain + 1. For instance, Ma'varkith the psychic warrior takes the feat three times, the first time receiving 1 extra power point, the second time receiving 2, extra power points, the third time 3 extra, for a total of 6 extra power points.</p>",
     "source": "dndtools",
     "source_book": "Psionics Handbook 3.0",
-    "source_page": "0",
+    "source_page": "26",
     "source_url": "https://dndtools.net/feats/psionics-handbook-30--46/inner-strength--1653/",
     "edition": "3.0",
     "source_site": "dndtools.net",
@@ -34386,10 +34396,11 @@
       "Talented",
       "Trigger Power"
     ],
-    "reference": "p. 0",
+    "reference": "p. 26",
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "PsiHB"
+    "book_id": "PsiHB",
+    "page_printed_en": 26
   },
   {
     "name": "Inquisitor",
@@ -34976,14 +34987,14 @@
     "desc_html": "<p><strong>Benefit:</strong> You get a +2 bonus on all Gather Information checks and Search checks.</p>",
     "source": "SRD",
     "source_book": "Player's Handbook v.3.5",
-    "source_page": "96",
+    "source_page": "97",
     "source_url": "https://dndtools.net/feats/players-handbook-v35--6/investigator--1682/",
     "edition": "3.5",
     "source_site": "dndtools.net",
     "language": "en",
     "text_origin": "official_en",
     "book_id": "PH",
-    "page_printed_en": 96
+    "page_printed_en": 97
   },
   {
     "name": "Invisible Needle",
@@ -39412,14 +39423,15 @@
     "desc_html": "<p>You can manifest a dorje's power with power points.</p>\n<p><strong>Benefit:</strong></p>\n<p>You can manifest a power stored in a dorje without expending a charge. Instead, you pay for the imbedded power from your own power point reserve by spending a number of power points equal to its standard cost +2. When all the charges of a dorje are exhausted, the dorje becomes inert; thus, this feat no longer affects that individual dorje.</p>",
     "source": "dndtools",
     "source_book": "Psionics Handbook 3.0",
-    "source_page": "0",
+    "source_page": "26",
     "source_url": "https://dndtools.net/feats/psionics-handbook-30--46/master-dorje--1884/",
     "edition": "3.0",
     "source_site": "dndtools.net",
     "required_for": [],
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "PsiHB"
+    "book_id": "PsiHB",
+    "page_printed_en": 26
   },
   {
     "name": "Master Legacy",
@@ -40248,17 +40260,18 @@
     "desc_html": "<p>You can make exceptionally strong psionic attacks.</p>\n<p><strong>Prerequisite:</strong> CHA 13,</p>\n<p><strong>Benefit:</strong></p>\n<p>You deal +1 ability damage on a successful psionic attack when you pay the cost of the psionic attack t 3 power points. You decide whether or not to pay the extra cost after determining the failure or success of your psionic attack to breach the defender&#39;s will save.</p>\n<p><strong>Special:</strong> You can gain this feat multiple times, each time gaining the potential to deal bonus damage equal to the previous damage bonus + 1, but at a cost equal to the previous cost plus 8 power points. You decide what increment of bonus damage to deal within the range granted by gaining this feat multiple times. For instance, if Ialdabode took Mental Adversary twice, he could deal +2 ability damage if he pays 11 power points, or deal +1 ability damage for a cost of 3 power points.</p>",
     "source": "dndtools",
     "source_book": "Psionics Handbook 3.0",
-    "source_page": "0",
+    "source_page": "27",
     "source_url": "https://dndtools.net/feats/psionics-handbook-30--46/mental-adversary--1921/",
     "edition": "3.0",
     "source_site": "dndtools.net",
     "required_for": [
       "Disarm Mind"
     ],
-    "reference": "p. 0",
+    "reference": "p. 27",
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "PsiHB"
+    "book_id": "PsiHB",
+    "page_printed_en": 27
   },
   {
     "name": "Mental Juggernaut",
@@ -40423,15 +40436,16 @@
     "desc_html": "<p>You supplement your craft with psionic inspiration.</p>\n<p><strong>Prerequisite:</strong> Any item creation feat,</p>\n<p><strong>Benefit:</strong></p>\n<p>Each time you take this feat, choose one item creation feat you know. When determining your cost in XP and raw materials for creating items with this feat, multiply the base price by 75%.</p>\n<p><strong>Special:</strong> You may gain this feat multiple times. Each time you take the feat, it applies to a new item creation feat.</p>",
     "source": "dndtools",
     "source_book": "Psionics Handbook 3.0",
-    "source_page": "0",
+    "source_page": "27",
     "source_url": "https://dndtools.net/feats/psionics-handbook-30--46/metacreative--1929/",
     "edition": "3.0",
     "source_site": "dndtools.net",
     "required_for": [],
-    "reference": "p. 0",
+    "reference": "p. 27",
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "PsiHB"
+    "book_id": "PsiHB",
+    "page_printed_en": 27
   },
   {
     "name": "Metallurgy",
@@ -41033,14 +41047,15 @@
     "desc_html": "<p>You can punish psionic attackers.</p>\n<p><strong>Prerequisite:</strong> Psychic Bastion (PsH3_) ,</p>\n<p><strong>Benefit:</strong></p>\n<p>You deplete a number of power points equal to 10 + your Charisma modifier from your attacking opponent on any psionic attack that deals 1 or more ability damage to you. Against freely manifested attack modes, Mind Trap deals back ability score damage equal in type and amount plus 2 to that dealt you, against which your opponent may not raise defense modes. To do so, you must pay power points equal to the cost of the psionic defense + 3. You decide whether or not to pay the extra cost after discovering the failure or success of your opponent&#39;s psionic attack to deal ability damage</p>",
     "source": "dndtools",
     "source_book": "Psionics Handbook 3.0",
-    "source_page": "0",
+    "source_page": "27",
     "source_url": "https://dndtools.net/feats/psionics-handbook-30--46/mind-trap--1958/",
     "edition": "3.0",
     "source_site": "dndtools.net",
     "required_for": [],
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "PsiHB"
+    "book_id": "PsiHB",
+    "page_printed_en": 27
   },
   {
     "name": "Mind Weapon",
@@ -41723,7 +41738,7 @@
     "desc_html": "<p><strong>Prerequisite:</strong> Ride 1 rank.</p>\n<p>\n<strong>Benefit:</strong> Once per round when your mount is hit in combat, you may attempt a Ride check (as a\n      reaction) to negate the hit. The hit is negated if your Ride check result is greater than the opponent’s attack\n      roll. (Essentially, the Ride check result becomes the mount’s Armor Class if it’s higher than the mount’s regular\n      AC.)\n    </p>\n<p><strong>Special:</strong> A fighter may select Mounted Combat as one of his fighter bonus feats.</p>",
     "source": "SRD",
     "source_book": "Player's Handbook v.3.5",
-    "source_page": "83",
+    "source_page": "98",
     "source_url": "https://dndtools.net/feats/players-handbook-v35--6/mounted-combat--1992/",
     "edition": "3.5",
     "source_site": "dndtools.net",
@@ -41741,11 +41756,11 @@
       "Knight Of The Lolth",
       "Tremendous Charge"
     ],
-    "reference": "p. 83",
+    "reference": "p. 98",
     "language": "en",
     "text_origin": "official_en",
     "book_id": "PH",
-    "page_printed_en": 83
+    "page_printed_en": 98
   },
   {
     "name": "Mounted Mobility",
@@ -44783,14 +44798,15 @@
     "desc_html": "<p>You make one of your powers last all day.</p>\n<p><strong>Prerequisite:</strong> Extend Power (PsH3_) ,</p>\n<p><strong>Benefit:</strong></p>\n<p>A persistent power has a duration of 24 hours. The persistent power must have a personal range or a fixed range; you can&#39;t use this feat on a power with a variable range, or on a power with an instantaneous duration. Note that you must concentrate on some powers to use their effects (for example, detect psionics and detect thoughts); concentration on such a power is a standard action that does not provoke an attack of opportunity. A persistent power costs a number of power points equal to its standard cost + 8.</p>",
     "source": "dndtools",
     "source_book": "Psionics Handbook 3.0",
-    "source_page": "0",
+    "source_page": "27",
     "source_url": "https://dndtools.net/feats/psionics-handbook-30--46/persistent-power--2138/",
     "edition": "3.0",
     "source_site": "dndtools.net",
     "required_for": [],
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "PsiHB"
+    "book_id": "PsiHB",
+    "page_printed_en": 27
   },
   {
     "name": "Persistent Refusal",
@@ -46509,15 +46525,16 @@
     "desc_html": "<p>You can make power-enhanced attacks of opportunity.</p>\n<p><strong>Prerequisite:</strong> Psionic Fist (PsH3_) , STR 13,</p>\n<p><strong>Benefit:</strong></p>\n<p>You can make attacks of opportunity using any power you know with a range of touch, if you have at least one hand free. The Power Touch attack of opportunity does not preclude the normal manifestation of a psionic power during the same round. The power used in conjunction with this feat costs a number of power points equal to its standard cost + 2.</p>\n<p><strong>Normal:</strong> Attacks of opportunity do not involve casting spells or manifesting powers.</p>\n<p><strong>Special:</strong> Possession of the Quicken Power feat reduces the extra cost of Power Touch to 0 power points (you still must pay the standard cost for the power used in the attack of opportunity).</p>",
     "source": "dndtools",
     "source_book": "Psionics Handbook 3.0",
-    "source_page": "0",
+    "source_page": "27",
     "source_url": "https://dndtools.net/feats/psionics-handbook-30--46/power-touch--2219/",
     "edition": "3.0",
     "source_site": "dndtools.net",
     "required_for": [],
-    "reference": "p. 0",
+    "reference": "p. 27",
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "PsiHB"
+    "book_id": "PsiHB",
+    "page_printed_en": 27
   },
   {
     "name": "Power in the Blood",
@@ -47975,17 +47992,18 @@
     "desc_html": "<p>You can raise a fortified defense against psionic attacks.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain +1 mental hardness against a foe&#39;s successful psionic attack when you pay the cost of 3 power points. You decide whether or not to pay the cost after determining the failure or success of the psionic attack to breach your Will save.</p>\n<p><strong>Special:</strong> You can gain this feat multiple times, each time gaining bonus mental hardness equal to the previous bonus + 1, but you must pay a cost equal to the previous cost + 8. You decide what mental hardness increment to use within the range granted by gaining this feat multiple times.</p>",
     "source": "dndtools",
     "source_book": "Psionics Handbook 3.0",
-    "source_page": "0",
+    "source_page": "28",
     "source_url": "https://dndtools.net/feats/psionics-handbook-30--46/psychic-bastion--2295/",
     "edition": "3.0",
     "source_site": "dndtools.net",
     "required_for": [
       "Mind Trap"
     ],
-    "reference": "p. 0",
+    "reference": "p. 28",
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "PsiHB"
+    "book_id": "PsiHB",
+    "page_printed_en": 28
   },
   {
     "name": "Psychic Luck",
@@ -48108,14 +48126,15 @@
     "desc_html": "<p>Your knowledge of the mind gives you influence with others.</p>\n<p><strong>Prerequisite:</strong> CHA 13,</p>\n<p><strong>Benefit:</strong></p>\n<p>You get a +2 bonus on all Diplomacy, Bluff, and Intimidate checks against living humanoids with an Intelligence score of 4 or higher. You get the same +2 bonus on Charisma checks used to influence or interact with living humanoids having an Intelligence score of 4 or higher</p>",
     "source": "dndtools",
     "source_book": "Psionics Handbook 3.0",
-    "source_page": "0",
+    "source_page": "29",
     "source_url": "https://dndtools.net/feats/psionics-handbook-30--46/psychoanalyst--2301/",
     "edition": "3.0",
     "source_site": "dndtools.net",
     "required_for": [],
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "PsiHB"
+    "book_id": "PsiHB",
+    "page_printed_en": 29
   },
   {
     "name": "Psymbiot",
@@ -53648,14 +53667,15 @@
     "desc_html": "<p>You gain the ability to shape a single soulmeld.</p>\n<p><strong>Prerequisite:</strong> CON 13,</p>\n<p><strong>Benefit:</strong></p>\n<p>When this feat is selected, choose a soulmeld from any class&#39;s soulmeld list. You can shape that soulmeld using the normal meldshaping rules (see page 49). Once chosen, the soulmeld granted by this feat can never be changed. Your meldshaper level for this soulmeld is equal to one-half your character level.</p>\n\n\n\n\t<p>If you have essentia, you can invest essentia in the soulmeld as normal. See Table 2?1: Essentia Capacity on page 19 to determine the soulmeld&#39;s essentia capacity.</p>\n\n\n\n\t<p>If you have the ability to bind a soulmeld to a chakra, you can bind this soulmeld to any chakra available to you (as long as the soulmeld can be bound to that chakra).</p\n<p><strong>Special:</strong> You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, choose a new soulmeld.</p>",
     "source": "dndtools",
     "source_book": "Magic of Incarnum",
-    "source_page": "",
+    "source_page": "40",
     "source_url": "https://dndtools.net/feats/magic-of-incarnum--74/shape-soulmeld--3192/",
     "edition": "3.5",
     "source_site": "dndtools.net",
     "required_for": [],
     "language": "en",
     "text_origin": "unknown",
-    "book_id": "MoI"
+    "book_id": "MoI",
+    "page_printed_en": 40
   },
   {
     "name": "Shaped Splash",
@@ -57253,18 +57273,18 @@
     "desc_html": "<p>You can convert your breath weapon into a spread effect.</p>\n<p><strong>Prerequisite:</strong> Shape Breath (Dr) , CON 15, breath weapon, size Small or larger,</p>\n<p><strong>Benefit:</strong></p>\n<p>You can modify your breath weapon so that it fills a spread centered on your head instead of taking its normal shape. The radius of the spread depends on your size, as shown below.</p>\n\n\n\n\t<table>\n\n\t\t<tr>\n\n\t\t\t<th>Creature Size </th>\n\n\t\t\t<th>Spread Radius </th>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> Small </td>\n\n\t\t\t<td> 10 ft. </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> Medium </td>\n\n\t\t\t<td> 15 ft. </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> Large </td>\n\n\t\t\t<td> 20 ft. </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> Huge </td>\n\n\t\t\t<td> 25 ft. </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> Gargantuan </td>\n\n\t\t\t<td> 30 ft. </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> Colossal </td>\n\n\t\t\t<td> 35 ft. </td>\n\n\t\t</tr>\n\n\t</table>\n\n\n\n\t<p>When you use this feat, add +2 to the number of rounds you must wait before using your breath weapon again.</p>",
     "source": "dndtools",
     "source_book": "Draconomicon",
-    "source_page": "70",
+    "source_page": "74",
     "source_url": "https://dndtools.net/feats/draconomicon--92/spreading-breath--3221/",
     "edition": "3.5",
     "source_site": "dndtools.net",
     "required_for": [
       "Extend Spreading Breath"
     ],
-    "reference": "p. 70",
+    "reference": "p. 74",
     "language": "en",
     "text_origin": "unknown",
     "book_id": "Dr",
-    "page_printed_en": 70
+    "page_printed_en": 74
   },
   {
     "name": "Spring Attack",
@@ -61881,16 +61901,16 @@
     "desc_html": "<p>You choose one power that you can attempt to manifest for free.</p>\n<p><strong>Prerequisite:</strong> Inner Strength (PsH3_) , Talented (PsH3_) , reserve power points (see below),</p>\n<p><strong>Benefit:</strong></p>\n<p>Choose any 0-, 1st-, 2nd-, or 3rd-level power you know. From now on you can attempt to trigger that power without paying its cost. To trigger a power, you must first satisfy the requirement of a power point reserve equal to or greater than what it would normally cost you to manifest the power. Then, make an ability check appropriate for the power&#39;s discipline (for instance, you would make a Charisma check for charm person). If you meet or exceed the ability check DC (see below), the power is manifested normally with no power point cost. If you fail the check, you are forced to pay its cost, but the power is still manifested normally. You can&#39;t use Trigger Power in conjunction with psionic attack or defense modes. DCs for the ability check are determined by level: 0-level, 11; 1st level, 13; 2nd level, 15; and 3rd level, 17.</p>\n<p><strong>Special:</strong> You can take this feat multiple times, each time using it for a new triggered power.</p>",
     "source": "dndtools",
     "source_book": "Psionics Handbook 3.0",
-    "source_page": "145",
+    "source_page": "30",
     "source_url": "https://dndtools.net/feats/psionics-handbook-30--46/trigger-power--2971/",
     "edition": "3.0",
     "source_site": "dndtools.net",
     "required_for": [],
-    "reference": "p. 145",
+    "reference": "p. 30",
     "language": "en",
     "text_origin": "unknown",
     "book_id": "PsiHB",
-    "page_printed_en": 145
+    "page_printed_en": 30
   },
   {
     "name": "Trivial Knowledge",
