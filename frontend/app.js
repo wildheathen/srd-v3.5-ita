@@ -254,26 +254,67 @@ function clearAllDataCache() {
   dataCache = {};
 }
 
+// ── Routing: indirizzi con hash (#/mostri/troll) ─────────────────────────
+// Funziona su GitHub Pages senza server. Lo slug è quello inglese: non cambia con la lingua.
+const ROUTE_SECTIONS = {
+  spells: 'incantesimi', prepared: 'preparati', feats: 'talenti', learned: 'appresi', skills: 'abilita',
+  classes: 'classi', races: 'razze', equipment: 'equipaggiamento', monsters: 'mostri', rules: 'regole',
+  'translation-status': 'traduzioni',
+};
+const ROUTE_DEFAULT_TAB = 'spells';
+let applyingRoute = 0;      // > 0 mentre l'app segue l'indirizzo: non deve riscriverlo
+
+// '#/mostri/troll' → { tab: 'monsters', slug: 'troll' }. Hash vuoto o sezione ignota → sezione predefinita.
+// Hash che non è un percorso (es. '#main') → null: non è affare nostro.
+function parseHash(hash) {
+  const h = String(hash || '');
+  if (h !== '' && h !== '#' && !h.startsWith('#/')) return null;
+  const [name, rest] = h.replace(/^#\/?/, '').split('/');
+  const key = (name || '').toLowerCase();
+  const tab = Object.keys(ROUTE_SECTIONS).find((k) => ROUTE_SECTIONS[k] === key || k === key) || null;
+  if (!tab) return { tab: ROUTE_DEFAULT_TAB, slug: null };
+  let slug = null;
+  if (rest) { try { slug = decodeURIComponent(rest); } catch (e) { slug = null; } }
+  return { tab, slug: slug || null };
+}
+
+function buildHash(tab, slug) {
+  const name = ROUTE_SECTIONS[tab];
+  if (!name) return '';
+  return '#/' + name + (slug ? '/' + encodeURIComponent(slug) : '');
+}
+// ── fine routing ─────────────────────────────────────────────────────────
+
 // ── Tab switching ────────────────────────────────────────────────────────
+
+// Cambiare sezione sostituisce l'indirizzo (replaceState): niente passo vuoto nella cronologia.
+function activateTab(tab) {
+  const btn = document.querySelector(`.tab[data-tab="${tab}"]`);
+  if (!btn) return false;
+  const prev = document.querySelector('.tab.active');
+  if (prev) {
+    prev.classList.remove('active');
+    prev.setAttribute('aria-selected', 'false');
+  }
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
+  currentTab = tab;
+  document.body.dataset.tab = currentTab;
+  searchInput.value = '';
+  searchClear.classList.add('hidden');
+  detailPanel.classList.add('hidden');
+  if (!applyingRoute) history.replaceState(null, '', buildHash(currentTab));
+  setMoreOpen(false);
+  syncBottomBar();
+  const hideSearch = currentTab === 'prepared' || currentTab === 'learned' || currentTab === 'translation-status';
+  searchInput.closest('.search-wrapper').style.display = hideSearch ? 'none' : '';
+  buildFilters();
+  return true;
+}
 
 document.querySelectorAll('.tab').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const prev = document.querySelector('.tab.active');
-    prev.classList.remove('active');
-    prev.setAttribute('aria-selected', 'false');
-    btn.classList.add('active');
-    btn.setAttribute('aria-selected', 'true');
-    currentTab = btn.dataset.tab;
-    document.body.dataset.tab = currentTab;
-    searchInput.value = '';
-    searchClear.classList.add('hidden');
-    detailPanel.classList.add('hidden');
-    forgetDetailHistory();
-    setMoreOpen(false);
-    syncBottomBar();
-    const hideSearch = currentTab === 'prepared' || currentTab === 'learned' || currentTab === 'translation-status';
-    searchInput.closest('.search-wrapper').style.display = hideSearch ? 'none' : '';
-    buildFilters();
+    activateTab(btn.dataset.tab);
     renderResults();
   });
 });
@@ -325,7 +366,12 @@ function initLangSwitcher() {
         if (item) showDetail(item, sourceTab);
       } else {
         item = vsFilteredData.find(d => d.slug === prevSlug);
-        if (item) {
+        // a linked entry may be hidden by a filter (e.g. 3.0): the detail stays
+        if (!item) {
+          const all = await loadData(currentTab);
+          item = all ? all.find(d => d.slug === prevSlug) : null;
+          if (item) showDetail(item);
+        } else {
           showDetail(item);
           // Scroll virtual list to bring the item into view
           const dataIdx = vsFilteredData.indexOf(item);
@@ -1471,6 +1517,7 @@ function showDetail(item, overrideTab) {
       <button type="button" class="detail-back"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span>${esc(backLabel)}</span></button>
       <span class="detail-head-title">${esc(item.name)}</span>
       <span class="detail-actions"></span>
+      <button type="button" class="btn on-felt detail-copy" title="${t('detail.copy_link_title')}">${t('detail.copy_link')}</button>
       <button type="button" class="detail-close" aria-label="${t('detail.close')}" title="${t('detail.close')}"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <article class="card" style="--sc:${cardColor(item, tab)}">${renderDetail(item, tab)}</article>`;
@@ -1485,9 +1532,17 @@ function showDetail(item, overrideTab) {
   refreshDetailActions();
   detailPanel.querySelector('.detail-close').addEventListener('click', () => closeDetail());
   detailPanel.querySelector('.detail-back').addEventListener('click', () => closeDetail());
+  detailPanel.querySelector('.detail-copy').addEventListener('click', copyDetailLink);
   detailPanel.scrollTop = 0;
-  // The phone's Back button closes the detail instead of leaving the app
-  if (!(history.state && history.state.cbDetail)) history.pushState({ cbDetail: true }, '');
+  // The entry has its own address; the phone's Back button closes the detail instead of leaving the app.
+  // Opening another entry while one is open replaces the address; following the address (applyRoute) never writes it.
+  if (!applyingRoute) {
+    const h = buildHash(tab, item.slug);
+    if (location.hash !== h) {
+      if (history.state && history.state.cbDetail) history.replaceState({ cbDetail: true }, '', h);
+      else history.pushState({ cbDetail: true }, '', h);
+    }
+  }
   // On the phone the detail replaces the list: start at the top, focus the back button
   if (window.matchMedia('(max-width: 959px)').matches) {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1544,7 +1599,10 @@ function closeDetail({ viaHistory = false } = {}) {
   detailPanel.classList.add('hidden');
   detailItem = null;
   detailTab = null;
-  if (!viaHistory && history.state && history.state.cbDetail) history.back();
+  if (!viaHistory) {
+    if (history.state && history.state.cbDetail) history.back();
+    else if (wasOpen && parseHash(location.hash)?.slug) history.replaceState(null, '', buildHash(currentTab));
+  }
   if (!wasOpen) return;
   // After closing on the phone the list is visible again: vsRenderVisible may have been a no-op while hidden.
   vsLastRange = null;
@@ -1555,9 +1613,26 @@ function closeDetail({ viaHistory = false } = {}) {
   });
 }
 
-// Switching section leaves the detail closed: the history entry no longer opens anything
-function forgetDetailHistory() {
-  if (history.state && history.state.cbDetail) history.replaceState(null, '');
+// "Copia link": the address of the open entry, built from the page address without its hash
+function copyDetailLink() {
+  if (!detailItem) return;
+  const url = location.href.split('#')[0] + buildHash(detailTab, detailItem.slug);
+  const done = () => showUndoToast(t('toast.link_copied'));
+  const failed = () => showUndoToast(t('toast.link_failed', { url }));
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done, failed);
+    return;
+  }
+  const ta = document.createElement('textarea');
+  ta.value = url;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  ta.remove();
+  (ok ? done : failed)();
 }
 
 function renderDetail(item, tab) {
@@ -2557,12 +2632,41 @@ async function renderSidePanel() {
 
 // ── Back button and Esc ──────────────────────────────────────────────────
 
-function initHistory() {
-  window.addEventListener('popstate', () => {
-    if (!detailPanel.classList.contains('hidden') && !(history.state && history.state.cbDetail)) {
-      closeDetail({ viaHistory: true });
+// Sections with no entries of their own: a slug in the address is ignored there
+const ROUTE_LIST_ONLY = new Set(['prepared', 'learned', 'translation-status']);
+
+async function findRouteItem(route) {
+  if (!route.slug || ROUTE_LIST_ONLY.has(route.tab)) return null;
+  const data = await loadData(route.tab, { quiet: true });
+  return (data && data.find((d) => d.slug === route.slug)) || null;
+}
+
+// The address changed (Back/Forward, edited by hand): open the section and the entry it names.
+async function applyRoute() {
+  const route = parseHash(location.hash);
+  if (!route) return;
+  applyingRoute++;
+  try {
+    if (route.tab !== currentTab) {
+      activateTab(route.tab);
+      await renderResults();
     }
-  });
+    const open = !detailPanel.classList.contains('hidden');
+    const item = await findRouteItem(route);
+    if (!item) {
+      if (open) closeDetail({ viaHistory: true });
+      if (route.slug) history.replaceState(null, '', buildHash(route.tab)); // unknown entry: the section only
+    } else if (!(open && detailTab === route.tab && detailPanel.dataset.activeSlug === item.slug)) {
+      showDetail(item, route.tab);
+    }
+  } finally {
+    applyingRoute--;
+  }
+}
+
+function initHistory() {
+  // popstate also fires when the hash is edited by hand
+  window.addEventListener('popstate', applyRoute);
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (document.body.classList.contains('more-open')) { setMoreOpen(false); return; }
@@ -2586,9 +2690,18 @@ async function initApp() {
   initFiltersToggle();
   initSidePanel();
   initHistory();
+  // Opened on an address: start on that section, then on that entry
+  const route = parseHash(location.hash);
+  if (route && route.tab !== currentTab) { applyingRoute++; activateTab(route.tab); applyingRoute--; }
   buildFilters();
   await renderResults();
   renderSidePanel();
+  if (route && route.slug) {
+    // the section gets its own entry below the detail: Back closes the detail, a second Back leaves the app
+    history.replaceState(null, '', buildHash(route.tab));
+    const item = await findRouteItem(route);
+    if (item) showDetail(item, route.tab);
+  }
   updateContentHeight();
   window.addEventListener('resize', updateContentHeight);
 }

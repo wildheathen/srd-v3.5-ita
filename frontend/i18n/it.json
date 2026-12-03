@@ -229,5 +229,9 @@
   "equip.Armor Check Penalty": "Penalità di armatura alla prova",
   "equip.Arcane Spell Failure Chance": "Fallimento incantesimi arcani",
   "equip.Speed (30 ft.)": "Velocità (9 m)",
-  "equip.Speed (20 ft.)": "Velocità (6 m)"
+  "equip.Speed (20 ft.)": "Velocità (6 m)",
+  "detail.copy_link": "Copia link",
+  "detail.copy_link_title": "Copia il link a questa voce",
+  "toast.link_copied": "Link copiato",
+  "toast.link_failed": "Non riesco a copiare: ${url}"
 }

@@ -22,6 +22,11 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - «GS» al posto di «CR» in italiano; stringhe che erano fisse in inglese («Skill Trick», «Yes/No», «(trained)», errore dello stato traduzioni) passate a i18n.
 
 ### Aggiunto
+- Link diretti alle voci (#36): ogni voce ha un indirizzo con hash (`#/mostri/troll`, `#/incantesimi/fireball`; lo slug è quello inglese, uguale in ogni lingua).
+  - L'app si apre sulla sezione e sulla voce dell'indirizzo, anche quando l'hash cambia (Indietro/Avanti, indirizzo scritto a mano); una voce inesistente apre solo la sezione.
+  - Aprire una voce scrive l'indirizzo, cambiare sezione lo sostituisce: niente passi vuoti; Indietro chiude il dettaglio, un secondo Indietro esce.
+  - Pulsante «Copia link» nella testata del dettaglio.
+  - Test in `tests/test_routing.py`.
 - Bozze delle issue rimaste fuori dal restyling (`docs/issue-bozze/`): caratteri corrotti nei dati, doppioni nei filtri, link alle voci, indice delle Regole, uso offline, valori dei campi in inglese, rimandi tra incantesimi, filtri persi al cambio sezione, rilievi minori.
 - Il tasto Indietro del telefono ed Esc chiudono il dettaglio.
 - Preparati:

@@ -229,5 +229,9 @@
   "equip.Armor Check Penalty": "Armor Check Penalty",
   "equip.Arcane Spell Failure Chance": "Arcane Spell Failure Chance",
   "equip.Speed (30 ft.)": "Speed (30 ft.)",
-  "equip.Speed (20 ft.)": "Speed (20 ft.)"
+  "equip.Speed (20 ft.)": "Speed (20 ft.)",
+  "detail.copy_link": "Copy link",
+  "detail.copy_link_title": "Copy the link to this entry",
+  "toast.link_copied": "Link copied",
+  "toast.link_failed": "Could not copy: ${url}"
 }
