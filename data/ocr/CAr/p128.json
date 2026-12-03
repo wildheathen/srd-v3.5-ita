@@ -1,0 +1,17 @@
+{
+ "book_id": "CAr",
+ "page_pdf": 128,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 16.6,
+ "output_tokens": 196,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![A full-page illustration of a woman in traditional Chinese attire, holding a staff, with a man on a horse in the foreground.](dea6e6c9d8dce667b67fde96a9bad62b_2_img.webp)A full-page illustration in a traditional Chinese style. The central figure is a woman with long, dark hair in a high bun, wearing a red and gold patterned robe with a large, ornate gold collar. She holds a long wooden staff with a decorative golden head. In the foreground, a man in a white and black robe is riding a brown horse, holding a sword. The background shows a misty forest with green pine trees. The style is reminiscent of traditional Chinese ink wash painting with vibrant colors.",
+ "raw_output": "<div data-bbox=\"758 68 850 87\" data-label=\"Page-Header\"><p>Taglia gigante</p></div><div data-bbox=\"10 10 990 990\" data-label=\"Image\"><img alt=\"A full-page illustration of a woman in traditional Chinese attire, holding a staff, with a man on a horse in the foreground.\"/>A full-page illustration in a traditional Chinese style. The central figure is a woman with long, dark hair in a high bun, wearing a red and gold patterned robe with a large, ornate gold collar. She holds a long wooden staff with a decorative golden head. In the foreground, a man in a white and black robe is riding a brown horse, holding a sword. The background shows a misty forest with green pine trees. The style is reminiscent of traditional Chinese ink wash painting with vibrant colors.</div>"
+}

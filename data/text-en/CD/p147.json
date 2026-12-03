@@ -1,0 +1,17 @@
+{
+ "book_id": "CD",
+ "page_pdf": 147,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 16.1,
+ "output_tokens": 632,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "# Temple Main Floor and Terraces\n\n同觀于凝香閣\n\nCHAPTER 7  \nDOMAINS AND  \nSPELLS\n\nA detailed floor plan of the temple's ground level. It features a large outer square with a grid. Inside, there is a central rectangular area with a circular emblem. To the left, a staircase leads up. The plan is marked with several black dots and circles. An arrow points from the label 'Ground Level' to the plan.\n\nGround Level\n\n![Side view of the temple structure.](5cc53113c65ad8aeb8d3204436a6f105_5_img.webp)\n\nA side-view illustration of the temple. It shows a two-story structure with a central statue. The upper level has a balcony with a balustrade. The lower level is a solid base. An arrow points from the label 'Balustrade' to the railing on the upper level.\n\nBalustrade\n\nSide View\n\nA floor plan of the first terrace. It shows a rectangular area with a grid. In the center, there is a rectangular area labeled 'Open'. To the left and right, there are staircases. The plan is marked with black dots and circles.\n\nOpen\n\nFirst Terrace\n\nA scale bar showing a 5-foot segment and a 2.5-foot segment.\n\n5 feet\n\n2.5 feet\n\n![Red square seal.](5cc53113c65ad8aeb8d3204436a6f105_8_img.webp)\n\nA red square seal, likely a publisher's or artist's mark.",
+ "raw_output": "<div data-bbox=\"263 104 672 131\" data-label=\"Section-Header\"><h1>Temple Main Floor and Terraces</h1></div><div data-bbox=\"795 120 865 435\" data-label=\"Text\"><p>同觀于凝香閣</p></div><div data-bbox=\"925 215 985 310\" data-label=\"Text\"><p>CHAPTER 7<br/>DOMAINS AND<br/>SPELLS</p></div><div data-bbox=\"68 149 519 543\" data-label=\"Diagram\"><img alt=\"Ground Level floor plan of the temple.\"/><p>A detailed floor plan of the temple's ground level. It features a large outer square with a grid. Inside, there is a central rectangular area with a circular emblem. To the left, a staircase leads up. The plan is marked with several black dots and circles. An arrow points from the label 'Ground Level' to the plan.</p><p>Ground Level</p></div><div data-bbox=\"500 393 886 668\" data-label=\"Image\"><img alt=\"Side view of the temple structure.\"/><p>A side-view illustration of the temple. It shows a two-story structure with a central statue. The upper level has a balcony with a balustrade. The lower level is a solid base. An arrow points from the label 'Balustrade' to the railing on the upper level.</p><p>Balustrade</p><p>Side View</p></div><div data-bbox=\"118 660 470 860\" data-label=\"Diagram\"><img alt=\"First Terrace floor plan.\"/><p>A floor plan of the first terrace. It shows a rectangular area with a grid. In the center, there is a rectangular area labeled 'Open'. To the left and right, there are staircases. The plan is marked with black dots and circles.</p><p>Open</p><p>First Terrace</p></div><div data-bbox=\"635 788 735 835\" data-label=\"Diagram\"><img alt=\"Scale bar for the floor plans.\"/><p>A scale bar showing a 5-foot segment and a 2.5-foot segment.</p><p>5 feet</p><p>2.5 feet</p></div><div data-bbox=\"795 865 840 900\" data-label=\"Image\"><img alt=\"Red square seal.\"/><p>A red square seal, likely a publisher's or artist's mark.</p></div><div data-bbox=\"925 930 995 965\" data-label=\"Page-Footer\"><p>147</p></div>"
+}

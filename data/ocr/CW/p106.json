@@ -1,0 +1,17 @@
+{
+ "book_id": "CW",
+ "page_pdf": 106,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 29.5,
+ "output_tokens": 353,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "*Il talento Resistenza Divina di questo paladino protegge parzialmente te e i suoi alleati dai danni del fuoco.*\n\n![A dynamic fantasy illustration of a paladin in blue plate armor blocking a massive fireball from a dragon. A rogue is in the foreground, and another warrior is in the background. The scene is filled with intense orange and yellow flames.](2f6a1f6437a5af0ac91641ed341f0836_2_img.webp)A dynamic fantasy illustration depicting a battle scene. In the center, a paladin clad in blue plate armor and a green cape is shown in a dynamic pose, blocking a massive, glowing orange and yellow fireball with a large, light-colored shield. The fireball is being launched from the mouth of a large, red, scaly dragon that dominates the upper left portion of the frame. The dragon has a fierce expression and sharp teeth. In the foreground, a character with blonde hair and a green tunic is seen from behind, looking towards the action. To the right, another warrior in dark armor is partially visible, holding a sword. The background is a dark, rocky landscape with a large, red, spiky structure on the right. The overall atmosphere is intense and action-packed, with a strong emphasis on the clash of light and fire.\n\n*Tom Spencer 03*",
+ "raw_output": "<div data-bbox=\"611 113 865 153\" data-label=\"Text\"><p><i>Il talento Resistenza Divina di questo paladino protegge parzialmente te e i suoi alleati dai danni del fuoco.</i></p></div><div data-bbox=\"0 0 1000 1000\" data-label=\"Image\"><img alt=\"A dynamic fantasy illustration of a paladin in blue plate armor blocking a massive fireball from a dragon. A rogue is in the foreground, and another warrior is in the background. The scene is filled with intense orange and yellow flames.\"/>A dynamic fantasy illustration depicting a battle scene. In the center, a paladin clad in blue plate armor and a green cape is shown in a dynamic pose, blocking a massive, glowing orange and yellow fireball with a large, light-colored shield. The fireball is being launched from the mouth of a large, red, scaly dragon that dominates the upper left portion of the frame. The dragon has a fierce expression and sharp teeth. In the foreground, a character with blonde hair and a green tunic is seen from behind, looking towards the action. To the right, another warrior in dark armor is partially visible, holding a sword. The background is a dark, rocky landscape with a large, red, spiky structure on the right. The overall atmosphere is intense and action-packed, with a strong emphasis on the clash of light and fire.</div><div data-bbox=\"820 950 995 985\" data-label=\"Text\"><p><i>Tom Spencer 03</i></p></div>"
+}

@@ -1,0 +1,17 @@
+{
+ "book_id": "CD",
+ "page_pdf": 0,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 40.3,
+ "output_tokens": 238,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons logo with a sword graphic and the word 'Supplemento'.](3c5432d36ec0b6144d89154ce24f20a8_1_img.webp)\n\n# PERFETTO SACERDOTE\n\nGuida alla magia divina per tutte le classi\n\n![Illustration of a Cleric in white robes casting a divine spell, surrounded by golden energy bolts, framed by a decorative border with gemstones.](3c5432d36ec0b6144d89154ce24f20a8_4_img.webp)\n\nDavid Noonan",
+ "raw_output": "<div data-bbox=\"225 75 830 195\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons logo with a sword graphic and the word 'Supplemento'.\"/></div><div data-bbox=\"270 220 775 345\" data-label=\"Section-Header\"><h1>PERFETTO<br/>SACERDOTE</h1></div><div data-bbox=\"245 340 805 375\" data-label=\"Text\"><p>Guida alla magia divina per tutte le classi</p></div><div data-bbox=\"225 365 840 900\" data-label=\"Image\"><img alt=\"Illustration of a Cleric in white robes casting a divine spell, surrounded by golden energy bolts, framed by a decorative border with gemstones.\"/></div><div data-bbox=\"430 905 630 935\" data-label=\"Text\"><p>David Noonan</p></div>"
+}

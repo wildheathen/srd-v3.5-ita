@@ -1,0 +1,17 @@
+{
+ "book_id": "CAr",
+ "page_pdf": 178,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 22.8,
+ "output_tokens": 283,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "*Duello di incantesimi su Avernus*\n\n![A dramatic fantasy illustration of a duel between a man and a woman in a hellish landscape.](e7265933112c33b7722190ac22e5b00e_2_img.webp)A dynamic fantasy illustration depicting a duel between a man and a woman in a hellish landscape. The man, on the left, has long white hair and wears a purple robe with gold trim. He is in a dynamic pose, holding a staff and casting a powerful purple energy beam that arcs through the air. The woman, on the right, has dark hair and wears a dark, form-fitting outfit with a purple hood. She is leaping into the air, her right arm extended to intercept the purple beam. The background is a dark, fiery landscape with jagged, red and orange rock formations and two large, glowing yellow and orange pillars of fire. In the foreground, two large, dark, spiky creatures are visible, one on the left and one on the right, both appearing to be in a state of aggression or combat. The overall style is reminiscent of classic fantasy art, with strong contrasts and vibrant colors.",
+ "raw_output": "<div data-bbox=\"388 88 588 102\" data-label=\"Text\"><p><i>Duello di incantesimi su Avernus</i></p></div><div data-bbox=\"10 10 980 990\" data-label=\"Image\"><img alt=\"A dramatic fantasy illustration of a duel between a man and a woman in a hellish landscape.\"/>A dynamic fantasy illustration depicting a duel between a man and a woman in a hellish landscape. The man, on the left, has long white hair and wears a purple robe with gold trim. He is in a dynamic pose, holding a staff and casting a powerful purple energy beam that arcs through the air. The woman, on the right, has dark hair and wears a dark, form-fitting outfit with a purple hood. She is leaping into the air, her right arm extended to intercept the purple beam. The background is a dark, fiery landscape with jagged, red and orange rock formations and two large, glowing yellow and orange pillars of fire. In the foreground, two large, dark, spiky creatures are visible, one on the left and one on the right, both appearing to be in a state of aggression or combat. The overall style is reminiscent of classic fantasy art, with strong contrasts and vibrant colors.</div>"
+}

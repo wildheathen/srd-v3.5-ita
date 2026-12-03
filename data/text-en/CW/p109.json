@@ -1,0 +1,17 @@
+{
+ "book_id": "CW",
+ "page_pdf": 109,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 7.1,
+ "output_tokens": 247,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "*This knight uses the Cavalry Charger feat to make a fell trample against a squad of orcs.*\n\n![A fantasy painting of a knight on a white horse charging a group of orcs under a full moon.](1285bcde92af630d5b8b7780a6382359_2_img.webp)A dynamic fantasy painting depicting a knight in full plate armor, mounted on a white horse, charging a group of orcs. The knight is in the center, leaning forward with a determined expression, holding a spiked chain aloft in his right hand. The white horse is rearing up, its legs extended as it tramples over the orcs. The orcs are shown in various states of defeat, some on the ground and others being trampled. The scene is set against a dark, moody sky with a large, bright full moon in the upper left. The painting style is expressive, with visible brushstrokes and a rich color palette dominated by reds, browns, and whites.",
+ "raw_output": "<div data-bbox=\"586 65 885 98\" data-label=\"Text\"><p><i>This knight uses the Cavalry Charger feat to make a fell trample against a squad of orcs.</i></p></div><div data-bbox=\"0 0 1000 1000\" data-label=\"Image\"><img alt=\"A fantasy painting of a knight on a white horse charging a group of orcs under a full moon.\"/>A dynamic fantasy painting depicting a knight in full plate armor, mounted on a white horse, charging a group of orcs. The knight is in the center, leaning forward with a determined expression, holding a spiked chain aloft in his right hand. The white horse is rearing up, its legs extended as it tramples over the orcs. The orcs are shown in various states of defeat, some on the ground and others being trampled. The scene is set against a dark, moody sky with a large, bright full moon in the upper left. The painting style is expressive, with visible brushstrokes and a rich color palette dominated by reds, browns, and whites.</div>"
+}

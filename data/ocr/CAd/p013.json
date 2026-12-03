@@ -1,0 +1,17 @@
+{
+ "book_id": "CAd",
+ "page_pdf": 13,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 39.4,
+ "output_tokens": 269,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![A fantasy illustration of three adventurers facing a giant green-skinned monster in a stone dungeon.](a956b7ed9029e0fd3685f41578358cb1_1_img.webp)A detailed fantasy illustration depicting a dramatic scene in a stone dungeon. On the left, a massive, green-skinned monster with long, white hair and a skull tattoo on its shoulder looms over a wooden platform. It holds a large, bloody bone in its right hand and a sword in its left. In the center, a small, dark-skinned man in a green tunic and yellow cloak looks up in fear. On the right, a female adventurer with blonde hair and a brown hooded cloak stands ready, holding a large axe. In the foreground, the backs of two other adventurers are visible: one with reddish-brown hair in a green and gold armor, and another with dark hair and a brown cloak. The setting is a stone-walled dungeon with a large chain hanging from the ceiling.\n\n*Tre avventurieri si alleano per avere migliori possibilità di sconfiggere un avversario poderoso*",
+ "raw_output": "<div data-bbox=\"16 12 980 979\" data-label=\"Image\"><img alt=\"A fantasy illustration of three adventurers facing a giant green-skinned monster in a stone dungeon.\"/>A detailed fantasy illustration depicting a dramatic scene in a stone dungeon. On the left, a massive, green-skinned monster with long, white hair and a skull tattoo on its shoulder looms over a wooden platform. It holds a large, bloody bone in its right hand and a sword in its left. In the center, a small, dark-skinned man in a green tunic and yellow cloak looks up in fear. On the right, a female adventurer with blonde hair and a brown hooded cloak stands ready, holding a large axe. In the foreground, the backs of two other adventurers are visible: one with reddish-brown hair in a green and gold armor, and another with dark hair and a brown cloak. The setting is a stone-walled dungeon with a large chain hanging from the ceiling.</div><div data-bbox=\"315 926 581 956\" data-label=\"Caption\"><p><i>Tre avventurieri si alleano per avere migliori possibilità di sconfiggere un avversario poderoso</i></p></div>"
+}

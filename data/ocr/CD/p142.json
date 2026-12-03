@@ -1,0 +1,17 @@
+{
+ "book_id": "CD",
+ "page_pdf": 142,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 15.4,
+ "output_tokens": 188,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![A fantasy illustration of a woman with white hair and a bird-like headpiece surrounded by various animals in a mountainous landscape.](0361e95f4da26cea20cc94b0c09c418f_1_img.webp)A detailed fantasy illustration featuring a central female figure with long, flowing white hair and a bird-like headpiece. She is dressed in a brown and green leather outfit with intricate details and a chain necklace. She is surrounded by various animals: a large brown bear on the left, a black and white wolf on the right, a small brown and black creature in the middle, and a large brown animal with antlers in the foreground. A white bird is flying in the upper right. The background shows a mountainous landscape with blue and purple hues. The artist's signature \"P. G. GÖNLER\" is visible in the bottom right corner.",
+ "raw_output": "<div data-bbox=\"55 0 1000 1000\" data-label=\"Image\"><img alt=\"A fantasy illustration of a woman with white hair and a bird-like headpiece surrounded by various animals in a mountainous landscape.\"/>A detailed fantasy illustration featuring a central female figure with long, flowing white hair and a bird-like headpiece. She is dressed in a brown and green leather outfit with intricate details and a chain necklace. She is surrounded by various animals: a large brown bear on the left, a black and white wolf on the right, a small brown and black creature in the middle, and a large brown animal with antlers in the foreground. A white bird is flying in the upper right. The background shows a mountainous landscape with blue and purple hues. The artist's signature \"P. G. GÖNLER\" is visible in the bottom right corner.</div>"
+}

@@ -1,0 +1,17 @@
+{
+ "book_id": "CAd",
+ "page_pdf": 35,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 21.6,
+ "output_tokens": 288,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "*Vadamar Lyrr,  \nun mago  \ndei pugnali incantati*\n\n*Zaadi Akanthas,  \nuna druida  \ndei pugnali incantati*\n\n![A fantasy illustration of two characters, Vadamar Lyrr and Zaadi Akanthas, standing in a dark, stone-walled environment. Vadamar Lyrr, on the left, is a man with short, light blue hair and pointed ears, wearing ornate silver and green armor. He holds a sword with a glowing green, lightning-like aura. Zaadi Akanthas, on the right, is a woman with long, dark hair and a beaded headpiece, wearing dark brown leather armor with silver accents. She holds a sword with a glowing green, flame-like aura. The background is dark and textured, suggesting a cave or ancient ruins. The artist's signature is visible in the bottom right corner.](86fe1f04b3bb0bf7f4e9c940ed8757e5_3_img.webp)",
+ "raw_output": "<div data-bbox=\"186 246 311 287\" data-label=\"Caption\"><p><i>Vadamar Lyrr,<br/>un mago<br/>dei pugnali incantati</i></p></div><div data-bbox=\"714 317 841 358\" data-label=\"Caption\"><p><i>Zaadi Akanthas,<br/>una druida<br/>dei pugnali incantati</i></p></div><div data-bbox=\"16 12 980 980\" data-label=\"Image\"><img alt=\"A fantasy illustration of two characters, Vadamar Lyrr and Zaadi Akanthas, standing in a dark, stone-walled environment. Vadamar Lyrr, on the left, is a man with short, light blue hair and pointed ears, wearing ornate silver and green armor. He holds a sword with a glowing green, lightning-like aura. Zaadi Akanthas, on the right, is a woman with long, dark hair and a beaded headpiece, wearing dark brown leather armor with silver accents. She holds a sword with a glowing green, flame-like aura. The background is dark and textured, suggesting a cave or ancient ruins. The artist's signature is visible in the bottom right corner.\"/></div>"
+}

@@ -1,0 +1,17 @@
+{
+ "book_id": "CS",
+ "page_pdf": 1,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 27.7,
+ "output_tokens": 282,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons logo featuring a sword and the text 'DUNGEONS DRAGONS®' in red and gold.](e1a19162556f2b718764226d01a9c5d1_1_img.webp)The logo for Dungeons & Dragons is centered at the top. It consists of a horizontal, gold-colored rectangular plate with a sword running through it. The sword has a dark handle and a silver blade. The word 'DUNGEONS' is written in a stylized, red, serif font above the sword, and 'DRAGONS®' is written below it in the same style. The entire logo is set against a light, textured background.\n\n# COMPLETE SCOUNDREL™\n\nA Player's Guide to Trickery and Ingenuity\n\nMike McArtor and F. Wesley Schneider",
+ "raw_output": "<div data-bbox=\"187 159 738 282\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons logo featuring a sword and the text 'DUNGEONS DRAGONS®' in red and gold.\"/>The logo for Dungeons &amp; Dragons is centered at the top. It consists of a horizontal, gold-colored rectangular plate with a sword running through it. The sword has a dark handle and a silver blade. The word 'DUNGEONS' is written in a stylized, red, serif font above the sword, and 'DRAGONS®' is written below it in the same style. The entire logo is set against a light, textured background.</div><div data-bbox=\"227 324 734 463\" data-label=\"Section-Header\"><h1>COMPLETE<br/>SCOUNDREL™</h1></div><div data-bbox=\"252 475 677 501\" data-label=\"Text\"><p>A Player's Guide to Trickery and Ingenuity</p></div><div data-bbox=\"235 810 683 837\" data-label=\"Text\"><p>Mike McArtor and F. Wesley Schneider</p></div>"
+}

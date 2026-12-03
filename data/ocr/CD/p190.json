@@ -1,0 +1,17 @@
+{
+ "book_id": "CD",
+ "page_pdf": 190,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 20.7,
+ "output_tokens": 301,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "Edizione Italiana prodotta in esclusiva su licenza dalla Twenty Five Edition s.r.l. - 43100 Parma - Italy  \nImpianti fotolito e stampa: Grafiche Cesina - Calendasco - PC (Italy)\n\n*Domande? Servizio Clienti*\n\n**0521.630320**\n\nVisita il sito web [www.25edition.it](http://www.25edition.it)",
+ "raw_output": "<div data-bbox=\"978 194 998 273\" data-label=\"Page-Header\">APPENDICE</div><div data-bbox=\"205 811 827 844\" data-label=\"Text\"><p>Edizione Italiana prodotta in esclusiva su licenza dalla Twenty Five Edition s.r.l. - 43100 Parma - Italy<br/>Impianti fotolito e stampa: Grafiche Cesina - Calendasco - PC (Italy)</p></div><div data-bbox=\"417 856 607 874\" data-label=\"Text\"><p><i>Domande? Servizio Clienti</i></p></div><div data-bbox=\"459 876 561 892\" data-label=\"Text\"><p><b>0521.630320</b></p></div><div data-bbox=\"391 913 630 931\" data-label=\"Text\"><p>Visita il sito web <a href=\"http://www.25edition.it\">www.25edition.it</a></p></div><div data-bbox=\"935 925 988 947\" data-label=\"Page-Footer\">191</div>"
+}

@@ -1,0 +1,17 @@
+{
+ "book_id": "CD",
+ "page_pdf": 8,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 37.9,
+ "output_tokens": 207,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![A dramatic fantasy illustration of a skeletal king and a warrior in a stone hall.](1600a4cabb44ef5b2c02d3ee20e32679_1_img.webp)A dynamic fantasy illustration depicting a confrontation in a stone hall. On the left, a skeletal king with long white hair and a crown is shown in a dynamic pose, holding a glowing yellow energy orb in his right hand and a long, spiked staff in his left. He wears a dark, ornate robe. On the right, a warrior in full plate armor, including a helmet with a plume, is in a defensive stance, holding a large shield with a lion's head emblem and a long, ornate staff. The warrior's armor is detailed with scales and rivets. The background features a large, arched doorway with a red curtain, and the floor is made of stone tiles. The overall style is reminiscent of classic fantasy art, with strong contrasts and a focus on dramatic lighting.",
+ "raw_output": "<div data-bbox=\"38 0 1000 992\" data-label=\"Image\"><img alt=\"A dramatic fantasy illustration of a skeletal king and a warrior in a stone hall.\"/>A dynamic fantasy illustration depicting a confrontation in a stone hall. On the left, a skeletal king with long white hair and a crown is shown in a dynamic pose, holding a glowing yellow energy orb in his right hand and a long, spiked staff in his left. He wears a dark, ornate robe. On the right, a warrior in full plate armor, including a helmet with a plume, is in a defensive stance, holding a large shield with a lion's head emblem and a long, ornate staff. The warrior's armor is detailed with scales and rivets. The background features a large, arched doorway with a red curtain, and the floor is made of stone tiles. The overall style is reminiscent of classic fantasy art, with strong contrasts and a focus on dramatic lighting.</div>"
+}

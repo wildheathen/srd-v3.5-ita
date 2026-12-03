@@ -1,0 +1,17 @@
+{
+ "book_id": "CAd",
+ "page_pdf": 0,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-02",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 53.8,
+ "output_tokens": 435,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons logo featuring a sword and the word 'Supplemento'.](417f8939d4322a5c0ad4df0a032df2f7_1_img.webp)The logo for Dungeons & Dragons is centered at the top. It consists of a horizontal banner with a sword graphic integrated into the design. The word 'DUNGEONS' is written in a stylized, red, serif font above the sword, and 'DRAGONS' is written below it in the same style. To the right of 'DRAGONS', the word 'Supplemento' is written in a smaller, plain font. The banner is set against a dark, textured background that resembles leather.\n\n# PERFETTO AVVENTURIERO\n\nGuida alle abilità per tutte le classi\n\n![Illustration of a female elf warrior in armor, holding a map and a sword, framed by a decorative border with gemstones.](417f8939d4322a5c0ad4df0a032df2f7_4_img.webp)A central illustration of a female elf warrior. She has long red hair and is wearing a detailed metal and leather armor set. She is holding a large, folded map in her left hand and a sword in her right hand. She is looking off to the side with a determined expression. The illustration is framed by a decorative border made of metal and several colorful gemstones (red, blue, green, yellow, and purple) set into the corners and midpoints of the sides.\n\nJesse Decker",
+ "raw_output": "<div data-bbox=\"216 92 808 210\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons logo featuring a sword and the word 'Supplemento'.\"/>The logo for Dungeons &amp; Dragons is centered at the top. It consists of a horizontal banner with a sword graphic integrated into the design. The word 'DUNGEONS' is written in a stylized, red, serif font above the sword, and 'DRAGONS' is written below it in the same style. To the right of 'DRAGONS', the word 'Supplemento' is written in a smaller, plain font. The banner is set against a dark, textured background that resembles leather.</div><div data-bbox=\"147 225 861 353\" data-label=\"Section-Header\"><h1>PERFETTO<br/>AVVENTURIERO</h1></div><div data-bbox=\"264 353 748 382\" data-label=\"Text\"><p>Guida alle abilità per tutte le classi</p></div><div data-bbox=\"250 396 773 832\" data-label=\"Image\"><img alt=\"Illustration of a female elf warrior in armor, holding a map and a sword, framed by a decorative border with gemstones.\"/>A central illustration of a female elf warrior. She has long red hair and is wearing a detailed metal and leather armor set. She is holding a large, folded map in her left hand and a sword in her right hand. She is looking off to the side with a determined expression. The illustration is framed by a decorative border made of metal and several colorful gemstones (red, blue, green, yellow, and purple) set into the corners and midpoints of the sides.</div><div data-bbox=\"413 900 594 925\" data-label=\"Text\"><p>Jesse Decker</p></div>"
+}
