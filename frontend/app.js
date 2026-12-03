@@ -284,10 +284,90 @@ function finishUnwind() {
 
 // ── Tab switching ────────────────────────────────────────────────────────
 
-// Cambiare sezione sostituisce l'indirizzo (replaceState): niente passo vuoto nella cronologia.
-function activateTab(tab) {
+// Each section keeps its own state (search text, filters, collapsed levels, scroll position, open entry)
+// while the user visits another one. It is also kept in sessionStorage: it survives a reload or a browser
+// that drops the page in the background, but not a closed tab, so nobody finds yesterday's filters on
+// opening the app (localStorage would do that).
+const TAB_STATE_KEY = 'crystalball_tabstate';
+let tabStates = {};
+try { tabStates = JSON.parse(sessionStorage.getItem(TAB_STATE_KEY)) || {}; } catch (e) { tabStates = {}; }
+let tabSwitchSeq = 0;       // a newer switch makes an older, still waiting one give up
+
+function filterControlKey(el) {
+  return el.id || (el.closest('#filter-levels') ? 'lv' + el.value : '');
+}
+
+function captureTabState() {
+  const controls = {};
+  filtersDiv.querySelectorAll('select, input[type=checkbox]').forEach((el) => {
+    const key = filterControlKey(el);
+    if (key) controls[key] = el.tagName === 'SELECT' ? el.value : el.checked;
+  });
+  const hasList = !!resultsList.querySelector('.vs-spacer');
+  return {
+    q: searchInput.value,
+    controls,
+    collapsed: [...vsCollapsedLevels],
+    scroll: hasList ? resultsList.scrollTop : (tabStates[currentTab] || {}).scroll || 0,
+    detail: detailPanel.classList.contains('hidden') ? null : (detailPanel.dataset.activeSlug || null),
+  };
+}
+
+function saveTabState() {
+  tabStates[currentTab] = captureTabState();
+  try { sessionStorage.setItem(TAB_STATE_KEY, JSON.stringify(tabStates)); } catch (e) { /* private mode, full */ }
+}
+
+// Puts search text and filters back. A select value that no longer exists (other language) stays on "All".
+// Call it after buildFilters() has resolved: the menus are filled by then.
+function restoreTabState(tab) {
+  const st = tabStates[tab];
+  if (!st) return;
+  searchInput.value = st.q || '';
+  searchClear.classList.toggle('hidden', !searchInput.value);
+  filtersDiv.querySelectorAll('select, input[type=checkbox]').forEach((el) => {
+    const key = filterControlKey(el);
+    if (!key || !(key in (st.controls || {}))) return;
+    const v = st.controls[key];
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else {
+      el.checked = !!v;
+    }
+  });
+  updateFilterCount();
+}
+
+// After the list is drawn: closed level groups, scroll position, open entry
+function restoreTabView(tab, { detail = true } = {}) {
+  const st = tabStates[tab];
+  if (!st || tab !== currentTab) return;
+  if (vsFilteredData.length && resultsList.querySelector('.vs-spacer')) {
+    if (st.collapsed && st.collapsed.length && tab === 'spells') {
+      vsCollapsedLevels = new Set(st.collapsed);
+      vsRebuildDisplayMap();
+    }
+  }
+  resultsList.scrollTop = st.scroll || 0;
+  vsLastRange = null;
+  if (vsDisplayMap.length && resultsList.querySelector('.vs-spacer')) vsRenderVisible();
+  if (detail && st.detail) {
+    const item = vsFilteredData.find((d) => d.slug === st.detail);
+    if (item) {
+      showDetail(item);
+      const row = resultsList.querySelector(`[data-data-idx="${vsFilteredData.indexOf(item)}"]`);
+      if (row) row.classList.add('selected');
+    }
+  }
+}
+
+// Changing section replaces the address (replaceState): no empty step in the history.
+// save: remember the state of the section being left; detail: reopen the entry that was open in the new one.
+async function activateTab(tab, { save = true, detail = true } = {}) {
   const btn = document.querySelector(`.tab[data-tab="${tab}"]`);
   if (!btn) return false;
+  const seq = ++tabSwitchSeq;
+  if (save) saveTabState();
   const prev = document.querySelector('.tab.active');
   if (prev) {
     prev.classList.remove('active');
@@ -300,9 +380,13 @@ function activateTab(tab) {
   searchInput.value = '';
   searchClear.classList.add('hidden');
   detailPanel.classList.add('hidden');
+  detailItem = null;
+  detailTab = null;
   if (!applyingRoute) {
     const st = history.state;
-    if (st && st.cbDetail) {
+    if (unwindTo !== null) {
+      unwindTo = buildHash(currentTab); // still going back from the previous switch: only the address changes
+    } else if (st && st.cbDetail) {
       // go back to the entry below the detail (and its links) first, then rewrite it: no old detail left to reopen
       unwindTo = buildHash(currentTab);
       history.go(-(st.depth || 1));
@@ -315,15 +399,19 @@ function activateTab(tab) {
   syncBottomBar();
   const hideSearch = currentTab === 'prepared' || currentTab === 'learned' || currentTab === 'translation-status';
   searchInput.closest('.search-wrapper').style.display = hideSearch ? 'none' : '';
-  buildFilters();
+  await buildFilters();
+  if (seq !== tabSwitchSeq) return true;
+  restoreTabState(currentTab);
+  await renderResults();
+  // the reopened entry adds a history step: not before the old ones are gone
+  while (unwindTo !== null) await new Promise((r) => setTimeout(r, 20));
+  if (seq !== tabSwitchSeq) return true;
+  restoreTabView(currentTab, { detail });
   return true;
 }
 
 document.querySelectorAll('.tab').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    activateTab(btn.dataset.tab);
-    renderResults();
-  });
+  btn.addEventListener('click', () => { activateTab(btn.dataset.tab); });
 });
 
 // ── Search ───────────────────────────────────────────────────────────────
@@ -359,7 +447,9 @@ function initLangSwitcher() {
     searchInput.placeholder = t('search.placeholder');
     const ftLabel = document.getElementById('fulltext-text');
     if (ftLabel) ftLabel.textContent = t('search.fulltext');
-    buildFilters();
+    saveTabState();
+    await buildFilters();
+    restoreTabState(currentTab);   // values missing in the new language fall back to "All"
     await renderResults();
     renderSidePanel();
     // Re-select same item after language switch
@@ -516,8 +606,10 @@ function getSpellSortLevel(item, filterCls) {
 
 // ── Filters ──────────────────────────────────────────────────────────────
 
+// Returns a promise that resolves when the menus are filled (the populate* functions are asynchronous)
 function buildFilters() {
   filtersDiv.innerHTML = '';
+  let ready = null;
 
   if (currentTab === 'spells') {
     filtersDiv.innerHTML = `
@@ -537,7 +629,7 @@ function buildFilters() {
       </label>
       <span id="result-count"></span>
     `;
-    populateSpellFilters();
+    ready = populateSpellFilters();
     filtersDiv.querySelector('#filter-show-30').addEventListener('change', renderResults);
     filtersDiv.querySelector('#filter-school').addEventListener('change', renderResults);
     filtersDiv.querySelector('#filter-class').addEventListener('change', () => {
@@ -569,7 +661,7 @@ function buildFilters() {
       <label class="edition-toggle"><input type="checkbox" id="filter-show-30"> ${t('filter.show_3.0')}</label>
       <span id="result-count"></span>
     `;
-    populateFeatTypeFilter();
+    ready = populateFeatTypeFilter();
     filtersDiv.querySelector('select').addEventListener('change', renderResults);
     filtersDiv.querySelector('#filter-show-30').addEventListener('change', renderResults);
   } else if (currentTab === 'equipment') {
@@ -577,7 +669,7 @@ function buildFilters() {
       <select id="filter-category"><option value="">${t('filter.all_categories')}</option></select>
       <span id="result-count"></span>
     `;
-    populateEquipCategoryFilter();
+    ready = populateEquipCategoryFilter();
     filtersDiv.querySelector('select').addEventListener('change', renderResults);
   } else if (currentTab === 'monsters') {
     filtersDiv.innerHTML = `
@@ -586,7 +678,7 @@ function buildFilters() {
       <label class="edition-toggle"><input type="checkbox" id="filter-show-30"> ${t('filter.show_3.0')}</label>
       <span id="result-count"></span>
     `;
-    populateMonsterFilters();
+    ready = populateMonsterFilters();
     filtersDiv.querySelectorAll('select').forEach((s) =>
       s.addEventListener('change', renderResults)
     );
@@ -603,7 +695,7 @@ function buildFilters() {
       <label class="edition-toggle"><input type="checkbox" id="filter-show-30"> ${t('filter.show_3.0')}</label>
       <span id="result-count"></span>
     `;
-    populateSkillFilters();
+    ready = populateSkillFilters();
     filtersDiv.querySelector('#filter-skill-category').addEventListener('change', renderResults);
     filtersDiv.querySelector('#filter-ability').addEventListener('change', renderResults);
     filtersDiv.querySelector('#filter-trained').addEventListener('change', renderResults);
@@ -655,6 +747,7 @@ function buildFilters() {
     filtersDiv.innerHTML = '<span id="result-count"></span>';
   }
   afterBuildFilters();
+  return Promise.resolve(ready);
 }
 
 // The result count stays visible next to the "Filters" button, also when the filters are folded away
@@ -806,19 +899,19 @@ function isFullTextSearch() {
 async function renderResults() {
   // Special handling for prepared tab
   if (currentTab === 'prepared') {
-    renderPreparedList();
+    await renderPreparedList();
     return;
   }
 
   // Special handling for learned feats tab
   if (currentTab === 'learned') {
-    renderLearnedList();
+    await renderLearnedList();
     return;
   }
 
   // Special handling for translation status tab
   if (currentTab === 'translation-status') {
-    renderTranslationStatus();
+    await renderTranslationStatus();
     return;
   }
 
@@ -2795,8 +2888,7 @@ async function applyRoute() {
   applyingRoute++;
   try {
     if (route.tab !== currentTab) {
-      activateTab(route.tab);
-      await renderResults();
+      await activateTab(route.tab, { detail: false });
     }
     const open = !detailPanel.classList.contains('hidden');
     const item = await findRouteItem(route);
@@ -3098,11 +3190,17 @@ async function initApp() {
   initFiltersToggle();
   initSidePanel();
   initHistory();
-  // Opened on an address: start on that section, then on that entry
+  // Opened on an address: start on that section, then on that entry (the address decides which entry is open)
   const route = parseHash(location.hash);
-  if (route && route.tab !== currentTab) { applyingRoute++; activateTab(route.tab); applyingRoute--; }
-  buildFilters();
-  await renderResults();
+  if (route && route.tab !== currentTab) {
+    applyingRoute++;
+    try { await activateTab(route.tab, { save: false, detail: false }); } finally { applyingRoute--; }
+  } else {
+    await buildFilters();
+    restoreTabState(currentTab);
+    await renderResults();
+    restoreTabView(currentTab, { detail: false });
+  }
   renderSidePanel();
   if (route && route.slug) {
     // the section gets its own entry below the detail: Back closes the detail, a second Back leaves the app
@@ -3113,4 +3211,5 @@ async function initApp() {
   window.addEventListener('resize', updateContentHeight);
 }
 
+window.addEventListener('pagehide', saveTabState);
 initApp();
