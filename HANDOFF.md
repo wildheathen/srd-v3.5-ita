@@ -4,6 +4,13 @@ Stato del lavoro per chi riprende (persona o agente). Aggiornato a ogni passaggi
 
 Ultimo aggiornamento: 2026-12-03 sera, ramo `feat/crystal-ball-mcp` (commit locali, **niente push** senza l'ok di Davide).
 
+## Prossimi lavori decisi con Davide (2026-12-03 sera)
+
+1. **Glossario nella traduzione** (ramo `feat/mt-glossario`, agente al lavoro): il modello riceve i termini ufficiali ma non li usa (Flame Strike -> "colpo di fiamma" invece di "Colpo Infuocato"; "(Su)" invece di "(Sop)"). Correzione: pre-sostituzione dei termini nel testo inglese, abbreviazioni dei poteri corrette dopo, ritraduzione solo dei campi segnati. Prova prima/dopo sulla GPU prima del lotto.
+2. **Glossario ufficiale dai manuali** (approvato da Davide): affiancare i nomi di incantesimi, talenti e abilità tra edizione inglese e italiana dello stesso manuale (PHB, Perfetto Arcanista/Avventuriero/Sacerdote/Combattente: OCR italiano + testo o OCR inglese) per ricavare le traduzioni dell'editore, per manuale. I termini oggi presi da Crowdin (3.094 su 3.215; 1.481 già ritrovati nell'SRD italiano) diventano "ufficiale, da manuale". Prima serve l'import nel repo del PHB italiano e dei manuali inglesi letti il 2026-12-03.
+3. **Pipeline OCR per le scansioni future**: OXR due passate (pagina intera + catena completa), chandra solo sulle pagine in disaccordo (soglia 0,95), tabelle da OXR. Misurato su 29 pagine pulite: 97,9% come chandra in ~28% di tempo in meno. Da verificare su pagine scansionate con il PDF digitale dello stesso manuale come riferimento (Complete Arcane, Magic Item Compendium).
+4. **Revamp grafico** (ramo `feat/revamp-grafico`): direzione A "Carte sul tavolo", variante 3 "Colori pieni" senza icone (scuola e tipo in testo), tema chiaro e scuro, pannello laterale aperto da 1680 px (Preparati + posto per la futura chat MCP, vedi `docs/design/idee-future.md`).
+
 ## Macchine Colab accese (2026-12-03, 19:50) — come riprendere se una si spegne
 
 Tutto il lavoro si salva su Drive "Il mio Drive/Progetto MCP D&D/" ogni 3 minuti (`ocr/en/`, `ocr/it/`, `traduzioni/`, `log/<VM>/`); una VM persa costa al massimo 3 minuti di pagine. Gli script in `/content/cb` sono quelli di `scripts/colab/` di questo ramo. Keep-alive dal PC (`keepalive.sh`, background) per `cb-big` e `cb-l4a`: Colab chiude le GPU con kernel inattivo (~20 min), vedi la sezione sotto.
