@@ -24,8 +24,8 @@ MODELS = {
     "qwen06": {"hf": "Qwen/Qwen3-Embedding-0.6B", "q_prompt": "query", "d": ""},
     "qwen4": {"hf": "Qwen/Qwen3-Embedding-4B", "q_prompt": "query", "d": ""},
     # aggiunti a dicembre 2026; "auto" usa il prompt "query" dichiarato dal modello, se c'è
-    "harrier06": {"hf": "microsoft/harrier-oss-v1-0.6b", "q_prompt": "auto", "d": ""},
-    "harrier270": {"hf": "microsoft/harrier-oss-v1-270m", "q_prompt": "auto", "d": ""},
+    "harrier06": {"hf": "microsoft/harrier-oss-v1-0.6b", "q_prompt": "web_search_query", "d": ""},  # dalla scheda del modello
+    "harrier270": {"hf": "microsoft/harrier-oss-v1-270m", "q_prompt": "web_search_query", "d": ""},
     "granite311": {"hf": "ibm-granite/granite-embedding-311m-multilingual-r2", "q_prompt": "auto", "d": ""},
     "granite97": {"hf": "ibm-granite/granite-embedding-97m-multilingual-r2", "q_prompt": "auto", "d": ""},
 }
@@ -40,7 +40,7 @@ def encode_queries(m, cfg, qs, **kw):
     return m.encode([cfg.get("q", "") + q for q in qs], normalize_embeddings=True, **kw)
 
 
-def cpu_probe(key):
+def cpu_probe(key, queries_file="embed_queries.json"):
     """Processo separato: RAM e tempi su CPU, come li vedrebbe il connettore."""
     import os
     import psutil
@@ -54,7 +54,7 @@ def cpu_probe(key):
     load = time.time() - t0
     params = sum(p.numel() for p in m.parameters())
     after = proc.memory_info().rss
-    qs = [q["q"] for q in json.loads((HERE / "inputs" / "embed_queries.json").read_text(encoding="utf-8"))]
+    qs = [q["q"] for q in json.loads((HERE / "inputs" / queries_file).read_text(encoding="utf-8"))]
     encode_queries(m, MODELS[key], qs[:2])  # riscaldamento
     t1 = time.time()
     for q in qs:
@@ -72,17 +72,19 @@ def main():
     ap.add_argument("--out", default="/content/out/embed")
     ap.add_argument("--cpu", action="store_true", help="misura anche RAM e tempi su CPU")
     ap.add_argument("--cpu-probe", help=argparse.SUPPRESS)
+    ap.add_argument("--corpus", default="embed_corpus.jsonl", help="file in inputs/ (embed_corpus_it.jsonl: testo italiano dove c'è)")
+    ap.add_argument("--queries", default="embed_queries.json", help="file in inputs/ (embed_queries_it.json: solo italiano)")
     a = ap.parse_args()
     if a.cpu_probe:
-        return cpu_probe(a.cpu_probe)
+        return cpu_probe(a.cpu_probe, a.queries)
     import torch
     from sentence_transformers import SentenceTransformer
 
-    corpus = [json.loads(l) for l in (HERE / "inputs" / "embed_corpus.jsonl").read_text(encoding="utf-8").splitlines()]
-    queries = json.loads((HERE / "inputs" / "embed_queries.json").read_text(encoding="utf-8"))
+    corpus = [json.loads(l) for l in (HERE / "inputs" / a.corpus).read_text(encoding="utf-8").splitlines()]
+    queries = json.loads((HERE / "inputs" / a.queries).read_text(encoding="utf-8"))
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    summary = {"corpus": len(corpus), "domande": len(queries), "modelli": {}}
+    summary = {"corpus": len(corpus), "domande": len(queries), "file": [a.corpus, a.queries], "modelli": {}}
     for key in a.models.split(","):
         cfg = MODELS[key]
         t0 = time.time()
@@ -115,7 +117,7 @@ def main():
         del m, D, Q
         torch.cuda.empty_cache()
         if a.cpu:
-            r = subprocess.run([sys.executable, __file__, "--cpu-probe", key], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, __file__, "--cpu-probe", key, "--queries", a.queries], capture_output=True, text=True)
             try:
                 summary["modelli"][key]["cpu"] = json.loads(r.stdout.strip().splitlines()[-1])
             except (IndexError, ValueError):
