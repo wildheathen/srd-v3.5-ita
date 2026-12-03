@@ -54,4 +54,4 @@ Italiano prima di tutto, con l'inglese come riserva dichiarata: ogni voce mostra
 
 ## Accessibility & Inclusion
 
-Uso in luce bassa e con una mano: contrasto almeno WCAG AA, bersagli di tocco da 44 px, tutto raggiungibile da tastiera. Obiettivo dichiarato dal progetto: WCAG 2.1 AA (deduzione dal brief, da confermare con Davide).
+Uso in luce bassa e con una mano: contrasto almeno WCAG AA, bersagli di tocco da 44 px, tutto raggiungibile da tastiera. Obiettivo: WCAG 2.1 AA (confermato da Davide il 2026-12-03).
