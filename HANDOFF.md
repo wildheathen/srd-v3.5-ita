@@ -2,7 +2,21 @@
 
 Stato del lavoro per chi riprende (persona o agente). Aggiornato a ogni passaggio; la cronologia sta in `CHANGELOG.md`, gli obiettivi e le decisioni nella issue #32.
 
-Ultimo aggiornamento: 2026-12-04 notte.
+Ultimo aggiornamento: 2026-12-07 notte.
+
+## Punto della situazione (2026-12-07, notte)
+
+**Unito in `master` il 2026-12-06 sera:** #48 (barra in basso senza `dvh`), #49 (OCR inglese di DM e del resto di DD), #51 (issue #47: tabelle, link alle abilità, HTML; script `scripts/fix_issue47.py`), #50 (traduzione automatica nell'app: `data/i18n/it-machine/`, etichetta «Traduzione automatica, non ancora rivista»).
+
+**Colab, giro di dicembre (ramo `feat/gpu-dicembre`):** senza Drive né login. `scripts/colab/giro_avvia.sh SESSIONE GPU STAGING [VAR=...]` (da WSL) chiede la GPU, carica script, `prev_mt.tgz` (traduzioni già fatte) e PDF, lancia `giro_dicembre.sh` sulla VM e `giro_pc.sh` sul PC, che tiene vivo il kernel, scarica una copia ogni 20 minuti in `%TEMP%\cb-giro\<sessione>\` e spegne la VM a `GIRO_FINITO`.
+- `cb-dic-g4` (G4): OCR del *Libro delle Imprese Eroiche* italiano (id `BE`, 192 pagine, `OCR=BE=/content/pdf/BE-it.pdf`), poi traduzione parte 1/2.
+- `cb-dic-a100` (A100): traduzione parte 0/2.
+- Lavoro: 2.551 voci con l'inglese cambiato (correzioni #34, #39, #47) più i campi con `seconda_persona`, `termine_errato`, `termine_mancante`, `inglese_residuo` (prompt v3: «tiro salvezza», «perfetto», niente imperativi).
+- Dopo: copiare i risultati in `colab-out/out/translate_batch/` (sopra quelli vecchi), `python scripts/mt_apply.py`, poi `python scripts/fix_issue47.py` (bilancia l'HTML anche in `it-machine`), test. OCR: `python scripts/import_ocr.py <cartella>/ocr-batch/it --lang it --books BE`, poi `scripts/build_dashboard.py` e `scripts/build_glossary_manuali.py`.
+
+**Telefono:** il difetto della barra che sale non si riproduce né in Chrome headless né nel Chrome 124 di un emulatore Android (Pixel 7, `cb-pixel`, pilotabile con `adb forward tcp:9333 localabstract:chrome_devtools_remote`): filtri, tastiera, scorrimento, testo grande. La #48 copre solo i browser senza `dvh`. Serve uno screenshot dal telefono di Davide.
+
+**Qualità della traduzione automatica (campione del 2026-12-06):** leggibile, ma con errori anche nelle voci «ok»: parole inglesi rimaste, seconda persona, «salvataggio», termini del glossario su nomi comuni («una particolare Falsificare»), «di superbia» per *masterwork*.
 
 ## Punto della situazione (2026-12-04, notte)
 
