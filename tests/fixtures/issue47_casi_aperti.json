@@ -1,0 +1,1190 @@
+{
+  "celle_?": {
+    "data/classes.json|divine-oracle|table_html": [
+      "Improved uncanny dodge (can?t be flanked)"
+    ],
+    "data/classes.json|duskblade|table_html": [
+      "?",
+      "?"
+    ],
+    "data/classes.json|ebon-saint|table_html": [
+      "?"
+    ],
+    "data/classes.json|flayerspawn-psychic|table_html": [
+      "?",
+      "?",
+      "?",
+      "?"
+    ],
+    "data/classes.json|maester|table_html": [
+      "?",
+      "?",
+      "?"
+    ],
+    "data/classes.json|moonstar-agent|table_html": [
+      "Khelben?s call",
+      "Laeral?s intuition",
+      "Lore, Oghma?s insight",
+      "Mystra?s boon"
+    ],
+    "data/feats.json|superior-unarmed-strike|desc_html": [
+      "12th?15th",
+      "16th?20th",
+      "4th?7th",
+      "8th?11th"
+    ],
+    "data/i18n/it/classes.json|divine-oracle|table_html": [
+      "Improved uncanny dodge (can?t be flanked)"
+    ],
+    "data/i18n/it/classes.json|duskblade|table_html": [
+      "?",
+      "?"
+    ],
+    "data/i18n/it/classes.json|ebon-saint|table_html": [
+      "?"
+    ],
+    "data/i18n/it/classes.json|flayerspawn-psychic|table_html": [
+      "?",
+      "?",
+      "?",
+      "?"
+    ],
+    "data/i18n/it/classes.json|maester|table_html": [
+      "?",
+      "?",
+      "?"
+    ],
+    "data/i18n/it/classes.json|moonstar-agent|table_html": [
+      "Khelben?s call",
+      "Laeral?s intuition",
+      "Lore, Oghma?s insight",
+      "Mystra?s boon"
+    ],
+    "data/i18n/it/feats.json|superior-unarmed-strike|desc_html": [
+      "12th?15th",
+      "16th?20th",
+      "4th?7th",
+      "8th?11th"
+    ],
+    "data/i18n/it/skills.json|escape-artist|desc_html": [
+      "Binder?s Use Rope check at +10"
+    ],
+    "data/i18n/it/skills.json|lucid-dreaming|check": [
+      "Change one aspect of another?s dreamscape"
+    ],
+    "data/i18n/it/skills.json|lucid-dreaming|desc_html": [
+      "Change one aspect of another?s dreamscape"
+    ],
+    "data/i18n/it/spells.json|reincarnate|desc_html": [
+      "?",
+      "?",
+      "?"
+    ],
+    "data/skills.json|escape-artist|check": [
+      "Binder?s Use Rope check at +10"
+    ],
+    "data/skills.json|escape-artist|desc_html": [
+      "Binder?s Use Rope check at +10"
+    ],
+    "data/skills.json|lucid-dreaming|check": [
+      "Change one aspect of another?s dreamscape"
+    ],
+    "data/skills.json|lucid-dreaming|desc_html": [
+      "Change one aspect of another?s dreamscape"
+    ],
+    "data/spells.json|reincarnate|desc_html": [
+      "?",
+      "?",
+      "?"
+    ]
+  },
+  "righe_irregolari": {
+    "data/classes.json|bardic-sage|table_html": 1,
+    "data/classes.json|bloodscaled-fury|table_html": 1,
+    "data/classes.json|court-herald|table_html": 1,
+    "data/classes.json|divine-agent|table_html": 1,
+    "data/classes.json|drunken-master|desc_html": 1,
+    "data/classes.json|ebonmar-infiltrator|table_html": 1,
+    "data/classes.json|fiendbinder|desc_html": 1,
+    "data/classes.json|jester|desc_html": 1,
+    "data/classes.json|jester|table_html": 1,
+    "data/classes.json|knight-of-the-chalice|table_html": 1,
+    "data/classes.json|knight-weave|table_html": 1,
+    "data/classes.json|savant|desc_html": 1,
+    "data/classes.json|thrall-of-grazzt|table_html": 2,
+    "data/classes.json|thrall-of-orcus|table_html": 2,
+    "data/i18n/it/classes.json|bardic-sage|table_html": 1,
+    "data/i18n/it/classes.json|bloodscaled-fury|table_html": 1,
+    "data/i18n/it/classes.json|court-herald|table_html": 1,
+    "data/i18n/it/classes.json|divine-agent|table_html": 1,
+    "data/i18n/it/classes.json|drunken-master|desc_html": 1,
+    "data/i18n/it/classes.json|ebonmar-infiltrator|table_html": 1,
+    "data/i18n/it/classes.json|fiendbinder|desc_html": 1,
+    "data/i18n/it/classes.json|jester|desc_html": 1,
+    "data/i18n/it/classes.json|jester|table_html": 1,
+    "data/i18n/it/classes.json|knight-of-the-chalice|table_html": 1,
+    "data/i18n/it/classes.json|knight-weave|table_html": 1,
+    "data/i18n/it/classes.json|savant|desc_html": 1,
+    "data/i18n/it/classes.json|thrall-of-grazzt|table_html": 2,
+    "data/i18n/it/classes.json|thrall-of-orcus|table_html": 2,
+    "data/i18n/it/monsters.json|living-ash|desc_html": 1,
+    "data/i18n/it/skills.json|handle-animal|check": 1,
+    "data/monsters.json|living-ash|desc_html": 1
+  },
+  "tabelle_it_abilita": [
+    "data/i18n/it/skills.json|climb|check",
+    "data/i18n/it/skills.json|concentration|check",
+    "data/i18n/it/skills.json|diplomacy|check",
+    "data/i18n/it/skills.json|disable-device|check",
+    "data/i18n/it/skills.json|handle-animal|check",
+    "data/i18n/it/skills.json|ride|check",
+    "data/i18n/it/skills.json|sleight-of-hand|check",
+    "data/i18n/it/skills.json|survival|check",
+    "data/i18n/it/skills.json|tumble|check"
+  ],
+  "dettaglio": {
+    "data/classes.json|bardic-sage|table_html": [
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "",
+          "Spells per Day",
+          ""
+        ],
+        "larghezza": 14,
+        "larghezza_dati": 13,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/classes.json|bloodscaled-fury|table_html": [
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "Level",
+          "BAB",
+          "Fort",
+          "Ref",
+          "Ref",
+          "Will",
+          "Special"
+        ],
+        "larghezza": 7,
+        "larghezza_dati": 6,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/classes.json|divine-agent|table_html": [
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "Level",
+          "BAB",
+          "Fort",
+          "Ref",
+          "Will",
+          "Special",
+          "Spells per Day"
+        ],
+        "larghezza": 7,
+        "larghezza_dati": 6,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/classes.json|divine-oracle|table_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "Improved uncanny dodge (can?t be flanked)",
+        "riga": [
+          "6th",
+          "+3",
+          "+2",
+          "+2",
+          "+5",
+          "Improved uncanny dodge (can?t be flanked)",
+          "+1 level of existing spellcasting class"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/classes.json|drunken-master|desc_html": [
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "Base Attack Bonus : Note that, like a monk, a drunken master makes unarmed iterative attacks at a —3 penalty, not the usual —5 penalty."
+        ],
+        "larghezza": 7,
+        "larghezza_dati": 6,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/classes.json|duskblade|table_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "15th",
+          "+15/+10/+5",
+          "+9",
+          "+5",
+          "+9",
+          "Quick cast 3/day",
+          "6",
+          "9",
+          "9",
+          "7",
+          "5",
+          "?"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "16th",
+          "+16/+11/+6/+1",
+          "+10",
+          "+5",
+          "+10",
+          "Spell power +4",
+          "6",
+          "10",
+          "9",
+          "8",
+          "6",
+          "?"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/classes.json|ebon-saint|table_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "1st",
+          "+0",
+          "+0",
+          "+2",
+          "+2",
+          "Dire strike, shadowfriend",
+          "?"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/classes.json|ebonmar-infiltrator|table_html": [
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "",
+          "Spells per Day"
+        ],
+        "larghezza": 13,
+        "larghezza_dati": 10,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/classes.json|fiendbinder|desc_html": [
+      {
+        "tipo": "riga corta",
+        "riga": [
+          "Marilith demon",
+          "10th",
+          "49"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/classes.json|flayerspawn-psychic|table_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "1st",
+          "+0",
+          "+0",
+          "+0",
+          "+2",
+          "Illithid Blast (15-ft. cone, stun 1d4 rounds)",
+          "?"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "3rd",
+          "+1",
+          "+1",
+          "+1",
+          "+3",
+          "Illithid Blast 2/day",
+          "?"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "6th",
+          "+3",
+          "+2",
+          "+2",
+          "+5",
+          "Illithid Blast (30-ft. cone, stun 2d4 rounds)",
+          "?"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "8th",
+          "+4",
+          "+2",
+          "+2",
+          "+6",
+          "Illithid feat",
+          "?"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/classes.json|jester|table_html": [
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "",
+          "Spells per Day",
+          ""
+        ],
+        "larghezza": 14,
+        "larghezza_dati": 13,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/classes.json|knight-of-the-chalice|table_html": [
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "",
+          "Spells per day"
+        ],
+        "larghezza": 13,
+        "larghezza_dati": 10,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/classes.json|knight-weave|table_html": [
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "",
+          "Spells per Day and Spells Known"
+        ],
+        "larghezza": 22,
+        "larghezza_dati": 12,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/classes.json|maester|table_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "1st",
+          "+0",
+          "+0",
+          "+0",
+          "+2",
+          "Bonus feat, quick crafting",
+          "?"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "2nd",
+          "+1",
+          "+0",
+          "+0",
+          "+3",
+          "?",
+          "+1 level of existing spellcasting class"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "4th",
+          "+2",
+          "+1",
+          "+1",
+          "+4",
+          "?",
+          "+1 level of existing spellcasting class"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/classes.json|moonstar-agent|table_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "Lore, Oghma?s insight",
+        "riga": [
+          "1st",
+          "+0",
+          "+0",
+          "+2",
+          "+2",
+          "Lore, Oghma?s insight",
+          "+1 level of existing spellcasting class"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "Laeral?s intuition",
+        "riga": [
+          "2nd",
+          "+1",
+          "+0",
+          "+3",
+          "+3",
+          "Laeral?s intuition",
+          "+1 level of existing spellcasting class"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "Mystra?s boon",
+        "riga": [
+          "3rd",
+          "+2",
+          "+1",
+          "+3",
+          "+3",
+          "Mystra?s boon",
+          "+1 level of existing spellcasting class"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "Khelben?s call",
+        "riga": [
+          "4th",
+          "+3",
+          "+1",
+          "+4",
+          "+4",
+          "Khelben?s call",
+          "+1 level of existing spellcasting class"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/classes.json|thrall-of-grazzt|table_html": [
+      {
+        "tipo": "riga corta",
+        "riga": [
+          "Level",
+          "BAB",
+          "Fort",
+          "Ref",
+          "Will",
+          "Special"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "",
+          "Spells per Day/Spells Known",
+          ""
+        ],
+        "larghezza": 14,
+        "larghezza_dati": 7,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/classes.json|thrall-of-orcus|table_html": [
+      {
+        "tipo": "riga corta",
+        "riga": [
+          "Level",
+          "BAB",
+          "Fort",
+          "Ref",
+          "Will",
+          "Special"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "",
+          "Spells per Day/Spells Known",
+          ""
+        ],
+        "larghezza": 14,
+        "larghezza_dati": 7,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/feats.json|superior-unarmed-strike|desc_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "4th?7th",
+        "riga": [
+          "4th?7th",
+          "1d6"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "8th?11th",
+        "riga": [
+          "8th?11th",
+          "1d8"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "12th?15th",
+        "riga": [
+          "12th?15th",
+          "1d10"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "16th?20th",
+        "riga": [
+          "16th?20th",
+          "2d6"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/classes.json|bardic-sage|table_html": [
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "",
+          "Spells per Day",
+          ""
+        ],
+        "larghezza": 14,
+        "larghezza_dati": 13,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/classes.json|bloodscaled-fury|table_html": [
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "Level",
+          "BAB",
+          "Fort",
+          "Ref",
+          "Ref",
+          "Will",
+          "Special"
+        ],
+        "larghezza": 7,
+        "larghezza_dati": 6,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/classes.json|divine-agent|table_html": [
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "Level",
+          "BAB",
+          "Fort",
+          "Ref",
+          "Will",
+          "Special",
+          "Spells per Day"
+        ],
+        "larghezza": 7,
+        "larghezza_dati": 6,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/classes.json|divine-oracle|table_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "Improved uncanny dodge (can?t be flanked)",
+        "riga": [
+          "6th",
+          "+3",
+          "+2",
+          "+2",
+          "+5",
+          "Improved uncanny dodge (can?t be flanked)",
+          "+1 level of existing spellcasting class"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/classes.json|drunken-master|desc_html": [
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "Base Attack Bonus : Note that, like a monk, a drunken master makes unarmed iterative attacks at a —3 penalty, not the usual —5 penalty."
+        ],
+        "larghezza": 7,
+        "larghezza_dati": 6,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/classes.json|duskblade|table_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "15th",
+          "+15/+10/+5",
+          "+9",
+          "+5",
+          "+9",
+          "Quick cast 3/day",
+          "6",
+          "9",
+          "9",
+          "7",
+          "5",
+          "?"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "16th",
+          "+16/+11/+6/+1",
+          "+10",
+          "+5",
+          "+10",
+          "Spell power +4",
+          "6",
+          "10",
+          "9",
+          "8",
+          "6",
+          "?"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/classes.json|ebon-saint|table_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "1st",
+          "+0",
+          "+0",
+          "+2",
+          "+2",
+          "Dire strike, shadowfriend",
+          "?"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/classes.json|ebonmar-infiltrator|table_html": [
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "",
+          "Spells per Day"
+        ],
+        "larghezza": 13,
+        "larghezza_dati": 10,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/classes.json|fiendbinder|desc_html": [
+      {
+        "tipo": "riga corta",
+        "riga": [
+          "Marilith demon",
+          "10th",
+          "49"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/classes.json|flayerspawn-psychic|table_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "1st",
+          "+0",
+          "+0",
+          "+0",
+          "+2",
+          "Illithid Blast (15-ft. cone, stun 1d4 rounds)",
+          "?"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "3rd",
+          "+1",
+          "+1",
+          "+1",
+          "+3",
+          "Illithid Blast 2/day",
+          "?"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "6th",
+          "+3",
+          "+2",
+          "+2",
+          "+5",
+          "Illithid Blast (30-ft. cone, stun 2d4 rounds)",
+          "?"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "8th",
+          "+4",
+          "+2",
+          "+2",
+          "+6",
+          "Illithid feat",
+          "?"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/classes.json|jester|table_html": [
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "",
+          "Spells per Day",
+          ""
+        ],
+        "larghezza": 14,
+        "larghezza_dati": 13,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/classes.json|knight-of-the-chalice|table_html": [
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "",
+          "Spells per day"
+        ],
+        "larghezza": 13,
+        "larghezza_dati": 10,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/classes.json|knight-weave|table_html": [
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "",
+          "Spells per Day and Spells Known"
+        ],
+        "larghezza": 22,
+        "larghezza_dati": 12,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/classes.json|maester|table_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "1st",
+          "+0",
+          "+0",
+          "+0",
+          "+2",
+          "Bonus feat, quick crafting",
+          "?"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "2nd",
+          "+1",
+          "+0",
+          "+0",
+          "+3",
+          "?",
+          "+1 level of existing spellcasting class"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "4th",
+          "+2",
+          "+1",
+          "+1",
+          "+4",
+          "?",
+          "+1 level of existing spellcasting class"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/classes.json|moonstar-agent|table_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "Lore, Oghma?s insight",
+        "riga": [
+          "1st",
+          "+0",
+          "+0",
+          "+2",
+          "+2",
+          "Lore, Oghma?s insight",
+          "+1 level of existing spellcasting class"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "Laeral?s intuition",
+        "riga": [
+          "2nd",
+          "+1",
+          "+0",
+          "+3",
+          "+3",
+          "Laeral?s intuition",
+          "+1 level of existing spellcasting class"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "Mystra?s boon",
+        "riga": [
+          "3rd",
+          "+2",
+          "+1",
+          "+3",
+          "+3",
+          "Mystra?s boon",
+          "+1 level of existing spellcasting class"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "Khelben?s call",
+        "riga": [
+          "4th",
+          "+3",
+          "+1",
+          "+4",
+          "+4",
+          "Khelben?s call",
+          "+1 level of existing spellcasting class"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/classes.json|thrall-of-grazzt|table_html": [
+      {
+        "tipo": "riga corta",
+        "riga": [
+          "Level",
+          "BAB",
+          "Fort",
+          "Ref",
+          "Will",
+          "Special"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "",
+          "Spells per Day/Spells Known",
+          ""
+        ],
+        "larghezza": 14,
+        "larghezza_dati": 7,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/classes.json|thrall-of-orcus|table_html": [
+      {
+        "tipo": "riga corta",
+        "riga": [
+          "Level",
+          "BAB",
+          "Fort",
+          "Ref",
+          "Will",
+          "Special"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "intestazione più larga dei dati",
+        "riga": [
+          "",
+          "Spells per Day/Spells Known",
+          ""
+        ],
+        "larghezza": 14,
+        "larghezza_dati": 7,
+        "motivo": "nessuna intestazione della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/feats.json|superior-unarmed-strike|desc_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "4th?7th",
+        "riga": [
+          "4th?7th",
+          "1d6"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "8th?11th",
+        "riga": [
+          "8th?11th",
+          "1d8"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "12th?15th",
+        "riga": [
+          "12th?15th",
+          "1d10"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "cella con ?",
+        "cella": "16th?20th",
+        "riga": [
+          "16th?20th",
+          "2d6"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/skills.json|climb|check": [
+      {
+        "tipo": "tabella abilità",
+        "motivo": "0 tabelle in italiano contro 2 in inglese, 0 irregolari, 0 della vecchia lettura: il testo dell’SRD non coincide con una tabella del manuale letto"
+      }
+    ],
+    "data/i18n/it/skills.json|concentration|check": [
+      {
+        "tipo": "tabella abilità",
+        "motivo": "0 tabelle in italiano contro 1 in inglese, 0 irregolari, 0 della vecchia lettura: il testo dell’SRD non coincide con una tabella del manuale letto"
+      }
+    ],
+    "data/i18n/it/skills.json|diplomacy|check": [
+      {
+        "tipo": "tabella abilità",
+        "motivo": "2 tabelle in italiano contro 1 in inglese, 0 irregolari, 2 della vecchia lettura: il testo dell’SRD non coincide con una tabella del manuale letto"
+      }
+    ],
+    "data/i18n/it/skills.json|disable-device|check": [
+      {
+        "tipo": "tabella abilità",
+        "motivo": "0 tabelle in italiano contro 1 in inglese, 0 irregolari, 0 della vecchia lettura: il testo dell’SRD non coincide con una tabella del manuale letto"
+      }
+    ],
+    "data/i18n/it/skills.json|escape-artist|desc_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "Binder?s Use Rope check at +10",
+        "riga": [
+          "Ropes",
+          "Binder?s Use Rope check at +10"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/skills.json|handle-animal|check": [
+      {
+        "tipo": "riga corta",
+        "riga": [
+          "Compito generico CD",
+          "Compito generico CD"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      },
+      {
+        "tipo": "tabella abilità",
+        "motivo": "2 tabelle in italiano contro 2 in inglese, 1 irregolari, 1 della vecchia lettura: il testo dell’SRD non coincide con una tabella del manuale letto"
+      }
+    ],
+    "data/i18n/it/skills.json|lucid-dreaming|check": [
+      {
+        "tipo": "cella con ?",
+        "cella": "Change one aspect of another?s dreamscape",
+        "riga": [
+          "Change one aspect of another?s dreamscape",
+          "20"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/skills.json|lucid-dreaming|desc_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "Change one aspect of another?s dreamscape",
+        "riga": [
+          "Change one aspect of another?s dreamscape",
+          "20"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/i18n/it/skills.json|ride|check": [
+      {
+        "tipo": "tabella abilità",
+        "motivo": "0 tabelle in italiano contro 1 in inglese, 0 irregolari, 0 della vecchia lettura: il testo dell’SRD non coincide con una tabella del manuale letto"
+      }
+    ],
+    "data/i18n/it/skills.json|sleight-of-hand|check": [
+      {
+        "tipo": "tabella abilità",
+        "motivo": "1 tabelle in italiano contro 1 in inglese, 0 irregolari, 1 della vecchia lettura: il testo dell’SRD non coincide con una tabella del manuale letto"
+      }
+    ],
+    "data/i18n/it/skills.json|survival|check": [
+      {
+        "tipo": "tabella abilità",
+        "motivo": "0 tabelle in italiano contro 1 in inglese, 0 irregolari, 0 della vecchia lettura: il testo dell’SRD non coincide con una tabella del manuale letto"
+      }
+    ],
+    "data/i18n/it/skills.json|tumble|check": [
+      {
+        "tipo": "tabella abilità",
+        "motivo": "1 tabelle in italiano contro 2 in inglese, 0 irregolari, 0 della vecchia lettura: il testo dell’SRD non coincide con una tabella del manuale letto"
+      }
+    ],
+    "data/i18n/it/spells.json|reincarnate|desc_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "100",
+          "Other",
+          "?",
+          "?",
+          "?"
+        ],
+        "motivo": "anche la fonte ha «?» (sources/srd/spells/spells-p-r.html)"
+      }
+    ],
+    "data/skills.json|escape-artist|check": [
+      {
+        "tipo": "cella con ?",
+        "cella": "Binder?s Use Rope check at +10",
+        "riga": [
+          "Ropes",
+          "Binder?s Use Rope check at +10"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/skills.json|escape-artist|desc_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "Binder?s Use Rope check at +10",
+        "riga": [
+          "Ropes",
+          "Binder?s Use Rope check at +10"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/skills.json|lucid-dreaming|check": [
+      {
+        "tipo": "cella con ?",
+        "cella": "Change one aspect of another?s dreamscape",
+        "riga": [
+          "Change one aspect of another?s dreamscape",
+          "20"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/skills.json|lucid-dreaming|desc_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "Change one aspect of another?s dreamscape",
+        "riga": [
+          "Change one aspect of another?s dreamscape",
+          "20"
+        ],
+        "motivo": "nessuna riga della stessa tabella nella fonte"
+      }
+    ],
+    "data/spells.json|reincarnate|desc_html": [
+      {
+        "tipo": "cella con ?",
+        "cella": "?",
+        "riga": [
+          "100",
+          "Other",
+          "?",
+          "?",
+          "?"
+        ],
+        "motivo": "anche la fonte ha «?» (sources/srd/spells/spells-p-r.html)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+ "book_id": "DD",
+ "page_pdf": 165,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 49.4,
+ "output_tokens": 682,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "# Asgardian Temple\n\n- 1. Entry\n- 2. Trophy Hall\n- 3. Study\n- 4. Guards' / Junior Priests' Quarters\n- 5. Infirmary\n- 6. High Priests' Quarters\n- 7. Side Chapel\n- 8. Main Chapel\n\n![Legend icons: Altar (rectangle with dots), Fire (flame), Statue (star in circle).](358742b339578ac8955abb6b31dcfaba_4_img.webp)\n\nAltar\n\nFire\n\nStatue\n\nScale in Feet\n\n2.5 5\n\n![Compass rose pointing North (N).](358742b339578ac8955abb6b31dcfaba_10_img.webp)",
+ "raw_output": "<div data-bbox=\"0 199 62 304\" data-label=\"Page-Header\"><p>CHAPTER 6:<br/>THE ASGARDIAN<br/>PANTHEON</p></div><div data-bbox=\"168 110 549 153\" data-label=\"Section-Header\"><h1>Asgardian Temple</h1></div><div data-bbox=\"132 626 347 735\" data-label=\"List-Group\"><ul style=\"list-style-type: none;\"><li>1. Entry</li><li>2. Trophy Hall</li><li>3. Study</li><li>4. Guards' / Junior Priests' Quarters</li><li>5. Infirmary</li><li>6. High Priests' Quarters</li><li>7. Side Chapel</li><li>8. Main Chapel</li></ul></div><div data-bbox=\"149 759 223 864\" data-label=\"Image\"><img alt=\"Legend icons: Altar (rectangle with dots), Fire (flame), Statue (star in circle).\"/></div><div data-bbox=\"228 770 275 788\" data-label=\"Text\"><p>Altar</p></div><div data-bbox=\"228 805 267 822\" data-label=\"Text\"><p>Fire</p></div><div data-bbox=\"228 838 283 855\" data-label=\"Text\"><p>Statue</p></div><div data-bbox=\"245 166 795 885\" data-label=\"Diagram\"><img alt=\"Floor plan of the Asgardian Temple. The map is a grid with a central vertical corridor (Trophy Hall, 2) and a large Main Chapel (8) at the top. The Main Chapel contains a central fire altar and a statue. The Trophy Hall (2) has two statues. The Entry (1) is at the bottom. On the left side, there are three Guards' / Junior Priests' Quarters (4), an Infirmary (5), and two High Priests' Quarters (6). On the right side, there is a Side Chapel (7) with an altar and a statue, and another set of High Priests' Quarters (6).\"/></div><div data-bbox=\"691 727 838 764\" data-label=\"Text\"><p>Scale in Feet</p><img alt=\"Scale bar showing 2.5 and 5 feet.\"/><p>2.5 5</p></div><div data-bbox=\"736 801 840 854\" data-label=\"Image\"><img alt=\"Compass rose pointing North (N).\"/></div><div data-bbox=\"0 918 68 946\" data-label=\"Page-Footer\"><p>166</p></div>"
+}

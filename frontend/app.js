@@ -3190,9 +3190,23 @@ async function openBookPicker(mode) {
   dlg.querySelector('.book-search').focus();
 }
 
+// ── Altezza dell'app sui browser senza `dvh` ─────────────────────────────
+// Lì `.app` resterebbe alta quanto il contenuto e la barra in basso salirebbe a metà schermo
+// quando un filtro lascia poche voci; 100vh di riserva copre anche la barra del browser.
+function fitAppHeight() {
+  if (CSS.supports('height', '100dvh')) return;
+  const app = document.querySelector('.app');
+  if (!app) return;
+  const fit = () => { app.style.height = `${window.innerHeight}px`; };
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+}
+
 // ── Init ─────────────────────────────────────────────────────────────────
 
 async function initApp() {
+  fitAppHeight();
   await loadI18n();
   await loadSources();
   updateTabLabels();
