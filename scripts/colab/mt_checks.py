@@ -536,8 +536,26 @@ def residual_problems(field):
             or not term_regex(terms[p["dettaglio"].split(" = ", 1)[0]]).search(low)]
 
 
+# «Saving throw» = «tiro salvezza» (SRD italiano). Il modello scrive anche «tiro salve», «CD del salvataggio»,
+# «tiro di salvataggio»: correzioni sicure, solo nel testo e non nei tag. Gli altri «salvataggio» restano da rivedere.
+_TERMINI = [
+    (re.compile(r"\b([Tt])(iro|iri) ([Ss])alve\b(?!zza)"), lambda m: f"{m.group(1)}{m.group(2)} {m.group(3)}alvezza"),
+    (re.compile(r"\b([Tt])(iro|iri) (?:di )?salvataggio\b"), lambda m: f"{m.group(1)}{m.group(2)} salvezza"),
+    (re.compile(r"\bCD (?:del|di) salvataggio\b"), lambda m: "CD del tiro salvezza"),
+]
+
+
+def fix_terms(html):
+    """Corregge i nomi sbagliati del tiro salvezza (vedi _TERMINI). Idempotente; tocca solo il testo, non i tag."""
+    def one(part):
+        for rx, rep in _TERMINI:
+            part = rx.sub(rep, part)
+        return part
+    return "".join(p if p.startswith("<") else one(p) for p in re.split(r"(<[^>]*>)", html))
+
+
 def recheck(field, en_text, index=None):
-    """Ricontrolla un campo di testo già tradotto con le regole attuali, dopo aver corretto le sigle.
+    """Ricontrolla un campo di testo già tradotto con le regole attuali, dopo aver corretto sigle e termini.
 
     en_text: inglese di partenza (come in mt_batch.jsonl). Senza index i termini sono quelli già segnalati
     come mancanti. Ritorna (testo finale, problemi).
@@ -545,7 +563,7 @@ def recheck(field, en_text, index=None):
     src = compact(en_text)
     terms = index.find(mt_units.protect(src)[0], cap=400) if index is not None else stored_terms(field)
     finish = "length" if any(p["tipo"] == "troncata" for p in field.get("problemi") or []) else "stop"
-    return check_field(src, fix_abbreviations(field["it_ph"]), field["misure"], terms, finish)
+    return check_field(src, fix_terms(fix_abbreviations(field["it_ph"])), field["misure"], terms, finish)
 
 
 def unit_warnings(items):

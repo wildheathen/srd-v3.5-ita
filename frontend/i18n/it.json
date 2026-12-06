@@ -220,6 +220,7 @@
   "detail.prepare": "Prepara",
   "detail.empty": "Scegli una voce dalla lista.",
   "detail.english_note": "Testo ancora in inglese",
+  "detail.machine_note": "Traduzione automatica, non ancora rivista",
   "token.level": "Liv.",
   "token.cr": "GS",
   "mon.ac": "CA",

@@ -220,6 +220,7 @@
   "detail.prepare": "Prepare",
   "detail.empty": "Pick an entry from the list.",
   "detail.english_note": "English text",
+  "detail.machine_note": "Machine translation, not yet reviewed",
   "token.level": "Lvl",
   "token.cr": "CR",
   "mon.ac": "AC",
