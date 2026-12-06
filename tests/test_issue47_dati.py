@@ -49,6 +49,16 @@ def test_no_question_mark_cells_except_known(rel):
     assert not extra, f'celle con «?» non elencate come casi aperti: {extra[:5]}: {FIX}'
 
 
+def open_rows(rel, slug, field):
+    """Righe irregolari ammesse. La traduzione automatica (it-machine) eredita i casi aperti della voce inglese:
+    traduce la stessa tabella, quindi ha le stesse righe senza fonte certa."""
+    known = OPEN['righe_irregolari']
+    n = known.get(f'{rel}|{slug}|{field}', 0)
+    if '/it-machine/' in rel:
+        n = max(n, known.get(f"data/{rel.rsplit('/', 1)[1]}|{slug}|{field}", 0))
+    return n
+
+
 @pytest.mark.parametrize('rel', FILES)
 def test_no_irregular_table_rows_except_known(rel):
     """Righe più corte o più lunghe delle altre della tabella: solo quelle senza fonte certa, elencate."""
@@ -57,7 +67,7 @@ def test_no_irregular_table_rows_except_known(rel):
         if '<table' not in v:
             continue
         _, ragged = fx.table_report(v)
-        if len(ragged) > OPEN['righe_irregolari'].get(f'{rel}|{slug}|{field}', 0):
+        if len(ragged) > open_rows(rel, slug, field):
             extra.append((slug, field, ragged[:2]))
     assert not extra, f'righe di tabella irregolari non elencate: {extra[:5]}: {FIX}'
 
