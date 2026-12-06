@@ -43,11 +43,12 @@ public class RealDataTests
     }
 
     [Fact]
-    public void Aboleth_non_e_in_italiano()
+    public void Aboleth_e_segnato_come_traduzione_automatica()
     {
+        // Dal 2026-12 l'Aboleth ha il testo di data/i18n/it-machine: italiano, ma mai spacciato per un manuale.
         if (Voce("monsters", "aboleth") is not { } r) return;
-        Assert.Contains("Lingua: en | Stato: parzialmente tradotto", r);
-        Assert.DoesNotContain("manuale italiano", r);
+        Assert.Contains("Lingua: it | Stato: TRADUZIONE AUTOMATICA", r);
+        Assert.Contains("Origine del testo: TRADUZIONE AUTOMATICA dall'inglese (non rivisto)", r);
         Assert.Contains("(SRD) | Pagina: non indicata", r);
     }
 
