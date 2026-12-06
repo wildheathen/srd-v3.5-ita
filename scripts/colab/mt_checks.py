@@ -468,6 +468,11 @@ def numbers(text):
 
 
 _TU = re.compile(r"\b(?:tu|tuo|tua|tuoi|tue|te stesso|puoi|devi|hai|sei in grado|ottieni|subisci|lanci l['a])\b", re.I)
+# Imperativo di seconda persona a inizio frase ("Scegli una forma"): il manuale usa la terza persona.
+_TU_IMP = re.compile(r"(?:^|[.:;!?]\s+|\n\s*)(?:Scegli|Aggiungi|Sottrai|Considera|Tira|Effettua|Usa|Ignora|Ottieni|Guadagni)\b")
+# "Saving throw" è sempre "tiro salvezza": "salvataggio" in questi usi è sbagliato (lotto di dicembre).
+_SALVATAGGIO = re.compile(r"\b(?:un|il|del|al|nel|sul|ogni|nuovo|proprio|prov[ae] di|bonus (?:base )?(?:di|al)) salvataggio\b"
+                          r"|\bsalvataggi?o? (?:di|sulla|sui|su) (?:Tempra|Riflessi|Volontà)\b", re.I)
 _UNIT_IT = re.compile(r"\d[\d.,]*\s?(?:metri|metro|m|km|chilometri|kg|cm|piedi|piede|ft|feet)\b", re.I)
 
 
@@ -511,9 +516,12 @@ def check_field(en_html, it_ph, items, terms_given=None, finish="stop"):
         add("lunghezza", f"rapporto {it_len / en_len:.2f}")
     if len(norm(final).split()) >= 15 and english_ratio(final) >= 0.08:
         add("inglese_residuo", f"{english_ratio(final):.2f}")
-    m = _TU.search(plain)
+    m = _TU.search(plain) or _TU_IMP.search(plain)
     if m and len(plain.split()) >= 8:
-        add("seconda_persona", m.group(0))
+        add("seconda_persona", m.group(0).strip(" .:;!?\n"))
+    m = _SALVATAGGIO.search(plain)
+    if m:
+        add("termine_errato", f"{m.group(0)} (tiro salvezza)")
     for x in mt_units.leftover(en_html):
         add("misura_non_riconosciuta", x)
     return final, problems
