@@ -7,6 +7,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 ## [Non rilasciato]
 
 ### Aggiunto
+- Testo inglese letto con l'OCR su Colab: *Dragon Magic* (DM, 159 pagine, nuovo) e il resto di DD (123 pagine, ora 237 su 237), con `scripts/import_ocr.py`; 3 pagine segnate con problema per manuale. Catalogo rigenerato.
 - Manuali della campagna (#35): il master sceglie i manuali ammessi e le voci degli altri spariscono da tutte le schede con voci (incantesimi, talenti, abilità, classi, razze, equipaggiamento, mostri). Salvati in `localStorage` (`crystalball_campaign_books`, elenco di id di `data/sources.json`); barra «Manuali della campagna: N · cambia · disattiva» accanto al conteggio dei risultati, anche sul telefono; «disattiva» vale fino al ricaricamento. Le voci di cui non si conosce il manuale (1.856 mostri) restano visibili e portano la scritta «Senza manuale». Funzioni `getCampaignBooks()` e `setCampaignBooks(ids)` per la pagina Impostazioni.
 - Filtro per manuale a scelta multipla in ogni scheda con voci: finestra con ricerca, manuali raggruppati (base, Complete, supplementi, Forgotten Realms, Eberron, altre ambientazioni, avventure, altri; tipo preso da `data/books-master.json`), numero di voci per manuale, «Tutti», «Nessuno» e «Salva come manuali della campagna». Sostituisce il menu a tendina «Tutti i manuali» degli incantesimi.
 
@@ -17,6 +18,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
   - 164 link alle pagine `/skills/` di dndtools.net nelle classi (13 voci) ora aprono la voce dell'abilità (`#/abilita/<slug>`, come i rimandi della #40);
   - HTML bilanciato in tutte le categorie: per esempio 35 razze e 1.576 mostri con chiusure di troppo, 679 classi con tag mai chiusi, 29 classi, 11 talenti e 28 abilità con tag senza «>» (che nascondevano il titolo seguente). Le chiusure si scrivono dove il browser le faceva già;
   - l'import da Crowdin applica le stesse correzioni (come per la #34).
+- Telefono: la barra delle sezioni in basso resta attaccata al fondo anche nei browser che non conoscono l'unità `dvh`; prima, con un filtro che lasciava poche voci, saliva subito sotto l'ultima voce. Altezza di riserva `100vh` nel CSS e altezza reale della finestra da `fitAppHeight()`; test in `tests/test_app_height.py`.
 - Cambiando due schede in fretta, il riempimento dei menu non va più in errore.
 - Filtri degli incantesimi e dei mostri (#35):
   - una sola voce per classe, nella lingua scelta: «Chierico» trova anche i livelli scritti «Cleric» (con l'overlay italiano da 751 a 1.087 incantesimi); classi base e di prestigio separate nel menu. Chiave unica in `data/class-names.json`, generata da `scripts/build_class_names.py` (`--check` per controllarla);

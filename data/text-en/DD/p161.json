@@ -1,0 +1,17 @@
+{
+ "book_id": "DD",
+ "page_pdf": 161,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 39.8,
+ "output_tokens": 618,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "# Pyramid\n\nThis diagram shows the layout of a pyramid complex typical of those built in ancient Egypt. In a campaign that uses the Pharaonic pantheon, pyramids are sacred places where the bodies of ordinary persons as well as high-ranking leaders are interred.\n\n- 1. Secondary Tombs\n- 2. Lesser Pyramid\n- 3. Funerary Chapel\n- 4. Corridor\n- 5. Secondary Burial Chambers\n- 6. Burial Crypts  \n  (for workers and priests)\n- 7. Funeral Barge\n- 8. Memorial Hall\n- 9. Main Chamber\n\nOne Inch Equals 50 Feet\n\n![A compass rose with the letter 'N' above it, indicating North.](c18d4e8c4c4bce0a2376d46f717f67c2_7_img.webp)",
+ "raw_output": "<div data-bbox=\"10 200 70 305\" data-label=\"Page-Header\"><p>CHAPTER 5:<br/>THE PHARAONIC<br/>PANTHEON</p></div><div data-bbox=\"318 102 498 142\" data-label=\"Section-Header\"><h1>Pyramid</h1></div><div data-bbox=\"153 159 566 235\" data-label=\"Text\"><p>This diagram shows the layout of a pyramid complex typical of those built in ancient Egypt. In a campaign that uses the Pharaonic pantheon, pyramids are sacred places where the bodies of ordinary persons as well as high-ranking leaders are interred.</p></div><div data-bbox=\"115 185 955 830\" data-label=\"Diagram\"><img alt=\"A detailed diagram of a pyramid complex layout. The main pyramid is a large triangle with internal structures. A corridor (4) leads from the entrance to a Memorial Hall (8). From the Memorial Hall, a Corridor (4) leads to the Main Chamber (9). The Main Chamber is connected to several Burial Crypts (6) and Secondary Burial Chambers (5). A Funeral Chapel (3) is also shown. Outside the main pyramid are two Lesser Pyramids (2) and several Secondary Tombs (1). A magnifying glass is positioned over the lower left area, showing a closer view of the structures. A scale bar at the bottom left indicates 'One Inch Equals 50 Feet'. A compass rose at the bottom right indicates North (N).\"/></div><div data-bbox=\"728 195 942 362\" data-label=\"List-Group\"><ul style=\"list-style-type: none;\"><li>1. Secondary Tombs</li><li>2. Lesser Pyramid</li><li>3. Funerary Chapel</li><li>4. Corridor</li><li>5. Secondary Burial Chambers</li><li>6. Burial Crypts<br/>(for workers and priests)</li><li>7. Funeral Barge</li><li>8. Memorial Hall</li><li>9. Main Chamber</li></ul></div><div data-bbox=\"222 845 402 863\" data-label=\"Text\"><p>One Inch Equals 50 Feet</p></div><div data-bbox=\"750 820 825 870\" data-label=\"Image\"><img alt=\"A compass rose with the letter 'N' above it, indicating North.\"/></div><div data-bbox=\"0 905 75 965\" data-label=\"Page-Footer\"><p>162</p></div>"
+}
