@@ -11,6 +11,12 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Filtro per manuale a scelta multipla in ogni scheda con voci: finestra con ricerca, manuali raggruppati (base, Complete, supplementi, Forgotten Realms, Eberron, altre ambientazioni, avventure, altri; tipo preso da `data/books-master.json`), numero di voci per manuale, «Tutti», «Nessuno» e «Salva come manuali della campagna». Sostituisce il menu a tendina «Tutti i manuali» degli incantesimi.
 
 ### Corretto
+- Dati delle tabelle, dei link e dell'HTML (#47). Script ripetibile `scripts/fix_issue47.py` (`--check` conta senza scrivere; idempotente), censimento su tutte le categorie in `docs/issue-47-censimento.md`, casi senza fonte certa in `tests/fixtures/issue47_casi_aperti.json`, test in `tests/test_issue47_dati.py`:
+  - celle con «?» al posto di trattini, segni meno e apostrofi persi da dndtools.net: riempite solo da una riga della stessa tabella nella fonte (SRD inglese o manuale inglese letto). Classi da 81 a 15 celle (Duskblade, Bladesinger, Psychic Warrior, Paladin...), abilità da 68 a 4; la riga del 20° livello della Duskblade completata e il suo «Spells per Day» largo 6 colonne invece di 10. Restano aperte 26 celle nelle voci inglesi (nessuna fonte, o la fonte diversa o con «?» anche lei);
+  - tabelle italiane delle abilità lette male dal PDF (Equilibrio, Intrattenere e altre): il testo dell'SRD italiano rimesso in tabella con la forma del Manuale del Giocatore italiano letto, solo dove le lettere e le cifre coincidono esattamente; da 26 abilità a 9 ancora aperte (Scalare, Concentrazione, Cavalcare...);
+  - 164 link alle pagine `/skills/` di dndtools.net nelle classi (13 voci) ora aprono la voce dell'abilità (`#/abilita/<slug>`, come i rimandi della #40);
+  - HTML bilanciato in tutte le categorie: per esempio 35 razze e 1.576 mostri con chiusure di troppo, 679 classi con tag mai chiusi, 29 classi, 11 talenti e 28 abilità con tag senza «>» (che nascondevano il titolo seguente). Le chiusure si scrivono dove il browser le faceva già;
+  - l'import da Crowdin applica le stesse correzioni (come per la #34).
 - Cambiando due schede in fretta, il riempimento dei menu non va più in errore.
 - Filtri degli incantesimi e dei mostri (#35):
   - una sola voce per classe, nella lingua scelta: «Chierico» trova anche i livelli scritti «Cleric» (con l'overlay italiano da 751 a 1.087 incantesimi); classi base e di prestigio separate nel menu. Chiave unica in `data/class-names.json`, generata da `scripts/build_class_names.py` (`--check` per controllarla);
