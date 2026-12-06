@@ -752,6 +752,10 @@ details.english-text { border-top: 1px solid var(--line); }
 /* ── Telefono ────────────────────────────────────── */
 
 @media (max-width: 959px) {
+  /* Righe fisse: quando il dettaglio nasconde intestazione e ricerca, la lista resta nella riga elastica e la barra
+     in fondo (prima, con un solo risultato, la barra saliva sotto il titolo della voce) */
+  main { grid-row: 3; }
+  .bottombar { grid-row: 4; }
   /* «Altro»: tutte le sezioni in un foglio sopra la barra in basso */
   body.more-open #tabs {
     position: fixed;
