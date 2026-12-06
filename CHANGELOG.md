@@ -7,10 +7,12 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 ## [Non rilasciato]
 
 ### Aggiunto
+- Traduzione automatica nell'app (#32, tappa 7): in italiano l'app legge anche `data/i18n/it-machine/` e la usa solo dove manca il testo vero (`mergeMachineOverlay` in `frontend/i18n.js`); il dettaglio porta l'etichetta «Traduzione automatica, non ancora rivista». Overlay generato con `scripts/mt_apply.py` dai risultati di Colab (Gemma-4-31B): 8.088 voci, 14.137 campi (incantesimi 2.688, talenti 2.846, mostri 1.761, classi 646, abilità 110, razze 32, regole 4, equipaggiamento 1); 867 campi restano segnati da rivedere, 226 scartati. Suggerimenti per Crowdin in `data/crowdin-suggestions/it/` (da caricare senza approvazione automatica).
 - Manuali della campagna (#35): il master sceglie i manuali ammessi e le voci degli altri spariscono da tutte le schede con voci (incantesimi, talenti, abilità, classi, razze, equipaggiamento, mostri). Salvati in `localStorage` (`crystalball_campaign_books`, elenco di id di `data/sources.json`); barra «Manuali della campagna: N · cambia · disattiva» accanto al conteggio dei risultati, anche sul telefono; «disattiva» vale fino al ricaricamento. Le voci di cui non si conosce il manuale (1.856 mostri) restano visibili e portano la scritta «Senza manuale». Funzioni `getCampaignBooks()` e `setCampaignBooks(ids)` per la pagina Impostazioni.
 - Filtro per manuale a scelta multipla in ogni scheda con voci: finestra con ricerca, manuali raggruppati (base, Complete, supplementi, Forgotten Realms, Eberron, altre ambientazioni, avventure, altri; tipo preso da `data/books-master.json`), numero di voci per manuale, «Tutti», «Nessuno» e «Salva come manuali della campagna». Sostituisce il menu a tendina «Tutti i manuali» degli incantesimi.
 
 ### Corretto
+- Traduzione automatica: «tiro salve», «tiro di salvataggio» e «CD del salvataggio» diventano «tiro salvezza» e «CD del tiro salvezza» (`fix_terms` in `scripts/colab/mt_checks.py`, applicata da `mt_apply.py` senza ritradurre).
 - Cambiando due schede in fretta, il riempimento dei menu non va più in errore.
 - Filtri degli incantesimi e dei mostri (#35):
   - una sola voce per classe, nella lingua scelta: «Chierico» trova anche i livelli scritti «Cleric» (con l'overlay italiano da 751 a 1.087 incantesimi); classi base e di prestigio separate nel menu. Chiave unica in `data/class-names.json`, generata da `scripts/build_class_names.py` (`--check` per controllarla);

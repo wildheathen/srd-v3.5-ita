@@ -1662,6 +1662,13 @@ function showDetail(item, overrideTab, { push = false, fromHistory = false } = {
       if (i === 0) d.insertAdjacentHTML('beforebegin', `<p class="lang-note">${t('detail.english_note')}</p>`);
     });
   }
+  // a text from the machine translation says so (#32): data/i18n/it-machine/, not reviewed yet
+  if (getCurrentLang() === 'it' && (item._machine_fields || []).some((f) => f !== 'name')) {
+    const note = `<p class="lang-note machine-note" title="${esc(item._machine_model || '')}">${t('detail.machine_note')}</p>`;
+    const firstText = detailPanel.querySelector('.desc-html');
+    if (firstText) firstText.insertAdjacentHTML('beforebegin', note);
+    else detailPanel.querySelector('.card').insertAdjacentHTML('afterbegin', note);
+  }
   splitCard(detailPanel.querySelector('.card'));
   refreshDetailActions();
   detailPanel.querySelector('.detail-close').addEventListener('click', () => closeDetail());

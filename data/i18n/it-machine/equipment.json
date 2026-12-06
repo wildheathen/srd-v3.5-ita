@@ -1,0 +1,11 @@
+[
+  {
+    "slug": "bolas",
+    "name": "Boleas",
+    "text_origin": "machine_from_en",
+    "translated_from": "en",
+    "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
+    "translation_date": "2026-12-03",
+    "reviewed": false
+  }
+]

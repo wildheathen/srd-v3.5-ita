@@ -359,3 +359,27 @@ class TestRealExamples:
         kinds = {p["dettaglio"] for p in mc.residual_problems(d) if p["tipo"] == "termine_mancante"}
         assert "Su = Sop" not in kinds and "Discern Location = Rivela Locazioni" in kinds
         assert "(Su)" not in mc.fix_abbreviations(d["it_ph"])
+
+
+class TestFixTermini:
+    """«Saving throw» deve diventare «tiro salvezza»: il modello scrive anche «tiro salve» e «salvataggio»."""
+
+    @pytest.mark.parametrize("en,it", [
+        ("un tiro salve sui Riflessi", "un tiro salvezza sui Riflessi"),
+        ("due tiri salve", "due tiri salvezza"),
+        ("Tiro Salve: Volontà", "Tiro Salvezza: Volontà"),
+        ("La CD del salvataggio è 15", "La CD del tiro salvezza è 15"),
+        ("Le CD di salvataggio", "Le CD del tiro salvezza"),
+        ("un tiro salvataggio di Tempra", "un tiro salvezza di Tempra"),
+        ("tiri di salvataggio", "tiri salvezza"),
+    ])
+    def test_corregge(self, en, it):
+        assert mc.fix_terms(en) == it
+
+    def test_non_tocca_il_resto(self):
+        for t in ("un tiro salvezza", "<p title=\"tiro salve\">x</p>", "la nave di salvataggio", "salve a tutti"):
+            assert mc.fix_terms(t) == t
+
+    def test_idempotente(self):
+        once = mc.fix_terms("tiro salve e CD del salvataggio")
+        assert mc.fix_terms(once) == once
