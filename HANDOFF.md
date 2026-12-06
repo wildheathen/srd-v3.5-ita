@@ -28,7 +28,7 @@ Ramo `feat/integrazione-dicembre`: unisce verso `master` i lavori finiti. Gli al
 
 **Da verificare**: sul telefono di Davide la pagina si è aperta larga come sul computer. La pagina pubblicata ha il `viewport` giusto; ipotesi non verificata: «Sito desktop» attivo in Chrome.
 
-**Macchine Colab**: A100 (`cb-big`) e G4 (`cb-g4`) ritraducono i testi con termini mancanti (399 e 424 voci, log `/content/out/mt_retry.log`); la L4 (`cb-l4a`) legge con l'OCR DD, poi DM. Alle 23:30 vLLM si era bloccato sulla G4 a metà lavoro (0 token/s, poi `Connection error`): la scheda era sana, è bastato rilanciare.
+**Macchine Colab (controllo del 2026-12-06)**: nessuna sessione attiva; si sono chiuse con il PC spento. Nella notte del 2026-12-04, alle 00:20, la G4 era a 250/424 testi ritradotti, l'A100 a 50/399 e la L4 aveva finito DD (474 file su Drive) ed era a DM 25/159. Tutte copiavano su Drive ogni 2-3 minuti. Per riprendere: nuova VM, `colab_session.sh push`, drivemount, poi la stessa riga (`translate_batch.py --retry-flagged termine_mancante` con `--shard 0/2` o `1/2`; per l'OCR `notte_drive.sh` con `BOOKS=DM OCR_ONLY=1`). Le voci già su Drive vengono saltate. Prima conviene controllare su Drive quanto è arrivato davvero.
 
 ## Revamp grafico (ramo `feat/revamp-grafico`, 2026-12-03, commit locali)
 
