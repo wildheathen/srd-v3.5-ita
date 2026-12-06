@@ -63,6 +63,7 @@ body {
   font: 16px/1.45 var(--f-ui);
   background: var(--felt);
   color: var(--on-felt);
+  min-height: 100vh; /* riserva per i browser senza dvh */
   min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -87,6 +88,9 @@ mark { background: var(--mark-bg); color: var(--mark-ink); border-radius: 3px; p
 .app {
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr) auto;
+  /* Senza dvh il browser ignorerebbe l'altezza e la barra in basso salirebbe sotto l'ultima voce:
+     100vh di riserva, poi fitAppHeight() in app.js mette l'altezza vera della finestra */
+  height: 100vh;
   height: 100dvh;
 }
 
