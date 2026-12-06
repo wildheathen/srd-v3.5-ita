@@ -1,0 +1,17 @@
+{
+ "book_id": "DM",
+ "page_pdf": 0,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 53.0,
+ "output_tokens": 440,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons Supplement logo](bc45bc3c40bb4442a18b3472e122f35a_1_img.webp)The logo for the Dungeons & Dragons Supplement. It features a horizontal banner with a metallic, weathered texture. The words \"DUNGEONS\" and \"DRAGONS\" are written in a stylized, red, serif font with a slight drop shadow. A silver sword is positioned horizontally across the center of the banner, with its hilt on the left and blade on the right. The word \"Supplement\" is written in a smaller, plain font to the right of the sword. The banner is set against a dark, textured background.\n\n# DRAGON MAGIC™\n\n![Illustration of a dragonborn warrior](bc45bc3c40bb4442a18b3472e122f35a_3_img.webp)A detailed illustration of a dragonborn warrior, likely a character from the Dungeons & Dragons universe. The character has a human-like face with a prominent blue gem on its forehead, a dark blue and white tunic, and a brown belt. It holds a long wooden staff with a golden dragon head at the top. Its right arm is raised, showing a glowing white energy or light emanating from its hand. In the background, a large, purple-scaled dragon with a single large yellow eye and a small horned head is visible. The entire scene is framed by a gold-colored border with several colorful gemstones (red, green, blue, yellow, purple) set into it. The background of the entire page is dark and textured, with decorative metal plates and gemstones visible at the corners.\n\nOwen K.C. Stephens and Rodney Thompson",
+ "raw_output": "<div data-bbox=\"176 79 801 207\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons Supplement logo\"/>The logo for the Dungeons &amp; Dragons Supplement. It features a horizontal banner with a metallic, weathered texture. The words \"DUNGEONS\" and \"DRAGONS\" are written in a stylized, red, serif font with a slight drop shadow. A silver sword is positioned horizontally across the center of the banner, with its hilt on the left and blade on the right. The word \"Supplement\" is written in a smaller, plain font to the right of the sword. The banner is set against a dark, textured background.</div><div data-bbox=\"250 237 707 391\" data-label=\"Section-Header\"><h1>DRAGON<br/>MAGIC™</h1></div><div data-bbox=\"200 391 812 886\" data-label=\"Image\"><img alt=\"Illustration of a dragonborn warrior\"/>A detailed illustration of a dragonborn warrior, likely a character from the Dungeons &amp; Dragons universe. The character has a human-like face with a prominent blue gem on its forehead, a dark blue and white tunic, and a brown belt. It holds a long wooden staff with a golden dragon head at the top. Its right arm is raised, showing a glowing white energy or light emanating from its hand. In the background, a large, purple-scaled dragon with a single large yellow eye and a small horned head is visible. The entire scene is framed by a gold-colored border with several colorful gemstones (red, green, blue, yellow, purple) set into it. The background of the entire page is dark and textured, with decorative metal plates and gemstones visible at the corners.</div><div data-bbox=\"198 900 779 930\" data-label=\"Text\"><p>Owen K.C. Stephens and Rodney Thompson</p></div>"
+}

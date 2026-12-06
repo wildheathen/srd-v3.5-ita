@@ -1,0 +1,17 @@
+{
+ "book_id": "DM",
+ "page_pdf": 1,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 41.9,
+ "output_tokens": 238,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "![Dungeons & Dragons logo featuring a sword and the text 'DUNGEONS & DRAGONS®' in red.](dcaf1e19077f459094b2148a126588eb_1_img.webp)The logo for Dungeons & Dragons is centered at the top. It consists of a horizontal banner with a metallic, riveted appearance. A silver sword with a black handle is positioned across the banner. The word 'DUNGEONS' is written in a red, stylized font above the sword, and 'DRAGONS®' is written below it in the same red font. The entire logo is set against a light, textured background.\n\n# DRAGON MAGIC™\n\nOwen K.C. Stephens and Rodney Thompson",
+ "raw_output": "<div data-bbox=\"194 187 750 303\" data-label=\"Image\"><img alt=\"Dungeons &amp; Dragons logo featuring a sword and the text 'DUNGEONS &amp; DRAGONS®' in red.\"/>The logo for Dungeons &amp; Dragons is centered at the top. It consists of a horizontal banner with a metallic, riveted appearance. A silver sword with a black handle is positioned across the banner. The word 'DUNGEONS' is written in a red, stylized font above the sword, and 'DRAGONS®' is written below it in the same red font. The entire logo is set against a light, textured background.</div><div data-bbox=\"267 341 681 491\" data-label=\"Section-Header\"><h1>DRAGON<br/>MAGIC™</h1></div><div data-bbox=\"207 779 736 805\" data-label=\"Text\"><p>Owen K.C. Stephens and Rodney Thompson</p></div>"
+}
