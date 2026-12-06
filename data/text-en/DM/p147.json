@@ -1,0 +1,17 @@
+{
+ "book_id": "DM",
+ "page_pdf": 147,
+ "page_printed": null,
+ "language": "en",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-03",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 39.6,
+ "output_tokens": 474,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "# Dragon Lair\n\nOne square = 5 feet\n\n- 1. Main entrance\n- 2. Spare chamber\n- 3. Mundane storage\n- 4. Guard house\n- 5. Guest chamber\n- 6. Antechamber\n- 7. Hoard vault\n\n![A detailed map of a dragon lair on a grid background. The map shows a complex network of stone walls and corridors. Numbered locations 1 through 7 are marked: 1. Main entrance (bottom left), 2. Spare chamber (middle right), 3. Mundane storage (center), 4. Guard house (top center), 5. Guest chamber (top right), 6. Antechamber (middle right), and 7. Hoard vault (bottom left). The map includes various icons representing treasure, weapons, and other items. A compass rose in the bottom left corner indicates North (N) pointing right, South (S) pointing left, East (E) pointing down, and West (W) pointing up. The map is framed by a decorative border and has a weathered, aged appearance.](62d36c180cc2831b60296a8b46b47905_4_img.webp)",
+ "raw_output": "<div data-bbox=\"555 112 790 149\" data-label=\"Section-Header\"><h1>Dragon Lair</h1></div><div data-bbox=\"619 149 784 170\" data-label=\"Text\"><p>One square = 5 feet</p></div><div data-bbox=\"84 129 224 227\" data-label=\"List-Group\"><ul style=\"list-style-type: none;\"><li>1. Main entrance</li><li>2. Spare chamber</li><li>3. Mundane storage</li><li>4. Guard house</li><li>5. Guest chamber</li><li>6. Antechamber</li><li>7. Hoard vault</li></ul></div><div data-bbox=\"80 100 850 900\" data-label=\"Image\"><img alt=\"A detailed map of a dragon lair on a grid background. The map shows a complex network of stone walls and corridors. Numbered locations 1 through 7 are marked: 1. Main entrance (bottom left), 2. Spare chamber (middle right), 3. Mundane storage (center), 4. Guard house (top center), 5. Guest chamber (top right), 6. Antechamber (middle right), and 7. Hoard vault (bottom left). The map includes various icons representing treasure, weapons, and other items. A compass rose in the bottom left corner indicates North (N) pointing right, South (S) pointing left, East (E) pointing down, and West (W) pointing up. The map is framed by a decorative border and has a weathered, aged appearance.\"/></div><div data-bbox=\"925 213 985 297\" data-label=\"Page-Footer\"><p>CHAPTER 5<br/>DRAGONIC<br/>CAMPAIGNS</p></div><div data-bbox=\"935 928 998 956\" data-label=\"Page-Footer\"><p>147</p></div>"
+}

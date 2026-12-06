@@ -1,9 +1,8 @@
 {
- "generato": "2026-12-03T22:43",
+ "generato": "2026-12-06T22:47",
  "riepilogo": {
-  "testo disponibile": 28,
-  "PDF presente, da leggere": 1,
-  "lettura in corso": 2,
+  "testo disponibile": 30,
+  "lettura in corso": 1,
   "manca il PDF": 159
  },
  "totali": {
@@ -16,12 +15,12 @@
    }
   },
   "en": {
-   "manuali": 29,
-   "lette": 5963,
-   "problema": 112,
+   "manuali": 30,
+   "lette": 6239,
+   "problema": 118,
    "modi": {
     "testo digitale": 3976,
-    "OCR": 2099
+    "OCR": 2381
    }
   }
  },
@@ -1026,16 +1025,24 @@
    },
    "pagine_lette": {
     "it": {},
-    "en": {}
+    "en": {
+     "letta": 156,
+     "problema": 3
+    }
    },
    "lettura": {
     "it": null,
     "en": {
-     "lette": 0,
-     "problema": 0,
+     "lette": 156,
+     "problema": 3,
      "totale": 159,
-     "stati": {},
-     "modi": {}
+     "stati": {
+      "letta": 156,
+      "problema": 3
+     },
+     "modi": {
+      "OCR": 159
+     }
     }
    },
    "voci": {
@@ -1045,7 +1052,7 @@
    },
    "voci_totali": 85,
    "voci_tradotte": 0,
-   "stato": "PDF presente, da leggere"
+   "stato": "testo disponibile"
   },
   {
    "id": "SS",
@@ -1411,20 +1418,22 @@
    "pagine_lette": {
     "it": {},
     "en": {
-     "letta": 114
+     "letta": 234,
+     "problema": 3
     }
    },
    "lettura": {
     "it": null,
     "en": {
-     "lette": 114,
-     "problema": 0,
+     "lette": 234,
+     "problema": 3,
      "totale": 237,
      "stati": {
-      "letta": 114
+      "letta": 234,
+      "problema": 3
      },
      "modi": {
-      "OCR": 114
+      "OCR": 237
      }
     }
    },
@@ -1433,7 +1442,7 @@
    },
    "voci_totali": 7,
    "voci_tradotte": 0,
-   "stato": "lettura in corso"
+   "stato": "testo disponibile"
   },
   {
    "id": "EA",

@@ -7,6 +7,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 ## [Non rilasciato]
 
 ### Aggiunto
+- Testo inglese letto con l'OCR su Colab: *Dragon Magic* (DM, 159 pagine, nuovo) e il resto di DD (123 pagine, ora 237 su 237), con `scripts/import_ocr.py`; 3 pagine segnate con problema per manuale. Catalogo rigenerato.
 - Manuali della campagna (#35): il master sceglie i manuali ammessi e le voci degli altri spariscono da tutte le schede con voci (incantesimi, talenti, abilità, classi, razze, equipaggiamento, mostri). Salvati in `localStorage` (`crystalball_campaign_books`, elenco di id di `data/sources.json`); barra «Manuali della campagna: N · cambia · disattiva» accanto al conteggio dei risultati, anche sul telefono; «disattiva» vale fino al ricaricamento. Le voci di cui non si conosce il manuale (1.856 mostri) restano visibili e portano la scritta «Senza manuale». Funzioni `getCampaignBooks()` e `setCampaignBooks(ids)` per la pagina Impostazioni.
 - Filtro per manuale a scelta multipla in ogni scheda con voci: finestra con ricerca, manuali raggruppati (base, Complete, supplementi, Forgotten Realms, Eberron, altre ambientazioni, avventure, altri; tipo preso da `data/books-master.json`), numero di voci per manuale, «Tutti», «Nessuno» e «Salva come manuali della campagna». Sostituisce il menu a tendina «Tutti i manuali» degli incantesimi.
 
