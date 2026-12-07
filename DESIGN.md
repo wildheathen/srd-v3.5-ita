@@ -220,6 +220,11 @@ I bordi sono pieni su tutti i lati, mai una barra su un lato solo.
   - gettone d'ottone col livello o il GS;
   - sotto, i campi a griglia (etichetta in maiuscoletto, valore), il testo in Alegreya e la citazione del manuale in fondo.
 - **Blocco del mostro:** riquadro di combattimento in testa (CA, PF, Iniziativa, Velocità, Temp, Rifl, Vol, Lotta), poi attacchi, caratteristiche e il resto ripiegato.
+- **Tabelle** (`frontend/tables.js`, solo a video):
+  - larghe quanto il testo (72 caratteri); da 6 colonne in su si allargano, poi scorrono nella cornice con la prima colonna ferma;
+  - testata piena del colore della carta con testo bianco; nella testata doppia il titolo del gruppo è al centro, con un filo sotto;
+  - righe alternate con una tinta leggera (9%, 24% nel tema notte), solo fili orizzontali, cornice da 10 px;
+  - numeri a destra, valori corti al centro, dadi e serie (+6/+1) a sinistra; cifre tabulari.
 - **Preparati:** gruppi per livello. Ogni incantesimo ha:
   - pallini per gli slot (pieni = liberi, vuoti = usati);
   - «Lancia», oppure «Esaurito»;

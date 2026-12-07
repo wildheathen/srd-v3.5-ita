@@ -72,9 +72,12 @@ Skill Tricks (`category: "skill_trick"`):
 /backend/           → FastAPI app (opzionale, non necessario per GitHub Pages)
 /frontend/          → style.css, app.js, i18n.js (caricati da index.html nella root)
 /frontend/i18n/     → UI string files per lingua (it.json, en.json)
+/frontend/icons/    → icone dell'app installabile (scripts/build_icons.py)
 /tests/             → Test suite pytest (schema JSON, overlay i18n)
 /sources/           → Sorgenti HTML/PDF/CSV (vedi sotto)
 index.html          → Entry point Crystal Ball (root, servito da GitHub Pages)
+sw.js               → service worker: uso offline (versioni inserite da scripts/build_site.py)
+manifest.webmanifest → app installabile
 ```
 
 **Sorgenti e risorse** (sotto `/sources/`):
@@ -145,6 +148,7 @@ Tab disponibili: **Incantesimi**, **Preparati**, **Talenti**, **Appresi**, **Abi
 - Lancia, rimozione e Nuovo giorno mostrano un messaggio con «Annulla»
 - Persistenza in localStorage (stesso formato di prima: `prepared`, `used`)
 - Click sul nome per vedere il dettaglio dell'incantesimo; «Prepara» anche dalla testata del dettaglio
+- Un solo componente (`preparedModel`, `renderPreparedView`, `bindPreparedView` in `app.js`) usato dalla scheda Preparati (telefono) e, in vista compatta, dal pannello laterale (desktop). Sul desktop la scheda Preparati è nascosta: i Preparati si aprono dal pulsante «Preparati» in alto.
 
 ### Abilita
 - Filtro per categoria (Abilita / Trucchi / Entrambi)
@@ -177,6 +181,9 @@ python scripts/migrate_provenance.py --check   # solo conteggi; senza --check sc
 # ── Libro e pagina delle voci (idempotente; dopo migrate_provenance) ──
 python scripts/fix_books.py --check
 
+# ── Sito come nel deploy (indice leggero, pezzi, sw.js con le versioni) ──
+python scripts/build_site.py --out _site     # poi: python -m http.server -d _site 8000
+python scripts/build_icons.py                # rigenera frontend/icons/
 # ── Nomi di classi e domini per i filtri (data/class-names.json; dopo un cambio del livello degli incantesimi) ──
 python scripts/build_class_names.py --check
 # ── Valori brevi dei campi in italiano (idempotente; regole in short_fields.py) ──
@@ -264,6 +271,7 @@ python -m pytest tests/ -v
 **Test disponibili:**
 - `test_json_schema.py` — Validazione schema JSON per tutte le categorie (campi obbligatori, no duplicati, no nomi vuoti, conteggi minimi)
 - `test_provenance.py` — Regole della provenienza e della migrazione, su dati di prova
+- `test_build_site.py` — Sito costruito, indice leggero, versione su ogni file, service worker, testi mancanti
 - `test_data_schema.py` — Dati veri contro `schemas/`, frontend e Crowdin invariati
 - `test_fix_books.py` — Libro e pagina cambiano solo con una prova nel testo
 - `test_short_fields.py` — Valori brevi in italiano: regole, controlli sui valori ufficiali, dati aggiornati, carte dell'app
@@ -292,8 +300,12 @@ Tutti gli endpoint accettano `?lang=it` per le traduzioni.
 
 GitHub Actions workflow (`.github/workflows/deploy.yml`):
 - Trigger: push su `master` o manual dispatch
-- Step: test pytest → genera report traduzioni → build con cache-busting → deploy GitHub Pages
-- Copia `index.html`, `frontend/`, `data/*.json`, `data/i18n/` in `_site/`
+- Step: test pytest → genera report traduzioni → `python scripts/build_site.py --out _site` → deploy GitHub Pages
+- `build_site.py`: `index.html` con `?v=<commit>`, `frontend/`, icone, manifest, `catalogo.html`, `data/*.json`, `data/i18n/`, e in più `data/index/` (indice leggero delle sezioni grandi) e `data/detail/` (testo intero a pezzi), generati da `scripts/build_index.py` e mai committati; `sw.js` con la versione dell'app e quella dei dati
+- Senza `data/index/manifest.json` (copia locale non costruita) l'app carica i file interi; «Cerca nella descrizione» carica sempre il file intero della sezione
+
+- Ogni file dell'app e dei dati si chiede con la versione del rilascio: nel JS sempre `fetch(versioned(url))` (`frontend/i18n.js`), in `index.html` la aggiunge `build_site.py`. Un `fetch` senza `versioned()` fa fallire `tests/test_build_site.py`
+- `t(key)` non mostra mai la chiave: testo inglese, poi un'etichetta leggibile. Per sapere se un testo esiste usare `hasText(key)`, non `t(key) === key`
 
 ## Sistema i18n (multi-lingua)
 

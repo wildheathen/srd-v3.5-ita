@@ -40,7 +40,7 @@ Ramo `feat/integrazione-dicembre`: unisce verso `master` i lavori finiti. Gli al
 | #41 filtri persi | finito, unito | `fix/issue-41-filtri-persi` |
 | Glossario dai manuali | unito, spento: servono le scelte di Davide sui 12 conflitti (`docs/glossario-manuali-conflitti.md`) | `feat/glossario-manuali` |
 | Termini ufficiali nella traduzione | unito | `feat/mt-glossario` |
-| #38 offline e caricamento, compresa la cache delle etichette | in corso | `fix/issue-38-offline` |
+| #38 offline e caricamento, compresa la cache delle etichette | unita al restyling, da provare e pubblicare | `feat/integra-revamp-offline` |
 | Secondo giro del restyling, #42, tabelle più belle | in corso | `feat/revamp-grafico` |
 | #37 indice delle Regole | da iniziare, dopo il restyling | |
 | #44 nomi inglesi di 7 domini, #45 testo più scorrevole | aperte, da iniziare | |
@@ -65,8 +65,14 @@ Restyling dell'app guidato dalla skill Impeccable. Passi: critica e brief (fatti
   - pytest: 507 passati, 8 saltati (overlay automatico non ancora generato).
   - Verificato nel browser a 390, 1440 e 1920 px, tema scuro e chiaro.
   - Rilevatore di Impeccable: restano tre avvisi. Due sono falsi positivi (il contrasto delle righe, il cui fondo sta in uno pseudo-elemento, e il grigio su colore a 5,8:1); il terzo è solo un consiglio sulla spaziatura.
-  - **In attesa di Davide:** prova dell'app e push.
-  - Da fare dopo, fuori dal restyling: dati (codifica «Â-», doppioni nei filtri), routing con link alle voci, indice delle pagine di Regole, uso offline.
+  - ~~In attesa di Davide: prova dell'app e push.~~ Superato dall'unione qui sotto.
+  - Da fare dopo, fuori dal restyling: dati (codifica «Â-», doppioni nei filtri), indice delle pagine di Regole. Routing (#36) e uso offline (#38) sono fatti.
+- 2026-12-07: **unione con master** nel ramo `feat/integra-revamp-offline` (worktree `C:/Users/david/.paseo/worktrees/2ti2e6ty/cb-integra`, da `origin/master` a `12a5fce2`), commit locali, niente push. Prima `origin/feat/revamp-grafico`, poi `origin/fix/issue-38-offline`.
+  - Tenuto tutto di master: `fitAppHeight()` e righe fisse `main`/`.bottombar` nel blocco del telefono, `mergeMachineOverlay` ed etichetta «Traduzione automatica, non ancora rivista», `sameBookName`/`explicitPage` («pag. 214» per *Clone*), `activateTab` unica, routing #36, stato delle schede #41, manuali della campagna #35 (le Impostazioni del restyling usano la stessa chiave e le stesse funzioni).
+  - Tolta `openFromAddress` del restyling (anticipava il routing della #36); `#/preparati` sul desktop apre il pannello come voleva il restyling.
+  - Con la #38: la traduzione automatica è caricata anche per l'indice leggero e i pezzi (`loadDataOverlay(category, folder)` fonde `it` e `it-machine` della stessa cartella); l'indice porta `language`; `build_site.py` copia tutti gli script di `frontend/`; `sw.js` salva `text-index.js` e `tables.js` all'installazione; il deploy usa `build_site.py` (le righe `sed`/`cp` del restyling non servono più).
+  - Test adattati (comportamento cambiato apposta da un ramo, non conflitti): troll in `tests/test_short_fields.py` (etichette dentro `<abbr>` dei suggerimenti), `tests/test_frontend_tables.py` (il deploy ora passa da `build_site.py`), `tests/test_build_site.py` (la lista attesa include la traduzione automatica; il banco carica anche `readJsonWithProgress`).
+  - **In attesa di Davide:** prova dell'app (anche installata e senza rete) e push del ramo; poi chiudere `feat/revamp-grafico` e `fix/issue-38-offline`.
 - Bozze delle issue (non pubblicate) in `docs/issue-bozze/` (9 file, uno per argomento). **In attesa:** sì di Davide, poi le pubblica il coordinatore.
 - Il motore di Impeccable si usa con `DO_NOT_TRACK=1` e `IMPECCABLE_NO_UPDATE_CHECK=1`; niente hook, login, upload, `npx`.
 

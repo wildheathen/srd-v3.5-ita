@@ -6,10 +6,24 @@
   <meta name="theme-color" content="#08372b" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#071a15" media="(prefers-color-scheme: dark)" />
   <title>Crystal Ball — D&D 3.5 SRD</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="frontend/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="frontend/icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="frontend/style.css" />
+  <script>
+    // Tema e dimensione del testo prima del primo disegno (Impostazioni, crystalball_settings)
+    try {
+      var cbS = JSON.parse(localStorage.getItem('crystalball_settings') || '{}');
+      var cbP = new URLSearchParams(location.search);
+      var cbT = cbP.get('tema') || cbS.theme;
+      if (cbT === 'light' || cbT === 'dark') document.documentElement.dataset.theme = cbT;
+      if (cbS.text) document.documentElement.dataset.text = cbS.text;
+      if (cbS.motion === false) document.documentElement.classList.add('reduce-motion');
+    } catch (e) {}
+  </script>
 </head>
 <body data-tab="spells">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -30,6 +44,7 @@
     <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M14.5 4.5v15"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-7-6 16-3-6.5z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3.5h6l-1 6 3.5 3.5h-11L10 9.5zM12 13v7.5"/></symbol>
   </svg>
 
@@ -45,6 +60,7 @@
       <button id="panel-toggle" class="panel-toggle" type="button" aria-controls="side-panel" aria-expanded="false">
         <svg class="icon" aria-hidden="true"><use href="#i-panel"/></svg><span id="panel-toggle-text">Preparati</span><span class="nav-count" id="panel-toggle-count"></span>
       </button>
+      <button id="settings-open" class="settings-open" type="button" aria-haspopup="dialog" aria-controls="settings" aria-label="Impostazioni" title="Impostazioni"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></button>
       <select id="lang-switcher" aria-label="Lingua / Language">
         <option value="it">IT</option>
         <option value="en">EN</option>
@@ -91,8 +107,14 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <dialog id="settings" class="settings" aria-labelledby="settings-title"></dialog>
 
+  <!-- versione dell'app (il commit), scritta da scripts/build_site.py; i18n.js la aggiunge a ogni file chiesto -->
+  <script>window.CB_VERSION = 'dev';</script>
   <script src="frontend/i18n.js"></script>
+  <script src="frontend/text-index.js"></script>
+  <script src="frontend/tables.js"></script>
   <script src="frontend/app.js"></script>
 </body>
 </html>

@@ -199,7 +199,9 @@ def test_troll_stat_block_reads_saves_and_abilities(tmp_path, overlay):
     """Il blocco statistiche deve riconoscere "Temp/Rifl/Vol" e "For/Des/Cos" come prima "Fort/Ref/Will" e "Str/Dex/Con"."""
     _, b, o = item('monsters', 'troll')
     (html,) = render(tmp_path, ('monsters', b, o if overlay else None))
-    # qui le etichette sono le chiavi di frontend/i18n: il test non carica i testi dell'interfaccia
+    # qui le etichette sono le chiavi di frontend/i18n: il test non carica i testi dell'interfaccia.
+    # Il restyling avvolge l'etichetta nel suggerimento sulla sigla (<abbr class="abbr" data-tip=...>): si toglie qui.
+    html = re.sub(r'<abbr class="abbr" data-tip="[^"]*">([^<]*)</abbr>', r'\1', html)
     assert '<dt>mon.fort</dt><dd>+11</dd>' in html and '<dt>mon.ref</dt><dd>+4</dd>' in html and '<dt>mon.will</dt><dd>+3</dd>' in html
     assert '<dt>abil.str</dt><dd>23 <span>+6</span></dd>' in html and '<dt>abil.wis</dt><dd>9 <span>−1</span></dd>' in html
     assert '<dt>mon.hp</dt><dd>63</dd>' in html
