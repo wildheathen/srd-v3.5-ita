@@ -878,12 +878,9 @@ async function populateSpellFilters() {
   const data = await loadData('spells');
   if (!data || !menu || !menu.isConnected) return; // the section changed while the data were loading
 
-  // Schools
-  const schools = [...new Set(data.map((s) => s.school).filter(Boolean))].sort();
-  const schoolSel = document.getElementById('filter-school');
-  schools.forEach((s) => {
-    schoolSel.innerHTML += `<option value="${esc(s)}">${esc(s)}</option>`;
-  });
+  // Schools: one option per key, label in the current language ("Abjuration/Evocation" → "Abiurazione/Invocazione")
+  document.getElementById('filter-school').innerHTML += spellSchoolOptions(data)
+    .map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('');
 
   // Classes and domains: one option per key, label in the current language (#35)
   const opts = spellClassOptions(data);
@@ -952,7 +949,7 @@ async function populateSkillFilters() {
   const abilities = [...new Set(data.map((s) => s.key_ability).filter(Boolean))].sort();
   const sel = document.getElementById('filter-ability');
   abilities.forEach((a) => {
-    sel.innerHTML += `<option value="${esc(a)}">${esc(a)}</option>`;
+    sel.innerHTML += `<option value="${esc(a)}">${esc(abilityLabel(a))}</option>`;
   });
 }
 
@@ -1063,7 +1060,7 @@ async function renderResults() {
     vsSpellFilterCls = filterCls;
     const levels = getSelectedLevels();
 
-    if (school) filtered = filtered.filter((s) => s.school === school);
+    if (school) filtered = filtered.filter((s) => schoolFilterKey(s.school) === school);
 
     // Filter by class/domain + levels (keys: "Chierico" and "Cleric" are the same class, #35)
     filtered = filtered.filter((s) => spellMatchesClass(s, filterCls, levels));
@@ -1661,7 +1658,7 @@ function getMeta(item) {
       return item.type || '';
     case 'skills':
       if (item.category === 'skill_trick') return t('meta.skill_trick');
-      return [item.key_ability, item.trained_only ? t('meta.trained') : ''].filter(Boolean).join(' ');
+      return [item.key_ability && abilityLabel(item.key_ability), item.trained_only ? t('meta.trained') : ''].filter(Boolean).join(' ');
     case 'classes': {
       const parts = [];
       if (item.is_prestige === 'True' || item.is_prestige === true) parts.push(t('detail.class.prestige'));
@@ -1962,7 +1959,7 @@ function renderSkill(s) {
   }
   // Regular skill
   const fields = [
-    [t('detail.skill.key_ability'), s.key_ability],
+    [t('detail.skill.key_ability'), s.key_ability && abilityLabel(s.key_ability)],
     [t('detail.skill.trained_only'), s.trained_only ? t('common.yes') : t('common.no')],
     [t('detail.skill.armor_check_penalty'), s.armor_check_penalty ? t('common.yes') : t('common.no')],
   ];
@@ -2173,35 +2170,18 @@ function renderDetailTitle(item) {
 // ── Source badge ─────────────────────────────────────────────────────────
 
 function resolveSourceAbbr(item) {
-  // Returns { key, label } for the source book abbreviation
-  if (!item.source) return null;
-  // Direct lookup by source key (e.g. "SRD", "PHB")
-  if (item.source !== 'dndtools' && sourcesData && sourcesData[item.source]) {
-    const lang = getCurrentLang();
-    const src = sourcesData[item.source];
-    return { key: item.source, label: src['abbreviation_' + lang] || src.abbreviation || item.source };
+  // Returns { key, label }: the catalog abbreviation (data/sources.json) of the entry's manual, found like the
+  // manual filter does (source key, slug of the English name "dragons-of-faerun", source_book, book_id).
+  const key = itemBookKey(item);
+  if (key) {
+    const src = sourcesData[key];
+    return { key, label: src['abbreviation_' + getCurrentLang()] || src.abbreviation || key };
   }
-  // Reverse lookup via source_book name for dndtools items (the English one: the overlay may have replaced it)
-  const sourceBook = '_base_source_book' in item ? item._base_source_book : item.source_book;
-  if (sourceBook && sourceBookMap) {
-    const norm = sourceBook.toLowerCase();
-    let key = sourceBookMap[norm];
-    // Try stripping common suffixes: " v.3.5", " v3.5", " 3.0", subtitle after ":"
-    if (!key) {
-      const stripped = norm.replace(/\s+v\.?3\.[05]$/,'').replace(/:\s.*$/,'').trim();
-      key = sourceBookMap[stripped];
-    }
-    if (key && sourcesData[key]) {
-      const lang = getCurrentLang();
-      const src = sourcesData[key];
-      return { key, label: src['abbreviation_' + lang] || src.abbreviation || key };
-    }
-    // Fallback: generate initials from source_book
-    const initials = sourceBook.split(/[\s-]+/)
-      .map(w => w[0]).filter(c => c && c === c.toUpperCase()).join('');
-    return { key: initials, label: initials };
-  }
-  return { key: item.source, label: item.source };
+  // Not in the catalog: a readable name, never a raw slug nor invented initials
+  const name = ('_base_source_book' in item ? item._base_source_book : item.source_book) || item.manual_name
+    || (item.source && item.source !== 'dndtools' ? item.source : '');
+  if (!name) return null;
+  return { key: name, label: /^[a-z0-9]+(-[a-z0-9]+)+$/.test(name) ? name.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) : name };
 }
 
 // True when the data do not say which manual the entry comes from
@@ -3066,6 +3046,31 @@ const TERM_SHORT = { gs: 'meta.cr', ca: 'mon.ac', pf: 'mon.hp', fort: 'mon.fort'
 function schoolKey(school) {
   if (!school) return '';
   return SCHOOL_KEYS[school.split(/[\/(]/)[0].trim().toLowerCase()] || '';
+}
+
+// Key of a school for the spell filter, the same in every language: "abj", "abj/evo" (mixed schools);
+// a name that is not a school (Tome of Battle disciplines) stays as it is
+function schoolFilterKey(school) {
+  if (!school) return '';
+  return school.split('/').map((p) => SCHOOL_KEYS[p.trim().toLowerCase()] || p.trim()).join('/');
+}
+
+// Label of a schoolFilterKey in the current language, with the school names of the hints
+function schoolFilterLabel(key) {
+  return key.split('/').map((p) => (/^[a-z]{3}$/.test(p) && hasText(`abbr.school.${p}.name`) ? t(`abbr.school.${p}.name`) : p)).join('/');
+}
+
+// Options of the school menu: [{ value: key, label }] in alphabetical order of the label
+function spellSchoolOptions(data) {
+  const keys = [...new Set(data.map((s) => schoolFilterKey(s.school)).filter(Boolean))];
+  return keys.map((value) => ({ value, label: schoolFilterLabel(value) }))
+    .sort((a, b) => a.label.localeCompare(b.label, getCurrentLang()));
+}
+
+// Key ability of a skill ("CHA") in the current language ("Car"): filter, list and detail
+function abilityLabel(a) {
+  const k = `abil.${String(a).toLowerCase()}`;
+  return hasText(k) ? t(k) : a;
 }
 
 function tipsOn() { return loadSettings().tips; }

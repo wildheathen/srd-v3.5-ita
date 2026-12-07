@@ -32,7 +32,7 @@ const ctx=vm.createContext({console:{log(){},warn(){}},localStorage:{getItem(){r
 vm.runInContext(fs.readFileSync(i18nPath,'utf8')+';uiStrings=new Proxy({},{get:(_,k)=>k});',ctx);
 const names=['parseSpellLevels','buildClassAliases','classKey','spellMatchesClass','slugifyName','itemBookKey','crKey',
   'crValue','monsterBaseType','filterByBooks','hasUnknownBook','resolveSourceAbbr','renderSourceBadge','getMeta','esc',
-  'normRefName','buildRefMap','schoolAbbr'];
+  'normRefName','buildRefMap','schoolAbbr','abilityLabel'];
 vm.runInContext('var classNames=null,classAliases=null,sourcesData=null,sourceSlugMap=null,sourceBookMap=null,currentTab="";'
   +names.filter(n=>n!=='schoolAbbr').map(fn).join(';\n'),ctx);
 // come loadSources di app.js

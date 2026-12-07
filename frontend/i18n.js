@@ -55,8 +55,14 @@ function hasText(key) {
   return typeof uiStrings[key] === 'string' || typeof fallbackStrings[key] === 'string';
 }
 
-// Missing key: the English text, else a readable label; a warning in the console, once per key
+// Missing key: the English text, else a readable label; a warning in the console, once per key.
+// Counts: with { count } (or { n }, { free }) equal to 1 the singular "<key>_one" is used when it exists
+// ("1 risultato", "2 risultati").
 function t(key, replacements) {
+  if (replacements) {
+    const n = replacements.count ?? replacements.n ?? replacements.free;
+    if (Number(n) === 1 && hasText(key + '_one')) key += '_one';
+  }
   let str = uiStrings[key];
   if (typeof str !== 'string') {
     str = fallbackStrings[key];
