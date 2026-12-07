@@ -93,9 +93,27 @@ DA_DECIDERE = {
     "Dismissible": ("Interrompere", "l'SRD scrive (I) e il verbo \"interrompere\", non \"congedabile\""),
 }
 
-# Termini inglesi (minuscolo) per cui Davide tiene la forma del glossario anche se il manuale stampa altro.
-# Si riempie dopo la revisione di docs/glossario-manuali-conflitti.md; vale solo con --manuali.
-MANUALI_RIFIUTATI = set()
+# Termini inglesi (minuscolo) per cui si tiene la forma del glossario anche se il manuale stampa altro.
+# Revisione dei conflitti di docs/glossario-manuali-conflitti.md del 2026-12-07 (proposta di Claude, chiesta da
+# Davide; ogni riga si può cambiare): vale solo con --manuali.
+MANUALI_RIFIUTATI = {
+    "augment familiar",         # "Aumentare famiglia" è un refuso dell'editore: il termine è "famiglio"
+    "tenser's transformation",  # voce SRD: l'SRD italiano scrive TRASFORMAZIONE DEL MAGO (toglie i nomi dei maghi)
+    "ventriloquism",            # l'SRD italiano scrive Ventriloquio (7 volte); "Ventriloco" è un titolo isolato del PHB
+}
+# Forme scelte a mano dopo la stessa revisione: vincono su manuale e Crowdin (con --manuali).
+SCELTE = {
+    "Temple Raider of Olidammara": ("Predatore di Templi di Olidammara",
+                                    "\"di Templi\" come il Perfetto Sacerdote; Olidammara senza accento come nei manuali (96 volte)"),
+    "Phieran's Resolve": ("Risolutezza di Phieran", "il dio è Phieran (21 volte nei manuali): \"Pheran\" è un refuso"),
+    "Practiced Spellcaster": ("Incantatore Provetto", "l'editore è incoerente: \"Esperto\" 3 volte, \"Provetto\" 15"),
+    "Obscure Object": ("Occulta Oggetto", "così l'SRD italiano (8 volte) e il Manuale del Giocatore"),
+    "Silvered Claws": ("Artigli Argentati", "forma del Libro delle Imprese Eroiche, maiuscole come il glossario"),
+    "Silvered Weapon": ("Arma Argentata", "forma del Libro delle Imprese Eroiche, maiuscole come il glossario"),
+    "Initiate of Pistis Sophia": ("Iniziato di Pistis Sophia", "nome proprio; il Libro delle Imprese Eroiche lo scrive così 17 volte"),
+    "Tenser's Transformation": ("Trasformazione del Mago", "come l'incantesimo dell'SRD italiano (TRASFORMAZIONE DEL MAGO), che toglie i nomi dei maghi"),
+    "Starmantle": ("Manto Stellare", "titolo del Libro delle Imprese Eroiche (12 volte), maiuscole come il glossario"),
+}
 # Tipo della coppia nel glossario dai manuali -> inizio della Description del glossario Crowdin
 MANUALI_KIND = {"incantesimo": "[Spells]", "talento": "[Feats]", "abilità": "[Skills]", "caratteristica": "[",
                 "classe base": "[Classes]", "classe di prestigio": "[Classes]", "privilegio di classe": "["}
@@ -267,6 +285,21 @@ def apply_manuali(out, corpus, manuali, senza_conflitti=False):
     return stats
 
 
+def apply_scelte(out, corpus, scelte=None):
+    """Forme scelte a mano (SCELTE): sostituiscono quella del glossario e la ricordano in "Term (IT) Crowdin"."""
+    scelte = SCELTE if scelte is None else scelte
+    n = 0
+    for row in out:
+        if row["Term"] in scelte and row["Term (IT)"] != scelte[row["Term"]][0]:
+            if not row["Term (IT) Crowdin"]:
+                row["Term (IT) Crowdin"] = row["Term (IT)"]
+            row["Term (IT)"] = scelte[row["Term"]][0]
+            row["Origine"] = "scelta"
+            row["Occorrenze SRD IT"] = count(corpus, row["Term (IT)"])
+            n += 1
+    return n
+
+
 def build(manuali=False, senza_conflitti=False):
     with open(CROWDIN, encoding="utf-8-sig", newline="") as f:
         rows = [r for r in csv.DictReader(f) if r["Term"].strip() and r["Term (IT)"].strip()]
@@ -331,6 +364,8 @@ def build(manuali=False, senza_conflitti=False):
     decide = [(en, seen[en.lower()]["Term (IT)"], count(corpus, seen[en.lower()]["Term (IT)"]), it, count(corpus, it), why)
               for en, (it, why) in DA_DECIDERE.items() if en.lower() in seen]
     man = apply_manuali(out, corpus, load_manuali(), senza_conflitti) if manuali else None
+    if manuali:
+        man["scelta"] = apply_scelte(out, corpus)
     return {"rows": out, "conflicts": conflicts, "added": added, "unver": unver, "dup": dup, "decide": decide,
             "n_crowdin": len(rows), "n_core": len([r for r in out if not r["Description"].startswith(GENERIC)]),
             "manuali": man}
