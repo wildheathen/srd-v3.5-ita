@@ -58,3 +58,12 @@ def test_fit_app_height_solo_senza_dvh():
     assert r['senza']['first'] == '612px'
     assert r['senza']['afterResize'] == '700px'
     assert 'resize' in r['senza']['events']
+
+
+def test_lista_e_barra_hanno_la_loro_riga_fissa():
+    """Sul telefono il dettaglio nasconde intestazione e ricerca: senza righe fisse la lista finiva nella prima
+    riga (alta quanto il contenuto) e, con un solo risultato, la barra in basso saliva sotto il titolo."""
+    phone = CSS[CSS.index('@media (max-width: 959px)'):]
+    phone = phone[:phone.index('\n}\n')]
+    assert re.search(r'(^|\n)\s*main\s*\{[^}]*grid-row:\s*3', phone)
+    assert re.search(r'\.bottombar\s*\{[^}]*grid-row:\s*4', phone)
