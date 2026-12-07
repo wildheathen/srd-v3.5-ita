@@ -618,12 +618,27 @@ def test_crowdin_import_is_unchanged_and_keeps_provenance(crowdin_copy, monkeypa
     for root in (crowdin_copy, plain_copy):
         module('crowdin_sync', root, monkeypatch).import_translations('it')
     kept = 0
+    import fix_manuali_crowdin
+    books = fix_manuali_crowdin.Books(ROOT)
+    mixed_up = {}  # voci con un manuale di un altro libro su Crowdin
+    for cat in ALL_CATEGORIES:
+        flat = crowdin_copy / f'data/i18n/crowdin/it/{cat}.json'
+        if (crowdin_copy / f'data/{cat}.json').exists() and flat.exists():
+            base = {e['slug']: e for e in load(DATA / f'{cat}.json')}
+            values = {}
+            for k, v in load(flat).items():
+                values.setdefault(k.split('.', 1)[0], {})[k.split('.', 1)[1]] = v
+            mixed_up[cat] = {s for s, v in values.items() if books.problem(cat, {'slug': s, **v}, base.get(s))}
     for cat in ALL_CATEGORIES:
         rel = f'data/i18n/it/{cat}.json'
         got = load(crowdin_copy / rel)
+        confirmed = mixed_up.get(cat, set())
 
         def without(entries):
-            return [{k: v for k, v in e.items() if k not in prov.ALL_FIELDS} for e in entries]
+            # fix_manuali_crowdin.py decide il manuale di Crowdin anche con book_id_it e page_pdf_it (edizione
+            # italiana, pagina confermata sull'OCR): senza i campi nuovi quelle voci si correggono in un altro modo
+            return [{k: v for k, v in e.items() if k not in prov.ALL_FIELDS
+                     and not (e['slug'] in confirmed and k in ('manual_name', 'source_book', 'reference'))} for e in entries]
         assert without(got) == without(load(plain_copy / rel)), cat
 
         old = {e['slug']: e for e in load(ROOT / rel)}

@@ -142,7 +142,7 @@ Sul PC: scaricamento degli ZIP WotC (`wotc_archive.py --zip --filtra ...`, log i
    | Sandstorm (2, altri 62 in inglese) | Tempesta di sabbia | Sabbia e Polvere |
    | Oriental Adventures (1) | Cronache Orientali | Oriental Adventures (*Perfetto Sacerdote*, OCR `p012`: "Avventure Orientali") |
 
-2. **Correggere su Crowdin** (`docs/crowdin-da-correggere.csv`, 2416 righe): 930 nomi di un altro libro e 312 pagine sbagliate (con il valore giusto), 1174 pagine senza prova. Più il testo di `awesome-blow.desc_html`.
+2. **Correggere su Crowdin** (`docs/crowdin-da-correggere.csv`, rigenerato con `scripts/crowdin_dubbi.py` dai valori di Crowdin, 2.593 righe al 2026-12-07): 925 manuali di un altro libro, 297 pagine di un altro libro, 195 livelli con una classe di un'altra voce, 333 pagine sbagliate (con il valore giusto), 843 pagine senza prova. Overlay e import sono già corretti da `scripts/fix_manuali_crowdin.py`. Più il testo di `awesome-blow.desc_html`.
 3. **Titolo inglese di FRUpd**: nel catalogo c'è solo il nome del file, "Faerun Update 1".
 4. **Push**: tutto è in commit locali.
 

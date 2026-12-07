@@ -485,9 +485,12 @@ def report(res, replaced=()):
             "Voci che l'overlay italiano (Crowdin) attribuisce a un manuale italiano letto, ma che non vengono da quel "
             "libro (né `book_id`, né `source`, né `book_id_it`) e il cui titolo lì non c'è. È l'errore noto della memoria "
             "di traduzione di Crowdin (\"Oriental Adventures\" diventato \"Perfetto Arcanista\", vedi "
-            "`docs/crowdin-da-correggere.csv`): l'app le mostra con quel manuale e senza pagina. Non corrette qui.", ""]
+            "`docs/crowdin-da-correggere.csv`). Le corregge `scripts/fix_manuali_crowdin.py` (anche all'import da "
+            "Crowdin): qui restano solo quelle che il rilancio trova ancora.", ""]
     wb = Counter((c, b, m) for c, b, s, m in res["wrong_book"])
     out += [f"- overlay {c}, voce di {b} (citazione inglese *{md(m)}*): {n}" for (c, b, m), n in sorted(wb.items())]
+    if not wb:
+        out.pop()  # niente elenco: una riga vuota sola prima del titolo seguente
     out += ["", "## Non trovate", "",
             "Il manuale è letto ma il blocco di definizione con quel titolo non c'è (titolo letto male dall'OCR, "
             "titolo diverso nel manuale, blocco spezzato tra due pagine, voce di un'altra stampa).", ""]
