@@ -180,3 +180,69 @@ def test_list_for_crowdin_is_up_to_date():
     assert by_key['acid-breath.manual_name'][4:6] == ['Perfetto Avventuriero', 'Compendio degli Incantesimi']
     assert by_key['acid-breath.reference'][0] == crowdin_dubbi.OTHER_BOOK_PAGE
     assert by_key['acid-breath.reference'][4:6] == ['pag. 95', '']
+
+
+# ── livello con un dominio o una classe di un'altra voce ─────────────────
+# Stessa memoria di traduzione: "Cleric 8" è diventato "Chierico 8, Furia 7" (livello di Abyssal Frenzy, l'unico
+# con Furia 7 su 5clone.com) in otto incantesimi.
+
+FURIA_7 = ['antidragon-aura-greater', 'bodak-birth', 'chain-of-chaos', 'general-of-undeath', 'heat-drain',
+           'true-banishment', 'valiant-spirit-mass', 'visions-of-the-future']
+
+
+def test_level_with_a_domain_that_5clone_does_not_give_loses_it(books):
+    base = {'slug': 'bodak-birth', 'name': 'Bodak Birth', 'level': 'Cleric 8'}
+    it = {'slug': 'bodak-birth', 'level': 'Chierico 8, Furia 7', 'unverified_fields': ['level']}
+    p = fmc.fix_level(it, base, books)
+    assert p['extra'] == ['Furia 7']
+    assert it == {'slug': 'bodak-birth', 'level': 'Chierico 8', 'unverified_fields': ['level']}
+    assert fmc.fix_level(it, base, books) is None, 'idempotente'
+
+
+def test_level_of_another_entry_is_removed(books):
+    """Spring Sheath: "Assassin 1" era diventato "Città 1": non è una traduzione, si toglie."""
+    base = {'slug': 'spring-sheath', 'name': 'Spring Sheath', 'level': 'Assassin 1'}
+    it = {'slug': 'spring-sheath', 'level': 'Città 1', 'unverified_fields': ['level']}
+    fmc.fix_level(it, base, books)
+    assert it == {'slug': 'spring-sheath'}
+
+
+@pytest.mark.parametrize('slug, name, level_en, level_it', [
+    ('abyssal-frenzy', 'Abyssal Frenzy', 'Cleric 8', 'Chierico 8, Furia 7'),  # 5clone: "Chr 8, Furia 7"
+    ('cursed-blade', 'Cursed Blade', 'Assassin 4', 'Lama Iettatrice 4'),  # 5clone: "Lama Iettatrice 4"
+    ('fireball', 'Fireball', 'Sorcerer 3, Wizard 3', 'Mago 3, Stregone 3, Mago Combattente 3'),  # 5clone
+    ('x', 'X', 'Sorcerer 2, Wizard 2', 'Mago 2, Stregone 2'),
+    ('x', 'X', 'Cleric 2', 'Cleric 2'),
+    ('x', 'X', '', 'Chierico 2, Furia 7'),  # senza livello inglese non si può giudicare
+])
+def test_levels_that_are_right_are_not_touched(books, slug, name, level_en, level_it):
+    it = {'slug': slug, 'level': level_it}
+    assert fmc.fix_level(it, {'slug': slug, 'name': name, 'level': level_en}, books) is None
+    assert it['level'] == level_it
+
+
+def test_no_spell_level_has_a_domain_of_another_entry(books):
+    base = {e['slug']: e for e in load(DATA / 'spells.json')}
+    overlay = {e['slug']: e for e in load(DATA / 'i18n/it/spells.json')}
+    left = [(s, e['level']) for s, e in overlay.items() if books.level_problem(e, base[s])]
+    assert not left, f'{len(left)} voci, per esempio {left[:5]}: python scripts/fix_manuali_crowdin.py'
+    assert {s for s, e in overlay.items() if 'Furia 7' in (e.get('level') or '')} == {'abyssal-frenzy'}
+    assert all(overlay[s]['level'] == 'Chierico 8' for s in FURIA_7)
+
+
+def test_crowdin_import_does_not_bring_back_the_wrong_level(crowdin_copy, monkeypatch):
+    flat = load(DATA / 'i18n/crowdin/it/spells.json')
+    assert flat['bodak-birth.level'] == 'Chierico 8, Furia 7', 'Crowdin ha ancora il valore sbagliato'
+    sync = importlib.import_module('crowdin_sync')
+    monkeypatch.setattr(sync, 'ROOT', str(crowdin_copy))
+    sync.import_translations('it')
+    got = {e['slug']: e for e in load(crowdin_copy / 'data/i18n/it/spells.json')}
+    assert all(got[s]['level'] == 'Chierico 8' for s in FURIA_7)
+
+
+def test_list_for_crowdin_has_the_wrong_levels():
+    import crowdin_dubbi
+    rows = {r[2]: r for r in crowdin_dubbi.collect(ROOT)}
+    assert rows['bodak-birth.level'][0] == crowdin_dubbi.WRONG_LEVEL
+    assert rows['bodak-birth.level'][4:6] == ['Chierico 8, Furia 7', 'Chierico 8']
+    assert 'abyssal-frenzy.level' not in rows

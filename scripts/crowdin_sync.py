@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from provenance import MAIN_TEXT, mark_unverified, refresh_after_import, text_fields  # noqa: E402
 from fix_mojibake import repair_obj  # noqa: E402
 from fix_issue47 import repair_flat  # noqa: E402
-from fix_manuali_crowdin import Books, fix_entry  # noqa: E402
+from fix_manuali_crowdin import Books, fix_entry, fix_level  # noqa: E402
 
 TRANSLATABLE_FIELDS = {
     "skills":    ["name", "source_book", "check", "action", "special", "synergy", "try_again", "restriction", "untrained", "benefit", "desc_html"],
@@ -88,7 +88,7 @@ def import_translations(lang_code):
     crowdin_dir = os.path.join(ROOT, "data", "i18n", "crowdin", lang_code)
     app_dir = os.path.join(ROOT, "data", "i18n", lang_code)
     os.makedirs(app_dir, exist_ok=True)
-    books = Books(ROOT)  # Crowdin ha ancora manuali italiani di un altro libro: fix_manuali_crowdin.py
+    books = Books(ROOT)  # Crowdin ha ancora manuali e livelli di un'altra voce: fix_manuali_crowdin.py
 
     for name, fields in TRANSLATABLE_FIELDS.items():
         crowdin_path = os.path.join(crowdin_dir, f"{name}.json")
@@ -154,6 +154,8 @@ def import_translations(lang_code):
                     entry[field] = like_base(translations[field], base.get(slug, {}).get(field))
                     translated_count += 1
             fix_entry(name, entry, base.get(slug), books)  # e l'import non li deve riportare
+            if name == "spells":  # né i livelli con un dominio di un'altra voce ("Chierico 8, Furia 7")
+                fix_level(entry, base.get(slug), books)
             refresh_after_import(entry, existing.get(slug), base.get(slug, {}), name)
             if name in MAIN_TEXT:
                 short = [f for f in fields if f not in text_fields(name)]

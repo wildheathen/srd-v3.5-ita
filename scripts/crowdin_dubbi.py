@@ -5,7 +5,8 @@ La memoria di traduzione di Crowdin ha usato la stessa resa in libri diversi: "p
 ovunque, "Oriental Adventures" è diventato "Perfetto Arcanista". L'elenco dice cosa c'è ora su Crowdin
 (data/i18n/crowdin/it) e, dove nel repo c'è una prova, qual è il valore giusto. Il manuale di un altro libro si
 riconosce con la regola di scripts/fix_manuali_crowdin.py, che lo corregge già nell'overlay e all'import; la pagina
-citata con quel manuale ("pagina di un altro libro") va tolta. Valore giusto vuoto = togliere la traduzione.
+citata con quel manuale ("pagina di un altro libro") va tolta. Stesso script per i livelli degli incantesimi con una
+classe o un dominio di un'altra voce ("Chierico 8, Furia 7"). Valore giusto vuoto = togliere la traduzione.
 
 Scrive docs/crowdin-da-correggere.csv. Uso: python scripts/crowdin_dubbi.py
 """
@@ -28,6 +29,7 @@ WRONG_PAGE = "pagina sbagliata"
 DOUBTFUL_PAGE = "pagina senza prova"
 WRONG_BOOK = "manuale di un altro libro"
 OTHER_BOOK_PAGE = "pagina di un altro libro"
+WRONG_LEVEL = "livello con una classe di un'altra voce"
 
 
 def page_problem(entry, base):
@@ -94,13 +96,20 @@ def collect(root):
         for e in load(root / f"data/i18n/it/{cat}.json"):
             b = base[e["slug"]]
             if crowdin is not None:
-                e = {k: v for k, v in e.items() if k not in (field, "reference")} | crowdin.get(e["slug"], {})
+                e = {k: v for k, v in e.items() if k not in (field, "reference", "level")} | crowdin.get(e["slug"], {})
             wrong = book_problem(e, b, cat, books)
             problems = [(field, wrong)]
             if wrong:
                 problems.append(("reference", other_book_page(e, b, books.problem(cat, e, b)["right"])))
             else:
                 problems.append(("reference", page_problem(e, b)))
+            if cat == "spells":
+                lp = books.level_problem(e, b)
+                if lp:
+                    why = "non dato da 5clone.com né dal livello inglese: " + ", ".join(lp["extra"])
+                    if not lp["proposed"]:
+                        why += "; manca una classe del livello inglese: togliere la traduzione"
+                    problems.append(("level", (WRONG_LEVEL, lp["proposed"] or "", why)))
             for f, problem in problems:
                 if problem:
                     rows.append([problem[0], cat, f"{e['slug']}.{f}", b.get(f) or "", e[f], *problem[1:]])
