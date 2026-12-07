@@ -20,6 +20,7 @@
   "filter.group.prestige_classes": "Classi di prestigio",
   "books.unknown": "Senza manuale",
   "books.unknown_hint": "il manuale di questa voce non è ancora stato trovato",
+  "books.pdf_page": "pag. ${n} del PDF",
   "books.filter_all": "Manuali: tutti",
   "books.filter_n": "Manuali: ${n}",
   "books.filter_title": "Filtra per manuale",
