@@ -473,8 +473,6 @@
   {
     "slug": "alluring",
     "name": "Alluring",
-    "source_book": "Perfetto Avventuriero",
-    "reference": "pag. 213",
     "desc_html": "<p>Others have an inexplicable urge to believe your every word.</p>\n<p><strong>Prerequisite:</strong> Persuasive (SaS) , Trustworthy (SaS) ,</p>\n<p><strong>Benefit:</strong></p>\n<p>You get a +2 bonus on Diplomacy checks and add +2 to the save DCs of all your mind-affecting, language-dependent spells.</p>",
     "language": "en"
   },
@@ -859,8 +857,7 @@
   {
     "slug": "area-attack",
     "name": "Area Attack",
-    "source_book": "Liber Mortis",
-    "reference": "p. 30",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You can wield improvised weapons to attack several spaces at once.</p>\n<p><strong>Prerequisite:</strong> Power Attack (PH) , STR 19, Huge size,</p>\n<p><strong>Benefit:</strong></p>\n<p>You can use your great size and strength to pick up a heavy object and attack an area as a standard action. Such an attack may consist of swinging a large log or smashing a door down on opponents&#39; heads. The area affected is a half-circle with a radius equal to your reach. You deal damage to all creatures two or more size categories smaller than you within the area. The base damage dealt depends on your size category, as given on the table below. Add 1 1/2 times your Strength bonus to this base damage to determine the total damage for the attack. Size ------- Category Damage. Huge --------- 1d8. Gargantuan - 2d6. Colossal ----- 2d8. Though it can deal significant damage, this form of attack is awkward and unbalancing. You incur a -2 penalty to your Armor Class and on Reflex saves until your next action.</p>",
     "language": "en"
   },
@@ -932,8 +929,6 @@
   {
     "slug": "art-of-fascination",
     "name": "Art of Fascination",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 67",
     "desc_html": "<p>You claim descent from Kakita Wayozu, the first female Mistress of the Kakita Academy, whose art was so great it is said that she helped create an alternate world. Clan: Crane.</p>\n<p><strong>Benefit:</strong></p>\n<p>You can <em>fascinate</em> a single creature with your music or poetics . You make a Perform check, and the target can negate the effect with a Will saving throw equal to or greater than your check result. If the saving throw succeeds, you cannot attempt to fascinate that creature again for 24 hours. If the saving throw fails, the creature sits quietly and listens to the song for up to 1 round per level you possess. While <em>fascinated</em>, the target&#39;s Spot and Listen checks suffer a -4 penalty. Any potential threat allows the fascinated creature a second saving throw against a new Perform check result. Any obvious threat automatically breaks the effect. You must concentrate, as if casting or maintaining a spell. This is a spell-like, mind-affecting charm ability.</p>",
     "language": "en"
   },
@@ -1036,8 +1031,7 @@
   {
     "slug": "assume-supernatural-ability",
     "name": "Assume Supernatural Ability",
-    "source_book": "Liber Mortis",
-    "reference": "p. 30",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You learn to use a supernatural ability of an assumed form.</p>\n<p><strong>Prerequisite:</strong> WIS 13, ability to assume a new form magically,</p>\n<p><strong>Benefit:</strong></p>\n<p>You learn to use a single supernatural ability of another kind of creature while assuming its form through a polymorph self spell or a similar effect. The saving throw DC against this ability is based on your ability scores, not those of a standard creature of the kind whose form you&#39;ve assumed. For a breath weapon, the saving throw DC is 10 + your Constitution modifier + 1/2 your Hit Dice (rounded down). For all other supernatural abilities, the saving throw (if any) DC is 10 + your Charisma modifier + 1/2 your Hit Dice (rounded down). If a creature, such as an undead, has no Constitution score, use its Charisma modifier or its Constitution modifier (+0 for a nonability), whichever is higher, to determine the save DC. Using this alien ability is disorienting. You take a -2 penalty on all attack rolls, saving throws, skill checks, and ability checks. Additionally, in a stressful or demanding situation (such as combat), you must succeed on a Will save (DC 19) or be unable to use the ability.</p>\n<p><strong>Normal:</strong> Without this feat, you cannot use the supernatural abilities of a creature whose form you assume.</p>\n<p><strong>Special:</strong> You can take this feat multiple times. You cannot apply it more than once to the same special ability in order to improve the Will save DC. Each time you take this feat, it applies to a different special ability.</p>",
     "language": "en"
   },
@@ -1071,16 +1065,12 @@
   {
     "slug": "attention-to-detail",
     "name": "Attention to Detail",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 67",
     "desc_html": "<p>You are descended from Akodo's advisor Ikoma—a historian, judge, and storyteller. Clan: Lion.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +2 bonus on Sense Motive and Spot checks.</p>",
     "language": "en"
   },
   {
     "slug": "attune-gem",
     "name": "Attune Gem",
-    "source_book": "Manuale del Giocatore 3.5",
-    "reference": "p. 21",
     "desc_html": "<p>You can magically imbue gems to hold a spell until triggered.</p>\n<p><strong>Prerequisite:</strong> arcane spellcaster level 3rd+, Craft (gemcutting) skill, Intelligence 13+,</p>\n<p><strong>Benefit:</strong></p>\n<p>You can store an arcane spell in a gem. You must have the spell available to cast (prepared if you must prepare spells; known otherwise) and must provide any material components or focuses the spell requires. If casting the spell would reduce your XP total, you pay the cost upon beginning the attunement in addition to the XP cost for making the attuned gem itself. Likewise, material components are consumed when you begin casting, but focuses are not. (A focus used in attuning a gem can be reused.) The caster level of the spell must be sufficient to cast the spell in question and no higher than your own caster level. A gem can only be attuned with a single spell. The gem must have a minimum value equal to 50 gp per level of the spell to be stored. The base price of an attuned gem (not including the gem&#39;s inherent value) is equal to 50 gp per spell level times the caster level. You must spend 1/25 of the base price in XP and use up raw materials costing half this base price. Attunement requires 1 hour plus the spell&#39;s normal casting time. The magic gem&#39;s market price equals its base price plus its inherent value as a gem. See the Gem Magic section in the previous chapter for the details of attuned gems and gem magic.</p>",
     "language": "en"
   },
@@ -1227,8 +1217,6 @@
   {
     "slug": "axeshield",
     "name": "Axeshield",
-    "source_book": "Perfetto Sacerdote",
-    "reference": "pag. 94",
     "desc_html": "<p>, General] You know how to defend yourself with a battleaxe.</p>\n<p><strong>Prerequisite:</strong> Grimlock,</p>\n<p><strong>Benefit:</strong></p>\n<p>When you wield a battleaxe, you can deflect some blows that would otherwise strike you. In any combat round during which you make a full attack while wielding a battleaxe, you gain a +2 dodge bonus to Armor Class that lasts until your next action.</p>\n<p><strong>Special:</strong> A fighter may select Axeshield as one of his fighter bonus feats.</p>",
     "language": "en"
   },
@@ -1465,7 +1453,7 @@
   {
     "slug": "battle-mage-tactics",
     "name": "Battle Mage Tactics",
-    "source_book": "Draconomicon",
+    "source_book": "Manuale dei Mostri V",
     "desc_html": "<p>Through intense training and impeccable timing, you and your allies learn to augment each other's magical attacks when you focus your efforts on a single target.</p>\n<p><strong>Prerequisite:</strong> Arcane caster level 3rd, Spellcraft 6 Ranks,</p>\n<p><strong>Benefit:</strong></p>\n<p>Each time you cast a spell that requires a target to make a saving throw, that target gains a battle magic tactics token after the spell resolves. A creature gains a token whether the creature succeeds or fails, but a creature that avoids a spell through spell esistance does not gain a token. Each battle magic token imposes a cumulative -1 Penalty on saving throws against the spells of spellcasters who have this feat. At the end of the round all battle magic tactics tokens dissapear.</p>",
     "language": "en"
   },
@@ -1807,8 +1795,7 @@
   {
     "slug": "blindsight-5-ft-radius",
     "name": "Blindsight, 5-ft. Radius",
-    "source_book": "Manuale del Giocatore 3.5",
-    "reference": "p. 49",
+    "source_book": "Divinita e Semidei",
     "desc_html": "<p>The deity senses opponents in the darkness.</p>\n<p><strong>Prerequisite:</strong> Blind-Fight (PH) , Base attack bonus +4, WIS 19,</p>\n<p><strong>Benefit:</strong></p>\n<p>Using senses such as acute hearing and sensitivity to vibrations, the deity detects the location of opponents who are no more than 5 feet away from it. Invisibility and darkness are irrelevant, though it cannot discern incorporeal beings. (Except for the decreased range, this feat is identical with the exceptional ability blindsight defined in the Monster Manual.)</p>",
     "language": "en"
   },
@@ -1841,8 +1828,6 @@
   {
     "slug": "blood-sorcerer",
     "name": "Blood Sorcerer",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 67",
     "desc_html": "<p>You are descended from Yogo, the Scorpion shugenja who was the first guardian of the Black Scrolls of Fu Leng. Clan: Scorpion.</p>\n<p><strong>Benefit:</strong></p>\n<p>Add +3 to the Difficulty Class of all maho-tsukai spells you cast. However, you also add +3 to the DC for the Fortitude save you must make to avoid accumulating Taint when you cast maho spells.</p>\n\n\n\n\t<p>This feat is only available if the maho-tsukai prestige class, described in Chapter 12: The Shadowlands, is available.</p>",
     "language": "en"
   },
@@ -1898,8 +1883,7 @@
   {
     "slug": "blowhard",
     "name": "Blowhard",
-    "source_book": "Liber Mortis",
-    "reference": "p. 31",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You can blow targets over with your breath.</p>\n<p><strong>Prerequisite:</strong> Power Attack (PH) , CON 20, Huge size,</p>\n<p><strong>Benefit:</strong></p>\n<p>As an attack action, you can use your breath to affect all creatures in a cone 5 feet in length per point of your Constitution bonus. Each creature in the area is affected as through struck by a wind effect (see Table 3-17: Wind Effects in the DUNGEONMASTER&#39;s Guide). The strength of the wind effect depends on your size category, as given on the table below. Size Category Wind Effect. Huge ---------- Strong. Gargantuan -- Severe. Colossal ------ Windstorm. If you have a breath weapon, you cannot use this feat and your breath weapon at the same time.</p>",
     "language": "en"
   },
@@ -1958,8 +1942,7 @@
   {
     "slug": "bonus-breath",
     "name": "Bonus Breath",
-    "source_book": "Liber Mortis",
-    "reference": "p. 31",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You can use your breath weapon one more time per day than you normally could.</p>\n<p><strong>Prerequisite:</strong> Breath weapon with limited uses per day, Extend Spell or Extend Spell-Like Ability,</p>\n<p><strong>Benefit:</strong></p>\n<p>You can breathe one additional time per day. The interval you must wait between breaths is 1 hour.</p>\n<p><strong>Special:</strong> You can gain this feat multiple times. Each time you take it, you can breathe one additional time per day.</p>",
     "language": "en"
   },
@@ -2031,8 +2014,6 @@
   {
     "slug": "born-duelist",
     "name": "Born Duelist",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 67",
     "desc_html": "<p>You claim descent from Mirumoto, one of the first two samurai to join Togashi in his meditative retreat. Clan: Dragon.</p>\n<p><strong>Benefit:</strong></p>\n<p>If you adopt the Mirumoto niten master prestige class, you gain an additional +1 AC bonus from the use of the niten technique.</p>\n\n\n\n\t<p>This feat is only available if the Mirumoto niten master prestige class, described in Chapter 11: The Empire of Rokugan, is available.</p>",
     "language": "en"
   },
@@ -2075,8 +2056,6 @@
   {
     "slug": "bowslinger",
     "name": "Bowslinger",
-    "source_book": "Perfetto Sacerdote",
-    "reference": "pag. 94",
     "desc_html": "<p>, General] You can ready ranged weapons surprisingly quickly.</p>\n<p><strong>Prerequisite:</strong> Base attack bonus +1,</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +2 bonus on your attack roll when you fire or throw a ranged weapon at a flat-footed opponent.</p>\n<p><strong>Special:</strong> A fighter may select Bowslinger as one of his fighter bonus feats.</p>",
     "language": "en"
   },
@@ -2331,7 +2310,6 @@
   {
     "slug": "caustic-adaptation",
     "name": "Caustic Adaptation",
-    "source_book": "Perfetto Sacerdote",
     "desc_html": "<p>Long have your ancestors hunted and been hunted in the depths. Natural selection has given your blood an unpalatable, acidic quality.</p>\n<p><strong>Prerequisite:</strong> Kuo-toa,</p>\n<p><strong>Benefit:</strong></p>\n<p>A creature that makes a successful bite attack against you takes 1d4 points of acid damage. Creatures immune to poison are not affected.</p>",
     "language": "en"
   },
@@ -2364,7 +2342,6 @@
   {
     "slug": "caver",
     "name": "Caver",
-    "source_book": "Perfetto Sacerdote",
     "desc_html": "<p>The Underdark's cave systems stretch for thousands of miles below the surface. You are knowledgeable about the secrets of the subterranean world and wise in its ways.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +2 bonus on Heal checks and Survival checks made in the Underdark.</p>",
     "language": "en"
   },
@@ -2641,7 +2618,6 @@
   {
     "slug": "charlatan",
     "name": "Charlatan",
-    "source_book": "Perfetto Avventuriero",
     "desc_html": "<p>You're adept at fooling people. You know how to tell them just what they want to hear.</p>\n<p><strong>Benefit:</strong></p>\n<p>You get a +2 bonus on Bluff and Disguise checks.</p>",
     "language": "en"
   },
@@ -2709,15 +2685,12 @@
   {
     "slug": "chink-in-the-armor",
     "name": "Chink in the Armor",
-    "source_book": "Perfetto Avventuriero",
     "desc_html": "<p>You are an expert at slipping a weapon between armor plates or into seams.</p>\n<p><strong>Prerequisite:</strong> Combat Expertise (PH) ,</p>\n<p><strong>Benefit:</strong></p>\n<p>If you take a standard action to study an opponent, you can ignore half of his or her armor bonus (rounded down) during your next single attack. Only bonuses from actual armor (including natural armor) are halved, not those from shields, enhancement bonuses to armor, or magic items that provide an armor bonus.</p>",
     "language": "en"
   },
   {
     "slug": "choke-hold",
     "name": "Choke Hold",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 67",
     "desc_html": "<p>You have learned the correct way to apply pressure to render an opponent unconscious.</p>\n<p><strong>Prerequisite:</strong> Improved Unarmed Strike (PH) , Improved Grapple (OA) , Stunning Fist (PH) ,</p>\n<p><strong>Benefit:</strong></p>\n<p>If you pin your opponent while grappling and maintain the pin for 1 full round, at the end of the round your opponent must make a Fortitude saving throw (DC 10 + 1/2 your level + your Wisdom modifier). If the saving throw fails, your opponent falls unconscious for 1d3 rounds.</p>",
     "language": "en"
   },
@@ -3449,15 +3422,13 @@
   {
     "slug": "controlled-respiration",
     "name": "Controlled Respiration",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You can stay out of water longer than you otherwise could.</p>\n<p><strong>Prerequisite:</strong> Endurance (PH) , Time limit on how long you can remain out of water,</p>\n<p><strong>Benefit:</strong></p>\n<p>You can control your breathing so as to remain out of water for a longer period of time than you otherwise could. Double the normal time limit after which you must begin making Constitution checks to avoid suffocation. This feat does not allow creatures that cannot normally breathe air, such as fish, to do so.</p>",
     "language": "en"
   },
   {
     "slug": "cool-head",
     "name": "Cool Head",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 67",
     "desc_html": "<p>You are descended from the great diplomat Ide, who was chosen to be the voice of Shinjo in all dealings with strangers. Clan: Unicorn.</p>\n<p><strong>Benefit:</strong></p>\n<p>You get a +3 bonus on Diplomacy checks.</p>",
     "language": "en"
   },
@@ -3705,8 +3676,6 @@
   {
     "slug": "craft-crystal-weapon",
     "name": "Craft Crystal Weapon",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 67",
     "desc_html": "<p>You can create magic weapons from Kuni crystal, which is deadly to creatures of the Shadowlands.</p>\n<p><strong>Prerequisite:</strong> Craft Magic Arms and Armor (PH) , Craft (weaponsmithing) 1 ranks, Spellcaster Level 7+,</p>\n<p><strong>Benefit:</strong></p>\n<p>You can forge a weapon out of Kuni crystal, if you meet the other prerequisites for doing so (<em>holy smite</em> or <em>jade strike</em> and <em>daylight</em>). You must first create the weapon, using the rules for the Craft skill in the <em>Player&#39;s Handbook</em> (a Kuni crystal weapon adds 400 gp to the listed weapon price and has a DC of 20). Then you must enhance the weapon, which takes one day for each 1,000 gp in the price of its magical features. To enhance a weapon, you must spend 1/25 of its features&#39; total price in XP and use up raw materials costing half this total price. See Chapter 8: Magic Items for details of Kuni crystal weapons&#39; cost and abilities.</p>\n<p><strong>Normal:</strong> Weapons and other items made from normal crystal are not inherently dangerous to Shadowlands creatures, nor do they possess any other extraordinary abilities, unless specifically augmented.</p>",
     "language": "en"
   },
@@ -3866,8 +3835,6 @@
   {
     "slug": "craft-talisman",
     "name": "Craft Talisman",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 67",
     "desc_html": "<p>You can create magic fetishes, single-use magic items that hold spells until triggered.</p>\n<p><strong>Prerequisite:</strong> INT 13+, Spellcaster Level 1+, appropriate Craft skill,</p>\n<p><strong>Benefit:</strong></p>\n<p>You can create a <em>tsangusuri</em>, a one-use magic talisman, imbuing it with the power of any spell you know that is 3rd level or lower. You must provide any material components of focuses the spell requires. If casting the spell would reduce your XP total, you pay the cost upon beginning the process in addition to the XP cost for making the talisman itself. Likewise, material components are consumed when you begin crafting, but focuses are not. (A focus used in crafting a talisman can be reused.)</p>\n\n\n\n\t<p>The talisman has a base price of the spell level x caster level x 50 gp (a 0-level spell counts as 1/2 level). You must spend 1/25 of its base price in XP and use up raw materials costing half this base price. A talisman&#39;s market value equals its base price.</p>",
     "language": "en"
   },
@@ -3955,7 +3922,7 @@
   {
     "slug": "crush",
     "name": "Crush",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>Like a dragon, you can hurl your body onto opponents to deal tremendous damage.</p>\n<p><strong>Prerequisite:</strong> Huge size. Size --------- Crush Base Damage. Huge --------- 2d8. Gargantuan - 4d6. Colossal ----- 4d8,</p>\n<p><strong>Benefit:</strong></p>\n<p>As a standard action, you can jump or fall onto opponents, using your whole body to crush them. This attack is useful only against creatures at least three size categories smaller than yourself. The base damage for a crush attack depends on your size category, as given on the table above. Add 1 1/2 times your Strength bonus to this base damage to determine the total damage for the attack. A crush attack deals bludgeoning damage and affects as many creatures as can fit under your body (see Large and Small Creatures in Combat in Chapter 8 of the Player &#39;s Handbook). Each creature in the affected area must succeed on a Reflex save (DC 10 + your Str modifier + your size modifier for grapple attacks). On a failure, the opponent is pinned and automatically takes crush damage each round the pin is maintained.</p>",
     "language": "en"
   },
@@ -3976,28 +3943,28 @@
   {
     "slug": "cumbrous-dodge",
     "name": "Cumbrous Dodge",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You have a chance to dodge attacks that hit you, but at a cost.</p>\n<p><strong>Prerequisite:</strong> Tumble 4 ranks,</p>\n<p><strong>Benefit:</strong></p>\n<p>You may activate this feat as a free action. You gain a +2 bonus to your Armor Class for the rest of the current encounter. At the end of the encounter, you are fatigued. For details on fatigue, see the Condition Summary in Chapter 3 of the DUNGEON MASTER&#39;s Guide.</p>",
     "language": "en"
   },
   {
     "slug": "cumbrous-fortitude",
     "name": "Cumbrous Fortitude",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You have a greater chance than normal to resist attacks against your vitality, but at a cost.</p>\n<p><strong>Prerequisite:</strong> Great Fortitude (PH) ,</p>\n<p><strong>Benefit:</strong></p>\n<p>Before rolling a Fortitude save, you can decide to activate this feat, which gives you a +6 bonus on your saving throw. After the saving throw is resolved, regardless of the result, you are staggered until the end of the encounter. A staggered character can take only a partial action when he or she would normally be able to take a standard action.</p>",
     "language": "en"
   },
   {
     "slug": "cumbrous-reflexes",
     "name": "Cumbrous Reflexes",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You have a greater chance to resist attacks against your agility, but at a cost.</p>\n<p><strong>Prerequisite:</strong> Lightning Reflexes (PH) ,</p>\n<p><strong>Benefit:</strong></p>\n<p>Before rolling a Reflex save, you can decide to activate this feat, which gives you a +6 bonus on your saving throw. After the saving throw is resolved, regardless of the result, you are prone and dazed. For details on these conditions, see the Condition Summary in Chapter 3 of the DUNGEON MASTER&#39;s Guide.</p>",
     "language": "en"
   },
   {
     "slug": "cumbrous-will",
     "name": "Cumbrous Will",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You have a greater chance to resist attacks against your willpower, but at a cost.</p>\n<p><strong>Prerequisite:</strong> Iron Will (PH) ,</p>\n<p><strong>Benefit:</strong></p>\n<p>Before rolling a Will save, you can decide to activate this feat, which gives you a +6 bonus on your saving throw. After the saving throw is resolved, regardless of the result, you are shaken until the end of the encounter. A shaken character takes a -2 morale penalty on attack rolls, checks, and saving throws.</p>",
     "language": "en"
   },
@@ -4411,7 +4378,7 @@
   {
     "slug": "deep-denizen",
     "name": "Deep Denizen",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You are adapted to a subterranean environment.</p>\n<p><strong>Prerequisite:</strong> Underground as sole terrain type,</p>\n<p><strong>Benefit:</strong></p>\n<p>Living underground has made you more reliant on nonvisual senses than surface dwellers. You gain a +2 competence bonus on Listen checks and a +4 competence bonus when tracking by scent.</p>",
     "language": "en"
   },
@@ -4743,7 +4710,7 @@
   {
     "slug": "desert-dweller",
     "name": "Desert Dweller",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You are adapted to a desert environment.</p>\n<p><strong>Prerequisite:</strong> Desert terrain type,</p>\n<p><strong>Benefit:</strong></p>\n<p>As a desert dweller, you are more hardy than those who live in more gentle climates. Your Fortitude save DC to avoid subdual damage from heat is reduced to 10 (see Heat Dangers in Chapter 3 of the DUNGEON MASTER&#39;s Guide). In addition, you can go without water for a number of hours equal to 24 + twice your Constitution score (see Starvation and Thirst Dangers in Chapter 3 of the DUNGEON MASTER&#39;s Guide).</p>",
     "language": "en"
   },
@@ -4802,8 +4769,7 @@
   {
     "slug": "detach",
     "name": "Detach",
-    "source_book": "Liber Mortis",
-    "reference": "p. 32",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You can remove a part of your body and use it as a ranged weapon.</p>\n<p><strong>Prerequisite:</strong> CON 19, regeneration,</p>\n<p><strong>Benefit:</strong></p>\n<p>As an attack action, you can detach a portion of your body that can make a melee attack other than a bite (such as a paw, tail, or tentacle) and use it as a thrown weapon (range increment 20 feet). The thrown member deals its base damage plus your Strength bonus (not 1 1/2 times your Strength bonus). Special attacks that deal damage, such as poison and acid, take effect normally from the thrown member. Ability damage, ability drain, and energy drain attacks cannot be made with the detached body part.</p>\n<p><strong>Special:</strong> Tearing off a piece of yourself is traumatic. You take subdual damage equal to one-quarter of your full normal hit point total. Damage reduction cannot reduce the amount of damage taken in this way</p>",
     "language": "en"
   },
@@ -5426,8 +5392,6 @@
   {
     "slug": "divine-vengeance",
     "name": "Divine Vengeance",
-    "source_book": "Libro delle Imprese Eroiche",
-    "reference": "p. 50",
     "desc_html": "<p>You can channel energy to deal additional damage against undead in melee.</p>\n<p><strong>Prerequisite:</strong> Extra Turning (PH) , Ability to turn undead,</p>\n<p><strong>Benefit:</strong></p>\n<p>Spend one of your turn undead attempts to add 2d6 points of sacred energy damage to all your successful melee attacks against undead until the end of your next action.</p>",
     "language": "en"
   },
@@ -6388,8 +6352,7 @@
   {
     "slug": "dust-cloud",
     "name": "Dust Cloud",
-    "source_book": "Liber Mortis",
-    "reference": "pag. 108",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You can sweep dust into the air to hide from opponents.</p>\n<p><strong>Prerequisite:</strong> Combat Reflexes (PH) , DEX 19, INT 19, Huge size, wings or tail,</p>\n<p><strong>Benefit:</strong></p>\n<p>As an attack action, you can sweep a limb across the ground and create a dust cloud. This hemispherical cloud has a radius in feet equal to 20 × your Hit Dice. Creating the cloud has a 50% chance to snuff unprotected flames (candles, torches, small campfires) of nonmagical origin in the area. The cloud obscures vision, and creatures caught within are blinded while inside and for 1 round after emerging. Any creature caught in the cloud must succeed on a Concentration check (DC 10 + 1/2 your Hit Dice + your Str modifier) to cast a spell. The cloud lasts a number of rounds equal to 1 + your Dexterity modifier.</p>\n<p><strong>Special:</strong> A flying creature with this feat must be within reach of the ground to create the effect, but need not actually be in contact with it.</p>",
     "language": "en"
   },
@@ -6901,8 +6864,6 @@
   {
     "slug": "elfhunter",
     "name": "Elfhunter",
-    "source_book": "Perfetto Sacerdote",
-    "reference": "p. 25",
     "desc_html": "<p>Because of your cultural hatred for elves, you have had specific training in how best to fight them.</p>\n<p><strong>Prerequisite:</strong> Drow,</p>\n<p><strong>Benefit:</strong></p>\n<p>Choose one subrace of elf. When fighting elves of this kind, you gain a +1 competence bonus on melee damage rolls and on ranged attack rolls made at ranges of up to 30 feet. You also gain the benefit of the Improved Critical feat for the weapon you are using in any such attack. This benefit does not stack with that of the Improved Critical feat.</p>\n<p><strong>Special:</strong> You may take this feat multiple times. Its effects do not stack. Each time you take the feat you must choose a new subrace of elf to which it will apply.</p>",
     "language": "en"
   },
@@ -7029,8 +6990,6 @@
   {
     "slug": "empty-hand-mastery",
     "name": "Empty Hand Mastery",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 69",
     "desc_html": "<p>You have mastered the martial arts style of \"Empty Hand\"—a hard form emphasizing strikes with the hand.</p>\n<p><strong>Prerequisite:</strong> Improved Unarmed Strike (PH) , Power Attack (PH) , Fists of Iron (CW) , Sunder (PH) , Eagle Claw Attack (CW) , Ki Shout (OA) , Bluff 4 ranks,</p>\n<p><strong>Benefit:</strong></p>\n<p>Your unarmed damage increases by one die type, as if you were one size category larger than you are.</p>\n\n\n\n\t<table>\n\n\t\t<tr>\n\n\t\t\t<th>Old Damage (each) </th>\n\n\t\t\t<th>New Damage </th>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> 1d2 </td>\n\n\t\t\t<td> 1d3 </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> 1d3 </td>\n\n\t\t\t<td> 1d4 </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> 1d4 </td>\n\n\t\t\t<td> 1d6 </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> 1d6 </td>\n\n\t\t\t<td> 1d8 </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> 1d8 or 1d10 </td>\n\n\t\t\t<td> 2d6 </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> 1d12 </td>\n\n\t\t\t<td> 2d8 </td>\n\n\t\t</tr>\n\n\t\t<tr>\n\n\t\t\t<td> 1d20 </td>\n\n\t\t\t<td> 4d6 </td>\n\n\t\t</tr>\n\n\t</table>",
     "language": "en"
   },
@@ -7283,8 +7242,6 @@
   {
     "slug": "enhanced-adhesive",
     "name": "Enhanced Adhesive",
-    "source_book": "Perfetto Sacerdote",
-    "reference": "p. 25",
     "desc_html": "<p>The natural adhesive you secrete becomes stickier.</p>\n<p><strong>Prerequisite:</strong> Kuo-toa,</p>\n<p><strong>Benefit:</strong></p>\n<p>When your shield is coated with your natural adhesive, it is more difficult than usual for an opponent to avoid becoming stuck to it and to break free once stuck. The DC for the opponent&#39;s Reflex save to avoid getting stuck after an unsuccessful melee attack increases by +2. The DC for the opponent&#39;s Strength check to free itself or its weapon after becoming stuck increases by the same amount.</p>\n<p><strong>Normal:</strong> The DC for the Reflex save is 11 + your Constitution modifier. The only way to increase the DC is to increase your Constitution modifier. The DC for the Strength check is normally a flat value that cannot be increased.</p>",
     "language": "en"
   },
@@ -7937,24 +7894,18 @@
   {
     "slug": "exotic-armour-proficiency-heavy",
     "name": "Exotic Armour Proficiency (Heavy)",
-    "source_book": "Perfetto Sacerdote",
-    "reference": "p. 25",
     "desc_html": "<p>Choose a type of exotic armor, such as feeler plate or spidersilk (see Chapter 5: Equipment and Magic Items for a list of exotic armor types). You understand how to wear that type of exotic armor properly.</p>\n<p><strong>Prerequisite:</strong> Armor Proficiency of the appropriate sort (for example, you must have Armor Proficiency [Heavy] to take Exotic Armor Proficiency [feeler plate]),</p>\n<p><strong>Benefit:</strong></p>\n<p>You are proficient with a specific type of exotic armor and take no armor nonproficiency penalties when you wear it.</p>\n<p><strong>Normal:</strong> If you are wearing exotic armor with which you are not proficient, you take its armor check penalty on attack rolls and on all Strength-based and Dexterity-based skill checks.</p>\n<p><strong>Special:</strong> You can take this feat multiple times. Each time you take it, you must choose a new type of exotic armor.</p>",
     "language": "en"
   },
   {
     "slug": "exotic-armour-proficiency-light",
     "name": "Exotic Armour Proficiency (Light)",
-    "source_book": "Perfetto Sacerdote",
-    "reference": "p. 25",
     "desc_html": "<p>Choose a type of exotic armor, such as feeler plate or spidersilk (see Chapter 5: Equipment and Magic Items for a list of exotic armor types). You understand how to wear that type of exotic armor properly.</p>\n<p><strong>Prerequisite:</strong> Armor Proficiency of the appropriate sort (for example, you must have Armor Proficiency [Heavy] to take Exotic Armor Proficiency [feeler plate]),</p>\n<p><strong>Benefit:</strong></p>\n<p>You are proficient with a specific type of exotic armor and take no armor nonproficiency penalties when you wear it.</p>\n<p><strong>Normal:</strong> If you are wearing exotic armor with which you are not proficient, you take its armor check penalty on attack rolls and on all Strength-based and Dexterity-based skill checks.</p>\n<p><strong>Special:</strong> You can take this feat multiple times. Each time you take it, you must choose a new type of exotic armor.</p>",
     "language": "en"
   },
   {
     "slug": "exotic-armour-proficiency-medium",
     "name": "Exotic Armour Proficiency (Medium)",
-    "source_book": "Perfetto Sacerdote",
-    "reference": "p. 25",
     "desc_html": "<p>Choose a type of exotic armor, such as feeler plate or spidersilk (see Chapter 5: Equipment and Magic Items for a list of exotic armor types). You understand how to wear that type of exotic armor properly.</p>\n<p><strong>Prerequisite:</strong> Armor Proficiency of the appropriate sort (for example, you must have Armor Proficiency [Heavy] to take Exotic Armor Proficiency [feeler plate]),</p>\n<p><strong>Benefit:</strong></p>\n<p>You are proficient with a specific type of exotic armor and take no armor nonproficiency penalties when you wear it.</p>\n<p><strong>Normal:</strong> If you are wearing exotic armor with which you are not proficient, you take its armor check penalty on attack rolls and on all Strength-based and Dexterity-based skill checks.</p>\n<p><strong>Special:</strong> You can take this feat multiple times. Each time you take it, you must choose a new type of exotic armor.</p>",
     "language": "en"
   },
@@ -8161,7 +8112,7 @@
   {
     "slug": "extended-reach",
     "name": "Extended Reach",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>Your flexible body allows you to reach farther than normal.</p>\n<p><strong>Prerequisite:</strong> feeler, nonrigid body or a nonrigid attack form such as a tentacle, or pseudopod, Small or larger size,</p>\n<p><strong>Benefit:</strong></p>\n<p>Your body or a part of your body with which you can deliver a melee attack is boneless and flexible, allowing you to threaten a larger than normal area with melee attacks. Add +5 feet to your normal reach.</p>",
     "language": "en"
   },
@@ -8255,8 +8206,7 @@
   {
     "slug": "extra-item-space",
     "name": "Extra Item Space",
-    "source_book": "Liber Mortis",
-    "reference": "p. 34",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You can wear more magic items than are normally allowed.</p>\n<p><strong>Prerequisite:</strong> Multiple limbs or heads,</p>\n<p><strong>Benefit:</strong></p>\n<p>You can wear one additional magic item beyond the normal limit for the item type in question. The multiple limbs you have must correspond to the limb on which that item type is normally worn. For example, a character is normally limited to two rings, but a marilith (with six arms) could wear three rings with this feat. Likewise, an ettin (with two heads) could wear two periapts or necklaces instead of the one normally allowed.</p>\n<p><strong>Normal:</strong> Usually only one or two magic items that are restricted to a particular body part can be used at once.</p>\n<p><strong>Special:</strong> You can take this feat more than once. Each time, it adds a new item space. You cannot have more item spaces than you have limbs or body parts of the appropriate kind.</p>",
     "language": "en"
   },
@@ -8337,21 +8287,18 @@
   {
     "slug": "extra-smiting-smite-anything",
     "name": "Extra Smiting (Smite Anything)",
-    "source_book": "Libro delle Imprese Eroiche",
     "desc_html": "<p>You can make more smite attacks.</p>\n<p><strong>Prerequisite:</strong> Class level 4+, smite ability,</p>\n<p><strong>Benefit:</strong></p>\n<p>When you take this feat, you gain one additional attempt to smite per day. Use whatever smite ability you have (for example, that of a paladin, a holy liberator, or a cleric with the Destruction domain). You can take this feat multiple times</p>",
     "language": "en"
   },
   {
     "slug": "extra-smiting-smite-good",
     "name": "Extra Smiting (Smite Good)",
-    "source_book": "Libro delle Imprese Eroiche",
     "desc_html": "<p>You can make more smite attacks.</p>\n<p><strong>Prerequisite:</strong> Class level 4+, smite ability,</p>\n<p><strong>Benefit:</strong></p>\n<p>When you take this feat, you gain one additional attempt to smite per day. Use whatever smite ability you have (for example, that of a paladin, a holy liberator, or a cleric with the Destruction domain). You can take this feat multiple times</p>",
     "language": "en"
   },
   {
     "slug": "extra-smiting-smite-mortals",
     "name": "Extra Smiting (Smite Mortals)",
-    "source_book": "Libro delle Imprese Eroiche",
     "desc_html": "<p>You can make more smite attacks.</p>\n<p><strong>Prerequisite:</strong> Class level 4+, smite ability,</p>\n<p><strong>Benefit:</strong></p>\n<p>When you take this feat, you gain one additional attempt to smite per day. Use whatever smite ability you have (for example, that of a paladin, a holy liberator, or a cleric with the Destruction domain). You can take this feat multiple times</p>",
     "language": "en"
   },
@@ -8566,8 +8513,6 @@
   {
     "slug": "falling-star-strike",
     "name": "Falling Star Strike",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 62",
     "desc_html": "<p>You have mastered the art of striking a nerve that blinds a humanoid opponent.</p>\n<p><strong>Prerequisite:</strong> Improved Unarmed Strike (PH) , Stunning Fist (PH) (or monk's stunning attack) , Base attack bonus +4, WIS 17,</p>\n<p><strong>Benefit:</strong></p>\n<p>Against a humanoid opponent, you can make an unarmed attack that has a chance of blinding your target. If your attack is successful, your target must attempt a Fortitude saving throw (DC 10 + 1/2 your level + your Wisdom modifier). If the target fails this saving throw, he is blinded for 1 round per level you possess. In addition to the obvious effects, a blinded creature suffers a 50% miss chance in combat (all opponents have full concealment), loses any Dexterity bonus to AC, grants a +2 bonus on attackers&#39; attack rolls (they are effectively invisible), moves at half speed, and suffers a &#8212;4 penalty on most Strength- and Dexterity-based skills.</p>\n\n\n\n\t<p>Using this feat uses up one of your stunning attacks for the day (either a monk stunning attack or a use of the <em>Stunning Fist</em> feat).</p>",
     "language": "en"
   },
@@ -8804,8 +8749,6 @@
   {
     "slug": "fearsome-and-fearless",
     "name": "Fearsome and Fearless",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 62",
     "desc_html": "<p>You claim descent from the first Akodo, the paragon of samurai virtue. Clan: Lion.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +1 bonus on all Will saves against fear effects, and the Difficulty Class of any fear effect you create (through spell or other ability) is increased by 1.</p>\n\n\n\n\t<p>If you adopt the Akodo champion prestige class (see Chapter 11), allies within your aura of courage gain an additional +1 bonus on their saving throws against fear.</p>",
     "language": "en"
   },
@@ -9098,8 +9041,7 @@
   {
     "slug": "final-strike",
     "name": "Final Strike",
-    "source_book": "Liber Mortis",
-    "reference": "p. 34",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>Your death throes are destructive.</p>\n<p><strong>Prerequisite:</strong> Acid, air, cold, earth, electricity, fire, or water subtype,</p>\n<p><strong>Benefit:</strong></p>\n<p>When you are killed (that is, when your hit points drop to -10 or lower), your body explodes in a final strike--a blast of elemental destruction--according to the table below. Everything within 60 feet is subject to the effect. Your final strike deals 1d6 points of damage per Hit Die, up to a maximum of 20d6. Each creature in the area may make a successful Reflex save (DC 10 + 1/2 your Hit Dice + your Con modifier) to halve the damage dealt. The blast also has a secondary effect, which can be reduced or negated (as shown on the table below) by a second successful save of the type indicated (same DC_as the save against the primary damage). Subtype --- Primary Damage --- Secondary Damage. Acid ---Acid --- Blindness for 2d4 rounds, Fortitude negates. Air --- Blast of wind --- Destructive harmonics (bludgeoning damage) (1d6 sonic damage per 2 Hit Dice; Reflex half). Cold ---Cold --- Ice shards (1d6 piercing damage per 2 Hit Dice; Reflex half). Earth --- Blast of rock shards --- Earthquake (as spell, Reflex save according to effect). Electricity --- Lightning --- Thunderclap (1d6 sonic damage per 2 Hit Dice, stun for 1 round, deafen for 4d6 rounds; Reflex half and no deafness). Fire --- Fire--- Light blast (1d6 damage per 2 Hit Dice; Reflex half). Water ---Blast of water (bludgeoning damage) --- Drench (extinguish nonmagical fire automatically, or magical fire as dispel magic cast by a sorcerer whose level equals your HD total).</p>\n<p><strong>Special:</strong> A final strike renders your corpse unsuitable for raise dead or resurrection spells. Only true resurrection, miracle, or wish can restore life.</p>",
     "language": "en"
   },
@@ -9390,8 +9332,6 @@
   {
     "slug": "foot-and-fist-mastery",
     "name": "Foot and Fist Mastery",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 69",
     "desc_html": "<p>You have mastered the martial arts style of \"Foot and Fist\"—a hard form emphasizing strikes with the hands and feet.</p>\n<p><strong>Prerequisite:</strong> Improved Unarmed Strike (PH) , Power Attack (PH) , Roundabout Kick (OA) , Flying Kick (OA) , Fists of Iron (OA) , Deflect Arrows (PH) , Jump 5 ranks, Tumble 5 ranks,</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +10 competence bonus on Balance, Jump, and Tumble checks.</p>",
     "language": "en"
   },
@@ -9879,8 +9819,6 @@
   {
     "slug": "gifted-general",
     "name": "Gifted General",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 62",
     "desc_html": "<p>Your ancestor Daidoji Yurei, an ancient daimyo of the Daidoji family, was a gifted general—the first in Rokugan to use guerilla tactics. Clan: Crane.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +2 bonus on Initiative checks and a +1 bonus on all Fortitude saves.</p>",
     "language": "en"
   },
@@ -10087,7 +10025,6 @@
   {
     "slug": "graft-illithid-flesh",
     "name": "Graft Illithid Flesh",
-    "source_book": "Perfetto Sacerdote",
     "desc_html": "<p>You can apply illithid grafts to other living creatures or to yourself. (See Illithid Grafts in Chapter 5: Equipment and Magic Items.)</p>\n<p><strong>Prerequisite:</strong> Heal (10 ranks), Illithid,</p>\n<p><strong>Benefit:</strong></p>\n<p>You can create illithid grafts and apply them to other living creatures or to yourself. Creating a graft takes one day for each 1,000 gp of its price. To create a graft, you must spend 1/25 of the graft&#39;s price in XP and use up raw materials costing one-half of this price.</p>",
     "language": "en"
   },
@@ -10109,15 +10046,13 @@
   {
     "slug": "grappling-block",
     "name": "Grappling Block",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 63",
     "desc_html": "<p>You can catch and pin an opponent's weapon with your bare hands.</p>\n<p><strong>Prerequisite:</strong> Improved Unarmed Strike (PH) , Deflect Arrows (PH) , Expertise (PHB) , Improved Disarm (PH) , Combat Reflexes (PH) , INT 13,</p>\n<p><strong>Benefit:</strong></p>\n<p>You must have both hands free or be holding weapons designed to catch other weapons (such as the sai or jitte) to use this feat. Once per round when you would normally be hit by a melee weapon, you may make a special disarm attempt against your opponent. This attempt counts against your allowed attacks of opportunity this round. You make an opposed attack roll (with your unarmed strike, sai, or jitte) against the attack roll that hit you. The opponent&#39;s attack roll is not modified by the size of the weapon. If you succeed, you grab the weapon away from your opponent (if you are unarmed) or knock the weapon to the ground (if you are armed). You may only use this feat against weapons up to two sizes larger than you.</p>",
     "language": "en"
   },
   {
     "slug": "grass-trekker",
     "name": "Grass Trekker",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You are adapted to a plains environment.</p>\n<p><strong>Prerequisite:</strong> Plains terrain type,</p>\n<p><strong>Benefit:</strong></p>\n<p>You are a nomad of the steppes, used to traveling long distances, often on foot. You gain a +2 competence bonus on Jump checks. In addition, you do not need to make Fortitude saves when making a forced march until you have traveled for 12 hours (see Movement in Chapter 9 of the Player&#39;s Handbook). The save DC for longer travel is 10 + 1 per hour beyond 12.</p>",
     "language": "en"
   },
@@ -10169,8 +10104,6 @@
   {
     "slug": "great-crafter",
     "name": "Great Crafter",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 63",
     "desc_html": "<p>Your ancestor, Kaiu, was the first and greatest blacksmith of the Crab clan. Kaiu forged the weapons which the Crab used against the Shadowlands, and gave his name to the engineering school of the clan. Clan: Crab.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +3 bonus on all Craft checks.</p>",
     "language": "en"
   },
@@ -10185,16 +10118,13 @@
   {
     "slug": "great-diplomat",
     "name": "Great Diplomat",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 63",
     "desc_html": "<p>You are descended from Asako, one of the companions of the first Phoenix, a great healer, diplomat, and warrior. Clan: Phoenix.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +2 bonus on Diplomacy checks, and your Leadership score (see the <em>Dungeon Master&#39;s Guide</em>) is increased by 2.</p>",
     "language": "en"
   },
   {
     "slug": "great-flyby-attack",
     "name": "Great Flyby Attack",
-    "source_book": "Liber Mortis",
-    "reference": "p. 35",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You can make multiple flyby attacks in a round.</p>\n<p><strong>Prerequisite:</strong> Flyby Attack (MM) , Fly speed,</p>\n<p><strong>Benefit:</strong></p>\n<p>Using this feat is a full-round action. When flying, you can move up to your fly speed in a straight line and attack a number of opponents equal to your Dexterity bonus. All targets must be within your reach along the line of your movement. Make one attack roll, add the appropriate modifiers, and compare the result to the AC of each opponent you are attacking. If any hits are successful, make one damage roll and add the appropriate modifiers. Each successful hit does the full damage to that creature; do not divide the result of the damage roll among the targets. Targets of your attack do not get attacks of opportunity against you, but other opponents that would be entitled to attacks of opportunity may take them.</p>\n<p><strong>Normal:</strong> Without this feat, a creature can make a single flyby attack in a round.</p>",
     "language": "en"
   },
@@ -10221,8 +10151,6 @@
   {
     "slug": "great-ki-shout",
     "name": "Great Ki Shout",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 63",
     "desc_html": "<p>Your ki shout can panic your opponents.</p>\n<p><strong>Prerequisite:</strong> Ki Shout (OA) , CHA 13, Base attack bonus +9,</p>\n<p><strong>Benefit:</strong></p>\n<p>When you make a <em>ki</em> shout, your opponents are panicked for 2d6 rounds unless they succeed at their Will saves (DC 10 + 1/2 your character level + your Charisma modifier). Panicked characters suffer a &#8212;2 morale penalty on attack rolls, saves, and checks, they have a 50% chance to drop what they are holding, and they run away from you as quickly as they can. The effects of being panicked supersede the effects of being shaken.</p>",
     "language": "en"
   },
@@ -10271,8 +10199,6 @@
   {
     "slug": "great-stamina",
     "name": "Great Stamina",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 63",
     "desc_html": "<p>Your ancestor, Daidoji Masashigi, gave his life defending the Kaiu Wall alongside the Crab at the Battle of the Landbridge. Clan: Crane.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +2 bonus on all checks you make for performing a physical action that extends over a period of time (running, swimming, holding your breath, and so on), and +1 to your hit point total.</p>",
     "language": "en"
   },
@@ -10295,16 +10221,12 @@
   {
     "slug": "great-teamwork",
     "name": "Great Teamwork",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 63",
     "desc_html": "<p>You are a descendant of Hida Banuken, the Crab champion who oversaw the construction of the Kaiu Wall during the Battle of the Cresting Wave. Clan: Crab.</p>\n<p><strong>Benefit:</strong></p>\n<p>When you and an ally flank an opponent, you gain a +4 bonus on your attack roll, instead of the normal +2 bonus.</p>",
     "language": "en"
   },
   {
     "slug": "great-throw",
     "name": "Great Throw",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 63",
     "desc_html": "<p>You can throw your opponents to the ground, choosing where they land and dealing damage in the process.</p>\n<p><strong>Prerequisite:</strong> Improved Unarmed Strike (PH) , Dodge (PH) , Improved Trip (PH) , Combat Reflexes (PH) , DEX 13,</p>\n<p><strong>Benefit:</strong></p>\n<p>When you make a successful unarmed trip attack against a creature no larger than your own size, you can choose where the creature lands, within the area you threaten. In addition, you deal your normal unarmed strike damage to the opponent. The creature&#39;s movement does not provoke attacks of opportunity, no matter how far you move it. When you use this option, however, you cannot make a follow-up melee attack using the Improved Trip feat.</p>",
     "language": "en"
   },
@@ -10397,7 +10319,7 @@
   {
     "slug": "greater-mighty-roar",
     "name": "Greater Mighty Roar",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You unsettle opponents with a dreadful roar as you attack.</p>\n<p><strong>Prerequisite:</strong> Mighty Roar (SS) , Animal or magical beast; Large size,</p>\n<p><strong>Benefit:</strong></p>\n<p>This feat functions like Mighty Roar, except that each opponent that fails a Will save (DC 10 + 1/2 your Hit Dice + your Cha modifier) is panicked for 2d6 rounds. A panicked creature takes a -2 morale penalty on attack rolls, saves, and checks, has a 50% chance to drop what it is holding, and runs away from you as quickly as it can. The effects of being panicked supersede the effects of being shaken.</p>",
     "language": "en"
   },
@@ -10412,8 +10334,7 @@
   {
     "slug": "greater-multiweapon-fighting",
     "name": "Greater Multiweapon Fighting",
-    "source_book": "Manuale del Giocatore 3.5",
-    "reference": "p. 69",
+    "source_book": "Divinita e Semidei",
     "desc_html": "<p>A deity with three or more hands can fight with a weapon in each hand. The deity can make up to three attacks per round with each extra weapon.</p>\n<p><strong>Prerequisite:</strong> Improved Multiweapon Fighting (DD) , Multiweapon Fighting (MM) , DEX 19, base attack bonus +15, Multidexterity, three or more hands,</p>\n<p><strong>Benefit:</strong></p>\n<p>The deity may make up to three extra attacks with each weapon it wields, albeit with a -5 penalty on the second attack with each weapon and a -10 penalty on the third.</p>\n<p><strong>Special:</strong> This feat replaces the Greater Two-Weapon Fighting feat for deities with more than two arms.</p>",
     "language": "en"
   },
@@ -11390,8 +11311,6 @@
   {
     "slug": "honest-merchant",
     "name": "Honest Merchant",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 63",
     "desc_html": "<p>Your ancestor, Bayushi Tesaguri, was the son of Bayushi Junzen, Scorpion Clan Champion. He did not trust the Yogo family, so he gave three of the Black Scrolls of Fu Leng to his son, Tesaguri. Tesaguri, however, betrayed this trust by selling the Scrolls to the Phoenix clan—and paid for his crime with his life. Clan: Scorpion.</p>\n<p><strong>Benefit:</strong></p>\n<p>You get a +2 bonus on all Profession checks, allowing you to make more money at your work.</p>",
     "language": "en"
   },
@@ -11448,7 +11367,7 @@
     "translation_source": "pdf",
     "reviewed": false,
     "name": "Fluttuare",
-    "source_book": "Perfetto Sacerdote",
+    "source_book": "Manuale dei Mostri",
     "desc_html": "<p><strong>Prerequisiti:</strong> Velocità di volare.</p>\n<p><strong>Beneficio:</strong> Mentre vola, la creatura può fermare il suo movimento in avanti e fluttuare sul posto con un'azione di movimento.<br>\nPuò quindi volare in qualsiasi direzione, compreso verso l'alto o verso il basso, a velocità dimezzata, quale che sia la sua velocità.<br>\nSe la creatura comincia il suo turno fluttuando, può fluttuare sul posto per il turno e compiere un'azione di round completo.<br>\nUna creatura fluttuante non può portare attacchi con le ali, ma può attaccare con tutti gli arti e appendici che può utilizzare in un attacco completo.<br>\nLa creatura può invece utilizzare l'arma a soffio o lanciare un incantesimo, come di norma.<br>\nSe la creatura di taglia Grande o superiore fluttua entro 6 metri dal terreno in un'area con molto detriti, la spinta delle sue ali produce una nube semisferica con un raggio di 18 metri.<br>\nI venti generati in questo modo spengono le torce, i piccoli fuochi da campo, le lanterne esposte e altre piccole fiamme aperte di origini non magica.<br>\nLa vista all'interno della nube è limitata a 3 metri.<br>\nLe creature godono di occultamento tra i 4,5 e i 6 metri (20% di possibilità di fallire).<br>\nDa 7,5 metri in poi le creature godono di occultamento totale (50% di possibilità di mancare, e gli avversari non possono utilizzare la vista per localizzare le creature).<br>\nColoro che si trovano in mezzo alla nube devono superare una prova di Concentrazione (<b>CD</b> 10 + 1/2 dei DV della creatura) per lanciare un incantesimo.</p>\n<p><strong>Normale:</strong> Senza questo talento, una creatura deve continuare a muoversi mentre vola a meno che non abbia manovrabilità perfetta.</p>",
     "language": "it",
     "text_origin": "official_it",
@@ -11514,8 +11433,6 @@
   {
     "slug": "iaijutsu-master",
     "name": "Iaijutsu Master",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 63",
     "desc_html": "<p>You are not only descended from Kakita, the greatest duelist ever to have lived, but you share a karmic tie to his spirit. Clan: Crane.</p>\n<p><strong>Benefit:</strong></p>\n<p>Once per day, you can make any one attack roll, saving throw, or skill check using your Iaijutsu Focus skill modifier in place of all other modifiers. For example, you can roll a melee attack roll using only your Iaijutsu Focus skill modifier instead of your total attack bonus (including Strength modifier, weapon enhancement bonus, Weapon Focus bonus, size modifier, and all other bonuses to your attack roll). You give up all your other modifiers and use your skill modifier instead.</p>",
     "language": "en"
   },
@@ -11682,8 +11599,6 @@
   {
     "slug": "improved-aid",
     "name": "Improved Aid",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 63",
     "desc_html": "<p>You are descended from Hida Tadaka, the great Crab daimyo who gave his life to avert a war between his clan and the Lion. Clan: Crab.</p>\n<p><strong>Benefit:</strong></p>\n<p>When using the Aid Another action in melee combat (see Aid Another in the <em>Player&#39;s Handbook</em>), your ally gains a +4 circumstance bonus on his attack roll or to his AC.</p>\n<p><strong>Normal:</strong> The Aid Another action normally gives a +2 circumstance bonus on your ally's attack roll or AC against a single opponent.</p>",
     "language": "en"
   },
@@ -11729,8 +11644,7 @@
   {
     "slug": "improved-assume-supernatural-ability",
     "name": "Improved Assume Supernatural Ability",
-    "source_book": "Liber Mortis",
-    "reference": "p. 35",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You gain skill with using a supernatural ability of an assumed form.</p>\n<p><strong>Prerequisite:</strong> Assume Supernatural Ability (SS) , WIS 17, ability to assume a new form magically,</p>\n<p><strong>Benefit:</strong></p>\n<p>This feat functions like Assume Supernatural Ability, except that you do not take the -2 penalty on all attack rolls, saves, skill checks, and ability checks when using it.</p>\n<p><strong>Special:</strong> You can take this feat multiple times, but you cannot apply it more than once to the same special ability. Each time you take this feat, it applies to a different special ability.</p>",
     "language": "en"
   },
@@ -12146,8 +12060,6 @@
   {
     "slug": "improved-levitation",
     "name": "Improved Levitation",
-    "source_book": "Perfetto Sacerdote",
-    "reference": "pag. 167",
     "desc_html": "<p>You have learned to use only part of your levitate spell-like ability at a time, allowing multiple uses with shorter durations.</p>\n<p><strong>Prerequisite:</strong> Levitate as a spell-like ability,</p>\n<p><strong>Benefit:</strong></p>\n<p>You may use your levitate spell-like ability in 10-minute increments instead of using the entire duration at once. The number of times per day that you may use levitate at the shorter duration is equal to your caster level.</p>\n\n\n\n\t<p>If you could levitate more than once per day before taking this feat, multiply your caster level by the number of times per day you could levitate before to get the total number of shorter uses of levitate that you have available per day.</p>",
     "language": "en"
   },
@@ -12231,7 +12143,7 @@
   {
     "slug": "improved-multiweapon-fighting",
     "name": "Improved Multiweapon Fighting",
-    "source_book": "Manuale del Giocatore 3.5",
+    "source_book": "Divinita e Semidei",
     "desc_html": "<p>A deity with three or more hands can fight with a weapon in each hand. The deity can make up to two attacks per round with each extra weapon.</p>\n<p><strong>Prerequisite:</strong> Multiweapon Fighting (MM) , DEX 15, base attack bonus +9, Multidexterity, three or more hands,</p>\n<p><strong>Benefit:</strong></p>\n<p>In addition to the single extra attack the deity gets with each extra weapon from Multiweapon Fighting, it gets a second attack with each extra weapon, albeit at a -5 penalty.</p>\n<p><strong>Normal:</strong> With only Multiweapon Fighting, a deity can only get a single extra attack with each extra weapon.</p>\n<p><strong>Special:</strong> This feat replaces the Improved Two-Weapon Fighting feat for deities with more than two arms.</p>",
     "language": "en"
   },
@@ -12386,8 +12298,7 @@
   {
     "slug": "improved-scent",
     "name": "Improved Scent",
-    "source_book": "Liber Mortis",
-    "reference": "p. 36",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You can detect and track creatures by smell at greater distances than normal.</p>\n<p><strong>Prerequisite:</strong> Scent ability,</p>\n<p><strong>Benefit:</strong></p>\n<p>You can detect approaching enemies and sniff out hidden foes within 60 feet. For strong scents, such as smoke or rotting garbage, double these ranges. Overpowering scents, such as skunk musk or troglodyte stench, can be detected at triple normal range.</p>\n<p><strong>Normal:</strong> Without this feat, you can detect creatures by smell only within 30 feet.</p>",
     "language": "en"
   },
@@ -12696,7 +12607,7 @@
   {
     "slug": "improved-web",
     "name": "Improved Web",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You gain additional utility from your webs.</p>\n<p><strong>Prerequisite:</strong> Ability to create webs as an extraordinary ability at least twice per day,</p>\n<p><strong>Benefit:</strong></p>\n<p>Add +2 to the DC to escape or burst your webs. You may take a full-round action to attack with your webs, and if you do so, you may attack one additional target per point of Dexterity bonus you have. No such target may be more than 10 feet from another target. Using this feat requires two of the daily uses of your web ability.</p>",
     "language": "en"
   },
@@ -13361,8 +13272,7 @@
   {
     "slug": "inured-to-energy",
     "name": "Inured to Energy",
-    "source_book": "Liber Mortis",
-    "reference": "p. 36",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You can resist energy attacks more efficiently than normal.</p>\n<p><strong>Prerequisite:</strong> Resistance to the energy type you specify when taking the feat,</p>\n<p><strong>Benefit:</strong></p>\n<p>Your existing resistance to one type of energy increases by 10. You can use this feat only to enhance existing resistances, not to gain resistance to a new type of energy. For example, a demon can increase its resistance to acid, cold, or fire, but it cannot gain sonic resistance with this feat.</p>\n<p><strong>Special:</strong> You can gain this feat multiple times. Its effects stack. Each time you take the feat, you can either apply it to another type of energy to which you already have resistance, or increase an existing resistance.</p>",
     "language": "en"
   },
@@ -13418,7 +13328,7 @@
   {
     "slug": "involuntary-rage",
     "name": "Involuntary Rage",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>Extreme pain drives you berserk.</p>\n<p><strong>Prerequisite:</strong> Toughness (PH) , CON 20,</p>\n<p><strong>Benefit:</strong></p>\n<p>If you survive 50 points of damage from a single attack and make your Fortitude save (see Massive Damage in Chapter 8 of the Player&#39;s Handbook), on your next action you gain +4 to Strength, +4 to Constitution, and -2 to Armor Class. These adjustments last until the end of the combat, at which time you become fatigued. For details on being fatigued, see the Condition Summary in Chapter 3 of the DUNGEON MASTER&#39;s Guide</p>",
     "language": "en"
   },
@@ -13577,8 +13487,6 @@
   {
     "slug": "kamis-intuition",
     "name": "Kami's Intuition",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 63",
     "desc_html": "<p>You are descended from Shinjo, the first Unicorn, the kindest and most compassionate of the kami. Clan: Unicorn.</p>\n<p><strong>Benefit:</strong></p>\n<p>You get a +2 bonus on Sense Motive checks and on Intelligence checks made to figure things out.</p>",
     "language": "en"
   },
@@ -13595,8 +13503,6 @@
   {
     "slug": "karmic-twin",
     "name": "Karmic Twin",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 64",
     "desc_html": "<p>You are descended from Bayushi, the first Scorpion, whose love for his daughter proved his final downfall. Clan: Scorpion.</p>\n<p><strong>Benefit:</strong></p>\n<p>You get a +2 bonus on all Charisma-based skill checks and Charisma checks. You have a karmic tie to another character. You may detect the direction of this character if he or she is alive, on the same plane, and you succeed at an Intuit Direction check against DC 15 (or a Wisdom check if you do not have the skill). A failure on this check gives no information. You may retry once per round as a standard action.</p>\n\n\n\n\t<p>The character to whom you have this karmic connection may be another player character or an <span class=\"caps\">NPC</span> under control of the DM, but he or she must also have the Karmic Twin ancestor feat.</p>",
     "language": "en"
   },
@@ -13644,8 +13550,6 @@
   {
     "slug": "ki-shout",
     "name": "Ki Shout",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 64",
     "desc_html": "<p>You can bellow forth a ki-empowered shout that strikes terror into your enemies.</p>\n<p><strong>Prerequisite:</strong> Base attack bonus +1, CHA 13,</p>\n<p><strong>Benefit:</strong></p>\n<p>Making a <em>ki</em> shout is a standard action. Opponents who can hear your shout and who are within 30 feet of you may become shaken for 1d6 rounds. The <em>ki</em> shout affects only opponents with fewer Hit Dice or levels than you have. An affected opponent can resist the effects with a successful Will save against a DC of 10 + 1/2 your character level + your Charisma modifier. You can use Ki Shout once per day.</p>\n\n\n\n\t<p>Shaken characters suffer a -2 morale penalty on attack rolls, saves, and checks.</p>",
     "language": "en"
   },
@@ -13766,7 +13670,7 @@
   {
     "slug": "knock-down",
     "name": "Knock-down",
-    "source_book": "Manuale del Giocatore 3.5",
+    "source_book": "Divinita e Semidei",
     "desc_html": "<p>The deity's mighty blows can knock foes off their feet.</p>\n<p><strong>Prerequisite:</strong> Improved Trip (PH) , Base attack bonus +2, Str 15,</p>\n<p><strong>Benefit:</strong></p>\n<p>Whenever the deity deals 10 or more points of damage to its opponent in melee, it makes a trip attack as a free action against the same target.</p>",
     "language": "en"
   },
@@ -13821,7 +13725,7 @@
   {
     "slug": "kuo-toan-monasticism",
     "name": "Kuo-Toan Monasticism",
-    "source_book": "Draconomicon",
+    "source_book": "Manuale dei Mostri V",
     "desc_html": "<p>The monitors learn to use the strange, sticky substance common to kuo-toas as part of their martial arts. If a monitor's first punch hits, it sticks it's hand to it's target, Executes an acrobatic tumble, and unfailingly lands it's second strike.</p>\n<p><strong>Prerequisite:</strong> a kuo-toa can smear a strange sticky substance on it's hands. When using flurry of blows, Flurry of blows. As a swift action, Kuo-Toa, rather than its character level to determine it stunning fist save DC, the kuo-toa autimatically hits with one of its extra attacks if its first attack hits. A kuo-toa that has this feat uses its Hit Dice,</p>",
     "language": "en"
   },
@@ -14214,8 +14118,6 @@
   {
     "slug": "lion-spy",
     "name": "Lion Spy",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 64",
     "desc_html": "<p>Your ancestor, Akodo Shinju, was the greatest spy of the Lion clan. Clan: Lion.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +2 bonus on Disguise and Gather Information checks.</p>",
     "language": "en"
   },
@@ -14288,8 +14190,6 @@
   {
     "slug": "lolths-meat",
     "name": "Lolth's Meat",
-    "source_book": "Perfetto Sacerdote",
-    "reference": "pag. 157",
     "desc_html": "<p>Like all drow raised in cities that are ruled by Lolth's priestesses, you know that you exist only to provide your goddess with food and pleasure. This knowledge lends you a certain bloodthirsty readiness.</p>\n<p><strong>Prerequisite:</strong> *Race*: Drow,</p>\n<p><strong>Benefit:</strong></p>\n<p>If you kill a living creature that has an Intelligence score of 3 or higher with a melee attack, you gain a +1 morale bonus on attack rolls, damage rolls, and saving throws for the rest of the encounter. If you kill such an opponent either by performing a coup de grace or with a touch spell, you gain a +2 morale bonus on attack rolls, damage rolls, and saving throws for the rest of the encounter. To qualify for this bonus, you must either reduce the target to &#8212;10 hp with your blow or kill it with a touch spell (such as slay living).</p>",
     "language": "en"
   },
@@ -14668,8 +14568,6 @@
   {
     "slug": "magistrates-mind",
     "name": "Magistrate's Mind",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 64",
     "desc_html": "<p>You claim descent from Soshi Saibankan, a great Scorpion judge who helped establish the Empire's institution of Emerald Magistrates. Clan: Scorpion.</p>\n<p><strong>Benefit:</strong></p>\n<p>You get a +2 bonus on Knowledge (history) and Knowledge (nobility and royalty) checks.</p>",
     "language": "en"
   },
@@ -14754,8 +14652,6 @@
   {
     "slug": "many-masks",
     "name": "Many Masks",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 64",
     "desc_html": "<p>You are descended from Shosuro Furuyari, an important Scorpion playwright. Clan: Scorpion.</p>\n<p><strong>Benefit:</strong></p>\n<p>You get a +2 bonus on Disguise and Perform checks.</p>",
     "language": "en"
   },
@@ -15342,8 +15238,6 @@
   {
     "slug": "meditation-of-war-mastery",
     "name": "Meditation of War Mastery",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 81",
     "desc_html": "<p>You have mastered the martial arts style of \"Meditation of War\"—a hard/soft form emphasizing weapon use and strikes to pressure points.</p>\n<p><strong>Prerequisite:</strong> Improved Unarmed Strike (PH) , Stunning Fist (PH) (or monk's stunning attack) , Fists of Iron (OA) , Freezing the Lifeblood (OA) , Falling Star Strike (OA) , Jump 6 ranks, Tumble 6 ranks,</p>\n<p><strong>Benefit:</strong></p>\n<p>The saving throw DC of your stunning attack and other pressure-point attacks is increased by 2. You also gain Weapon Focus as a bonus feat; you must already have proficiency with the weapon and you must select one of the following weapons for the feat to apply to: bastard sword, dagger, shortsword, spear, quarterstaff, or heavy mace.</p>",
     "language": "en"
   },
@@ -15590,8 +15484,7 @@
   {
     "slug": "mighty-leaping",
     "name": "Mighty Leaping",
-    "source_book": "Liber Mortis",
-    "reference": "p. 37",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You have developed your leg muscles and trained yourself to make mighty leaps.</p>\n<p><strong>Prerequisite:</strong> Mobility (PH) , Jump 9 ranks, STR 21,</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +10 competence bonus on Jump checks. If you intentionally jump down from a height, a successful Jump check (DC 15) lets you take damage as if you had fallen 20 feet less than you actually did.</p>\n<p><strong>Normal:</strong> Without this feat, a successful Jump check lets you take damage as if you had fallen 10 feet less than you actually did.</p>\n<p><strong>Special:</strong> A creature with this feat is not limited by its height when jumping.</p>",
     "language": "en"
   },
@@ -15605,23 +15498,19 @@
   {
     "slug": "mighty-roar",
     "name": "Mighty Roar",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You unsettle opponents with a dreadful roar as you attack.</p>\n<p><strong>Prerequisite:</strong> Animal or magical beast; Large size,</p>\n<p><strong>Benefit:</strong></p>\n<p>Once per day, you can use this feat as a standard action. Your mighty roar affects every opponent within 30 feet of you that can hear your roar and has a character level lower than yours. An affected opponent must make a successful Will save (DC 10 + 1/2 your Hit Dice + your Cha modifier) to negate the effect. Failure means that opponent becomes shaken for 1d6 rounds. A shaken creature takes a -2 morale penalty on attack rolls, checks, and saving throws.</p>",
     "language": "en"
   },
   {
     "slug": "mighty-works-mastery-i",
     "name": "Mighty Works Mastery I",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 69",
     "desc_html": "<p>You have mastered the initial secrets of the \"Mighty Works\" martial arts style—a hard/soft form emphasizing locks and hand strikes.</p>\n<p><strong>Prerequisite:</strong> Improved Unarmed Strike (PH) , Improved Grapple (OA) , Stunning Fist (PH) (or monk's stunning attack) , Choke Hold (OA) , Fists of Iron (OA) , Deflect Arrows (PH) ,</p>\n<p><strong>Benefit:</strong></p>\n<p>When you make an attack or full attack action using an unarmed strike, you gain a +2 dodge bonus to your AC for that round.</p>",
     "language": "en"
   },
   {
     "slug": "mighty-works-mastery-ii",
     "name": "Mighty Works Mastery II",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 69",
     "desc_html": "<p>You have mastered the deeper secrets of the \"Mighty Works\" martial arts style.</p>\n<p><strong>Prerequisite:</strong> Mighty Works Mastery I (OA) , Improved Trip (PH) , Earth's Embrace (CW) , Ki Shout (OA) , Iron Will (PH) ,</p>\n<p><strong>Benefit:</strong></p>\n<p>When you make a stunning attack, you may choose to inflict 1d4 points of temporary Strength damage instead of stunning your target.</p>",
     "language": "en"
   },
@@ -15710,7 +15599,7 @@
   {
     "slug": "mind-shattering-strike",
     "name": "Mind-Shattering Strike",
-    "source_book": "Draconomicon",
+    "source_book": "Manuale dei Mostri V",
     "desc_html": "<p>Violent madness lurks just beneath the surface in all kuo-toas. The monitors learn to control this madness and channel it into their enemies.</p>\n<p><strong>Prerequisite:</strong> Kuo-Toan Monasticism (MM5) , Flurry of Blows, kuo-toa, Stunnig Fist,</p>\n<p><strong>Benefit:</strong></p>\n<p>Before making an unarmed strike, a Kuo-Toa monitor can choose to use this feat, consuming one of the monitor&#39;s daily uses of the Stunning Fist feat, if a Kuo-Toa monitor next unarmed strke hits, the struck opponent must make a Will save (DC 10 + 1/2 the Monitor&#39;s HD+it&#39;s Wis Modifier). On a Failed save that foe attacks the closest non-kuo-toa on its next turn. This feat also grants 1 additional use of the stunning fist feat</p>",
     "language": "en"
   },
@@ -15986,8 +15875,7 @@
     "translation_source": "pdf",
     "reviewed": false,
     "name": "Multiattacco",
-    "source_book": "Perfetto Sacerdote",
-    "reference": "p. 18",
+    "source_book": "Manuale dei Mostri",
     "desc_html": "<p><strong>Prerequisiti:</strong> Tre o più attacchi naturali.</p>\n<p><strong>Beneficio:</strong> Gli attacchi secondari di una creatura con le armi naturali subiscono solo una penalità di -2.</p>\n<p><strong>Normale:</strong> Senza questo talento, gli attacchi secondari di una creatura con le armi naturali subiscono una penalità di -5.</p>",
     "language": "it",
     "text_origin": "official_it",
@@ -15997,7 +15885,6 @@
   {
     "slug": "multicultural",
     "name": "Multicultural",
-    "source_book": "Perfetto Avventuriero",
     "desc_html": "<p>You blend in well with members of another race.</p>\n<p><strong>Prerequisite:</strong> Speak Language (your chosen race),</p>\n<p><strong>Benefit:</strong></p>\n<p>Choose any one humanoid race other than your own. Whenever you meet members of that race, they are likely to treat you as one of their own. You gain a +4 bonus on Charisma checks made to alter the attitude of your chosen race (according to the NPC Attitudes section in Chapter 5 of the Dungeon Master&#39;s Guide).</p>",
     "language": "en"
   },
@@ -16046,16 +15933,14 @@
   {
     "slug": "multitasking",
     "name": "Multitasking",
-    "source_book": "Liber Mortis",
-    "reference": "pag. 62",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You can perform different tasks with different limbs.</p>\n<p><strong>Prerequisite:</strong> Improved Multiweapon Fighting (SS) , Multiattack (MM) , Multiweapon Fighting (MM) , DEX 15, INT 15, four or more arms,</p>\n<p><strong>Benefit:</strong></p>\n<p>If you have four or more arms, you can use each pair of arms to perform a distinct partial action. All such partial actions occur simultaneously. Thus, you could attack with one or two arms while using a magic item, reloading a crossbow, or casting a spell with two other arms.</p>",
     "language": "en"
   },
   {
     "slug": "multivoice",
     "name": "Multivoice",
-    "source_book": "Liber Mortis",
-    "reference": "p. 37",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>If you have two or more heads, you can cast more spells than usual in a round.</p>\n<p><strong>Prerequisite:</strong> Improved Two-Weapon Fighting (PH) , Multiattack (MM) , Quicken Spell (PH) , Two-Weapon Fighting (PH) , DEX 15, INT 15, two or more heads,</p>\n<p><strong>Benefit:</strong></p>\n<p>As a full-round action, you can cast one additional spell (or use a spell-like ability in combination with a spell or another spell-like ability) each round. Each spell used in this way must have a casting time of 1 action; a spell-like ability must also take no more than a standard action to use. Using this feat provokes an attack of opportunity. If your concentration is interrupted during this simultaneous casting or spell-like ability use, whether by taking damage or by some other means, a Concentration check is required for each spell or spell-like ability. Failing either Concentration check negates both spells or spelllike abilities. You can also use one head to cast a spell or use a spell-like ability while another head activates a head-based special attack, such as a breath weapon or an eye ray.</p>\n<p><strong>Normal:</strong> Without this feat, you can cast only one spell per round and cannot combine spellcasting with other actions.</p>\n<p><strong>Special:</strong> You still cannot exceed the limit of one quickened spell per round (assuming you also have the Quicken Spell feat) when using this feat.</p>",
     "language": "en"
   },
@@ -16673,8 +16558,6 @@
   {
     "slug": "onis-bane",
     "name": "Oni's Bane",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 64",
     "desc_html": "<p>Your ancestor, Isawa Akuma, was a Phoenix shugenja who sought to understand the mystery of identity. Venturing into the Shadowlands, he lost his own identity to an oni. Clan: Phoenix.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +3 bonus on caster level checks (1d20 + caster level) to beat an outsider&#39;s spell resistance. However, because of Akuma&#39;s fall, you suffer a -2 penalty on Diplomacy checks.</p>",
     "language": "en"
   },
@@ -16951,7 +16834,7 @@
   {
     "slug": "pain-mastery",
     "name": "Pain Mastery",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>Injuries send you into a fury, increasing your physical power.</p>\n<p><strong>Prerequisite:</strong> Toughness (PH) , CON 20,</p>\n<p><strong>Benefit:</strong></p>\n<p>You take damage normally, but every 50 points of damage you take (if you survive the attack) automatically increases your Strength by +2. This bonus lasts until the end of the encounter, after which you are exhausted. See the Condition Summary in Chapter 3 of the DUNGEON MASTER&#39;s Guide for the effects of being exhausted.</p>",
     "language": "en"
   },
@@ -17033,7 +16916,7 @@
   {
     "slug": "peak-hopper",
     "name": "Peak Hopper",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You are adapted to a hilly or mountainous environment.</p>\n<p><strong>Prerequisite:</strong> Hill or mountain terrain type,</p>\n<p><strong>Benefit:</strong></p>\n<p>Your alpine environment has made you more surefooted. You gain a +2 competence bonus on Balance and Climb checks.</p>",
     "language": "en"
   },
@@ -17426,15 +17309,14 @@
   {
     "slug": "plant-control",
     "name": "Plant Control",
-    "source_book": "Manuale del Giocatore 3.5",
+    "source_book": "Divinita e Semidei",
     "desc_html": "<p>The deity can channel the power of nature to gain mastery over plant creatures.</p>\n<p><strong>Prerequisite:</strong> Plant Defiance (DD) , ability to cast speak with plants,</p>\n<p><strong>Benefit:</strong></p>\n<p>The deity can rebuke or command plant creatures as an evil cleric rebukes undead. To command a plant, a deity must be able to speak with it via a speak with plants effect, though it may do so mentally if desired. This ability is usable a total number of times per day equal to 3 + the deity&#39;s Charisma modifier. The deity uses its highest caster level to determine the level at which it rebukes plants.</p>",
     "language": "en"
   },
   {
     "slug": "plant-defiance",
     "name": "Plant Defiance",
-    "source_book": "Manuale del Giocatore 3.5",
-    "reference": "pag. 94",
+    "source_book": "Divinita e Semidei",
     "desc_html": "<p>The deity can channel the power of nature to drive off or stop plant creatures.</p>\n<p><strong>Prerequisite:</strong> Ability to cast detect animals or plants,</p>\n<p><strong>Benefit:</strong></p>\n<p>The deity can turn (but not destroy) plant creatures as a good cleric turns undead. When determining the result of a turning attempt, treat all destruction results as normal turning. Treat immobile plant creatures as creatures unable to flee. This ability is usable a total number of times per day equal to 3 + the deity&#39;s Charisma modifier. The deity uses its highest caster level to determine the level at which it turns plants.</p>",
     "language": "en"
   },
@@ -17629,8 +17511,6 @@
   {
     "slug": "portal-sensitive",
     "name": "Portal Sensitive",
-    "source_book": "Perfetto Sacerdote",
-    "reference": "p. 27",
     "desc_html": "<p>You can perceive a portal just by passing near it.</p>\n<p><strong>Prerequisite:</strong> Deep Imaskar or gloaming,</p>\n<p><strong>Benefit:</strong></p>\n<p>You can detect an active or inactive portal as if it were a normal secret door (Search DC 20). If you merely pass within 5 feet of a portal, you are entitled to a Search check to notice it as if you were actively looking for it. You also gain a +2 bonus on your caster level check when trying to discern portal properties with the analyze portal spell.</p>\n<p><strong>Normal:</strong> Portals can be found only by using analyze portal, detect magic, or the granted power from the Portal domain</p>",
     "language": "en"
   },
@@ -17675,16 +17555,12 @@
   {
     "slug": "power-attack-iajutsu",
     "name": "Power Attack--Iajutsu",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 64",
     "desc_html": "<p>Your ancestor, Kakita Rensei, was a renowned duelist whose strength was legendary. Clan: Crane.</p>\n<p><strong>Benefit:</strong></p>\n<p>In an iaijutsu duel, you add an extra 1d6 points of damage to the damage from your Iaijutsu Focus checks.</p>",
     "language": "en"
   },
   {
     "slug": "power-attack-shadowlands",
     "name": "Power Attack--Shadowlands",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 65",
     "desc_html": "<p>You are descended from Kaiu Gineza, the engineer who no only helped construct the tome of Iuchiban, but also remained in the tomb to set the last trap. Clan: Crab.</p>\n<p><strong>Benefit:</strong></p>\n<p>When you use the Power Attack feat against a creature with the Shadowlands type modifier or a character with the Shadowlands Taint, you subtract a number from your melee attack rolls and add 1 1/2 times that number to your melee damage rolls. The normal restrictions of the Power Attack feat apply. You gain no benefit from this ancestor feat if you do not have the Power Attack feat.</p>\n\n\n\n\t<p>This feat is only available in Rokugan.</p>",
     "language": "en"
   },
@@ -17796,8 +17672,6 @@
   {
     "slug": "powerful-voice",
     "name": "Powerful Voice",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 65",
     "desc_html": "<p>You are karmically linked to Utaki, Shinjo's most trusted lieutenant and devoted bodyguard. Clan: Unicorn.</p>\n<p><strong>Benefit:</strong></p>\n<p>Your powerful speaking voice gives you a +2 bonus on Diplomacy checks and Perform checks when you are speaking or singing.</p>",
     "language": "en"
   },
@@ -18447,8 +18321,6 @@
   {
     "slug": "pyro",
     "name": "Pyro",
-    "source_book": "Perfetto Avventuriero",
-    "reference": "pag. 113",
     "desc_html": "<p>You're good at lighting objects and opponents on fi re.</p>\n<p><strong>Benefit:</strong></p>\n<p>If you set something or someone onfireby any means (alchemist&#39;s fi re, for example), the fl ames do (an extra 1 point of damage per die, and the Refl ex save DC to extinguish the fl ames increases by +5.</p>\n<p><strong>Normal:</strong> Fire generally does 1d6 points of damage. A successful Refl ex save (DC 15) extinguishes it.</p>",
     "language": "en"
   },
@@ -18599,8 +18471,7 @@
     "translation_source": "pdf",
     "reviewed": false,
     "name": "Capacità Magica Rapida",
-    "source_book": "Perfetto Sacerdote",
-    "reference": "pag. 213",
+    "source_book": "Manuale dei Mostri",
     "desc_html": "<p><strong>Prerequisiti:</strong> Capacità magica di 10° livello dell'incantatore o superiore.</p>\n<p><strong>Beneficio:</strong> Scegliere una delle capacità magiche della creatura, soggetta alle descrizioni riportate di seguito.<br>\nLa creatura può utilizzare quella capacità come capacità magica rapida tre volte al giorno (o meno, se la capacità è utilizzabile normalmente solo una o due volte al giorno).<br>\nL'utilizzo di una capacità magica rapida è un'azione gratuita che non provoca attacchi di opportunità.<br>\nLa creatura può compiere un'altra azione (compreso l'uso di un'altra capacità magica) nello stesso round in cui fa uso di una capacità magica rapida.<br>\nLa creatura può utilizzare solo una capacità magica rapida per round.<br>\nLa creatura può selezionare solo una capacità magica che duplichi un incantesimo con un livello non superiore a metà del suo livello dell'incantatore (arrotondato per difetto) -4.<br>\nPer un riassunto, vedi la tabella seguente.<br>\nAd esempio, una creatura che utilizza le sue capacità magiche al 1<b>5°</b> livello dell'incantatore può utilizzare le capacità magiche come rapide solo se duplicano incantesimi di <b>3°</b> livello o inferiore.<br>\nInoltre, una capacità magica che duplica un incantesimo con un tempo di lancio superiore ad 1 round completo non può essere resa rapida.</p>\n<p><strong>Normale:</strong> A meno che non sia indicato altrimenti, l'utilizzo di una capacità magica richiede un'azione standard e provoca attacchi di opportunità.</p>\n<p><strong>Speciale:</strong> Questo talento può essere acquisito più volte.<br>\nOgni volta che viene acquisito, la creatura può applicarlo ad una capacità magica diversa.</p>\n\n<p><b>Capacità magica potenziata e rapida</b></p>\n\n<p><b>LivelloLivello</b> dell'incantatore <b>Livello</b> dell'incantatore</p>\n\n<p>dell'incantesimo per potenziare  <b>per rendere rapida</b></p>\n\n<p>0        <b>4°</b>                      8°</p>\n\n<p><b>1°<i>6°</i></b>                      10°</p>\n\n<p><b>2°</b>       8°                      1<b>2°</b></p>\n\n<p><b>3°</b>       10°                     1<b>4°</b></p>\n\n<p><b>4°</b>       1<b>2°</b>                     1<b><i>6°</i></b></p>\n\n<p><b>5°</b>       1<b>4°</b>                     18°</p>\n\n<p><b><i>6°</i></b>       1<b><i>6°</i></b>                     20°</p>\n\n<p>7°       18°                     -</p>\n\n<p>8°       20°                     -</p>\n\n<p>9°       -                       -</p>",
     "language": "it",
     "text_origin": "official_it",
@@ -18635,7 +18506,6 @@
   {
     "slug": "quicker-than-the-eye",
     "name": "Quicker than the Eye",
-    "source_book": "Perfetto Avventuriero",
     "desc_html": "<p>Your hands can move so quickly that observers don't see what you've done.</p>\n<p><strong>Prerequisite:</strong> Dexterity 19+,</p>\n<p><strong>Benefit:</strong></p>\n<p>While under direct observation, you can make a Bluff check as a move-equivalent action, opposed by the Spot checks of any observers. If you succeed, your misdirection makes them look elsewhere while you take a partial action. If your partial action is an attack against someone who failed the opposed check, that opponent is denied a Dexterity bonus to AC.</p>",
     "language": "en"
   },
@@ -18809,8 +18679,7 @@
   {
     "slug": "rapid-breath",
     "name": "Rapid Breath",
-    "source_book": "Liber Mortis",
-    "reference": "pag. 78",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You do not have to wait as long to reuse your breath weapon as you normally would.</p>\n<p><strong>Prerequisite:</strong> Breath weapon, Quicken Spell or Quicken Spell-Like Ability,</p>\n<p><strong>Benefit:</strong></p>\n<p>The required interval between uses of your breath weapon is reduced by 1 round. For instance, a dragon with this feat can use its breath weapon once every 1d4-1 rounds instead of every 1d4 rounds. If the 1d4-1 result is 0, the dragon can breathe again in the following round (but not twice in the same round). If the interval is a fixed period of time, such as once per hour, the interval is halved.</p>\n<p><strong>Special:</strong> If you have multiple heads with breath weapons, all your breath weapons use the new interval.</p>",
     "language": "en"
   },
@@ -19393,8 +19262,6 @@
   {
     "slug": "resist-taint",
     "name": "Resist Taint",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 65",
     "desc_html": "<p>You are descended from Kuni, the founder of the Kuni family, a scholar of—and mighty warrior against—the Shadowlands. Clan: Crab.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +4 bonus on all Fortitude saving throws to determine whether you acquire the Shadowlands Taint.</p>\n\n\n\n\t<p>This feat is only available in Rokugan.</p>",
     "language": "en"
   },
@@ -19487,8 +19354,7 @@
   {
     "slug": "reverberation",
     "name": "Reverberation",
-    "source_book": "Liber Mortis",
-    "reference": "pag. 78",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>Your sonic attack is more potent than normal.</p>\n<p><strong>Prerequisite:</strong> Sonic special attack,</p>\n<p><strong>Benefit:</strong></p>\n<p>Add +2 to the DC of all saving throws against your sonic attack.</p>\n<p><strong>Special:</strong> If you have more than one form of sonic attack, you can take this feat multiple times. Each time, it applies to a different one of your sonic attacks.</p>",
     "language": "en"
   },
@@ -19627,8 +19493,7 @@
   {
     "slug": "roll-with-it",
     "name": "Roll With It",
-    "source_book": "Liber Mortis",
-    "reference": "pag. 78",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You are adept at lessening the effects of blows.</p>\n<p><strong>Prerequisite:</strong> Toughness (PH) , CON 20,</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain damage reduction 2/-. This applies in addition to any damage reduction you have from other sources. Damage reduction cannot reduce damage you take to less than 0.</p>\n<p><strong>Special:</strong> You may take this feat multiple times.</p>",
     "language": "en"
   },
@@ -19753,7 +19618,6 @@
   {
     "slug": "sacred-spell",
     "name": "Sacred Spell",
-    "source_book": "Libro delle Imprese Eroiche",
     "desc_html": "<p>Your damaging spells are imbued with divine power.</p>\n<p><strong>Benefit:</strong></p>\n<p>Half of the damage dealt by a sacred spell results directly from divine power, and is therefore not subject to being reduced by protection from elements or similar magic. The other half of the damage dealt by the spell is as normal for the spell. A sacred spell uses up a spell slot two levels higher than the spell&#39;s actual level. Only divine spells can be cast as sacred spells</p>",
     "language": "en"
   },
@@ -20032,8 +19896,6 @@
   {
     "slug": "scholar-of-nature",
     "name": "Scholar of Nature",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 65",
     "desc_html": "<p>You are descended from Asako Hanasaku, a great scholar who threw himself into the study of medicine, herbs, and poison. Clan: Phoenix.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +2 bonus on Alchemy and Heal checks.</p>",
     "language": "en"
   },
@@ -20096,8 +19958,7 @@
   {
     "slug": "scramble",
     "name": "Scramble",
-    "source_book": "Liber Mortis",
-    "reference": "pag. 78",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>Your slippery ways allow you to evade a damaging blow.</p>\n<p><strong>Prerequisite:</strong> DEX 15, improved evasion, Small size or smaller,</p>\n<p><strong>Benefit:</strong></p>\n<p>The effects of this feat resemble those of the rogue&#39;s defensive roll, but you can use Scramble to avoid a potentially fatal attack entirely. Once per day, when you would be reduced to 0 hit points or less by damage in combat (from a weapon or other blow, not a spell or special ability), you can attempt to scramble out of the way. This requires a Reflex saving throw (DC 10 + damage dealt). If the save is successful, you avoid the damage entirely. You must be aware of the attack and able to react to it; you cannot use Scramble if you are denied your Dexterity bonus to Armor Class.</p>\n<p><strong>Special:</strong> Since you cannot normally make a saving throw to avoid the damage from a blow, improved evasion does not apply. That is, you cannot save twice against the same attack.</p>",
     "language": "en"
   },
@@ -20235,7 +20096,7 @@
   {
     "slug": "sense-quintessence",
     "name": "Sense Quintessence",
-    "source_book": "Draconomicon",
+    "source_book": "Manuale dei Mostri V",
     "desc_html": "<p>You are capable of discerning sources of quintessence, a magic substance precious to Thoon.</p>\n<p><strong>Prerequisite:</strong> Affilitation with Thoon, Detect magic (as spell or spell-like ability),</p>\n<p><strong>Benefit:</strong></p>\n<p>Whin you use detect magic, you also detect any quantities of quintessence within the spell area. 1st Round: Presence or Absence of Quintessence. 2nd round: Number of different Quintessence sources, and Size and potency (moderate or strong) of the mot powerful quintessence source. 3rd round: the location of each quintessence source.</p>",
     "language": "en"
   },
@@ -20855,8 +20716,6 @@
   {
     "slug": "silver-tongue",
     "name": "Silver Tongue",
-    "source_book": "Perfetto Arcanista",
-    "reference": "p. 65",
     "desc_html": "<p>Your ancestor, Mirumoto Kaijuko, was the first woman to become daimyo of the Mirumoto family. At the age of 16, she defeated her uncle in a duel to claim leadership of the family. Clan: Dragon.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +2 bonus on Bluff and Diplomacy checks.</p>",
     "language": "en"
   },
@@ -21089,8 +20948,7 @@
     "translation_source": "pdf",
     "reviewed": false,
     "name": "Ghermire",
-    "source_book": "Perfetto Sacerdote",
-    "reference": "p. 304",
+    "source_book": "Manuale dei Mostri",
     "desc_html": "<p>You can grapple more easily with your claws or bite.</p>\n<p><strong>Prerequisite:</strong> Access to a form with either claws or bite as natural weapons,</p>\n<p><strong>Benefit:</strong></p>\n<p>if you hit with a claw or bite attack, you automatically attempt to start a grapple as a free action without provoking an attack of opportunity. If you get a hold with a claw on a creature four or more size categories smaller than yourself, you squeeze each round for automatic claw damage. If you get a hold with your bite on a creature three or more size categories smaller than yourself, you automatically deal bite damage each round, or if you do not move and take no other action in combat, you deal double bite damage to the snatched creature. As a free action, you can drop a creature you have snatched, or you can use a standard action to fling it aside. A flung creature travels 10 feet (and takes 1d6 points of damage) for each size category greater than Small that you are. If you fling a creature while you are flying, it suffers cither flinging or falling damage, whichever is greater.</p>",
     "language": "en",
     "book_id_it": "MM",
@@ -21120,8 +20978,6 @@
   {
     "slug": "snatch-weapon",
     "name": "Snatch Weapon",
-    "source_book": "Perfetto Avventuriero",
-    "reference": "pag. 113",
     "desc_html": "<p>You can disarm an opponent, then pluck the weapon from midair.</p>\n<p><strong>Prerequisite:</strong> Improved Disarm (PH) ,</p>\n<p><strong>Benefit:</strong></p>\n<p>If you succeed in disarming an opponent and you have a free hand, you can grab the weapon yourself instead of letting it fall. If you can wield that weapon in one hand, you can immediately make a single attack with it, though you suffer the usual penalties for a second attack with an off-hand weapon.</p>\n<p><strong>Normal:</strong> After a successful disarm attempt, the weapon winds up at the defenders' feet, unless you attempted the disarm attack while unarmed.</p>",
     "language": "en"
   },
@@ -21244,24 +21100,18 @@
   {
     "slug": "soul-of-honor",
     "name": "Soul of Honor",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 66",
     "desc_html": "<p>Your ancestor Shinjo Martera, the firstborn son of Shinjo, was the living incarnation of bushido for the Unicorn, utterly without fault or failing. Clan: Unicorn.</p>\n<p><strong>Benefit:</strong></p>\n<p>You are aware of any action or item that could adversely affect your honor or your alignment, including magical effects. A moment&#39;s contemplation allows you to discern such information before performing such an action or becoming associated with such an item.</p>",
     "language": "en"
   },
   {
     "slug": "soul-of-loyalty",
     "name": "Soul of Loyalty",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 66",
     "desc_html": "<p>Your ancestor, Mirumoto Tokeru, was renowned for his loyalty to his twin brother, Ryudumu. Clan: Dragon.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +4 bonus on Will saving throws against compulsion effects.</p>",
     "language": "en"
   },
   {
     "slug": "soul-of-sincerity",
     "name": "Soul of Sincerity",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 66",
     "desc_html": "<p>You are descended from the famous Scorpion daimyo Bayushi Tangen, author of Lies and Little Truths. Clan: Scorpion.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +4 bonus on Sense Motive checks and a -2 penalty on Bluff checks.</p>",
     "language": "en"
   },
@@ -21451,8 +21301,6 @@
   {
     "slug": "spell-girding",
     "name": "Spell Girding",
-    "source_book": "Manuale del Giocatore 3.5",
-    "reference": "pag. 105",
     "desc_html": "<p>Your spells are particularly hardy, resisting dispel checks more readily than normal.</p>\n<p><strong>Benefit:</strong></p>\n<p>Any dispel checks against your spells are made with a -2 penalty.</p>",
     "language": "en"
   },
@@ -21512,8 +21360,6 @@
   {
     "slug": "spell-power",
     "name": "Spell Power",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 66",
     "desc_html": "<p>Your lineage traces back to the young shugenja Kuni Osaku, who single-handedly held off a massive army of oni at the Battle of the Cresting Wave. Her spell summoned a tsunami and made the Seigo no Kamae river impassible for seventy-three days while the Crab built the Kaiu Wall, but its powerful magic cost Osaku her life. Clan: Crab.</p>\n<p><strong>Benefit:</strong></p>\n<p>Three times per day, you can cast a spell with extraordinary power. Add +1 to the saving throw Difficulty Class for these spells.</p>",
     "language": "en"
   },
@@ -21536,16 +21382,12 @@
   {
     "slug": "spell-specialization-energy-missile",
     "name": "Spell Specialization: Energy Missile",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 101",
     "desc_html": "<p>You deal more damage with ray or energy missile spells.</p>\n<p><strong>Prerequisite:</strong> spellcaster level 4th+,</p>\n<p><strong>Benefit:</strong></p>\n<p>Your damage-dealing spells that make a ranged touch attack gain a +2 damage modifier. The damage bonus only applies if the target is within 30 feet, because only at that range can you strike precisely enough to hit more effectively.</p>\n<p><strong>Special:</strong> You can gain this feat twice: once for ray spells and once for energy missile spells. Its effects do not stack.</p>",
     "language": "en"
   },
   {
     "slug": "spell-specialization-ray",
     "name": "Spell Specialization: Ray",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 101",
     "desc_html": "<p>You deal more damage with ray or energy missile spells.</p>\n<p><strong>Prerequisite:</strong> spellcaster level 4th+,</p>\n<p><strong>Benefit:</strong></p>\n<p>Your damage-dealing spells that make a ranged touch attack gain a +2 damage modifier. The damage bonus only applies if the target is within 30 feet, because only at that range can you strike precisely enough to hit more effectively.</p>\n<p><strong>Special:</strong> You can gain this feat twice: once for ray spells and once for energy missile spells. Its effects do not stack.</p>",
     "language": "en"
   },
@@ -21584,8 +21426,6 @@
   {
     "slug": "spellcaster-support",
     "name": "Spellcaster Support",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 66",
     "desc_html": "<p>Your ancestor, Shiba Kaigen, was a samurai who used his knowledge of spellcraft to help defend a mountain pass from a Lion invasion. Clan: Phoenix.</p>\n<p><strong>Benefit:</strong></p>\n<p>You can use the Aid Another action, making a Spellcraft check against a DC of 10, to add +2 to the Difficulty Class of an allied shugenja&#39;s spell.</p>",
     "language": "en"
   },
@@ -21610,8 +21450,6 @@
   {
     "slug": "spellfire-wielder",
     "name": "Spellfire Wielder",
-    "source_book": "Manuale del Giocatore 3.5",
-    "reference": "pag. 120",
     "desc_html": "<p>You are one of the rare people who have the innate talent to control raw magic in the form of spellfire.</p>\n<p><strong>Benefit:</strong></p>\n<p>You can use spellfire to absorb spell energy, fire destructive blasts, or heal others, as described in the Spellfire section of the previous chapter.</p>\n<p><strong>Special:</strong> You can only take this feat as a 1st-level character. Acquiring this feat requires the approval of the DM.</p>",
     "language": "en"
   },
@@ -21951,8 +21789,7 @@
   {
     "slug": "stamp",
     "name": "Stamp",
-    "source_book": "Liber Mortis",
-    "reference": "pag. 78",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You can stamp the ground to crush and disrupt opponents.</p>\n<p><strong>Prerequisite:</strong> feet, Huge size, trample special attack,</p>\n<p><strong>Benefit:</strong></p>\n<p>You may, as a full-round action, strike a solid surface with one of your limbs and create a shock wave that radiates out from your position and continues for a number of feet equal to 5 × your base creature&#39;s Hit Dice. Make a single unarmed attack roll. Every creature in the affected area compares its Balance check result to your attack roll result. Those who fail this opposed check are knocked down.</p>\n<p><strong>Special:</strong> Each structure and unattended object that is at least partially within the shock wave takes damage equal to 1d6 + your Strength bonus + the object's hardness (maximum 5).</p>",
     "language": "en"
   },
@@ -22130,8 +21967,6 @@
   {
     "slug": "stone-soul",
     "name": "Stone Soul",
-    "source_book": "Perfetto Sacerdote",
-    "reference": "p. 27",
     "desc_html": "<p>You were born with a dwarflike, innate sense about rock, stone, and construction.</p>\n<p><strong>Prerequisite:</strong> Deep Imaskar or slyth,</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +2 bonus on Search checks made to notice unusual stonework, such as sliding walls, stonework traps, new construction (even when built to match the old), unsafe stone surfaces, shaky stone ceilings, and the like. A construction that isn&#39;t stone but is disguised to look like stone also counts as unusual stonework. A character with the Stone Soul feat who merely comes within 10 feet of unusual stonework can make a check as if actively searching.</p>\n<p><strong>Special:</strong> You may take this feat only as a 1st-level character.</p>",
     "language": "en"
   },
@@ -22276,16 +22111,12 @@
   {
     "slug": "strength-of-the-charger",
     "name": "Strength of the Charger",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 66",
     "desc_html": "<p>You share the spirit of Utaku Shiko, the founder of the Utaku Battle Maiden tradition. Clan: Unicorn.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +2 bonus on all Fortitude saves and +1 to your hit point total.</p>",
     "language": "en"
   },
   {
     "slug": "strength-of-the-crab",
     "name": "Strength of the Crab",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 66",
     "desc_html": "<p>You claim descent from Hida, the first Crab. Clan: Crab.</p>\n<p><strong>Benefit:</strong></p>\n<p>When fighting side by side with at least one other Crab character, you gain a +1 morale bonus on attack rolls and on saves against fear effects.</p>",
     "language": "en"
   },
@@ -22351,7 +22182,7 @@
   {
     "slug": "subdual-substitution",
     "name": "Subdual Substitution",
-    "source_book": "Manuale del Giocatore 3.5",
+    "source_book": "Divinita e Semidei",
     "desc_html": "<p>The deity can modify a spell that uses energy to deal damage to deal subdual damage instead.</p>\n<p><strong>Prerequisite:</strong> Knowledge (arcana) 5 ranks, Any other metamagic feat,</p>\n<p><strong>Benefit:</strong></p>\n<p>When employing a spell with the acid, cold, electricity, fire, or sonic designator, the deity can modify the spell to deal subdual damage instead of the indicated type of energy damage. The altered spell uses a spell slot of the spell&#39;s normal level. The altered spell works normally in all respects except the type of damage dealt. For example, a fireball spell changed to a subdualball spell works like a fireball, but it deals subdual damage instead of fire damage.</p>",
     "language": "en"
   },
@@ -22598,8 +22429,6 @@
   {
     "slug": "superior-expertise",
     "name": "Superior Expertise",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 66",
     "desc_html": "<p>, General] You have mastered the art of defense in combat.</p>\n<p><strong>Prerequisite:</strong> Expertise (PHB) , INT 13, Base attack bonus +6,</p>\n<p><strong>Benefit:</strong></p>\n<p>When you use the Expertise feat to improve your Armor Class, the number you subtract from your attack and add to your AC can be any number that does not exceed your base attack bonus. (Without this feat, the number can be no greater than +5.)</p>\n<p><strong>Special:</strong> Superior Expertise is a bonus feat for fighters. It can be taken whenever a fighter is eligible for a bonus feat, as long as the character has met the prerequisites.</p>",
     "language": "en"
   },
@@ -22651,8 +22480,7 @@
   {
     "slug": "supernatural-transformation",
     "name": "Supernatural Transformation",
-    "source_book": "Liber Mortis",
-    "reference": "pag. 78",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You convert a spell-like ability to a supernatural ability.</p>\n<p><strong>Prerequisite:</strong> Innate spell-like ability,</p>\n<p><strong>Benefit:</strong></p>\n<p>One of your innate spell-like abilities becomes a supernatural ability. It is no longer subject to spell resistance, though it can still be suppressed in an antimagic field. Using this ability does not provoke an attack of opportunity. The number of uses, if limited, does not change. The effective caster level equals your total Hit Dice or the effective caster level of the original ability, whichever is higher.</p>\n<p><strong>Special:</strong> You can gain this feat multiple times. Its effects do not stack. Each time you take it, it applies to a new spelllike ability.</p>",
     "language": "en"
   },
@@ -22703,7 +22531,7 @@
   {
     "slug": "surrogate-spellcasting",
     "name": "Surrogate Spellcasting",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You use substitute verbal and somatic components when casting spells.</p>\n<p><strong>Prerequisite:</strong> WIS 13, nonhumanoid or nonhumanlike form,</p>\n<p><strong>Benefit:</strong></p>\n<p>You complete the verbal and somatic components of spells by substituting vocalizations and gestures appropriate to your shape. You must still have suitable appendages and vocal organs. For example, a giant eagle could substitute screeches and waves of its talons for the normal verbal and somatic components of a spell. You can use any material component or focus that you can hold. This feat does not permit the use of magic items by a creature whose form could not ordinarily use them, and you do not gain the ability to speak if you cannot already.</p>",
     "language": "en"
   },
@@ -22741,7 +22569,7 @@
   {
     "slug": "swamp-stalker",
     "name": "Swamp Stalker",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You are adapted to a marshy environment.</p>\n<p><strong>Prerequisite:</strong> Marsh terrain,</p>\n<p><strong>Benefit:</strong></p>\n<p>You move easily through the sucking bogs and stagnant water of the swamps. You gain a +2 competence bonus on Swim checks and on Strength checks to break free of nets, webs, entangle spells, and similar hindrances. This feat does not grant a bonus on grapple checks.</p>",
     "language": "en"
   },
@@ -23096,8 +22924,6 @@
   {
     "slug": "the-gentle-way-mastery",
     "name": "The Gentle Way Mastery",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 81",
     "desc_html": "<p>You have mastered the martial arts style of \"The Gentle Way\"—a hard/soft form emphasizing throws and movement.</p>\n<p><strong>Prerequisite:</strong> Improved Unarmed Strike (PH) , Dodge (PH) , Improved Trip (PH) , Defensive Throw (OA) , Combat Reflexes (PH) , Great Throw (OA) , Tumble 6 ranks,</p>\n<p><strong>Benefit:</strong></p>\n<p>Once per day, you can make yourself unmovable. You automatically win an opposed Strength check when an opponent attempts to bull rush you. A creature with the improved grab ability must move into your space to grapple you, since it cannot pull you into its space. No spell or other effect can force you to move. If you become frightened or panicked, you suffer the full effect of the fear but do not run away. You cannot move, even to make a 5-foot step, while this ability is in effect. This ability lasts for 1 round per level, but you can end it at any time.</p>",
     "language": "en"
   },
@@ -23112,8 +22938,7 @@
   {
     "slug": "thick-skinned",
     "name": "Thick-Skinned",
-    "source_book": "Liber Mortis",
-    "reference": "pag. 113",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>Your tough hide grants improved damage reduction.</p>\n<p><strong>Prerequisite:</strong> Damage reduction,</p>\n<p><strong>Benefit:</strong></p>\n<p>Your existing damage reduction improves by 2, as indicated on the table below. Existing DR -- After Thick-Skinned. x/silver ------ x+2/silver. x/+1 ---------- x+2/+1. x/+2 ---------- x+2/+2. x/+3 ---------- x+2/+3. x/+4 ---------- x+2/+4.</p>\n<p><strong>Special:</strong> You can gain this feat multiple times. Each time you take it, it improves your damage reduction by 2, up to a maximum of twice your original damage reduction.</p>",
     "language": "en"
   },
@@ -23233,8 +23058,7 @@
   {
     "slug": "thunderclap",
     "name": "Thunderclap",
-    "source_book": "Liber Mortis",
-    "reference": "pag. 113",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You create a cone of deafening sound by clapping two limbs together.</p>\n<p><strong>Prerequisite:</strong> Improved Unarmed Strike (PH) , Power Attack (PH) , STR 30,</p>\n<p><strong>Benefit:</strong></p>\n<p>You may, as a full-round action, clap two of your limbs together and create a cone of sound that starts at your position and continues out for a number of feet equal to 5 × your Hit Dice. A storm giant using this feat creates a cone 95 feet (5 × 19 Hit Dice) long. Creatures in the cone get a Fortitude save (DC 10 + 1/2 your Hit Dice + your Con modifier) to resist the effect. Those who fail their save are deafened for the duration of the encounter. Those who fail their save by 5 or more are also knocked down. See the Condition Summary in Chapter 3 of the DUNGEON MASTER&#39;s Guide for the results of being deafened and knocked down.</p>\n<p><strong>Special:</strong> This effect automatically extinguishes unprotected flames (candles, torches, and the like).</p>",
     "language": "en"
   },
@@ -23624,7 +23448,7 @@
   {
     "slug": "treefriend",
     "name": "Treefriend",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You are adapted to a forest environment.</p>\n<p><strong>Prerequisite:</strong> Forest terrain,</p>\n<p><strong>Benefit:</strong></p>\n<p>You are completely at home in the forest. You gain a +2 competence bonus on Climb checks and on Survival checks to avoid becoming lost in the forest.</p>",
     "language": "en"
   },
@@ -23729,7 +23553,6 @@
   {
     "slug": "trustworthy",
     "name": "Trustworthy",
-    "source_book": "Perfetto Avventuriero",
     "desc_html": "<p>Others feel comfortable telling you their secrets.</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +2 bonus on all Diplomacy and Gather Information checks.</p>",
     "language": "en"
   },
@@ -23772,16 +23595,12 @@
   {
     "slug": "tunnelfighter",
     "name": "Tunnelfighter",
-    "source_book": "Perfetto Sacerdote",
-    "reference": "p. 27",
     "desc_html": "<p>You can fight more naturally in the cramped and close quarters of caves and tunnels than usual.</p>\n<p><strong>Prerequisite:</strong> Tunnelrunner (Und) (or) , DEX 13,</p>\n<p><strong>Benefit:</strong></p>\n<p>You ignore the penalty for hampered melee when fighting in a narrow space (an area smaller than but at least one-half of your space) or a low space (an area shorter than but at least one-half of your height) with light or one-handed melee weapons. Furthermore, you take only a &#8212;4 circumstance penalty when using a two-handed weapon in such conditions. In a space both narrow and low, you function as if only one of those conditions applied (see Chapter 7: Exploring the Underdark for rules on fighting and moving in cramped spaces). In addition, when fighting in cramped quarters, you do not lose your Dexterity bonus to Armor Class.</p>",
     "language": "en"
   },
   {
     "slug": "tunnelrunner",
     "name": "Tunnelrunner",
-    "source_book": "Perfetto Sacerdote",
-    "reference": "p. 27",
     "desc_html": "<p>You can move naturally in the cramped quarters of caves and tunnels.</p>\n<p><strong>Prerequisite:</strong> Chitine or grimlock,</p>\n<p><strong>Benefit:</strong></p>\n<p>You ignore the speed reduction for hampered movement when moving in a narrow space (an area smaller than but at least one-half of your space) or a low space (an area shorter than but at least one-half of your height). You also retain your Dexterity bonus to your Armor Class. If the space is both narrow and low, you function as if only one of those conditions applied.</p>\n<p><strong>Normal:</strong> In a narrow or low space, a creature without this feat is reduced to one-half normal speed and loses its Dexterity bonus to Armor Class. In a space that is both narrow and low, speed is reduced to one-quarter normal.</p>",
     "language": "en"
   },
@@ -23928,8 +23747,6 @@
   {
     "slug": "unbalancing-strike",
     "name": "Unbalancing Strike",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 66",
     "desc_html": "<p>You can strike a humanoid opponent's joints to knock your target off balance. This feat is called kuzushi in Rokugan.</p>\n<p><strong>Prerequisite:</strong> Improved Unarmed Strike (PH) , Stunning Fist (PH) (or monk's stunning attack) , WIS 15,</p>\n<p><strong>Benefit:</strong></p>\n<p>Against a humanoid opponent, you can make an unarmed attack that has a chance of unbalancing your target. If your attack is successful, you deal normal damage and your target must attempt a Reflex saving throw (DC 10 + 1/2 your level + your Wisdom modifier). If the target fails this saving throw, he is thrown off balance for 1 round, losing any Dexterity bonus to AC and giving attackers a +2 bonus on their attack rolls.</p>",
     "language": "en"
   },
@@ -23959,8 +23776,7 @@
   {
     "slug": "uncanny-scent",
     "name": "Uncanny Scent",
-    "source_book": "Liber Mortis",
-    "reference": "pag. 113",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You can pinpoint scents at a greater distance.</p>\n<p><strong>Prerequisite:</strong> Improved Scent (SS) , Scent ability,</p>\n<p><strong>Benefit:</strong></p>\n<p>You can pinpoint the location of a scent when within 20 feet.</p>\n<p><strong>Normal:</strong> You can pinpoint the location of a scent when within 5 feet.</p>",
     "language": "en"
   },
@@ -24410,7 +24226,7 @@
   {
     "slug": "vicious-wound",
     "name": "Vicious Wound",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>Damage you deal causes wounds that bleed excessively.</p>\n<p><strong>Prerequisite:</strong> Combat Expertise (PH) , wounding special attack,</p>\n<p><strong>Benefit:</strong></p>\n<p>When using an attack that has a wounding special ability, the wounds you cause bleed for an additional +1 point of damage each round. For instance, a hit from a barbazu&#39;s glaive causes the victim to bleed for 3 points of damage each round, not 2.</p>",
     "language": "en"
   },
@@ -24465,7 +24281,7 @@
   {
     "slug": "virulent-poison",
     "name": "Virulent Poison",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>Your poison attack is more effective.</p>\n<p><strong>Prerequisite:</strong> Poison attack as an extraordinary ability,</p>\n<p><strong>Benefit:</strong></p>\n<p>Add +2 to the DC for Fortitude saving throws against your poison attack.</p>",
     "language": "en"
   },
@@ -24700,16 +24516,12 @@
   {
     "slug": "warrior-instinct",
     "name": "Warrior Instinct",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 66",
     "desc_html": "<p>Your ancestor, Matsu Hitomi, was the most famous female samurai of the early Empire. Hitomi donned her brother's armor to avenge his death, earning command of a unit of samurai through her fierce devotion to war.</p>\n<p><strong>Prerequisite:</strong> Clan: Lion,</p>\n<p><strong>Benefit:</strong></p>\n<p>You gain a +2 bonus on Initiative and Spot checks.</p>",
     "language": "en"
   },
   {
     "slug": "warrior-shugenja",
     "name": "Warrior Shugenja",
-    "source_book": "Perfetto Arcanista",
-    "reference": "pag. 66",
     "desc_html": "<p>Your ancestor, Agasha Nodotai, was a shugenja well versed in the code of bushido and the way of war.</p>\n<p><strong>Prerequisite:</strong> Clan: Dragon,</p>\n<p><strong>Benefit:</strong></p>\n<p>Benefit: You gain a +2 bonus on your Concentration checks when casting defensively and a +1 bonus on your Fortitude saves.</p>",
     "language": "en"
   },
@@ -25187,7 +24999,7 @@
     "translation_source": "pdf",
     "reviewed": false,
     "name": "Virare",
-    "source_book": "Perfetto Sacerdote",
+    "source_book": "Manuale dei Mostri",
     "desc_html": "<p>You change direction quickly once per round while airborne.</p>\n<p><strong>Prerequisite:</strong> Ability to fly,</p>\n<p><strong>Benefit:</strong></p>\n<p>This feat allows you to turn at an angle of up to 180 degrees in addition to any other turns you are normally allowed, regardless of your maneuverability. You cannot gain altitude during the round you execute a wingover, but you can dive. For more information, see Tactical Aerial Movement in Chapter 3 of the DUNGEON MASTER&#39;S Guide.</p>",
     "language": "en",
     "book_id_it": "MM",
@@ -25225,7 +25037,7 @@
   {
     "slug": "winters-child",
     "name": "Winter's Child",
-    "source_book": "Liber Mortis",
+    "source_book": "Specie Selvagge",
     "desc_html": "<p>You are adapted to a cold environment.</p>\n<p><strong>Prerequisite:</strong> Cold terrain,</p>\n<p><strong>Benefit:</strong></p>\n<p>As an arctic dweller, you are more hardy. The DC of your Fortitude save to avoid subdual damage from cold is reduced to 10 (see Cold Dangers in Chapter 3 of the DUNGEONMASTER&#39;s Guide). In addition, you can make a saving throw each minute (DC 10, +1 for each previous check) to resist the effects of hypothermia in very cold water.</p>",
     "language": "en"
   },
@@ -25247,8 +25059,6 @@
   {
     "slug": "wisdom-breeds-caution",
     "name": "Wisdom Breeds Caution",
-    "source_book": "Perfetto Sacerdote",
-    "reference": "p. 27",
     "desc_html": "<p>Not getting into a dangerous situation is generally the wisest course, but if danger is unavoidable, you're prepared. You rely more on caution and forethought than you do on physical prowess.</p>\n<p><strong>Prerequisite:</strong> Slyth or svirfneblin,</p>\n<p><strong>Benefit:</strong></p>\n<p>At 1st level, you may use your Wisdom modifier instead of your Constitution modifier to determine bonus hit points. At each level thereafter, you use your Constitution modifier normally to determine bonus hit points, but you also gain +1 hit point for every point of permanent Wisdom you gain.</p>\n<p><strong>Normal:</strong> Your Constitution modifier determines your bonus hit points at every character level.</p>\n<p><strong>Special:</strong> You may take this feat only as a 1st-level character.</p>",
     "language": "en"
   },
