@@ -267,3 +267,12 @@ def test_wrong_source_code_is_fixed_only_for_that_book(source, book, code):
     b = {'slug': 'b', 'source': source, 'source_book': 'Sunless Citadel, The'}
     fb.fix_source([a, b])
     assert (a['source'], b['source']) == (code, source)
+
+
+def test_pagina_del_blocco_di_definizione_non_si_toglie():
+    """Il libro letto con OCR non ha il numero stampato nei file pagina (lo ha nel piè di pagina): la pagina trovata da
+    build_pagine_incantesimi.py (page_pdf_en) non si toglie perché un altro libro ha il titolo allo stesso numero."""
+    full = {'CD': [(None, {'SACREDHAVEN'}, set())], 'SpC': [(178, {'SACREDHAVEN'}, set())]}
+    e = {'name': 'Sacred Haven', 'book_id': 'CD', 'page_printed_en': 178}
+    assert fb.wrong_page(e, full)
+    assert not fb.wrong_page(e | {'page_pdf_en': 177}, full)

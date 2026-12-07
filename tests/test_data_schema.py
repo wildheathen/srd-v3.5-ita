@@ -7,6 +7,7 @@ import pathlib
 import re
 import shutil
 import subprocess
+import unicodedata
 import sys
 from collections import Counter
 
@@ -336,8 +337,8 @@ def test_book_page_and_citation_after_the_review_of_2026_12_03():
     want = {  # (book_id, page_printed_en, manual_name, reference), verificati sul testo letto dei manuali
         'blast-of-flame': ('MH', 34, 'Spell Compendium', 'p. 31'),
         'fireburst-greater': ('MH', 36, 'Spell Compendium', 'p. 94'),
-        'winged-mount': ('CD', None, 'Spell Compendium', 'p. 240'),
-        'bolt-of-glory': ('CD', None, 'Spell Compendium', 'p. 35'),
+        'winged-mount': ('CD', 190, 'Spell Compendium', 'p. 240'),  # CD: numero dal pie' di pagina dell'OCR
+        'bolt-of-glory': ('CD', 155, 'Spell Compendium', 'p. 35'),
         'status-greater': ('BE', 100, 'Book of Exalted Deeds', 'p. 100'),
         'animate-water': ('CAr', 96, 'Spell Compendium', 'p. 13'),
         'animate-fire': ('OA', None, 'Spell Compendium', 'p. 12'),
@@ -364,7 +365,12 @@ def test_spell_pages_and_citations_agree_with_the_read_books():
     for e in load(DATA / 'spells.json'):
         here = {b: fb.title_pages(e['name'], v) for b, v in full.items()}
         n, book = e.get('page_printed_en'), e.get('book_id')
-        if n and n not in here.get(book, []) and [b for b, v in here.items() if b != book and n in v]:
+        if e.get('page_pdf_en') is not None:  # pagina del blocco di definizione: il titolo sta su quel file
+            raw = unicodedata.normalize('NFKD', load(DATA / 'text-en' / book / f"p{e['page_pdf_en']:03d}.json")['text_raw'])
+            name = unicodedata.normalize('NFKD', re.sub(r"^Mage's ", '', e['name']))  # nel PH c'è il nome del mago: "Mordenkainen's Sword"
+            if not any(k in fb.letters(raw) for k in fb.title_keys(name)):
+                pages.append((e['slug'], book, 'pdf', e['page_pdf_en']))
+        elif n and n not in here.get(book, []) and [b for b, v in here.items() if b != book and n in v]:
             pages.append((e['slug'], book, n))
         n, book = mig.page_number(e.get('reference'), r'p\. \d+'), catalog.find(e.get('manual_name') or '')
         if n and n not in here.get(book, []):
@@ -439,7 +445,7 @@ const ctx=vm.createContext({console,localStorage:{getItem(){return null},setItem
   document:{createElement:span},isFullTextSearch:()=>false,searchInput:null,highlightHtml:h=>h});
 vm.runInContext(fs.readFileSync(i18nPath,'utf8')+';currentLang='+JSON.stringify(lang)+';',ctx);
 const names=['esc','escAllowInline','renderFields','renderDesc','renderDetailTitle','itemBookKey','hasUnknownBook','renderSourceBadge',
-  'resolveSourceAbbr','renderSourceFooter','hasItalianText','hasTranslatedText','renderSpell','renderFeat','renderClass','renderMonster'];
+  'resolveSourceAbbr','sameBookName','explicitPage','renderSourceFooter','hasItalianText','hasTranslatedText','renderSpell','renderFeat','renderClass','renderMonster'];
 vm.runInContext(names.map(fn).join(';\n')+';this.r={spells:renderSpell,feats:renderFeat,classes:renderClass,monsters:renderMonster};',ctx);
 const items=JSON.parse(fs.readFileSync(dataPath,'utf8'));
 console.log(JSON.stringify(items.map(([c,b,o])=>{

@@ -77,7 +77,7 @@
     "page_pdf_it": {
       "type": "integer",
       "minimum": 0,
-      "description": "Indice (da 0) della pagina nel PDF italiano."
+      "description": "Indice (da 0) della pagina nel PDF italiano, quello di data/ocr: il file pNNN.json in cui comincia la definizione. C'è solo dove la pagina è stata trovata nell'OCR (scripts/build_pagine_incantesimi.py): una page_printed_it senza page_pdf_it viene da 5clone.com e non è verificata."
     },
     "book_id": false,
     "page_printed_en": false,
