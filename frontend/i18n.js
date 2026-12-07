@@ -6,7 +6,19 @@ const SUPPORTED_LANGS = ['it', 'en'];
 
 let currentLang = DEFAULT_LANG;
 let uiStrings = {};
+let fallbackStrings = {};   // en.json: shown when the current language lacks a key
 let dataOverlayCache = {};
+const warnedKeys = new Set();
+
+// Version of the app: the commit, written into index.html by scripts/build_site.py ('dev' in a local copy).
+// Every request for a file of the app or of the data carries it: GitHub Pages lets the browser keep a copy
+// for 10 minutes, and a new app.js with an old it.json showed raw keys on the buttons.
+const CB_APP_VERSION = (typeof window !== 'undefined' && window.CB_VERSION) || 'dev';
+
+// fresh: also the time, for files that must always come from the network (translation status)
+function versioned(url, { fresh = false } = {}) {
+  return `${url}${url.includes('?') ? '&' : '?'}v=${encodeURIComponent(CB_APP_VERSION)}${fresh ? `&t=${Date.now()}` : ''}`;
+}
 
 function getSavedLang() {
   try {
@@ -24,16 +36,36 @@ async function loadI18n(lang) {
   try {
     localStorage.setItem(I18N_LANG_KEY, lang);
   } catch {}
-  try {
-    const res = await fetch(`frontend/i18n/${lang}.json`);
-    if (res.ok) uiStrings = await res.json();
-  } catch (err) {
-    console.warn(`i18n: failed to load ${lang}.json`, err);
-  }
+  const get = (l) => fetch(versioned(`frontend/i18n/${l}.json`))
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+    .catch((err) => { console.warn(`i18n: failed to load ${l}.json`, err); return null; });
+  const [strings, english] = await Promise.all([get(lang), lang === 'en' ? null : get('en')]);
+  if (strings) uiStrings = strings;
+  fallbackStrings = english || (lang === 'en' ? uiStrings : fallbackStrings);
 }
 
+// "filters.toggle" -> "Toggle": a key never reaches the user as it is
+function readableKey(key) {
+  const last = String(key).split('.').pop().replace(/[_-]+/g, ' ').trim();
+  return last.charAt(0).toUpperCase() + last.slice(1);
+}
+
+// true when the key has a text (for labels that have another value to show without one)
+function hasText(key) {
+  return typeof uiStrings[key] === 'string' || typeof fallbackStrings[key] === 'string';
+}
+
+// Missing key: the English text, else a readable label; a warning in the console, once per key
 function t(key, replacements) {
-  let str = uiStrings[key] || key;
+  let str = uiStrings[key];
+  if (typeof str !== 'string') {
+    str = fallbackStrings[key];
+    if (!warnedKeys.has(key)) {
+      warnedKeys.add(key);
+      console.warn(`i18n: "${key}" missing in ${currentLang}.json${typeof str === 'string' ? '' : ' and en.json'}`);
+    }
+    if (typeof str !== 'string') str = readableKey(key);
+  }
   if (replacements) {
     for (const [k, v] of Object.entries(replacements)) {
       str = str.replace('${' + k + '}', v);
@@ -42,30 +74,35 @@ function t(key, replacements) {
   return str;
 }
 
+// Overlay file as a map by slug; null when the file is not there. Rejects without network.
 async function fetchOverlayMap(path) {
-  try {
-    const res = await fetch(path);
-    if (!res.ok) return null;
-    const overlay = await res.json();
-    // Index by slug for fast lookup
-    const map = {};
-    overlay.forEach((item) => { if (item.slug) map[item.slug] = item; });
-    return map;
-  } catch {
-    return null;
-  }
+  const res = await fetch(versioned(path));
+  if (!res.ok) return null;
+  const overlay = await res.json();
+  // Index by slug for fast lookup
+  const map = {};
+  overlay.forEach((item) => { if (item.slug) map[item.slug] = item; });
+  return map;
 }
 
-async function loadDataOverlay(category) {
-  if (currentLang === 'en') return null; // English is the base data language
-  const cacheKey = `${currentLang}/${category}`;
+// folder: 'i18n' (whole overlay), 'index' (list fields only) or 'detail' (category = '<section>/<piece>'), see
+// scripts/build_index.py. The promise is kept, so calls made while the file is still arriving share one request.
+// In Italian the machine translation (it-machine, same folders) fills what the real translation lacks.
+function loadDataOverlay(category, folder = 'i18n') {
+  if (currentLang === 'en') return Promise.resolve(null); // English is the base data language
+  const lang = currentLang;
+  const cacheKey = `${folder}/${lang}/${category}`;
   if (dataOverlayCache[cacheKey] !== undefined) return dataOverlayCache[cacheKey];
-  const [official, machine] = await Promise.all([
-    fetchOverlayMap(`data/i18n/${currentLang}/${category}.json`),
-    currentLang === 'it' ? fetchOverlayMap(`data/i18n/it-machine/${category}.json`) : null,
-  ]);
-  dataOverlayCache[cacheKey] = mergeMachineOverlay(official, machine);
-  return dataOverlayCache[cacheKey];
+  let failed = false;
+  const get = (l) => fetchOverlayMap(`data/${folder}/${l}/${category}.json`).catch(() => { failed = true; return null; });
+  const promise = Promise.all([get(lang), lang === 'it' ? get('it-machine') : null])
+    .then(([official, machine]) => {
+      // no network: try again next time instead of remembering "no translation"
+      if (failed && dataOverlayCache[cacheKey] === promise) delete dataOverlayCache[cacheKey];
+      return mergeMachineOverlay(official, machine);
+    });
+  dataOverlayCache[cacheKey] = promise;
+  return promise;
 }
 
 // Machine translation (#32, tappa 7): data/i18n/it-machine/ only fills what the real translation lacks.

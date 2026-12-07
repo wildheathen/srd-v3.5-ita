@@ -37,10 +37,20 @@ def test_column_kind():
         assert got == want, values
 
 
-def test_every_script_of_the_page_is_published():
+def test_every_script_of_the_page_is_published(tmp_path):
+    """Il deploy costruisce il sito con scripts/build_site.py (#38): ogni script della pagina è copiato, ha ?v=<commit>
+    ed è nella lista dei file che il service worker salva all'installazione."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import build_site
     page = (ROOT / 'index.html').read_text(encoding='utf-8')
     deploy = (ROOT / '.github/workflows/deploy.yml').read_text(encoding='utf-8')
+    assert 'python scripts/build_site.py --out _site' in deploy
+    built = build_site.cache_bust(page, 'abc1234')
+    core = build_site.precache_list((ROOT / 'sw.js').read_text(encoding='utf-8').replace('__APP_VERSION__', 'abc1234'))
     for name in ('i18n.js', 'text-index.js', 'tables.js', 'app.js'):
         assert f'src="frontend/{name}"' in page
-        assert f'frontend/{name} ' in deploy
-        assert name.replace('.', '\\.') + '\\"/' in deploy  # cache-busting
+        assert f'src="frontend/{name}?v=abc1234"' in built  # cache-busting
+        assert f'frontend/{name}?v=abc1234' in core
+    # la copia prende tutti gli script di frontend/ (la prova sul sito costruito sta in tests/test_build_site.py)
+    assert "(root / 'frontend').glob('*.js')" in (ROOT / 'scripts/build_site.py').read_text(encoding='utf-8')

@@ -68,6 +68,12 @@
 
   "msg.loading": "Loading...",
   "msg.load_error": "Error loading ${category}.json",
+  "msg.loading_fulltext": "Loading the whole text of this section to search the descriptions...",
+  "msg.offline": "No network: this section has not been opened on this device yet.",
+  "msg.detail_offline": "No network: the text of this entry has not been downloaded on this device yet.",
+  "msg.detail_error": "Cannot load the text of this entry. Try again.",
+  "sw.updated": "A new version of Crystal Ball is available.",
+  "sw.reload": "Reload",
   "msg.results_count": "${count} results",
   "msg.no_results": "No results",
   "msg.prepared_count": "${count} spells",

@@ -156,6 +156,7 @@ function addPrepared(spell) {
     p[spell.slug].prepared++;
   }
   savePrepared(p);
+  prefetchDetails('spells', [spell]);  // its text stays readable without network
 }
 
 function removePrepared(slug) {
@@ -194,6 +195,7 @@ function toggleLearned(feat) {
     delete l[feat.slug];
   } else {
     l[feat.slug] = { name: feat.name, slug: feat.slug };
+    prefetchDetails('feats', [feat]);
   }
   saveLearned(l);
 }
@@ -206,41 +208,68 @@ function removeLearned(slug) {
 
 // ── Data loading (static JSON + i18n overlay) ────────────────────────────
 
+// Big sections (spells, feats, classes, monsters, rules) come in two parts, built at deploy by
+// scripts/build_index.py: a light index (list and filter fields, plus _k, the piece holding the whole entry)
+// and the whole entries in pieces, loaded when an entry is opened. data/index/manifest.json says which
+// sections are split; without it (local copy, no build) every section loads its whole file, as before.
+let splitManifestPromise = null;
+const pendingData = {};     // cacheKey → promise of a load still running: one request per file
+const detailPieces = {};    // url → promise of a piece of whole entries
+
+function loadSplitManifest() {
+  if (!splitManifestPromise) {
+    splitManifestPromise = fetch(versioned(`${DATA_BASE}/index/manifest.json`))
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => { splitManifestPromise = null; return null; });
+  }
+  return splitManifestPromise;
+}
+
+async function isSplit(category) {
+  const m = await loadSplitManifest();
+  return !!(m && m.split && m.split[category]);
+}
+
+// progress: show in the results list how much has arrived (large files)
+async function fetchJson(url, { progress = false } = {}) {
+  const res = await fetch(versioned(url));
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return progress ? readJsonWithProgress(res) : res.json();
+}
+
 // quiet: load without touching the results list (side panel, background lookups)
-async function loadData(category, { quiet = false } = {}) {
+// full: whole entries of a split section (search in the description); a section that is not split is always whole
+async function loadData(category, { quiet = false, full = false } = {}) {
   if (category === 'prepared' || category === 'learned') return null; // handled separately
   const lang = getCurrentLang();
-  const cacheKey = `${category}_${lang}`;
-
+  const fullKey = `${category}_${lang}_full`;
+  // once the whole section is here, the list uses it too: no piece to load when an entry is opened
+  if (dataCache[fullKey]) return dataCache[fullKey];
+  const split = await isSplit(category);
+  const cacheKey = split && full ? fullKey : `${category}_${lang}`;
   if (dataCache[cacheKey]) return dataCache[cacheKey];
 
-  if (!quiet) resultsList.innerHTML = `<div class="loading" role="status">${t('msg.loading')}</div>`;
+  if (!quiet) resultsList.innerHTML = `<div class="loading" role="status">${t(split && full ? 'msg.loading_fulltext' : 'msg.loading')}</div>`;
 
+  if (!pendingData[cacheKey]) {
+    pendingData[cacheKey] = (async () => {
+      const index = split && !full;
+      const [base, overlay] = await Promise.all([
+        fetchJson(index ? `${DATA_BASE}/index/${category}.json` : `${DATA_BASE}/${category}.json`, { progress: !quiet }),
+        loadDataOverlay(category, index ? 'index' : 'i18n'),
+      ]);
+      let data = category === 'equipment' ? base.map((item) => ({ ...item, category: item._category || '' })) : base;
+      if (overlay) data = applyOverlay(data, overlay);
+      // a language switch while loading: do not file the data under the new language
+      if (getCurrentLang() === lang) dataCache[cacheKey] = data;
+      return data;
+    })().finally(() => { delete pendingData[cacheKey]; });
+  }
   try {
-    // Load base EN data (always cached under raw key)
-    if (!dataCache[category + '_raw']) {
-      const res = await fetch(`${DATA_BASE}/${category}.json`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      let data = quiet ? await res.json() : await readJsonWithProgress(res);
-      if (category === 'equipment') {
-        data = data.map((item) => ({ ...item, category: item._category || '' }));
-      }
-      dataCache[category + '_raw'] = data;
-    }
-
-    let data = dataCache[category + '_raw'];
-
-    // Apply language overlay if not English
-    const overlay = await loadDataOverlay(category);
-    if (overlay) {
-      data = applyOverlay(data, overlay);
-    }
-
-    dataCache[cacheKey] = data;
-    return data;
+    return await pendingData[cacheKey];
   } catch (err) {
     console.error(`Failed to load ${category}:`, err);
-    if (!quiet) resultsList.innerHTML = `<div class="no-results">${t('msg.load_error', { category })}</div>`;
+    if (!quiet) resultsList.innerHTML = `<div class="no-results">${t(navigator.onLine === false ? 'msg.offline' : 'msg.load_error', { category })}</div>`;
     return null;
   }
 }
@@ -272,6 +301,44 @@ async function readJsonWithProgress(res) {
     }
   }
   return JSON.parse(await new Blob(chunks).text());
+}
+
+// The whole entry for the detail panel. An index entry (with _k) needs its piece, base and overlay;
+// null when the piece cannot be loaded (no network and never opened before).
+async function loadFullItem(item, tab) {
+  if (!item || item._k === undefined) return item;
+  const lang = getCurrentLang();
+  const whole = dataCache[`${tab}_${lang}_full`];
+  if (whole) return whole.find((e) => e.slug === item.slug) || null;
+  const url = `${DATA_BASE}/detail/${tab}/${item._k}.json`;
+  if (!detailPieces[url]) {
+    detailPieces[url] = fetchJson(url).catch((err) => { delete detailPieces[url]; throw err; });
+  }
+  try {
+    const [piece, overlay] = await Promise.all([detailPieces[url], loadDataOverlay(`${tab}/${item._k}`, 'detail')]);
+    const entry = piece.find((e) => e.slug === item.slug);
+    return entry ? applyOverlay([entry], overlay)[0] : null;
+  } catch (err) {
+    // No piece, but the whole section may be in the offline copy (a search in the description loaded it):
+    // use it, without ever downloading the whole file for this
+    try {
+      if (window.caches && await caches.match(`${DATA_BASE}/${tab}.json`)) {
+        const whole = await loadData(tab, { full: true, quiet: true });
+        const found = whole && whole.find((e) => e.slug === item.slug);
+        if (found) return found;
+      }
+    } catch {}
+    console.error(`Failed to load ${url}:`, err);
+    return null;
+  }
+}
+
+// Prepared spells and learned feats are read at the table: keep their pieces in the offline copy too.
+function prefetchDetails(tab, items) {
+  const seen = new Set();
+  items.forEach((it) => {
+    if (it && it._k !== undefined && !seen.has(it._k)) { seen.add(it._k); loadFullItem(it, tab); }
+  });
 }
 
 function clearAllDataCache() {
@@ -413,6 +480,7 @@ async function activateTab(tab, { save = true, detail = true } = {}) {
   searchInput.value = '';
   searchClear.classList.add('hidden');
   detailPanel.classList.add('hidden');
+  detailSeq++;
   detailItem = null;
   detailTab = null;
   if (!applyingRoute) {
@@ -943,13 +1011,17 @@ async function renderResults() {
     return;
   }
 
-  const data = await loadData(currentTab);
-  if (!data) return;
-
   const q = searchInput.value.trim().toLowerCase();
+  const fullText = isFullTextSearch();
+  // Searching the description needs the whole text: only then the whole section is loaded
+  const tab = currentTab;
+  const data = await loadData(tab, { full: !!(q && fullText) });
+  if (!data || tab !== currentTab) return;  // another section was opened while this one was loading
+  // the whole text took a while and the search changed: the newer call draws the list
+  if (q !== searchInput.value.trim().toLowerCase() || fullText !== isFullTextSearch()) return;
+
   let filtered = data;
   if (BOOK_TABS.has(currentTab)) filtered = applyBookFilters(filtered); // campaign books and "Manuals" filter (#35)
-  const fullText = isFullTextSearch();
 
   // Text search
   if (q) {
@@ -1351,6 +1423,7 @@ async function preparedModel({ quiet = false } = {}) {
     if (cleaned) savePrepared(prepared);
   }
   const entries = Object.values(prepared).filter((p) => p && p.prepared);
+  prefetchDetails('spells', entries.map((p) => spellMap[p.slug]));  // their text stays readable without network
   entries.forEach((p) => {
     const sp = spellMap[p.slug];
     if (sp) { p.name = sp.name; p._name_en = sp._name_en || ''; p.school = sp.school || ''; p.level = sp.level || ''; }
@@ -1543,6 +1616,7 @@ async function renderLearnedList() {
   const nameMap = {};
   const enNameMap = {};
   if (feats) feats.forEach((f) => { nameMap[f.slug] = f.name; enNameMap[f.slug] = f._name_en || ''; });
+  if (feats) prefetchDetails('feats', feats.filter((f) => learned[f.slug]));
   entries.forEach((l) => { l.name = nameMap[l.slug] || l.name; l._name_en = enNameMap[l.slug] || ''; });
 
   // Sort by name
@@ -1618,11 +1692,23 @@ const TAB_LABEL_KEYS = {
 };
 let detailItem = null;      // item shown in the detail panel
 let detailTab = null;       // its section (spells, feats, ...)
+let detailSeq = 0;          // bumped at every open/close: a piece arriving late does not reopen an old entry
 let detailDepth = 0;        // history entries added since the detail opened (1 + one per link followed)
 
 function showDetail(item, overrideTab, { push = false, fromHistory = false } = {}) {
   const tab = overrideTab || currentTab;
   const wasHidden = detailPanel.classList.contains('hidden');
+  const seq = ++detailSeq;
+  // An index entry has only the list fields: show its title at once, the rest when its piece arrives
+  const partial = item._k !== undefined;
+  if (partial) {
+    loadFullItem(item, tab).then((full) => {
+      if (seq !== detailSeq) return;
+      if (full) { showDetail(full, overrideTab, { fromHistory: true }); return; }  // same entry: address already written
+      const wait = detailPanel.querySelector('.detail-wait');
+      if (wait) wait.innerHTML = t(navigator.onLine === false ? 'msg.detail_offline' : 'msg.detail_error');
+    });
+  }
   detailItem = item;
   detailTab = tab;
   detailPanel.classList.remove('hidden');
@@ -1638,7 +1724,9 @@ function showDetail(item, overrideTab, { push = false, fromHistory = false } = {
       <button type="button" class="btn on-felt detail-copy" title="${t('detail.copy_link_title')}">${t('detail.copy_link')}</button>
       <button type="button" class="detail-close" aria-label="${t('detail.close')}" title="${t('detail.close')}"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <div class="detail-body"><article class="card" style="--sc:${cardColor(item, tab)}">${renderDetail(item, tab)}</article><aside class="text-index-slot"></aside></div>`;
+    <div class="detail-body"><article class="card" style="--sc:${cardColor(item, tab)}">${partial
+      ? `${renderDetailTitle(item)}<p class="loading detail-wait" role="status">${t('msg.loading')}</p>`
+      : renderDetail(item, tab)}</article><aside class="text-index-slot"></aside></div>`;
   // a text still in English says so (with lang="en" for screen readers)
   if (getCurrentLang() !== 'en' && item.language === 'en') {
     detailPanel.querySelectorAll('.desc-html').forEach((d, i) => {
@@ -1753,6 +1841,7 @@ function refreshDetailActions() {
 function closeDetail({ viaHistory = false } = {}) {
   const wasOpen = !detailPanel.classList.contains('hidden');
   detailPanel.classList.add('hidden');
+  detailSeq++;
   detailItem = null;
   detailTab = null;
   if (!viaHistory) {
@@ -1948,7 +2037,7 @@ function renderEquipment(e) {
   const skip = new Set(['name', 'slug', '_category', 'category', 'desc_html', 'source']);
   const entries = Object.entries(e).filter(([k]) => !skip.has(k) && !k.startsWith('_'));
   // the data keys are English column names: show the Italian label when there is one
-  const label = (key) => { const k = 'equip.' + key; const v = t(k); return v === k ? key : v; };
+  const label = (key) => (hasText('equip.' + key) ? t('equip.' + key) : key);
   html += renderFields([[t('detail.equip.category'), catLabel], ...entries.filter(([, v]) => v).map(([k, v]) => [label(k), String(v)])]);
   return html;
 }
@@ -2238,7 +2327,7 @@ function renderSourceFooter(item) {
 
 async function loadSources() {
   try {
-    const res = await fetch(`${DATA_BASE}/sources.json`);
+    const res = await fetch(versioned(`${DATA_BASE}/sources.json`));
     if (res.ok) {
       sourcesData = await res.json();
       // Build reverse map: normalised source_book name → abbreviation key
@@ -2255,11 +2344,11 @@ async function loadSources() {
     }
   } catch {}
   try {
-    const res = await fetch(`${DATA_BASE}/books-master.json`);
+    const res = await fetch(versioned(`${DATA_BASE}/books-master.json`));
     if (res.ok) booksMasterMap = buildBooksMasterMap(await res.json());
   } catch {}
   try {
-    const res = await fetch(`${DATA_BASE}/class-names.json`);
+    const res = await fetch(versioned(`${DATA_BASE}/class-names.json`));
     if (res.ok) {
       classNames = await res.json();
       classAliases = buildClassAliases(classNames);
@@ -2275,8 +2364,7 @@ async function renderTranslationStatus(selectedLang) {
 
   try {
     // Fetch index to discover available languages (cache-bust)
-    const cb = `v=${Date.now()}`;
-    const indexRes = await fetch(`${DATA_BASE}/translation-status-index.json?${cb}`);
+    const indexRes = await fetch(versioned(`${DATA_BASE}/translation-status-index.json`, { fresh: true }));
     let langs = [];
     if (indexRes.ok) {
       const index = await indexRes.json();
@@ -2288,9 +2376,9 @@ async function renderTranslationStatus(selectedLang) {
 
     // Fetch per-language status (cache-bust)
     const statusUrl = langs.length > 0
-      ? `${DATA_BASE}/translation-status-${lang}.json?${cb}`
-      : `${DATA_BASE}/translation-status.json?${cb}`;
-    const res = await fetch(statusUrl);
+      ? `${DATA_BASE}/translation-status-${lang}.json`
+      : `${DATA_BASE}/translation-status.json`;
+    const res = await fetch(versioned(statusUrl, { fresh: true }));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     renderStatusDashboard(data, langs, lang);
@@ -2310,13 +2398,13 @@ function renderStatusDashboard(data, langs, activeLang) {
   if (langs && langs.length > 1) {
     html += `<div class="status-lang-selector">`;
     langs.forEach((lng) => {
-      const label = t(`lang.${lng}`) || lng.toUpperCase();
+      const label = hasText(`lang.${lng}`) ? t(`lang.${lng}`) : lng.toUpperCase();
       const active = lng === activeLang ? ' active' : '';
       html += `<button class="status-lang-btn${active}" data-status-lang="${lng}">${esc(label)}</button>`;
     });
     html += `</div>`;
   } else if (langs && langs.length === 1) {
-    const label = t(`lang.${langs[0]}`) || langs[0].toUpperCase();
+    const label = hasText(`lang.${langs[0]}`) ? t(`lang.${langs[0]}`) : langs[0].toUpperCase();
     html += `<div class="status-lang-label">${esc(label)}</div>`;
   }
 
@@ -2523,10 +2611,9 @@ async function exportStatusCSV(catName, statusData) {
   };
 
   try {
-    const cb = `v=${Date.now()}`;
     const [enRes, itRes] = await Promise.all([
-      fetch(`${DATA_BASE}/${catName}.json?${cb}`),
-      fetch(`${DATA_BASE}/i18n/it/${catName}.json?${cb}`),
+      fetch(versioned(`${DATA_BASE}/${catName}.json`, { fresh: true })),
+      fetch(versioned(`${DATA_BASE}/i18n/it/${catName}.json`, { fresh: true })),
     ]);
     if (!enRes.ok) throw new Error(`Cannot load ${catName}.json`);
     const enData = await enRes.json();
@@ -2828,19 +2915,44 @@ function initFiltersToggle() {
 let toastTimer = null;
 
 function showUndoToast(message, undo) {
+  showToast(message, undo && { label: t('toast.undo'), icon: 'i-undo', run: undo });
+}
+
+// action: { label, icon?, run } shown as a button; ms: how long the message stays
+function showToast(message, action, ms = 7000) {
   const el = document.getElementById('toast');
   if (!el) return;
   el.innerHTML = `<span>${esc(message)}</span>`
-    + (undo ? `<button type="button"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>${t('toast.undo')}</button>` : '');
+    + (action ? `<button type="button">${action.icon ? `<svg class="icon" aria-hidden="true"><use href="#${action.icon}"/></svg>` : ''}${esc(action.label)}</button>` : '');
   el.hidden = false;
   clearTimeout(toastTimer);
-  if (undo) {
+  if (action) {
     el.querySelector('button').addEventListener('click', () => {
-      undo();
+      action.run();
       el.hidden = true;
     }, { once: true });
   }
-  toastTimer = setTimeout(() => { el.hidden = true; }, 7000);
+  toastTimer = setTimeout(() => { el.hidden = true; }, ms);
+}
+
+// ── Offline use (service worker, sw.js) ──────────────────────────────────
+// The worker keeps the app and the data already seen. When a deploy changes it, the new worker takes over
+// and the page offers to reload (the open page still runs the previous version until then).
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    // data loaded before this worker took over (always so at the first visit): ask it to keep them for offline use
+    navigator.serviceWorker.controller?.postMessage({ type: 'save',
+      urls: performance.getEntriesByType('resource').map((e) => e.name).filter((u) => u.includes('/data/')) });
+  });
+  // the worker answers with its version: a page already of that release has nothing to reload
+  navigator.serviceWorker.addEventListener('message', (event) => {
+    if (hadController && event.data?.type === 'version' && event.data.app !== CB_APP_VERSION) {
+      showToast(t('sw.updated'), { label: t('sw.reload'), run: () => location.reload() }, 30000);
+    }
+  });
+  navigator.serviceWorker.register('sw.js').catch((err) => console.warn('service worker:', err));
 }
 
 // ── Side panel (desktop): pinned prepared spells + future MCP chat ───────
@@ -2980,10 +3092,11 @@ function tipContent(spec) {
     return { title: name, sub: other(`abbr.school.${k}.name`), desc: t(`abbr.school.${k}.desc`) };
   }
   if (kind === 'term') {
+    // t() never returns the key (#38): ask whether the text is there
+    if (!hasText(`abbr.term.${val}.name`)) return null;
     const name = t(`abbr.term.${val}.name`);
-    if (name === `abbr.term.${val}.name`) return null;
-    const desc = t(`abbr.term.${val}.desc`);
-    return { title: name, sub: other(`abbr.term.${val}.name`), desc: desc === `abbr.term.${val}.desc` ? '' : desc };
+    const desc = hasText(`abbr.term.${val}.desc`) ? t(`abbr.term.${val}.desc`) : '';
+    return { title: name, sub: other(`abbr.term.${val}.name`), desc };
   }
   return null;
 }
@@ -2993,7 +3106,7 @@ let uiEnglish = null;
 let uiItalian = null;
 async function loadOtherUiStrings() {
   try {
-    const [en, it] = await Promise.all(['en', 'it'].map((l) => fetch(`frontend/i18n/${l}.json`).then((r) => (r.ok ? r.json() : {}))));
+    const [en, it] = await Promise.all(['en', 'it'].map((l) => fetch(versioned(`frontend/i18n/${l}.json`)).then((r) => (r.ok ? r.json() : {}))));
     uiEnglish = en; uiItalian = it;
   } catch {}
 }
@@ -3665,6 +3778,7 @@ async function initApp() {
   }
   updateContentHeight();
   window.addEventListener('resize', updateContentHeight);
+  registerServiceWorker();
 }
 
 window.addEventListener('pagehide', saveTabState);
