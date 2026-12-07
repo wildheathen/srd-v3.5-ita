@@ -145,6 +145,7 @@ Tab disponibili: **Incantesimi**, **Preparati**, **Talenti**, **Appresi**, **Abi
 - Lancia, rimozione e Nuovo giorno mostrano un messaggio con «Annulla»
 - Persistenza in localStorage (stesso formato di prima: `prepared`, `used`)
 - Click sul nome per vedere il dettaglio dell'incantesimo; «Prepara» anche dalla testata del dettaglio
+- Un solo componente (`preparedModel`, `renderPreparedView`, `bindPreparedView` in `app.js`) usato dalla scheda Preparati (telefono) e, in vista compatta, dal pannello laterale (desktop). Sul desktop la scheda Preparati è nascosta: i Preparati si aprono dal pulsante «Preparati» in alto.
 
 ### Abilita
 - Filtro per categoria (Abilita / Trucchi / Entrambi)

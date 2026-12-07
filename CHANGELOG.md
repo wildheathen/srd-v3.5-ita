@@ -58,6 +58,11 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
   - dettaglio a tutto schermo con testata fissa e ritorno alla lista;
   - le tabelle delle classi scorrono di lato invece di essere tagliate.
 - Il blocco statistiche dei mostri mostra in testa CA, PF, Iniziativa, Velocità, Temp, Rifl, Vol e Lotta, poi gli attacchi e le caratteristiche; il resto è ripiegato.
+- Tabelle dei testi nello stile delle carte (`frontend/tables.js`, solo a video, dati invariati):
+  - testata del colore della carta, anche doppia o senza `<th>`; righe alternate e bordi leggeri; note e titoli di gruppo distinti;
+  - numeri a destra, dadi e valori corti allineati;
+  - tabelle vicine larghe uguali; quelle con molte colonne si allargano e sul telefono scorrono dentro la cornice, con la prima colonna sempre in vista;
+  - segni «sì» e «no» al posto delle immagini mancanti nelle abilità di classe.
 - Righe della lista virtuale da 56 px (carta da 52 più 4 di stacco), intestazioni da 40 (`VS_ROW_HEIGHT`, `VS_HEADER_HEIGHT`).
 - «GS» al posto di «CR» in italiano; stringhe che erano fisse in inglese («Skill Trick», «Yes/No», «(trained)», errore dello stato traduzioni) passate a i18n.
 
@@ -86,6 +91,8 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
 - Desktop largo (da 1680 px): pannello laterale con i Preparati fissati e la scheda «Chiedi», anteprima non attiva della futura chat MCP. Sotto quella larghezza si apre a cassetto.
 - Su schermi larghi la carta di dettaglio va su due colonne: dati a sinistra, testo a destra.
 - Testo ancora in inglese segnalato con «Testo ancora in inglese» e `lang="en"`.
+- Impostazioni, «Manuali della campagna»: elenco a scelta multipla con ricerca, conteggio e «Azzera». La scelta resta salvata; le liste la useranno con i filtri della #35.
+- Link diretto a una sezione o a una voce: `#/<sezione>/<voce>`, per esempio `#/spells/fireball`. Vale all'apertura della pagina.
 
 ### Aggiunto
 - Mockup della direzione A: tre varianti in più (colori pieni, scure col bordo, icone delle scuole) e pannello laterale del desktop con i Preparati fissati e lo spazio per la futura chat MCP, mostrato a 2560×1080, 1920×1080 e 1440×900. L'idea della chat è in `docs/design/idee-future.md`.
@@ -145,6 +152,10 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
   - Da rivedere: 2 (talento *Dream of Strength*, base e overlay): "dream" e "touched" sono separati da un a capo; il trattino morbido è tolto ma le due metà non sono riunite. Resta anche "jet· black" nell'incantesimo *Ebon Eyes*: il carattere è quello della fonte, probabilmente era "jet-black".
   - Gli import non rimettono più i caratteri corrotti: `fix_monsters.py` decodifica invece di sostituire con "-", e gli script di complete-reference.com (`cref_*`), di dndtools.net (`dndtools_merge*`, `dndtools_parse_skills.py`) e l'import da Crowdin (`crowdin_sync.py`) riparano i testi in ingresso. I file in `data/i18n/crowdin/` non sono stati toccati: li scrive Crowdin e hanno ancora i testi corrotti.
   - Nuovo test `tests/test_mojibake.py`: fallisce se nei JSON ricompaiono "Â"/"Ã" seguiti da un carattere di continuazione, `Â-`/`Ã-` o caratteri di controllo C1.
+- Avanzamento del caricamento: la barra compare solo quando la dimensione totale è vera; con i file compressi del sito si vedono i MB arrivati. (#42)
+- Stato traduzioni usabile da tastiera; niente nome inglese uguale all'italiano a parte gli accenti; legenda delle sigle nelle Impostazioni. (#42)
+- Carta di 35 razze, 23 mostri e circa 660 classi: la citazione del manuale finiva fuori dalla carta o dentro il testo, e l'indice laterale non compariva. I testi con tag in più, mancanti o tagliati a metà ora vengono chiusi prima di essere mostrati; i dati non cambiano.
+- Gettone del GS: "Varies" e gli altri valori lunghi non escono più dal bordo.
 - Dashboard di catalogo: i 560 incantesimi dello *Spell Compendium* non risultano più di *Sunless Citadel*, i trucchi di abilità del *Complete Scoundrel* non risultano più di *CityScape*, e le voci con una sigla di manuale non riconosciuta compaiono sul loro manuale. Ogni voce conta per un solo manuale, anche se è stata ristampata in altri. (#32)
 - Dashboard di catalogo: le pagine italiane e inglesi non si sommano più (il *Perfetto Combattente* risultava completo con l'inglese a metà); un manuale con il solo registro delle pagine non risulta più "da leggere"; per il *Magic Item Compendium* il totale è quello del PDF da cui è stato letto. (#32)
 - Terza revisione (14 punti, tutti con un test che prima falliva) (#32):

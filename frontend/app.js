@@ -214,14 +214,14 @@ async function loadData(category, { quiet = false } = {}) {
 
   if (dataCache[cacheKey]) return dataCache[cacheKey];
 
-  if (!quiet) resultsList.innerHTML = `<div class="loading">${t('msg.loading')}</div>`;
+  if (!quiet) resultsList.innerHTML = `<div class="loading" role="status">${t('msg.loading')}</div>`;
 
   try {
     // Load base EN data (always cached under raw key)
     if (!dataCache[category + '_raw']) {
       const res = await fetch(`${DATA_BASE}/${category}.json`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      let data = await res.json();
+      let data = quiet ? await res.json() : await readJsonWithProgress(res);
       if (category === 'equipment') {
         data = data.map((item) => ({ ...item, category: item._category || '' }));
       }
@@ -243,6 +243,35 @@ async function loadData(category, { quiet = false } = {}) {
     if (!quiet) resultsList.innerHTML = `<div class="no-results">${t('msg.load_error', { category })}</div>`;
     return null;
   }
+}
+
+// Reads a large JSON showing how much has arrived (megabytes, and a bar when the size is known)
+async function readJsonWithProgress(res) {
+  if (!res.body || !res.body.getReader) return res.json();
+  // compressed (as on GitHub Pages): content-length is the compressed size, smaller than what is counted here
+  const total = res.headers.get('content-encoding') ? 0 : Number(res.headers.get('content-length')) || 0;
+  const reader = res.body.getReader();
+  const chunks = [];
+  let received = 0;
+  let last = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    received += value.length;
+    const now = Date.now();
+    if (now - last > 120) {
+      last = now;
+      const box = resultsList.querySelector('.loading');
+      if (box) {
+        const mb = (received / 1e6).toLocaleString(getCurrentLang(), { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+        const pct = total && received <= total ? Math.round((received / total) * 100) : null;
+        box.innerHTML = `<span>${t('msg.loading')}</span> <span class="loading-mb">${mb} MB</span>`
+          + (pct !== null ? `<span class="loading-bar"><i style="width:${pct}%"></i></span>` : '');
+      }
+    }
+  }
+  return JSON.parse(await new Blob(chunks).text());
 }
 
 function clearAllDataCache() {
@@ -717,19 +746,7 @@ function buildFilters() {
     filtersDiv.querySelector('#filter-class-type').addEventListener('change', renderResults);
     filtersDiv.querySelector('#filter-show-30').addEventListener('change', renderResults);
   } else if (currentTab === 'prepared') {
-    filtersDiv.innerHTML = `
-      <button id="clear-prepared" class="level-toggle danger" type="button">${t('btn.clear_prepared')}</button>
-      <span id="result-count"></span>
-    `;
-    filtersDiv.querySelector('#clear-prepared').addEventListener('click', () => {
-      if (confirm(t('msg.confirm_clear'))) {
-        const before = loadPrepared();
-        savePrepared({});
-        renderResults();
-        renderSidePanel();
-        showUndoToast(t('toast.cleared'), () => { savePrepared(before); renderResults(); renderSidePanel(); });
-      }
-    });
+    filtersDiv.innerHTML = `<span id="result-count"></span>`;
   } else if (currentTab === 'learned') {
     filtersDiv.innerHTML = `
       <button id="clear-learned" class="level-toggle danger" type="button">${t('btn.clear_learned')}</button>
@@ -768,6 +785,9 @@ function afterBuildFilters() {
     if (!sel.getAttribute('aria-label') && sel.options.length) sel.setAttribute('aria-label', sel.options[0].textContent);
   });
   filtersDiv.querySelectorAll('button').forEach((b) => { if (!b.getAttribute('type')) b.setAttribute('type', 'button'); });
+  // default from the settings: include the 3.0 edition
+  const show30 = filtersDiv.querySelector('#filter-show-30');
+  if (show30 && loadSettings().include30) show30.checked = true;
   filtersDiv.addEventListener('change', updateFilterCount);
   updateFilterCount();
   renderCampaignBar();
@@ -1177,12 +1197,15 @@ function vsCreateRow(displayIdx, prepared, learned, q) {
   const isLearned = currentTab === 'feats' && learned[item.slug];
   let tagHtml = '';
   if (currentTab === 'spells' && item.school) {
-    tagHtml = `<span class="row-tag" title="${esc(item.school)}">${esc(schoolAbbr(item.school))}</span>`;
+    tagHtml = `<span class="row-tag abbr" data-tip="school:${esc(item.school)}">${esc(schoolAbbr(item.school))}<span class="sr-only"> ${esc(item.school)}</span></span>`;
   } else if (currentTab === 'monsters' && item.challenge_rating) {
-    tagHtml = `<span class="row-tag" title="${t('detail.monster.cr')}">${esc(item.challenge_rating)}</span>`;
+    // "Varies" and other words do not fit the 40px tag: "?" there, the full value is in the meta line
+    const cr = String(item.challenge_rating);
+    tagHtml = `<span class="row-tag abbr" data-tip="term:gs"><span class="sr-only">${t('meta.cr')} </span>${/^[\d/]{1,4}$/.test(cr) ? esc(cr) : '?'}</span>`;
   }
   const nameHtml = q ? highlightText(item.name, q) : esc(item.name);
-  const enNameHtml = item._name_en ? `<span class="name-en" lang="en">${q ? highlightText(item._name_en, q) : esc(item._name_en)}</span>` : '';
+  const sameName = item._name_en && item._name_en.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() === item.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const enNameHtml = item._name_en && !sameName ? `<span class="name-en" lang="en">${q ? highlightText(item._name_en, q) : esc(item._name_en)}</span>` : '';
   div.className = `result-item ${tagHtml ? 'has-tag' : ''} ${isPrepared ? 'is-prepared' : ''} ${isLearned ? 'is-learned' : ''}`.replace(/\s+/g, ' ').trim();
   div.dataset.dataIdx = entry.dataIdx;
   div.dataset.slug = item.slug || '';
@@ -1305,121 +1328,88 @@ function vsHandleClick(e) {
 
 // ── Prepared spells tab ──────────────────────────────────────────────────
 
-async function renderPreparedList() {
-  const prepared = loadPrepared();
-  let entries = Object.values(prepared);
+// ── Prepared spells: one component, two views ────────────────────────────
+// The Prepared tab (phone) and the side panel (desktop) are the same component with the same actions:
+// cast, slots, new day, edit (undo a use, prepared count, remove, clear all) and the undo message.
+// The side panel is only the compact view of it.
 
-  // Resolve names, school, level in current language
-  const spells = await loadData('spells');
+// Prepared entries with name, school and level in the current language, sorted and grouped by level.
+// quiet: load the spells without touching the results list (side panel).
+async function preparedModel({ quiet = false } = {}) {
+  const prepared = loadPrepared();
+  let spells = dataCache[`spells_${getCurrentLang()}`];
+  if (!spells && Object.keys(prepared).length) spells = await loadData('spells', { quiet });
   const spellMap = {};
   if (spells) spells.forEach((s) => { spellMap[s.slug] = s; });
-  // Remove stale entries that no longer match any spell (renamed slugs, etc.)
-  let cleaned = false;
-  const keys = Object.keys(prepared);
-  for (let i = keys.length - 1; i >= 0; i--) {
-    const key = keys[i];
-    const slug = prepared[key].slug || key;
-    if (!spellMap[slug] || !prepared[key].prepared) {
-      delete prepared[key];
-      cleaned = true;
+  // Remove stale entries (renamed slugs, etc.), only when the spells really loaded
+  if (spells && spells.length) {
+    let cleaned = false;
+    for (const key of Object.keys(prepared)) {
+      const slug = prepared[key].slug || key;
+      if (!spellMap[slug] || !prepared[key].prepared) { delete prepared[key]; cleaned = true; }
     }
+    if (cleaned) savePrepared(prepared);
   }
-  if (cleaned) {
-    savePrepared(prepared);
-    entries = Object.values(prepared);
-  }
-
-  const countEl = document.getElementById('result-count');
-  if (countEl) countEl.textContent = t('msg.prepared_count', { count: entries.length });
-
-  if (entries.length === 0) {
-    resultsList.innerHTML = `<div class="no-results">${t('msg.no_prepared')}</div>`;
-    detailPanel.classList.add('hidden');
-    return;
-  }
-
+  const entries = Object.values(prepared).filter((p) => p && p.prepared);
   entries.forEach((p) => {
     const sp = spellMap[p.slug];
-    if (sp) {
-      p.name = sp.name;
-      p._name_en = sp._name_en || '';
-      p.school = sp.school || '';
-      p.level = sp.level || '';
-    }
+    if (sp) { p.name = sp.name; p._name_en = sp._name_en || ''; p.school = sp.school || ''; p.level = sp.level || ''; }
   });
-
   // Sort by minimum spell level (ascending), then by name
-  entries.sort((a, b) => {
-    const aLvls = parseSpellLevels(a.level);
-    const bLvls = parseSpellLevels(b.level);
-    const aMin = aLvls.length ? Math.min(...aLvls.map(l => l.lvl)) : 99;
-    const bMin = bLvls.length ? Math.min(...bLvls.map(l => l.lvl)) : 99;
-    return aMin - bMin || a.name.localeCompare(b.name);
-  });
-
-  // Group entries by minimum spell level
-  const levelGroups = [];
-  let lastLevel = null;
+  const minLevel = (p) => { const l = parseSpellLevels(p.level); return l.length ? Math.min(...l.map((x) => x.lvl)) : 99; };
+  entries.sort((a, b) => minLevel(a) - minLevel(b) || String(a.name).localeCompare(String(b.name)));
+  const groups = [];
   for (const p of entries) {
     const lvl = getSpellSortLevel(p);
-    if (lvl !== lastLevel) {
-      levelGroups.push({ level: lvl, items: [] });
-      lastLevel = lvl;
-    }
-    levelGroups[levelGroups.length - 1].items.push(p);
+    if (!groups.length || groups[groups.length - 1].level !== lvl) groups.push({ level: lvl, items: [] });
+    groups[groups.length - 1].items.push(p);
   }
+  const total = entries.reduce((a, p) => a + p.prepared, 0);
+  const free = entries.reduce((a, p) => a + Math.max(0, p.prepared - p.used), 0);
+  return { entries, groups, total, free };
+}
 
-  const totals = entries.reduce((acc, p) => {
-    acc.total += p.prepared;
-    acc.free += Math.max(0, p.prepared - p.used);
-    return acc;
-  }, { total: 0, free: 0 });
-
+function renderPreparedView(model, compact) {
+  const { groups, total, free, entries } = model;
   let html = `<div class="prep-head">
-    <p class="prep-sub">${freeLabel('prep.free_total', totals.free, totals.total)}</p>
+    <p class="prep-sub">${freeLabel('prep.free_total', free, total)}</p>
     <div class="prep-actions">
-      <button type="button" class="btn on-felt prep-new-day"><svg class="icon" aria-hidden="true"><use href="#i-dawn"/></svg>${t('prep.new_day')}</button>
-      <button type="button" class="btn on-felt prep-edit-toggle" aria-pressed="${prepEditing}">${prepEditing ? t('prep.done') : t('prep.edit')}</button>
+      <button type="button" class="btn on-felt prep-new-day"${total ? '' : ' disabled'}><svg class="icon" aria-hidden="true"><use href="#i-dawn"/></svg>${t('prep.new_day')}</button>
+      <button type="button" class="btn on-felt prep-edit-toggle" aria-pressed="${prepEditing}"${entries.length ? '' : ' disabled'}>${prepEditing ? t('prep.done') : t('prep.edit')}</button>
+      ${prepEditing && entries.length ? `<button type="button" class="btn on-felt danger prep-clear">${t('btn.clear_prepared')}</button>` : ''}
     </div>
   </div>`;
-  for (const group of levelGroups) {
-    const label = group.level === -1
-      ? t('spell.no_level_header')
-      : t('spell.level_header', { level: group.level });
+  if (!entries.length) return html + `<p class="prep-empty">${t('msg.no_prepared')}</p>`;
+  for (const group of groups) {
+    const label = group.level === -1 ? t('spell.no_level_header') : t('spell.level_header', { level: group.level });
     const collapsed = prepCollapsedLevels.has(group.level);
     const gTotal = group.items.reduce((a, p) => a + p.prepared, 0);
     const gFree = group.items.reduce((a, p) => a + Math.max(0, p.prepared - p.used), 0);
-    html += `<section class="prep-group${collapsed ? ' collapsed' : ''}">`;
-    html += `<button type="button" class="level-group-header prep-group-header${collapsed ? ' collapsed' : ''}" data-prep-level="${group.level}" aria-expanded="${!collapsed}">`;
-    html += `<svg class="icon level-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="level-name">${esc(label)}</span><span class="level-count">${freeLabel('prep.level_free', gFree, gTotal)}</span>`;
-    html += `</button>`;
-    if (!collapsed) {
-      for (const p of group.items) {
-        html += renderPreparedItem(p, prepEditing);
-      }
-    }
+    html += `<section class="prep-group${collapsed ? ' collapsed' : ''}">`
+      + `<button type="button" class="level-group-header prep-group-header${collapsed ? ' collapsed' : ''}" data-prep-level="${group.level}" aria-expanded="${!collapsed}">`
+      + `<svg class="icon level-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="level-name">${esc(label)}</span><span class="level-count">${freeLabel('prep.level_free', gFree, gTotal)}</span></button>`;
+    if (!collapsed) html += group.items.map((p) => renderPreparedItem(p, prepEditing, compact)).join('');
     html += `</section>`;
   }
-  resultsList.innerHTML = html;
-  document.body.classList.toggle('prep-editing', prepEditing);
-  bindPreparedEvents(resultsList, renderPreparedList);
+  return html;
+}
 
-  // Event: toggle level group collapse
-  resultsList.querySelectorAll('.level-group-header[data-prep-level]').forEach((hdr) => {
-    hdr.addEventListener('click', () => {
-      const level = parseInt(hdr.dataset.prepLevel);
-      if (prepCollapsedLevels.has(level)) {
-        prepCollapsedLevels.delete(level);
-      } else {
-        prepCollapsedLevels.add(level);
-      }
-      renderPreparedList();
-    });
-  });
-  resultsList.querySelector('.prep-edit-toggle').addEventListener('click', () => {
-    prepEditing = !prepEditing;
-    renderPreparedList();
-  });
+async function renderPreparedList() {
+  const model = await preparedModel();
+  const countEl = document.getElementById('result-count');
+  if (countEl) countEl.textContent = t('msg.prepared_count', { count: model.entries.length });
+  if (currentTab !== 'prepared') return;
+  if (!model.entries.length) detailPanel.classList.add('hidden');
+  resultsList.innerHTML = `<div class="prep-view">${renderPreparedView(model, false)}</div>`;
+  bindPreparedView(resultsList);
+}
+
+// Everything that shows prepared spells, redrawn after a change in either view
+function refreshPrepared() {
+  if (currentTab === 'prepared') renderPreparedList();
+  renderSidePanel();
+  if (currentTab === 'spells') { vsLastRange = null; vsRenderVisible(); }
+  refreshDetailActions();
 }
 
 // "1 slot libero" / "2 slot liberi": the singular has its own key
@@ -1427,47 +1417,41 @@ function freeLabel(key, free, total) {
   return t(free === 1 ? key + '_one' : key, { free, total });
 }
 
-// One prepared spell: slots as pips (filled = free), "Cast", and the edit controls
-function renderPreparedItem(p, editing) {
+// One prepared spell: name (opens the card), slots as pips (filled = free) with the count, "Cast",
+// and in edit mode the controls
+function renderPreparedItem(p, editing, compact) {
   const free = Math.max(0, p.prepared - p.used);
   const allUsed = free === 0;
   const color = getSchoolColor(p.school) || TAB_COLORS.spells;
   const pips = Array.from({ length: Math.min(p.prepared, 9) }, (_, i) =>
     `<i class="pip${i < free ? '' : ' used'}"></i>`).join('') + (p.prepared > 9 ? '<span class="pip-more">+</span>' : '');
   const slug = esc(p.slug);
-  let html = `<div class="result-item prepared-item ${allUsed ? 'all-used' : ''}" data-slug="${slug}" style="--sc:${color}">
-    ${p.school ? `<span class="row-tag" title="${esc(p.school)}">${esc(schoolAbbr(p.school))}</span>` : '<span></span>'}
-    <button type="button" class="prep-info">
-      <span class="prep-name">${esc(p.name)}</span>${p._name_en ? `<span class="name-en" lang="en">${esc(p._name_en)}</span>` : ''}
+  let html = `<div class="prepared-item ${allUsed ? 'all-used' : ''}${compact ? ' compact' : ''}" data-slug="${slug}" style="--sc:${color}">
+    ${p.school ? `<span class="row-tag abbr" data-tip="school:${esc(p.school)}">${esc(schoolAbbr(p.school))}<span class="sr-only"> ${esc(p.school)}</span></span>` : '<span></span>'}
+    <button type="button" class="prep-info" title="${esc(p.name)}">
+      <span class="prep-name">${esc(p.name)}</span>${p._name_en && !compact ? `<span class="name-en" lang="en">${esc(p._name_en)}</span>` : ''}
     </button>
-    <span class="pips" role="img" aria-label="${t('prep.slots_aria', { free, total: p.prepared })}">${pips}</span>
+    <span class="slots" role="img" aria-label="${t('prep.slots_aria', { free, total: p.prepared })}"><span class="pips">${pips}</span><span class="slot-count" aria-hidden="true">${free}/${p.prepared}</span></span>
     ${allUsed
       ? `<span class="prep-spent">${t('prep.spent')}</span>`
       : `<button type="button" class="cast-btn use-plus" data-slug="${slug}">${t('prep.cast')}</button>`}`;
   if (editing) {
     html += `<div class="prep-controls">
-        <button type="button" class="counter-btn use-minus" data-slug="${slug}" ${p.used ? '' : 'disabled'}><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>${t('btn.undo_use')}</button>
+        <button type="button" class="counter-btn use-minus" data-slug="${slug}" ${p.used ? '' : 'disabled'}><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg><span class="btn-label">${t('btn.undo_use')}</span></button>
         <span class="prep-adjust">
           <button type="button" class="counter-btn prep-minus" data-slug="${slug}" aria-label="${t('btn.less_prepared')}">−</button>
-          <span class="prep-usage">${p.prepared} ${t('prep.prepared_label')}</span>
+          <span class="prep-usage">${p.prepared} ${t(p.prepared === 1 ? 'prep.prepared_label_one' : 'prep.prepared_label')}</span>
           <button type="button" class="counter-btn prep-plus" data-slug="${slug}" aria-label="${t('btn.more_prepared')}">+</button>
         </span>
-        <button type="button" class="remove-btn" data-slug="${slug}"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>${t('btn.remove')}</button>
+        <button type="button" class="remove-btn" data-slug="${slug}"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span class="btn-label">${t('btn.remove')}</span></button>
       </div>`;
   }
   html += `</div>`;
   return html;
 }
 
-// Events shared by the Prepared tab and the side panel. rerender: function that redraws the caller.
-function bindPreparedEvents(root, rerender) {
-  const refreshAll = () => {
-    rerender();
-    if (rerender !== renderPreparedList && currentTab === 'prepared') renderPreparedList();
-    if (rerender !== renderSidePanel) renderSidePanel();
-    if (currentTab === 'spells') { vsLastRange = null; vsRenderVisible(); }
-    refreshDetailActions();
-  };
+// Events of one view of the component; every change redraws both views
+function bindPreparedView(root) {
   // the name as shown (current language), else the one saved when the spell was prepared
   const nameOf = (slug) => {
     const shown = root.querySelector(`[data-slug="${CSS.escape(slug)}"] .prep-name`);
@@ -1475,67 +1459,67 @@ function bindPreparedEvents(root, rerender) {
     const p = loadPrepared()[slug];
     return p ? p.name : slug;
   };
+  const on = (sel, fn) => root.querySelectorAll(sel).forEach((el) => el.addEventListener('click', () => fn(el)));
+  const withUndo = (message, before) => showUndoToast(message, () => { savePrepared(before); refreshPrepared(); });
 
-  root.querySelectorAll('.prep-info').forEach((el) => {
-    el.addEventListener('click', async () => {
-      const slug = el.closest('[data-slug]').dataset.slug;
-      const spells = await loadData('spells', { quiet: true });
-      if (!spells) return;
-      const spell = spells.find((s) => s.slug === slug);
-      if (spell) showDetail(spell, 'spells');
-    });
+  on('.prep-info', async (el) => {
+    const slug = el.closest('[data-slug]').dataset.slug;
+    const spells = await loadData('spells', { quiet: true });
+    const spell = spells && spells.find((s) => s.slug === slug);
+    if (spell) showDetail(spell, 'spells');
   });
-  root.querySelectorAll('.use-plus').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const before = loadPrepared();
-      updatePreparedCount(btn.dataset.slug, 'used', 1);
-      refreshAll();
-      showUndoToast(t('toast.cast', { name: nameOf(btn.dataset.slug) }), () => { savePrepared(before); refreshAll(); });
-    });
+  on('.use-plus', (btn) => {
+    const before = loadPrepared();
+    updatePreparedCount(btn.dataset.slug, 'used', 1);
+    refreshPrepared();
+    withUndo(t('toast.cast', { name: nameOf(btn.dataset.slug) }), before);
   });
-  root.querySelectorAll('.use-minus').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      updatePreparedCount(btn.dataset.slug, 'used', -1);
-      refreshAll();
-    });
-  });
-  root.querySelectorAll('.prep-plus').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      updatePreparedCount(btn.dataset.slug, 'prepared', 1);
-      refreshAll();
-    });
-  });
-  root.querySelectorAll('.prep-minus').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const before = loadPrepared();
-      const name = nameOf(btn.dataset.slug);
-      if (before[btn.dataset.slug] && before[btn.dataset.slug].prepared <= 1) {
-        removePrepared(btn.dataset.slug);
-        showUndoToast(t('toast.removed', { name }), () => { savePrepared(before); refreshAll(); });
-      } else {
-        updatePreparedCount(btn.dataset.slug, 'prepared', -1);
-      }
-      refreshAll();
-    });
-  });
-  root.querySelectorAll('.remove-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const before = loadPrepared();
-      const name = nameOf(btn.dataset.slug);
+  on('.use-minus', (btn) => { updatePreparedCount(btn.dataset.slug, 'used', -1); refreshPrepared(); });
+  on('.prep-plus', (btn) => { updatePreparedCount(btn.dataset.slug, 'prepared', 1); refreshPrepared(); });
+  on('.prep-minus', (btn) => {
+    const before = loadPrepared();
+    const name = nameOf(btn.dataset.slug);
+    if (before[btn.dataset.slug] && before[btn.dataset.slug].prepared <= 1) {
       removePrepared(btn.dataset.slug);
-      refreshAll();
-      showUndoToast(t('toast.removed', { name }), () => { savePrepared(before); refreshAll(); });
-    });
+      withUndo(t('toast.removed', { name }), before);
+    } else {
+      updatePreparedCount(btn.dataset.slug, 'prepared', -1);
+    }
+    refreshPrepared();
   });
-  root.querySelectorAll('.prep-new-day').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const before = loadPrepared();
-      const p = loadPrepared();
-      Object.values(p).forEach((e) => { e.used = 0; });
-      savePrepared(p);
-      refreshAll();
-      showUndoToast(t('toast.new_day'), () => { savePrepared(before); refreshAll(); });
-    });
+  on('.remove-btn', (btn) => {
+    const before = loadPrepared();
+    const name = nameOf(btn.dataset.slug);
+    removePrepared(btn.dataset.slug);
+    refreshPrepared();
+    withUndo(t('toast.removed', { name }), before);
+  });
+  on('.prep-new-day', () => {
+    const before = loadPrepared();
+    const p = loadPrepared();
+    Object.values(p).forEach((e) => { e.used = 0; });
+    savePrepared(p);
+    refreshPrepared();
+    withUndo(t('toast.new_day'), before);
+  });
+  on('.prep-clear', () => {
+    if (!confirm(t('msg.confirm_clear'))) return;
+    const before = loadPrepared();
+    savePrepared({});
+    prepEditing = false;
+    document.body.classList.remove('prep-editing');
+    refreshPrepared();
+    withUndo(t('toast.cleared'), before);
+  });
+  on('.prep-edit-toggle', () => {
+    prepEditing = !prepEditing;
+    document.body.classList.toggle('prep-editing', prepEditing);
+    refreshPrepared();
+  });
+  on('.level-group-header[data-prep-level]', (hdr) => {
+    const level = parseInt(hdr.dataset.prepLevel);
+    if (prepCollapsedLevels.has(level)) prepCollapsedLevels.delete(level); else prepCollapsedLevels.add(level);
+    refreshPrepared();
   });
 }
 
@@ -1654,7 +1638,7 @@ function showDetail(item, overrideTab, { push = false, fromHistory = false } = {
       <button type="button" class="btn on-felt detail-copy" title="${t('detail.copy_link_title')}">${t('detail.copy_link')}</button>
       <button type="button" class="detail-close" aria-label="${t('detail.close')}" title="${t('detail.close')}"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <article class="card" style="--sc:${cardColor(item, tab)}">${renderDetail(item, tab)}</article>`;
+    <div class="detail-body"><article class="card" style="--sc:${cardColor(item, tab)}">${renderDetail(item, tab)}</article><aside class="text-index-slot"></aside></div>`;
   // a text still in English says so (with lang="en" for screen readers)
   if (getCurrentLang() !== 'en' && item.language === 'en') {
     detailPanel.querySelectorAll('.desc-html').forEach((d, i) => {
@@ -1670,6 +1654,12 @@ function showDetail(item, overrideTab, { push = false, fromHistory = false } = {
     else detailPanel.querySelector('.card').insertAdjacentHTML('afterbegin', note);
   }
   splitCard(detailPanel.querySelector('.card'));
+  if (typeof decorateTables === 'function') {
+    decorateTables(detailPanel.querySelector('.card'), { label: t('table.label'), yes: t('common.yes'), no: t('common.no') });
+  }
+  markAbilityTypes(detailPanel.querySelector('.card'));
+  focusableAbbrs(detailPanel.querySelector('.card'));
+  refreshTextIndex();
   refreshDetailActions();
   detailPanel.querySelector('.detail-close').addEventListener('click', () => closeDetail());
   detailPanel.querySelector('.detail-back').addEventListener('click', () => closeDetail());
@@ -1712,6 +1702,28 @@ function splitCard(card) {
   card.classList.toggle('card--split', !!main.querySelector('.desc-html'));
 }
 
+// Side index of the open card (frontend/text-index.js): titles of the text, current section highlighted.
+// Built when the setting is on; CSS shows it only when the detail is wide enough.
+let textIndex = null;
+function refreshTextIndex() {
+  if (textIndex) { textIndex.destroy(); textIndex = null; }
+  const body = detailPanel.querySelector('.detail-body');
+  if (!body) return;
+  body.classList.remove('has-index');
+  if (detailPanel.classList.contains('hidden') || !loadSettings().toc || typeof createTextIndex !== 'function') return;
+  const card = body.querySelector('.card');
+  textIndex = createTextIndex({
+    content: card.querySelector('.card-main') || card,
+    scrollRoot: detailPanel,
+    mount: body.querySelector('.text-index-slot'),
+    minEntries: 2,
+    offset: 72,
+    label: t('index.label'),
+    top: detailItem ? detailItem.name : '',
+  });
+  if (textIndex) body.classList.add('has-index');
+}
+
 // Buttons in the detail head: "Prepare" for spells, "Learned" for feats
 function refreshDetailActions() {
   const box = detailPanel.querySelector('.detail-actions');
@@ -1722,10 +1734,7 @@ function refreshDetailActions() {
     box.innerHTML = `<button type="button" class="btn primary detail-prepare" title="${t('btn.add_prep')}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>${t('detail.prepare')}${n}</button>`;
     box.querySelector('.detail-prepare').addEventListener('click', () => {
       addPrepared(detailItem);
-      refreshDetailActions();
-      renderSidePanel();
-      if (currentTab === 'spells') { vsLastRange = null; vsRenderVisible(); }
-      if (currentTab === 'prepared') renderPreparedList();
+      refreshPrepared();
     });
   } else if (detailTab === 'feats') {
     const on = !!loadLearned()[detailItem.slug];
@@ -1881,7 +1890,7 @@ function renderSkill(s) {
   ];
   for (const [key, label] of sections) {
     if (s[key]) {
-      html += `<div class="desc-html"><h4>${esc(label)}</h4>${s[key]}</div>`;
+      html += `<div class="desc-html"><h4>${esc(label)}</h4>${closeHtml(s[key])}</div>`;
     }
   }
   if (s.desc_html) html += renderDesc(s.desc_html);
@@ -1904,7 +1913,7 @@ function renderClass(c) {
   }
   let html = renderDetailTitle(c) + renderFields(fields);
   if (c.table_html) {
-    html += `<div class="desc-html">${c.table_html}</div>`;
+    html += `<div class="desc-html">${closeHtml(c.table_html)}</div>`;
   }
   html += renderDesc(c.desc_html);
   html += renderSourceFooter(c);
@@ -1923,7 +1932,7 @@ function renderRace(r) {
   const inText = r.traits && r.traits.length && plain(r.desc_html).includes(plain(r.traits[0]).trim().slice(0, 30));
   if (r.traits && r.traits.length && !inText) {
     html += '<div class="desc-html"><ul>';
-    html += r.traits.map((tr) => `<li>${tr}</li>`).join('');
+    html += r.traits.map((tr) => `<li>${closeHtml(tr)}</li>`).join('');
     html += '</ul></div>';
   }
   html += renderDesc(r.desc_html);
@@ -1949,18 +1958,19 @@ function renderEquipment(e) {
 function renderMonster(m) {
   const num = (s) => { const x = String(s || '').match(/^\s*([+\-–]?\d+)/); return x ? x[1].replace('–', '−') : ''; };
   const cells = [];
-  const cell = (label, value, sub) => {
+  const cell = (label, value, sub, tip) => {
     if (!value) return;
-    cells.push(`<div class="stat"><dt>${esc(label)}</dt><dd>${esc(value)}</dd>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</div>`);
+    const dt = tip ? `<abbr class="abbr" data-tip="term:${tip}">${esc(label)}</abbr>` : esc(label);
+    cells.push(`<div class="stat"><dt>${dt}</dt><dd>${esc(value)}</dd>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</div>`);
   };
   const used = new Set(['type']);  // the type is in the card band
   // Armour class: "16 (–1 size, +2 Dex, +5 natural), touch 11, flat-footed 14"
   const ac = num(m.armor_class);
-  if (ac) { cell(t('mon.ac'), ac, String(m.armor_class).replace(/^\s*[+\-–]?\d+\s*/, '')); used.add('armor_class'); }
+  if (ac) { cell(t('mon.ac'), ac, String(m.armor_class).replace(/^\s*[+\-–]?\d+\s*/, ''), 'ca'); used.add('armor_class'); }
   // Hit points: "6d8+36 (63 hp)"
   const hp = String(m.hit_dice || '').match(/\((\d+)\s*(?:hp|pf)\)/i);
-  if (hp) { cell(t('mon.hp'), hp[1], String(m.hit_dice).replace(/\s*\(.*$/, '')); used.add('hit_dice'); }
-  if (m.initiative && String(m.initiative).length <= 12) { cell(t('mon.init'), m.initiative); used.add('initiative'); }
+  if (hp) { cell(t('mon.hp'), hp[1], String(m.hit_dice).replace(/\s*\(.*$/, ''), 'pf'); used.add('hit_dice'); }
+  if (m.initiative && String(m.initiative).length <= 12) { cell(t('mon.init'), m.initiative, '', 'init'); used.add('initiative'); }
   if (m.speed) {
     const sp = String(m.speed).match(/^\s*([^,(]+?)\s*(?:\(([^)]*)\))?\s*(?:,(.*))?$/);
     if (sp) { cell(t('mon.speed'), sp[1], [sp[2], sp[3]].filter(Boolean).join(' · ').trim()); used.add('speed'); }
@@ -1969,12 +1979,12 @@ function renderMonster(m) {
   const sv = String(m.saves || '');
   const fort = sv.match(/\b(?:Fort|Temp)\s*([+\-–]?\d+)/i), ref = sv.match(/\b(?:Ref|Rifl)\s*([+\-–]?\d+)/i), will = sv.match(/\b(?:Will|Vol)\s*([+\-–]?\d+)/i);
   if (fort && ref && will) {
-    cell(t('mon.fort'), fort[1].replace('–', '−')); cell(t('mon.ref'), ref[1].replace('–', '−')); cell(t('mon.will'), will[1].replace('–', '−'));
+    cell(t('mon.fort'), fort[1].replace('–', '−'), '', 'fort'); cell(t('mon.ref'), ref[1].replace('–', '−'), '', 'ref'); cell(t('mon.will'), will[1].replace('–', '−'), '', 'will');
     used.add('saves');
   }
   // Base attack / grapple: "+4/+14"
   const bg = String(m.base_attack_grapple || '').match(/^\s*([+\-–]?\d+)\s*\/\s*([+\-–]?\d+)\s*$/);
-  if (bg) { cell(t('mon.grapple'), bg[2].replace('–', '−'), `${t('mon.bab')} ${bg[1].replace('–', '−')}`); used.add('base_attack_grapple'); }
+  if (bg) { cell(t('mon.grapple'), bg[2].replace('–', '−'), `${t('mon.bab')} ${bg[1].replace('–', '−')}`, 'grapple'); used.add('base_attack_grapple'); }
 
   let html = renderDetailTitle(m);
   if (cells.length) html += `<dl class="stats combat">${cells.join('')}</dl>`;
@@ -1992,16 +2002,16 @@ function renderMonster(m) {
   }
 
   // Abilities: "Str 23, Dex 14, Con 23, Int 6, Wis 9, Cha 6" (For, Des, Cos, Int, Sag, Car in the Italian overlay)
-  const abKeys = [['Str|For', 'abil.str'], ['Dex|Des', 'abil.dex'], ['Con|Cos', 'abil.con'], ['Int', 'abil.int'], ['Wis|Sag', 'abil.wis'], ['Cha|Car', 'abil.cha']];
-  const ab = abKeys.map(([k, key]) => {
+  const abKeys = [['Str|For', 'abil.str', 'str'], ['Dex|Des', 'abil.dex', 'dex'], ['Con|Cos', 'abil.con', 'con'], ['Int', 'abil.int', 'int'], ['Wis|Sag', 'abil.wis', 'wis'], ['Cha|Car', 'abil.cha', 'cha']];
+  const ab = abKeys.map(([k, key, tip]) => {
     const x = String(m.abilities || '').match(new RegExp(`\\b(?:${k})\\s*([\\d—–-]+)`, 'i'));
-    return x ? [t(key), x[1]] : null;
+    return x ? [t(key), x[1], tip] : null;
   });
   if (ab.every(Boolean)) {
-    html += `<dl class="abil">${ab.map(([l, v]) => {
+    html += `<dl class="abil">${ab.map(([l, v, tip]) => {
       const n = parseInt(v, 10);
       const mod = isNaN(n) ? '' : (n >= 10 ? '+' : '−') + Math.abs(Math.floor((n - 10) / 2));
-      return `<div><dt>${esc(l)}</dt><dd>${esc(v)}${mod ? ` <span>${mod}</span>` : ''}</dd></div>`;
+      return `<div><dt><abbr class="abbr" data-tip="term:${tip}">${esc(l)}</abbr></dt><dd>${esc(v)}${mod ? ` <span>${mod}</span>` : ''}</dd></div>`;
     }).join('')}</dl>`;
     used.add('abilities');
   }
@@ -2051,18 +2061,20 @@ function renderDetailTitle(item) {
     .filter(Boolean).join(' ') || item.type || '';
   let token = '';
   if (item.challenge_rating) {
-    token = `<div class="token"><span class="token-n">${esc(String(item.challenge_rating))}</span><span class="token-l">${t('token.cr')}</span></div>`;
+    const long = String(item.challenge_rating).length > 3 ? ' long' : '';  // "Varies", "1/10"
+    token = `<div class="token abbr" data-tip="term:gs"><span class="token-n${long}">${esc(String(item.challenge_rating))}</span><span class="token-l">${t('token.cr')}</span></div>`;
   } else if (item.school && item.level) {
     const lv = [...new Set((String(item.level).match(/\d+/g) || []).map(Number))].sort((a, b) => a - b);
     if (lv.length) {
       const n = lv.length === 1 ? String(lv[0]) : `${lv[0]}–${lv[lv.length - 1]}`;
-      token = `<div class="token"><span class="token-n">${n}</span><span class="token-l">${t('token.level')}</span></div>`;
+      token = `<div class="token abbr" data-tip="term:lvl"><span class="token-n">${n}</span><span class="token-l">${t('token.level')}</span></div>`;
     }
   }
   let html = `<header class="band${token ? ' has-token' : ''}">`;
   if (kind) html += `<p class="band-kind">${esc(kind)}</p>`;
   html += `<h2>${esc(item.name)}${renderSourceBadge(item)}</h2>`;
-  if (item._name_en) {
+  const fold = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (item._name_en && fold(item._name_en) !== fold(item.name)) {
     html += `<div class="detail-name-en" lang="en">${esc(item._name_en)}</div>`;
   }
   html += token + '</header>';
@@ -2114,11 +2126,11 @@ function renderSourceBadge(item) {
   if (!info && !unknown) return '';
   let html = unknown
     ? `<span class="source-badge source-unknown" title="${esc(t('books.unknown_hint'))}">${esc(t('books.unknown'))}</span>`
-    : `<span class="source-badge">${esc(info.label)}</span>`;
+    : `<span class="source-badge abbr" data-tip="src:${esc(info.key)}">${esc(info.label)}</span>`;
   if (item.edition) {
     const editions = item.edition.split(',').map(e => e.trim());
     for (const ed of editions) {
-      html += `<span class="edition-badge edition-${ed === '3.0' ? '30' : '35'}">${esc(ed)}</span>`;
+      html += `<span class="edition-badge edition-${ed === '3.0' ? '30' : '35'} abbr" data-tip="term:${ed === '3.0' ? 'ed30' : 'ed35'}">${esc(ed)}</span>`;
     }
   }
   return html;
@@ -2324,7 +2336,7 @@ function renderStatusDashboard(data, langs, activeLang) {
     const catPct = catTotal > 0 ? ((catTranslated / catTotal) * 100).toFixed(1) : '0.0';
 
     html += `<div class="status-category" data-cat="${esc(catName)}">`;
-    html += `<div class="status-cat-header" onclick="this.parentElement.classList.toggle('open')">`;
+    html += `<div class="status-cat-header" role="button" tabindex="0" aria-expanded="false" data-toggle="parent">`;
     html += `<span>${esc(catName.toUpperCase())} — ${cat.total} ${t('status.entries')}</span>`;
     html += `<span class="cat-pct">${catPct}%</span>`;
     html += `</div>`;
@@ -2335,7 +2347,7 @@ function renderStatusDashboard(data, langs, activeLang) {
       const fillClass = f.percent >= 100 ? 'complete' : '';
       const hasIssues = f.issues && f.issues.length > 0;
       const fieldId = `status-${catName}-${fieldName}`.replace(/[^a-z0-9-]/g, '-');
-      html += `<div class="status-field-row${hasIssues ? ' has-issues' : ''}"${hasIssues ? ` onclick="document.getElementById('${fieldId}').classList.toggle('open')"` : ''}>`;
+      html += `<div class="status-field-row${hasIssues ? ' has-issues' : ''}"${hasIssues ? ` role="button" tabindex="0" aria-expanded="false" aria-controls="${fieldId}" data-toggle="${fieldId}"` : ''}>`;
       html += `<span class="field-name">${esc(fieldName)}</span>`;
       html += `<div class="field-bar"><div class="field-bar-fill ${fillClass}" style="width:${pct}%"></div></div>`;
       html += `<span class="field-stats">${f.translated}/${f.total} (${pct}%)</span>`;
@@ -2379,7 +2391,7 @@ function renderStatusDashboard(data, langs, activeLang) {
       const srcEntries = Object.entries(cat.by_source).sort((a, b) => b[1].total - a[1].total);
       html += `<div class="status-by-source">`;
       const bySourceLabel = (() => { const v = t('status.by_source'); return v && !v.includes('.') ? v : 'Per manuale'; })();
-      html += `<h4 class="source-breakdown-title" onclick="this.nextElementSibling.classList.toggle('open')">${bySourceLabel} <span class="toggle-arrow">▸</span></h4>`;
+      html += `<h4 class="source-breakdown-title" role="button" tabindex="0" aria-expanded="false" data-toggle="next">${bySourceLabel} <span class="toggle-arrow" aria-hidden="true">▸</span></h4>`;
       html += `<div class="source-breakdown-body">`;
       for (const [srcName, srcData] of srcEntries) {
         const sPct = srcData.percent;
@@ -2388,7 +2400,7 @@ function renderStatusDashboard(data, langs, activeLang) {
         const hasEntries = srcData.entries && srcData.entries.length > 0;
         const nDesc = hasEntries ? srcData.entries.filter(e => e.desc).length : 0;
         const nNoDesc = hasEntries ? srcData.entries.length - nDesc : 0;
-        html += `<div class="source-row${hasEntries ? ' clickable' : ''}"${hasEntries ? ` onclick="document.getElementById('${srcId}').classList.toggle('open')"` : ''}>`;
+        html += `<div class="source-row${hasEntries ? ' clickable' : ''}"${hasEntries ? ` role="button" tabindex="0" aria-expanded="false" aria-controls="${srcId}" data-toggle="${srcId}"` : ''}>`;
         html += `<span class="source-name">${esc(srcName)}</span>`;
         html += `<span class="source-count">${srcData.total}</span>`;
         html += `<div class="field-bar"><div class="field-bar-fill ${sFillClass}" style="width:${sPct}%"></div></div>`;
@@ -2455,7 +2467,28 @@ function renderStatusDashboard(data, langs, activeLang) {
   // Auto-open categories with <100%
   resultsList.querySelectorAll('.status-category').forEach((el) => {
     const pctText = el.querySelector('.cat-pct').textContent;
-    if (parseFloat(pctText) < 100) el.classList.add('open');
+    if (parseFloat(pctText) < 100) {
+      el.classList.add('open');
+      el.querySelector('.status-cat-header').setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  // Open/close with click, Enter or Space (controls with role="button" and data-toggle)
+  const dash = resultsList.querySelector('.status-dashboard');
+  const toggle = (ctl) => {
+    const v = ctl.dataset.toggle;
+    const target = v === 'parent' ? ctl.parentElement : v === 'next' ? ctl.nextElementSibling : document.getElementById(v);
+    if (!target) return;
+    const open = target.classList.toggle('open');
+    ctl.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  dash.addEventListener('click', (e) => {
+    const ctl = e.target.closest('[data-toggle]');
+    if (ctl && !e.target.closest('.export-csv-btn')) toggle(ctl);
+  });
+  dash.addEventListener('keydown', (e) => {
+    const ctl = e.target.closest('[data-toggle]');
+    if (ctl && e.target === ctl && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(ctl); }
   });
 
   // Language selector buttons
@@ -2557,10 +2590,32 @@ function renderFields(fields) {
   return rows ? `<div class="fields-grid">${rows}</div>` : '';
 }
 
+// Some texts have one </div> too many, or never close a <div> or a <table>: put in the card as they are, they
+// would close the card early (the citation ended up outside it) or swallow what follows. Only tags change, not words.
+function closeHtml(html) {
+  const open = [];
+  // some texts were cut in the middle of their last tag ("</", "</ta"): that half tag would eat the next one
+  const out = String(html || '').replace(/<(?:\/[a-z0-9]*|[a-z][a-z0-9]*)?\s*$/i, '').replace(/<(?:\/[a-z0-9]*|[a-z][a-z0-9]*)\s*(?=<)/gi, '').replace(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>/gi, (tag, end, name) => {
+    const n = name.toLowerCase();
+    if (!/^(div|section|article|aside|main|table)$/.test(n)) return tag;
+    if (!end) { open.push(n); return tag; }
+    // inside a table the browser ignores the end tag of what contains the table
+    const from = n === 'table' ? 0 : open.lastIndexOf('table') + 1;
+    const i = open.lastIndexOf(n);
+    if (i < from) {
+      // an extra end tag inside a table: the table was cut there, what follows is not part of it
+      return i < 0 && open.length ? open.splice(0).reverse().map((x) => `</${x}>`).join('') : '';
+    }
+    return open.splice(i).slice(1).reverse().map((x) => `</${x}>`).join('') + tag;
+  });
+  return out + open.reverse().map((x) => `</${x}>`).join('');
+}
+
 function renderDesc(html) {
   if (!html) return '';
   const q = (isFullTextSearch() && searchInput) ? searchInput.value.trim() : '';
-  const highlighted = q ? highlightHtml(html, q) : html;
+  const text = closeHtml(html);
+  const highlighted = q ? highlightHtml(text, q) : text;
   return `<div class="desc-html">${highlighted}</div>`;
 }
 
@@ -2709,6 +2764,7 @@ function updateStaticLabels() {
   const set = (id, fn) => { const el = document.getElementById(id); if (el) fn(el); };
   set('filters-toggle-text', (el) => { el.textContent = t('filters.toggle'); });
   set('search-label', (el) => { el.textContent = t('search.label'); });
+  set('settings-open', (el) => { el.setAttribute('aria-label', t('settings.title')); el.title = t('settings.title'); });
   set('search-clear', (el) => { el.setAttribute('aria-label', t('search.clear')); });
   set('panel-toggle-text', (el) => { el.textContent = t('tab.prepared'); });
   set('detail-empty', (el) => { el.textContent = t('detail.empty'); });
@@ -2829,58 +2885,32 @@ function initSidePanel() {
   }
   const scrim = document.getElementById('side-scrim');
   if (scrim) scrim.addEventListener('click', () => setDrawer(false));
-  const onChange = () => { setDrawer(false); renderSidePanel(); };
+  const onChange = () => { setDrawer(false); renderSidePanel(); preparedTabOnDesktop(); };
   wideMQ.addEventListener('change', onChange);
   deskMQ.addEventListener('change', onChange);
   applyPanelState();
+}
+
+// On the desktop the Prepared spells live in the side panel: the tab would be a copy of it.
+// Arriving on the desktop while on that tab, go to the spells and open the panel.
+function preparedTabOnDesktop() {
+  if (!deskMQ.matches || currentTab !== 'prepared') return;
+  document.querySelector('.tab[data-tab="spells"]').click();
+  if (wideMQ.matches) { localStorage.setItem(PANEL_KEY, '1'); applyPanelState(); } else setDrawer(true);
 }
 
 async function renderSidePanel() {
   const el = document.getElementById('side-panel');
   if (!el) return;
   if (!deskMQ.matches) { el.innerHTML = ''; return; }
-  const entries = Object.values(loadPrepared()).filter((p) => p && p.prepared);
-  // Names, school and level in the current language; never touches the results list
-  let spells = dataCache[`spells_${getCurrentLang()}`];
-  if (!spells && entries.length) spells = await loadData('spells', { quiet: true });
-  const map = {};
-  (spells || []).forEach((s) => { map[s.slug] = s; });
-  entries.forEach((p) => {
-    const sp = map[p.slug];
-    if (sp) { p.name = sp.name; p._name_en = sp._name_en || ''; p.school = sp.school || ''; p.level = sp.level || ''; }
-  });
-  entries.sort((a, b) => getSpellSortLevel(a) - getSpellSortLevel(b) || String(a.name).localeCompare(String(b.name)));
-  const total = entries.reduce((a, p) => a + p.prepared, 0);
-  const free = entries.reduce((a, p) => a + Math.max(0, p.prepared - p.used), 0);
-
+  const model = await preparedModel({ quiet: true });
+  const { total, free } = model;
   const count = document.getElementById('panel-toggle-count');
   if (count) count.textContent = total ? `${free}/${total}` : '';
 
   let body = '';
   if (panelTab === 'prep') {
-    body += `<div class="sp-bar"><span class="sp-pinned"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>${freeLabel('prep.free_total', free, total)}</span>`
-      + `<button type="button" class="btn on-felt prep-new-day"${total ? '' : ' disabled'}><svg class="icon" aria-hidden="true"><use href="#i-dawn"/></svg>${t('prep.new_day')}</button></div>`;
-    if (!entries.length) {
-      body += `<p class="sp-empty">${t('msg.no_prepared')}</p>`;
-    } else {
-      let last = null;
-      let open = false;
-      for (const p of entries) {
-        const lvl = getSpellSortLevel(p);
-        if (lvl !== last) {
-          if (open) body += '</section>';
-          const label = lvl === -1 ? t('spell.no_level_header') : t('spell.level_header', { level: lvl });
-          const group = entries.filter((e) => getSpellSortLevel(e) === lvl);
-          const gTotal = group.reduce((a, e) => a + e.prepared, 0);
-          const gFree = group.reduce((a, e) => a + Math.max(0, e.prepared - e.used), 0);
-          body += `<section class="sp-group"><h3 class="sp-group-h"><span>${esc(label)}</span><span>${freeLabel('prep.level_free', gFree, gTotal)}</span></h3>`;
-          open = true;
-          last = lvl;
-        }
-        body += renderPreparedItem(p, false);
-      }
-      if (open) body += '</section>';
-    }
+    body = `<div class="prep-view compact">${renderPreparedView(model, true)}</div>`;
   } else {
     body += `<div class="sp-chat"><h3 class="sp-chat-title">${t('panel.ask_title')}</h3><p class="sp-chat-text">${t('panel.ask_text')}</p>`
       + `<form class="chat-input" onsubmit="return false"><label class="sr-only" for="chat-q">${t('panel.ask_placeholder')}</label>`
@@ -2905,7 +2935,377 @@ async function renderSidePanel() {
     const toggle = document.getElementById('panel-toggle');
     if (toggle) toggle.focus();
   });
-  bindPreparedEvents(el.querySelector('.sp-body'), renderSidePanel);
+  bindPreparedView(el.querySelector('.sp-body'));
+}
+
+// ── Hints on abbreviations (manuals, schools, rule terms) ────────────────
+// Any element with class "abbr" and data-tip="kind:value" gets a hint on hover (mouse), focus (keyboard)
+// or tap (touch): full Italian and English name and, for rule terms, one line of explanation.
+// kinds: src (sources.json key), school (school name as in the data), term (term.* keys in i18n).
+// Settings → "Suggerimenti sulle sigle" turns them off.
+
+const SCHOOL_KEYS = {
+  abiurazione: 'abj', abjuration: 'abj', evocazione: 'con', conjuration: 'con', divinazione: 'div', divination: 'div',
+  ammaliamento: 'enc', enchantment: 'enc', invocazione: 'evo', evocation: 'evo', illusione: 'ill', illusion: 'ill',
+  necromanzia: 'nec', necromancy: 'nec', trasmutazione: 'tra', transmutation: 'tra', universale: 'uni', universal: 'uni',
+};
+const TERM_SHORT = { gs: 'meta.cr', ca: 'mon.ac', pf: 'mon.hp', fort: 'mon.fort', ref: 'mon.ref', will: 'mon.will', grapple: 'mon.grapple', init: 'mon.init' };
+
+function schoolKey(school) {
+  if (!school) return '';
+  return SCHOOL_KEYS[school.split(/[\/(]/)[0].trim().toLowerCase()] || '';
+}
+
+function tipsOn() { return loadSettings().tips; }
+
+// Title (current language), the other language's name, and an explanation
+function tipContent(spec) {
+  const i = spec.indexOf(':');
+  const kind = spec.slice(0, i);
+  const val = spec.slice(i + 1);
+  const en = getCurrentLang() === 'en';
+  // the same name in the other language (from the other UI file)
+  const other = (key) => { const d = en ? uiItalian : uiEnglish; return d && d[key] && d[key] !== t(key) ? d[key] : ''; };
+  if (kind === 'src') {
+    const src = sourcesData && sourcesData[val];
+    if (!src) return { title: val, desc: /\./.test(val) ? t('tip.site') : '' };
+    const abbr = en ? src.abbreviation : (src.abbreviation_it || src.abbreviation);
+    const it = src.name_it || src.name_en;
+    return { title: `${abbr} · ${en ? src.name_en : it}`, sub: en ? (src.name_it && src.name_it !== src.name_en ? src.name_it : '') : (src.name_en && src.name_en !== it ? src.name_en : ''), desc: t('tip.manual') };
+  }
+  if (kind === 'school') {
+    const k = schoolKey(val);
+    if (!k) return { title: val, desc: t('tip.school') };
+    const name = t(`abbr.school.${k}.name`);
+    return { title: name, sub: other(`abbr.school.${k}.name`), desc: t(`abbr.school.${k}.desc`) };
+  }
+  if (kind === 'term') {
+    const name = t(`abbr.term.${val}.name`);
+    if (name === `abbr.term.${val}.name`) return null;
+    const desc = t(`abbr.term.${val}.desc`);
+    return { title: name, sub: other(`abbr.term.${val}.name`), desc: desc === `abbr.term.${val}.desc` ? '' : desc };
+  }
+  return null;
+}
+
+// The other language's names come from the other UI file, loaded once
+let uiEnglish = null;
+let uiItalian = null;
+async function loadOtherUiStrings() {
+  try {
+    const [en, it] = await Promise.all(['en', 'it'].map((l) => fetch(`frontend/i18n/${l}.json`).then((r) => (r.ok ? r.json() : {}))));
+    uiEnglish = en; uiItalian = it;
+  } catch {}
+}
+
+let tipFor = null;
+
+function showTip(el) {
+  const tip = document.getElementById('tip');
+  if (!tip || !tipsOn()) return;
+  const c = tipContent(el.dataset.tip || '');
+  if (!c) return;
+  const other = c.sub;
+  tip.innerHTML = `<strong>${esc(c.title)}</strong>${other ? `<span class="tip-sub" lang="${getCurrentLang() === 'en' ? 'it' : 'en'}">${esc(other)}</span>` : ''}${c.desc ? `<span class="tip-desc">${esc(c.desc)}</span>` : ''}`;
+  tip.hidden = false;
+  if (tipFor && tipFor !== el) tipFor.removeAttribute('aria-describedby');
+  tipFor = el;
+  el.setAttribute('aria-describedby', 'tip');
+  const r = el.getBoundingClientRect();
+  const w = tip.offsetWidth;
+  const h = tip.offsetHeight;
+  const left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+  let top = r.top - h - 8;
+  if (top < 8) top = r.bottom + 8;
+  tip.style.left = `${left}px`;
+  tip.style.top = `${top}px`;
+}
+
+function hideTip() {
+  const tip = document.getElementById('tip');
+  if (tip) tip.hidden = true;
+  if (tipFor) tipFor.removeAttribute('aria-describedby');
+  tipFor = null;
+}
+
+function initTips() {
+  loadOtherUiStrings();
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const a = e.target.closest && e.target.closest('.abbr');
+    if (a) showTip(a);
+  });
+  document.addEventListener('pointerout', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const a = e.target.closest && e.target.closest('.abbr');
+    if (a && !(e.relatedTarget && a.contains(e.relatedTarget)) && document.activeElement !== a) hideTip();
+  });
+  document.addEventListener('focusin', (e) => {
+    const a = e.target.closest && e.target.closest('.abbr');
+    if (a) showTip(a); else if (tipFor) hideTip();
+  });
+  // Touch (and click): the tap shows the hint instead of opening the row behind it
+  document.addEventListener('click', (e) => {
+    if (!tipsOn() || e.pointerType === 'mouse') return;  // with the mouse the hint is already open on hover
+    const a = e.target.closest && e.target.closest('.abbr');
+    if (a) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (tipFor === a) hideTip(); else showTip(a);
+    } else if (tipFor) {
+      hideTip();
+    }
+  }, true);
+  window.addEventListener('scroll', () => { if (tipFor) hideTip(); }, true);
+  window.addEventListener('resize', () => { if (tipFor) hideTip(); });
+}
+
+// (Ex), (Su), (Sp) and the Italian (Str), (Sop), (Mag) in the texts of the card
+function markAbilityTypes(root) {
+  const re = /\((Ex|Su|Sp|Str|Sop|Mag)\)/g;
+  const map = { Ex: 'ex', Str: 'ex', Su: 'su', Sop: 'su', Sp: 'sp', Mag: 'sp' };
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (re.test(n.nodeValue) && !n.parentElement.closest('.abbr') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    const text = node.nodeValue;
+    text.replace(re, (m, k, i) => {
+      frag.appendChild(document.createTextNode(text.slice(last, i)));
+      const ab = document.createElement('abbr');
+      ab.className = 'abbr';
+      ab.tabIndex = 0;
+      ab.dataset.tip = `term:${map[k]}`;
+      ab.textContent = m;
+      frag.appendChild(ab);
+      last = i + m.length;
+      return m;
+    });
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+}
+
+// In the card, hint triggers are reachable from the keyboard
+function focusableAbbrs(root) {
+  root.querySelectorAll('.abbr:not([tabindex])').forEach((a) => { a.tabIndex = 0; });
+}
+
+// Legend in Settings: schools with colour, and the rule terms
+function renderLegend() {
+  const schools = ['abj', 'con', 'div', 'enc', 'evo', 'ill', 'nec', 'tra', 'uni'];
+  const colorOf = { abj: '#2456a6', con: '#8a5a12', div: '#0e6f86', enc: '#a32a62', evo: '#b8320b', ill: '#5a3f9e', nec: '#3f4b46', tra: '#2a7034', uni: '#5b6670' };
+  const terms = ['gs', 'ca', 'pf', 'ts', 'fort', 'ref', 'will', 'init', 'grapple', 'ex', 'su', 'sp'];
+  let html = `<h3 class="legend-h">${t('legend.schools')}</h3><dl class="legend">`;
+  for (const k of schools) {
+    const name = t(`abbr.school.${k}.name`);
+    html += `<div><dt><span class="row-tag" style="--sc:${colorOf[k]}">${esc(schoolAbbr(name))}</span> ${esc(name)}</dt><dd>${esc(t(`abbr.school.${k}.desc`))}</dd></div>`;
+  }
+  html += `</dl><h3 class="legend-h">${t('legend.terms')}</h3><dl class="legend">`;
+  for (const k of terms) {
+    html += `<div><dt>${esc(t(`abbr.term.${k}.name`))}</dt><dd>${esc(t(`abbr.term.${k}.desc`))}</dd></div>`;
+  }
+  return html + '</dl>';
+}
+
+// ── Settings (crystalball_settings): theme, text size, tips, index, defaults ──
+// The side panel keeps its own key (crystalball_panel) and full-text search its own (crystalball_fulltext).
+
+const SETTINGS_KEY = 'crystalball_settings';
+const SETTINGS_DEFAULT = { theme: 'auto', text: 'normal', tips: true, toc: true, include30: false, motion: true };
+
+function loadSettings() {
+  try { return { ...SETTINGS_DEFAULT, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; }
+  catch { return { ...SETTINGS_DEFAULT }; }
+}
+
+function saveSettings(patch) {
+  const s = { ...loadSettings(), ...patch };
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
+  applySettings();
+  return s;
+}
+
+function applySettings() {
+  const s = loadSettings();
+  const root = document.documentElement;
+  const forced = new URLSearchParams(location.search).get('tema');
+  const theme = forced === 'light' || forced === 'dark' ? forced : s.theme;
+  if (theme === 'light' || theme === 'dark') root.dataset.theme = theme; else delete root.dataset.theme;
+  root.dataset.text = s.text;
+  root.classList.toggle('no-tips', !s.tips);
+  root.classList.toggle('no-toc', !s.toc);
+  root.classList.toggle('reduce-motion', !s.motion);
+  if (!s.tips && typeof hideTip === 'function') hideTip();
+  if (typeof refreshTextIndex === 'function') refreshTextIndex();
+}
+
+// Campaign books: the manuals the DM allows, an array of data/sources.json ids in localStorage.
+// getCampaignBooks/setCampaignBooks come with the book filters (#35); without them the key is used directly.
+const CAMPAIGN_BOOKS_KEY = 'crystalball_campaign_books';
+
+function readCampaignBooks() {
+  if (typeof getCampaignBooks === 'function') return getCampaignBooks();
+  let ids;
+  try { ids = JSON.parse(localStorage.getItem(CAMPAIGN_BOOKS_KEY) || '[]'); } catch { ids = []; }
+  return Array.isArray(ids) ? [...new Set(ids.filter((id) => typeof id === 'string' && (!sourcesData || sourcesData[id])))] : [];
+}
+
+function writeCampaignBooks(ids) {
+  if (typeof setCampaignBooks === 'function') { setCampaignBooks(ids); return; }
+  if (ids.length) localStorage.setItem(CAMPAIGN_BOOKS_KEY, JSON.stringify(ids));
+  else localStorage.removeItem(CAMPAIGN_BOOKS_KEY);
+}
+
+function campaignBooksCount(n) {
+  if (!n) return t('settings.books_all');
+  return n === 1 ? t('settings.books_one') : t('settings.books_n', { n });
+}
+
+// Search ignores case and accents, and looks in both names and both abbreviations
+function foldText(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+// The chosen manuals come first, then the others, by name
+function renderCampaignBooks() {
+  const en = getCurrentLang() === 'en';
+  const chosen = new Set(readCampaignBooks());
+  const books = Object.entries(sourcesData || {}).map(([id, b]) => ({
+    id,
+    name: (en ? b.name_en : b.name_it || b.name_en) || id,
+    other: en ? b.name_it : b.name_en,
+    abbr: (en ? b.abbreviation : b.abbreviation_it || b.abbreviation) || id,
+    search: foldText([id, b.name_en, b.name_it, b.abbreviation, b.abbreviation_it].join(' ')),
+  })).sort((a, b) => chosen.has(b.id) - chosen.has(a.id) || a.name.localeCompare(b.name));
+  const rows = books.map((b) => `<label class="cbook" data-search="${esc(b.search)}"><input type="checkbox" value="${esc(b.id)}" ${chosen.has(b.id) ? 'checked' : ''}>`
+    + `<span class="cbook-name">${esc(b.name)}${b.other && b.other !== b.name ? `<small lang="${en ? 'it' : 'en'}">${esc(b.other)}</small>` : ''}</span>`
+    + `<span class="cbook-abbr">${esc(b.abbr)}</span></label>`).join('');
+  return `<details class="legend-box campaign-books"><summary><span>${t('settings.books')}</span><span class="cbook-count" aria-live="polite">${campaignBooksCount(chosen.size)}</span></summary>
+    <p class="settings-note">${t('settings.books_hint')}</p>
+    <div class="cbook-tools"><input type="search" class="cbook-search" placeholder="${t('settings.books_search')}" aria-label="${t('settings.books_search')}" autocomplete="off">
+      <button type="button" class="btn cbook-clear" ${chosen.size ? '' : 'disabled'}>${t('settings.books_clear')}</button></div>
+    <div class="cbook-list" role="group" aria-label="${t('settings.books')}">${rows}<p class="cbook-none" hidden>${t('settings.books_none')}</p></div>
+  </details>`;
+}
+
+function bindCampaignBooks(dlg) {
+  const box = dlg.querySelector('.campaign-books');
+  if (!box) return;
+  const inputs = [...box.querySelectorAll('.cbook input')];
+  const clear = box.querySelector('.cbook-clear');
+  const search = box.querySelector('.cbook-search');
+  const save = () => {
+    const ids = inputs.filter((i) => i.checked).map((i) => i.value);
+    writeCampaignBooks(ids);
+    box.querySelector('.cbook-count').textContent = campaignBooksCount(ids.length);
+    clear.disabled = !ids.length;
+  };
+  inputs.forEach((i) => i.addEventListener('change', save));
+  clear.addEventListener('click', () => {
+    inputs.forEach((i) => { i.checked = false; });
+    save();
+    search.focus();
+  });
+  search.addEventListener('input', () => {
+    const q = foldText(search.value.trim());
+    let shown = 0;
+    box.querySelectorAll('.cbook').forEach((l) => { l.hidden = !l.dataset.search.includes(q); if (!l.hidden) shown++; });
+    box.querySelector('.cbook-none').hidden = shown > 0;
+  });
+  // Enter in the search would submit the form and close the settings
+  search.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+}
+
+function renderSettings() {
+  const dlg = document.getElementById('settings');
+  if (!dlg) return;
+  const s = loadSettings();
+  const radio = (name, value, label) =>
+    `<label class="seg"><input type="radio" name="${name}" value="${value}" ${s[name] === value ? 'checked' : ''}><span>${label}</span></label>`;
+  const toggle = (id, on, label, hint) =>
+    `<label class="switch-row" for="${id}"><span class="switch-text"><span>${label}</span>${hint ? `<small>${hint}</small>` : ''}</span>`
+    + `<input type="checkbox" role="switch" id="${id}" ${on ? 'checked' : ''}><span class="switch" aria-hidden="true"></span></label>`;
+  const lang = getCurrentLang();
+  dlg.innerHTML = `<form method="dialog" class="settings-card">
+    <div class="settings-head">
+      <h2 id="settings-title">${t('settings.title')}</h2>
+      <button class="settings-close" value="close" aria-label="${t('settings.close')}" title="${t('settings.close')}"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="settings-body">
+      <fieldset><legend>${t('settings.theme')}</legend><div class="segmented">
+        ${radio('theme', 'auto', t('theme.auto'))}${radio('theme', 'light', t('theme.light'))}${radio('theme', 'dark', t('theme.dark'))}
+      </div></fieldset>
+      <fieldset><legend>${t('settings.text')}</legend><div class="segmented">
+        ${radio('text', 'small', t('text.small'))}${radio('text', 'normal', t('text.normal'))}${radio('text', 'large', t('text.large'))}
+      </div></fieldset>
+      <fieldset><legend>${t('settings.language')}</legend><div class="segmented">
+        <label class="seg"><input type="radio" name="lang" value="it" ${lang === 'it' ? 'checked' : ''}><span>Italiano</span></label>
+        <label class="seg"><input type="radio" name="lang" value="en" ${lang === 'en' ? 'checked' : ''}><span>English</span></label>
+      </div></fieldset>
+      <fieldset class="switches"><legend>${t('settings.display')}</legend>
+        ${toggle('set-tips', s.tips, t('settings.tips'), t('settings.tips_hint'))}
+        ${toggle('set-toc', s.toc, t('settings.toc'), t('settings.toc_hint'))}
+        ${toggle('set-panel', localStorage.getItem(PANEL_KEY) !== '0', t('settings.panel'), t('settings.panel_hint'))}
+        ${toggle('set-motion', !s.motion, t('settings.motion'), '')}
+      </fieldset>
+      <fieldset class="switches"><legend>${t('settings.defaults')}</legend>
+        ${toggle('set-include30', s.include30, t('settings.include30'), t('settings.include30_hint'))}
+        ${toggle('set-fulltext', localStorage.getItem('crystalball_fulltext') === '1', t('settings.fulltext'), '')}
+      </fieldset>
+      ${renderCampaignBooks()}
+      ${typeof renderLegend === 'function' ? `<details class="legend-box"><summary>${t('settings.legend')}</summary>${renderLegend()}</details>` : ''}
+      <p class="settings-note">${t('settings.note')}</p>
+      <button type="button" class="btn settings-reset">${t('settings.reset')}</button>
+    </div>
+  </form>`;
+
+  bindCampaignBooks(dlg);
+  dlg.querySelectorAll('input[name=theme]').forEach((r) => r.addEventListener('change', () => saveSettings({ theme: r.value })));
+  dlg.querySelectorAll('input[name=text]').forEach((r) => r.addEventListener('change', () => saveSettings({ text: r.value })));
+  dlg.querySelectorAll('input[name=lang]').forEach((r) => r.addEventListener('change', () => {
+    const sel = document.getElementById('lang-switcher');
+    sel.value = r.value;
+    sel.dispatchEvent(new Event('change'));
+    setTimeout(renderSettings, 400);
+  }));
+  dlg.querySelector('#set-tips').addEventListener('change', (e) => saveSettings({ tips: e.target.checked }));
+  dlg.querySelector('#set-toc').addEventListener('change', (e) => saveSettings({ toc: e.target.checked }));
+  dlg.querySelector('#set-motion').addEventListener('change', (e) => saveSettings({ motion: !e.target.checked }));
+  dlg.querySelector('#set-include30').addEventListener('change', (e) => saveSettings({ include30: e.target.checked }));
+  dlg.querySelector('#set-panel').addEventListener('change', (e) => {
+    localStorage.setItem(PANEL_KEY, e.target.checked ? '1' : '0');
+    applyPanelState();
+  });
+  dlg.querySelector('#set-fulltext').addEventListener('change', (e) => {
+    localStorage.setItem('crystalball_fulltext', e.target.checked ? '1' : '0');
+    const cb = document.getElementById('search-fulltext');
+    if (cb && cb.checked !== e.target.checked) { cb.checked = e.target.checked; cb.dispatchEvent(new Event('change')); }
+  });
+  dlg.querySelector('.settings-reset').addEventListener('click', () => {
+    localStorage.removeItem(SETTINGS_KEY);
+    localStorage.removeItem(PANEL_KEY);
+    applySettings();
+    applyPanelState();
+    renderSettings();
+  });
+}
+
+function initSettings() {
+  applySettings();
+  const btn = document.getElementById('settings-open');
+  const dlg = document.getElementById('settings');
+  if (!btn || !dlg || typeof dlg.showModal !== 'function') return;
+  btn.addEventListener('click', () => {
+    setMoreOpen(false);
+    renderSettings();
+    dlg.showModal();
+  });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });  // click on the backdrop
+  dlg.addEventListener('close', () => btn.focus());
 }
 
 // ── Back button and Esc ──────────────────────────────────────────────────
@@ -2956,6 +3356,7 @@ function initHistory() {
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
+    if (tipFor) { hideTip(); return; }
     if (document.querySelector('dialog[open]')) return; // the dialog closes itself
     if (document.body.classList.contains('more-open')) { setMoreOpen(false); return; }
     if (document.body.classList.contains('panel-drawer-open')) { setDrawer(false); return; }
@@ -3232,6 +3633,8 @@ async function initApp() {
   fitAppHeight();
   await loadI18n();
   await loadSources();
+  initSettings();
+  initTips();
   updateTabLabels();
   updateStaticLabels();
   searchInput.placeholder = t('search.placeholder');
@@ -3254,6 +3657,7 @@ async function initApp() {
     restoreTabView(currentTab, { detail: false });
   }
   renderSidePanel();
+  preparedTabOnDesktop();  // #/preparati on the desktop: the side panel shows them
   if (route && route.slug) {
     // the section gets its own entry below the detail: Back closes the detail, a second Back leaves the app
     history.replaceState(null, '', buildHash(route.tab));
