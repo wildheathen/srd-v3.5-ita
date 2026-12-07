@@ -452,6 +452,15 @@
    "pagine_con_numero_archive_org": 221,
    "drive": "Progetto MCP D&D/pdf-en/archive-org/originali/",
    "ocr_archive_org": null
+  },
+  {
+   "book_id": "BE",
+   "language": "it",
+   "file": "D-D-3-5e-Ita-Libro-Delle-Imprese-Eroiche_compressed_text.pdf",
+   "md5": "2f4a4d8616b7078f1f701dddd49622a6",
+   "pagine": 192,
+   "tipo": "scansione_con_ocr",
+   "drive": "Progetto MCP D&D/pdf/"
   }
  ]
 }

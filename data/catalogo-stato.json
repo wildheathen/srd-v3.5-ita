@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-06T22:47",
+ "generato": "2026-12-07T01:03",
  "riepilogo": {
   "testo disponibile": 30,
   "lettura in corso": 1,
@@ -7,11 +7,11 @@
  },
  "totali": {
   "it": {
-   "manuali": 6,
-   "lette": 1051,
-   "problema": 20,
+   "manuali": 7,
+   "lette": 1241,
+   "problema": 22,
    "modi": {
-    "OCR": 1071
+    "OCR": 1263
    }
   },
   "en": {
@@ -317,7 +317,13 @@
    "setting": null,
    "year": 2003,
    "pdf": {
-    "it": [],
+    "it": [
+     {
+      "tipo": "scansione_con_ocr",
+      "pagine": 192,
+      "file": "D-D-3-5e-Ita-Libro-Delle-Imprese-Eroiche_compressed_text.pdf"
+     }
+    ],
     "en": [
      {
       "tipo": "testo_digitale",
@@ -327,14 +333,28 @@
     ]
    },
    "pagine_lette": {
-    "it": {},
+    "it": {
+     "letta": 190,
+     "problema": 2
+    },
     "en": {
      "problema": 2,
      "letta": 196
     }
    },
    "lettura": {
-    "it": null,
+    "it": {
+     "lette": 190,
+     "problema": 2,
+     "totale": 192,
+     "stati": {
+      "letta": 190,
+      "problema": 2
+     },
+     "modi": {
+      "OCR": 192
+     }
+    },
     "en": {
      "lette": 196,
      "problema": 2,

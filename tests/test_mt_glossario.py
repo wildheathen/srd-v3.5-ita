@@ -191,7 +191,7 @@ class TestPresubInTranslation:
         system, user = seen[0]
         assert "5th—spezzare incantamento, colpo infuocato" in user and "visione del vero spell" in user
         assert "già scritti in italiano" in system and "(Sop)" in system
-        assert r["problemi"] == [] and r["prompt_version"] == tb.PROMPT_VERSION == 2
+        assert r["problemi"] == [] and r["prompt_version"] == tb.PROMPT_VERSION
         assert "Flame Strike = colpo infuocato" in r["sostituiti"]
 
     def test_dropped_name_is_still_flagged(self):
@@ -297,7 +297,7 @@ class TestRetry:
         ok_before = (tmp_path / "monsters" / "ok.json").read_bytes()
         assert self.run(tmp_path, entries, {"termine_mancante"}) == ["bad"]
         rec = self.load(tmp_path, "bad")
-        assert rec["stato"] == "ok" and rec["campi"]["desc_html"]["prompt_version"] == 2
+        assert rec["stato"] == "ok" and rec["campi"]["desc_html"]["prompt_version"] == tb.PROMPT_VERSION
         assert (tmp_path / "monsters" / "ok.json").read_bytes() == ok_before   # voce ok: file identico
         # la sigla si corregge senza ritradurre: mt_apply lo fa
         assert self.load(tmp_path, "sigla")["campi"]["desc_html"].get("prompt_version") is None
@@ -317,7 +317,7 @@ class TestRetry:
         before = self.load(tmp_path, "bad")["campi"]["desc_html"]
         self.run(tmp_path, entries, {"termine_mancante"}, {"bad": "<p>rotto</p>"})
         after = self.load(tmp_path, "bad")["campi"]["desc_html"]
-        assert after["it_ph"] == before["it_ph"] and after["prompt_version"] == 1 and after["ultimo_tentativo"] == 2
+        assert after["it_ph"] == before["it_ph"] and after["prompt_version"] == 1 and after["ultimo_tentativo"] == tb.PROMPT_VERSION
         assert self.run(tmp_path, entries, {"termine_mancante"}) == []
 
     def test_old_fields_keep_their_prompt_version(self, tmp_path):
@@ -333,8 +333,8 @@ class TestRetry:
                     lambda x, f: tb.translate_field(x["fields"][f], lambda *a: (self.GOOD, 1, "stop"), INDEX),
                     tmp_path, 1, True, INDEX)
         rec = self.load(tmp_path, "bad")
-        assert rec["prompt_version"] == 2 and rec["campi"]["special"]["prompt_version"] == 1
-        assert rec["campi"]["desc_html"]["prompt_version"] == 2
+        assert rec["prompt_version"] == tb.PROMPT_VERSION and rec["campi"]["special"]["prompt_version"] == 1
+        assert rec["campi"]["desc_html"]["prompt_version"] == tb.PROMPT_VERSION
 
     def test_ok_field_with_a_new_problem_today_is_not_retried(self, tmp_path):
         # il campo era ok con i controlli del primo lotto; oggi il controllo trova un termine: non si ritraduce
@@ -383,3 +383,35 @@ class TestFixTermini:
     def test_idempotente(self):
         once = mc.fix_terms("tiro salve e CD del salvataggio")
         assert mc.fix_terms(once) == once
+
+
+class TestControlliNuovi:
+    """Errori visti nel lotto di dicembre e prima non segnalati."""
+
+    def _tipi(self, it, en="<p>You choose an energy form and make a saving throw against the effect of the spell now.</p>"):
+        _, probs = mc.check_field(en, it, [], {}, "stop")
+        return {p["tipo"] for p in probs}
+
+    def test_imperativo_seconda_persona(self):
+        assert "seconda_persona" in self._tipi(
+            "<p>Beneficio: Scegli una forma di energia. Il personaggio ottiene resistenza 5 contro quel tipo.</p>")
+
+    def test_terza_persona_non_segnalata(self):
+        assert "seconda_persona" not in self._tipi(
+            "<p>Il personaggio sceglie una forma di energia e ottiene resistenza 5 contro quel tipo di energia.</p>")
+
+    @pytest.mark.parametrize("it", [
+        "<p>Un salvataggio sulla Tempra superato nega la paralisi del bersaglio per tutta la durata.</p>",
+        "<p>Il bersaglio deve superare un salvataggio di Volontà oppure resta confuso per un round intero.</p>",
+        "<p>Il personaggio ottiene un bonus di +2 alle prove di salvataggio contro veleni e malattie.</p>",
+    ])
+    def test_salvataggio_segnalato(self, it):
+        assert "termine_errato" in self._tipi(it)
+
+    def test_tiro_salvezza_non_segnalato(self):
+        assert "termine_errato" not in self._tipi(
+            "<p>Un tiro salvezza sulla Tempra superato nega la paralisi del bersaglio per tutta la durata.</p>")
+
+    def test_prompt_nomina_tiro_salvezza_e_perfetto(self):
+        import translate_batch as tb
+        assert "tiro salvezza" in tb.SYSTEM and "perfett" in tb.SYSTEM and tb.PROMPT_VERSION >= 3

@@ -49,6 +49,7 @@ BOOKS = {  # sigla: (titolo inglese, titolo italiano)
     "CAd": ("Complete Adventurer", "Perfetto Avventuriero"),
     "CD": ("Complete Divine", "Perfetto Sacerdote"),
     "CW": ("Complete Warrior", "Perfetto Combattente"),
+    "BE": ("Book of Exalted Deeds", "Libro delle Imprese Eroiche"),
 }
 
 # Soglie dell'abbinamento (misurate sui cinque manuali, vedi docs/glossario-manuali-conflitti.md).
