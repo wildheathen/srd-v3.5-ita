@@ -185,15 +185,12 @@
   {
     "slug": "action-before-thought",
     "name": "Azione Prima del Pensiero",
-    "desc_html": "<p><em>Il senso supremo del campo di battaglia, l'addestramento marziale senza pari e l'intuitivo senso del pericolo permettono al personaggio di agire più velocemente della velocità del pensiero. Quando un incantesimo o un altro attacco colpisce il personaggio, questi si muove una frazione di secondo prima ancora di essere consapevole della minaccia.</</em>></p>\n<p>La mente è un'arma affilata con cura. Altri guerrieri si affidano ai propri talenti fisici. Il personaggio sa che un mix di acume mentale e addestramento marziale, insieme a un braccio forte per la spada, è una combinazione imbattibile. Questa manovra rappresenta l'epitome di tale approccio. La mente, piuttosto che i puri riflessi, detta le difese. È possibile utilizzare questa manovra ogni volta che sarebbe richiesto un tiro salvezza sui Riflessi. Effettua invece una prova di Concentrazione al posto del tiro salvezza sui Riflessi e usa il risultato di tale prova per determinare il successo del tiro salvezza.</p>",
+    "desc_html": "<p><em>Il supremo senso del campo di battaglia, l'impareggiabile addestramento marziale e l'intuitivo senso del pericolo permettono al personaggio di agire più velocemente della Velocità di Pensiero. Quando un incantesimo o un altro attacco colpisce il personaggio, questi si muove una frazione di secondo prima ancora di essere consapevole della minaccia.</em></p>\n<p>La mente del personaggio è un'arma affilata. Altri guerrieri si affidano ai loro talenti fisici. Il personaggio sa che un mix di acume mentale e addestramento marziale, insieme a un braccio forte nel brandire la spada, è una combinazione imbattibile. Questa manovra epitomizza il suo approccio. La mente, piuttosto che i semplici Riflessi, detta le sue difese. Il personaggio può usare questa manovra ogni volta che sarebbe richiesto di effettuare un tiro salvezza sui Riflessi. Invece del tiro salvezza sui Riflessi, effettua una prova di Concentrazione e usa il risultato di tale prova per determinare il successo del tiro salvezza.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: seconda_persona (Effettua)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "adamantine-bones",
@@ -335,15 +332,12 @@
   {
     "slug": "aggravate-dracorage",
     "name": "Aggravare Furore Draconico",
-    "desc_html": "<p>Non appena le antiche parole vengono pronunciate, il fuoco scintillante negli occhi del drago divampa in un incendio.<br />Questo incantesimo alimenta il Furore Draconico per un breve periodo.<br /> Esso causa al bersaglio di soccombere istantaneamente e completamente al Furore Draconico, spostando l'atteggiamento del bersaglio verso i non-draghi in ostile e instillando nel drago un desiderio sanguinario di uccidere e seminare il caos.<br />Ciò di solito spinge il drago (anche un drago metallico buono) ad attaccare immediatamente tutti i non-draghi nelle vicinanze.<br />Poiché Aggravare Furore Draconico manipola l'esistente mythal del Furore Draconico, il tiro salvezza sulla Volontà contro l'incantesimo è più alto di 4 rispetto al normale e ha una CD di 18 + l'apposito modificatore di caratteristica.<br />(Cionondimeno, molti incantatori di questo incantesimo useranno sotterfughe per ingannare il drago bersaglio affinché permetta che l'incantesimo venga lanciato liberamente su di esso, evitando così l'alto bonus di salvataggio sulla Volontà del drago).<br />Come per il mythal del Furore Draconico stesso, questo incantesimo ignora la Resistenza agli Incantesimi di un drago.<br />Aggravare Furore Draconico funziona solo durante il periodo del Furore Draconico e non ha effetto sui draghi in altri momenti.<br />Questo incantesimo contrasta o dissolve attenuare Furore Draconico.<br />Origine: Come parte della sua ricerca per controllare il mythal del Furore Draconico, Sammaster (l'un tempo umano liche) ha creato Aggravare Furore Draconico e l'ha condivisa con i suoi seguaci più leali.</p>",
+    "desc_html": "<p>Non appena le antiche parole vengono pronunciate, il personaggio vede il fuoco scintillante negli occhi del drago divampare in un incendio.<br />Questo incantesimo alimenta il Furore Draconico per un breve periodo.<br /> Esso causa l'immediata e totale sottomissione del bersaglio al Furore Draconico, spostando l'atteggiamento del bersaglio verso i non-draghi in ostile e instillando nel drago un desiderio sanguinario di uccidere e seminare il caos.<br />Ciò causa solitamente che il drago (anche un drago metallico buono) attacchi immediatamente tutti i non-draghi nelle vicinanze.<br />Poiché Aggravare Furore Draconico manipola l'esistente mythal del Furore Draconico, il tiro salvezza sulla Volontà contro l'incantesimo è 4 più alto del normale e ha una CD di 18 + l'appropriato Modificatore di Caratteristica.<br />(Ciononostante, molti incantatori dell'incantesimo useranno sotterfugi per ingannare il drago bersaglio affinché permetta che l'incantesimo venga lanciato liberamente su di esso, evitando così l'alto bonus al tiro salvezza sulla Volontà del drago).<br />Come per il mythal del Furore Draconico stesso, questo incantesimo ignora la Resistenza agli Incantesimi di un drago.<br />Aggravare Furore Draconico funziona solo durante il periodo del Furore Draconico e non ha effetto sui draghi in altri momenti.<br />Questo incantesimo contrasta o dissolve abate Dracorage.<br />Origine: Come parte della sua ricerca per controllare il mythal del Furore Draconico, Sammaster (l'un tempo umano lich) ha creato Aggravare Furore Draconico e lo ha condiviso con i suoi seguaci più leali.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (bonus di salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "aid-legions",
@@ -802,15 +796,12 @@
   {
     "slug": "animate-siege-weapon",
     "name": "Animare Arma d'Assedio",
-    "desc_html": "<p>L'incantatore imbeve un'arma d'assedio, come una ballista o un ariete, di mobilità e di un simulacro di vita.<br />(Si veda la colonna Taglia nella Tabella 4-1, pagina 67, per determinare quali armi d'assedio possono essere colpite da questo incantesimo).<br />L'arma d'assedio attacca chiunque o qualunque cosa l'incantatore designi inizialmente, continuando a farlo per tutta la durata dell'incantesimo.<br />L'incantatore può darle un nuovo comando come azione gratuita finché si trova entro la gittata, e può persino comandarle di permettere di essere operata normalmente (nel qual caso l'arma non ottiene nessuno dei benefici di questo incantesimo).<br />L'arma d'assedio può operare autonomamente come se fosse manovrata da un equipaggio normale.<br />Riesce automaticamente in ogni prova richiesta per operarla.<br />Usa il livello dell'incantatore come bonus di attacco quando agisce come arma d'assedio.</p>",
+    "desc_html": "<p>L'incantatore imbuyisce un'arma d'assedio, come una ballista o un Ariete, con mobilità e un Simulacro di Vita.<br />(Vedere la colonna Dimensione nella Tabella 4-1, pagina 67, per determinare quali armi d'assedio possano essere influenzate da questo Incantesimo).<br />L'arma d'assedio effettua un Attacco contro chiunque o qualunque cosa l'incantatore designi inizialmente, continuando a farlo finché l'Incantesimo dura.<br />L'incantatore può darle un nuovo comando come Azione Gratuita finché si trova entro la portata, e può persino comandarle di permettere di essere operata normalmente (nel qual caso non ottiene nessuno dei benefici di questo Incantesimo).<br />L'arma d'assedio può operare autonomamente come se fosse manovrata da un complemento normale di operatori.<br />Essa ha successo automatico in ogni prova necessaria per operarla.<br />L'arma utilizza il Livello dell'incantatore come bonus di Attacco quando agisce come arma d'assedio.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: seconda_persona (Usa)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "animate-snow",
@@ -1395,15 +1386,12 @@
   },
   {
     "slug": "aura-of-terror",
-    "desc_html": "<p><em>L'incantatore pronuncia alcune parole brusche e il suo volto è brevemente sovrapposto dall'immagine di un teschio dalle sfumature violette. Il teschio svanisce, ma l'alone di luce violetta rimane intorno al personaggio.</em></p>\n<p>Il personaggio viene circondato da un'aura di paura, che gli conferisce una Presenza Terrificante non diversa da quella di un Drago. Ogni volta che carica o effettua un Attacco, incute paura in tutte le creature entro 9 metri che hanno meno Dadi Vita del suo Livello dell'incantatore. Ogni avversario potenzialmente colpito deve superare un tiro salvezza di Volontà o diventare Scosso&#8212;una condizione che dura finché l'avversario rimane fuori portata. Un salvataggio riuscito rende quell'avversario immune alla Presenza Terrificante dell'incantatore per 24 ore.</p>\n<p>Se l'incantatore lancia questo Incantesimo quando possiede già l'abilità Presenza Terrificante o un'aura di paura, l'abilità esistente diventa più efficace nei seguenti modi:</p>",
+    "desc_html": "<p><em>L'incantatore pronuncia alcune parole brusche e il suo volto è brevemente sovrapposto all'immagine di un teschio di sfumatura violetta. Il teschio svanisce, ma il nimbo di luce violetta rimane attorno al personaggio.</em></p>\n<p>Il personaggio viene circondato da un'aura di paura, che gli conferisce una Presenza Terrificante non diversa da quella di un Drago. Ogni volta che il personaggio carica o effettua un Attacco, ispira paura in tutte le creature entro 9 metri che hanno meno Dadi Vita del suo Livello dell'incantatore. Ogni oppositore potenzialmente influenzato deve superare un tiro salvezza sulla Volontà o diventare Scosso&#8212;una condizione che dura finché l'oppositore rimane fuori portata. Un tiro salvezza superato rende quell'oppositore immune alla Presenza Terrificante dell'incantatore per 24 ore.</p>\n<p>Se l'incantatore lancia questo Incantesimo quando possiede già la capacità Presenza Terrificante o un'aura di paura, la capacità esistente diventa più efficace nei seguenti modi:</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (Un salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "aura-of-the-sun",
@@ -1535,15 +1523,12 @@
   },
   {
     "slug": "awaken-undead",
-    "desc_html": "<p><em>Sussurrando parole segrete al non morto davanti a sé, l'incantatore evoca un barlume di intelligenza nei suoi occhi spenti.</em></p>\n<p>Questo incantesimo conferisce intelligenza a non morti privi di mente come scheletri e zombie. Le creature non morte che possiedono già un punteggio di Intelligenza non ne sono influenzate. Un non morto privo di mente ottiene un punteggio di Intelligenza di 1d6+4, con il limite che un non morto non può essere più intelligente di quanto sia tipico per una creatura vivente della stessa specie. Lo scheletro di un cane avrà semplicemente Intelligenza 2 (nessun tiro necessario), mentre lo scheletro di un orco effettua il tiro di dado ma non può avere più di 8 di Intelligenza. (Vedi MM 290 per informazioni sulle abilità e i talenti che la creatura acquisisce.)</p>\n<p>I non morti recuperano le competenze in armature e armi che avevano in vita (si assuma che i non morti fossero precedentemente guerrieri a meno che il DM non specifichi diversamente) e indosseranno armature e impugneranno armi obbedendo ai comandi dell'incantatore. Uno zombie combattente può indossare qualsiasi armatura e impugnare qualsiasi arma semplice o arma da guerra, e uno zombie cavallo da guerra può indossare qualsiasi armatura.</p>\n<p>I non morti recuperano inoltre tutte le capacità razziali straordinarie che avevano in vita, come veleno o olfatto.</p>\n<p>I non morti risvegliati ottengono un bonus profano di +2 alle loro prove di salvataggio della Volontà per resistere a controllare non morti. I non morti risvegliati ottengono inoltre +2 di resistenza allo scacciare (o mantengono la propria resistenza allo scacciare, se presente e se superiore a +2).</p>\n<p><em>Componente Materiale</em>: L'osso di un dito di un umanoide.</p>\n<p><em>Costo in PE</em>: 250 PE.</p>",
+    "desc_html": "<p><em>Sussurrando parole segrete al Non Morto davanti a sé, l'incantatore evoca un barlume di Intelligenza nei suoi occhi spenti.</em></p>\n<p>Questo Incantesimo conferisce Intelligenza ai Non Morti privi di mente, come scheletri e zombie. Le creature Non Morte che possiedono già un punteggio di Intelligenza non ne sono influenzate. Un Non Morto privo di mente acquisisce un punteggio di Intelligenza pari a 1d6+4, con la limitazione che un Non Morto non può essere più intelligente di quanto sia tipico per una creatura vivente della stessa specie. Lo scheletro di un cane ha semplicemente Intelligenza 2 (nessun tiro necessario), mentre lo scheletro di un orco effettua il tiro del dado ma non può avere più di Intelligenza 8. (Vedere MM 290 per informazioni sulle Abilità e i Talenti che la creatura acquisisce.)</p>\n<p>I Non Morti riacquistano le competenze nelle armature e nelle armi che avevano in vita (si assuma che i Non Morti fossero precedentemente guerrieri, a meno che il DM non specifichi diversamente) e indosseranno armature e impugneranno armi mentre obbediscono ai comandi dell'incantatore. Uno zombie guerriero può indossare qualsiasi armatura e impugnare qualsiasi arma semplice o Arma da Guerra, e uno zombie cavallo da guerra può indossare qualsiasi armatura.</p>\n<p>I Non Morti riacquistano inoltre qualsiasi capacità razziale (Str) avessero in vita, come il veleno o l'olfatto.</p>\n<p>I Non Morti risvegliati ottengono un bonus profano di +2 ai loro tiri salvezza sulla Volontà per resistere a Controllare Non Morti. I Non Morti risvegliati ottengono inoltre +2 di Resistenza allo Scacciare (oppure mantengono la propria Resistenza allo Scacciare, se presente e se superiore a +2).</p>\n<p><em>Componente Materiale</em>: l'osso di un dito di un Umanoide.</p>\n<p><em>Costo in PE</em>: 250 PE.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (prove di salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "axiomatic-creature",
@@ -1936,15 +1921,12 @@
   {
     "slug": "beltyns-burning-blood",
     "name": "Sangue Bruciante di Beltyn",
-    "desc_html": "<p>L'incantatore infonde il sangue di una creatura vivente con una miscela calda e corrosiva, infliggendo 1d8 punti di danno da acido e 1d8 punti di danno da fuoco per round.<br />Ogni round, con la propria azione, il soggetto può tentare un tiro salvezza sulla Tempra per negare il danno di quel round, ma un salvataggio riuscito in un round non previene necessariamente il danno nei round successivi.<br />In ogni round in cui il soggetto fallisce il tiro salvezza sulla Tempra, il dolore lo limita a una singola azione equivalente a un movimento in quel round.<br />Il Sangue Bruciante di Beltyn non influenza creature di tipo costrutto, elementale, melma, pianta o non morto.<br />Componente materiale: Una goccia di sangue e un pizzico di salnitro.</p>",
+    "desc_html": "<p>L'incantatore infonde nel sangue di una creatura vivente una miscela calda e corrosiva, infliggendo 1d8 punti di Danno da acido e 1d8 punti di Danno da fuoco per round.<br />Ogni round, durante la sua azione, il soggetto può tentare un tiro salvezza sulla Tempra per annullare il Danno di quel round, ma un tiro salvezza riuscito in un round non previene necessariamente il Danno nei round successivi.<br />In ogni round in cui il soggetto fallisce il tiro salvezza sulla Tempra, il dolore lo limita a una singola azione equivalente a un movimento in quel round.<br />Sangue Bruciante di Beltyn non influenza le creature di tipo Costrutto, Elementale, Melma, pianta o Non Morto.<br />Componente materiale: Una goccia di sangue e un pizzico di salnitro.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (un salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "benediction",
@@ -2047,11 +2029,11 @@
   {
     "slug": "bigbys-disrupting-hand",
     "name": "Mano Disruptiva di Bigby",
-    "desc_html": "<p>Una piccola mano umana spettrale appare davanti al bersaglio.<br />Rimane sospesa in aria, pronta a sferrare un colpo di sberla.<br />Come la Mano Interposta di Bigby, questo incantesimo crea un costrutto magico sotto forma di mano umana.<br />La mano ha come bersaglio un singolo avversario a scelta entro la portata.<br />L'incantatore sceglie l'avversario mentre lancia l'incantesimo.<br />È possibile cambiare l'avversario bersaglio di questo incantesimo compiendo un'azione di movimento.<br />Quando il soggetto della Mano Disruptiva di Bigby tenta di lanciare un incantesimo, la mano lo colpisce.<br />Questo attacco non infligge danno, ma costringe il soggetto a effettuare una prova di Concentrazione con una CD pari alla CD di salvare di questo incantesimo.<br />Se il soggetto fallisce la prova, il colpo della mano rovina il suo tentativo di lancio.<br />La mano è lunga circa 30 cm.<br />Ha punti ferita pari alla metà dei punti ferita totali normali dell'incantatore, e la sua CA è 20 (+4 taglia, +6 naturale).<br />Effettua i tiri salvezza utilizzando i bonus totali di salvare dell'incantatore e subisce danni da incantesimi e attacchi normalmente.<br />Focus: Un guanto morbido.</p>",
+    "desc_html": "<p>Una piccola mano umana spettrale appare davanti al bersaglio.<br />Rimanendo a fluttuare nell'aria, è pronta a sferrare un colpo di sberla.<br />Come per Mano Interposta di Bigby, questo incantesimo crea un costrutto magico sotto forma di mano umana.<br />La mano ha come bersaglio un singolo oppositore a scelta entro la gittata.<br />Il personaggio sceglie l'oppositore al momento della formulazione dell'incantesimo.<br />Il personaggio può cambiare l'oppositore bersagliato da questo incantesimo utilizzando un'azione di movimento.<br />Quando il soggetto di Mano Disruptiva di Bigby tenta di formulare un incantesimo, la mano lo colpisce.<br />Questo attacco non infligge danno, ma costringe il soggetto a effettuare una prova di Concentrazione con una CD pari alla CD del tiro salvezza di questo incantesimo.<br />Se il soggetto fallisce la prova, il colpo della mano rovina il suo tentativo di formulazione.<br />La mano è lunga circa 30 cm.<br />Ha punti ferita pari alla metà dei punti ferita normali totali dell'incantatore, e la sua CA è 20 (+4 taglia, +6 naturale).<br />Effettua tiri salvezza utilizzando i bonus totali ai tiri salvezza dell'incantatore e subisce danni da incantesimi e attacchi normalmente.<br />Componente materiale: Un guanto morbido.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
+    "translation_date": "2026-12-07",
     "reviewed": false,
     "review_flags": [
       "desc_html: seconda_persona (Effettua)"
@@ -2060,11 +2042,11 @@
   {
     "slug": "bigbys-helpful-hand",
     "name": "Mano Utile di Bigby",
-    "desc_html": "<p>Un costrutto magico a forma di mano appare accanto al personaggio.<br />Le sue dita si aprono verso il personaggio, in attesa che gli venga consegnato un oggetto.<br />Questo incantesimo crea una mano di forza magica che tiene oggetti per il personaggio, lo aiuta a completare compiti lunghi e complessi, e lo assiste in altro modo.<br />L'incantesimo concede un bonus di competenza di +2 alle prove di Artigianato, Disattivare Congegni e Scassinare Serrature per la durata dell'incantesimo.<br />Può tenere un singolo oggetto dal peso fino a 10 kg.<br />Il personaggio può afferrare l'oggetto trasportato dalla mano o porre un oggetto nella sua presa con un'azione veloce.<br />La mano rimane nel quadrato del personaggio in ogni momento.<br />Essa segue la sua velocità, e il personaggio può portare con sé la mano e l'oggetto se utilizza porta dimensionale, teleporto e incantesimi simili.<br />Il personaggio non può ordinare alla mano di allontanarsi da lui.<br />Se il personaggio viene separato dalla mano, l'incantesimo termina immediatamente.<br />La mano è lunga circa 30 cm.<br />Ha punti ferita pari alla metà dei punti ferita normali completi del personaggio, e la sua CA è 20 (+4 taglia, +6 naturale).<br />Effettua tiri salvezza utilizzando i bonus totali ai tiri salvezza del personaggio e subisce danni da incantesimi e attacchi normalmente.<br />Focus: Un guanto morbido.</p>",
+    "desc_html": "<p>Un costrutto magico a forma di mano appare accanto al personaggio.<br />Le sue dita si aprono verso di lui, aspettando che gli consegni un oggetto.<br />Questo incantesimo crea una mano di forza magica che regge oggetti per il personaggio, lo aiuta a completare compiti lunghi e complessi, e lo assiste in altro modo.<br />L'incantesimo concede un bonus di competenza di +2 alle prove di Artigianato, Disattivare Congegni e Scassinare Serrature per la durata dell'incantesimo.<br />Può reggere un singolo oggetto che pesi fino a 10 kg.<br />Il personaggio può afferrare l'oggetto trasportato dalla mano o porre un oggetto nella sua presa come azione veloce.<br />La mano rimane nel quadrato del personaggio in ogni momento.<br />Essa eguaglia la sua velocità, e il personaggio può portare con sé la mano e l'oggetto se utilizza porta dimensionale, teleporto e incantesimi simili.<br />Il personaggio non può ordinare alla mano di allontanarsi da lui.<br />Se il personaggio viene separato dalla mano, l'incantesimo termina immediatamente.<br />La mano è lunga circa 30 cm.<br />Ha punti ferita pari alla metà dei punti ferita normali completi del personaggio, e la sua CA è 20 (+4 taglia, +6 naturale).<br />Effettua i tiri salvezza utilizzando i bonus totali ai tiri salvezza del personaggio e subisce danno da incantesimi e attacchi normalmente.<br />Componente materiale: un guanto morbido.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
+    "translation_date": "2026-12-07",
     "reviewed": false,
     "review_flags": [
       "desc_html: seconda_persona (Effettua)"
@@ -2103,11 +2085,11 @@
   {
     "slug": "bigbys-warding-hand",
     "name": "Mano Protettiva di Bigby",
-    "desc_html": "<p>Una mano umana spettrale appare dal nulla.<br />Essa spinge il bersaglio, costringendolo a tornare indietro mentre tenta di muoversi.<br />Questo incantesimo crea una mano di pura forza che ostacola la capacità di movimento del soggetto.<br />L'incantatore designa un bersaglio quando lancia questo incantesimo.<br />È possibile cambiare il bersaglio dell'incantesimo utilizzando un'Azione di Movimento.<br />Questo incantesimo non ha effetto su creature di taglia Enorme o superiore.<br />Se il bersaglio dell'incantesimo tenta di muoversi, deve effettuare una prova di Forza (CD 12 + il proprio Modificatore di Caratteristica chiave).<br />Se la prova fallisce, la creatura si muove a metà velocità.<br />Il bersaglio deve effettuare una nuova prova ogni round per superare la forza ostacolante della mano.<br />La mano è lunga circa 30 cm.<br />Ha Punti Ferita pari alla metà dei Punti Ferita normali completi dell'incantatore, e la sua CA è 20 (+4 taglia, +6 naturale).<br />Effettua i tiri salvezza utilizzando i bonus totali ai tiri salvezza dell'incantatore e subisce Danni da incantesimi e attacchi normalmente.<br />Focus: Un guanto morbido.</p>",
+    "desc_html": "<p>Una mano umana spettrale appare dal nulla.<br />Essa spinge il bersaglio, costringendolo a tornare indietro mentre tenta di muoversi.<br />Questo Incantesimo crea una mano di pura forza che ostacola la capacità del soggetto di muoversi.<br />L'incantatore designa un bersaglio quando lancia questo Incantesimo.<br />Il personaggio può cambiare il bersaglio dell'Incantesimo utilizzando un'Azione di Movimento.<br />Questo Incantesimo non ha effetto su creature di taglia Enorme o superiore.<br />Se il bersaglio dell'Incantesimo tenta di muoversi, deve effettuare una prova di Forza (CD 12 + il Modificatore di Caratteristica chiave dell'incantatore).<br />Se la prova fallisce, la creatura si muove a metà velocità.<br />Il bersaglio deve effettuare una nuova prova ogni round per superare la forza ostacolante della mano.<br />La mano è lunga circa 30 cm.<br />Ha Punti Ferita pari alla metà dei Punti Ferita normali totali dell'incantatore, e la sua CA è 20 (+4 taglia, +6 naturale).<br />Effettua tiri salvezza utilizzando i bonus totali ai tiri salvezza dell'incantatore e subisce Danno da Incantesimi e attacchi normalmente.<br />Componente materiale: Un guanto morbido.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
+    "translation_date": "2026-12-07",
     "reviewed": false,
     "review_flags": [
       "desc_html: seconda_persona (Effettua)"
@@ -2309,28 +2291,22 @@
   {
     "slug": "blackwater-tentacle",
     "name": "Tentacolo d'Acqua Nera",
-    "desc_html": "<p>L'incantatore crea una massa di acqua nera a forma di tentacolo, tratta dalle fosse oceaniche più profonde, per attaccare un nemico secondo le direzioni date.<br />Il tentacolo appare in un punto specifico entro la gittata e non può spostarsi da quella posizione.<br />Attacca l'avversario designato una volta per ogni round, a partire dal round in cui l'incantesimo viene lanciato.<br />Ha una portata di 6 metri (sebbene non possa effettuare attacchi di opportunità).<br />Il suo bonus di Attacco è pari al Livello dell'incantatore più il Modificatore di Caratteristica normalmente usato per stabilire la CD del tiro salvezza (Saggezza per chierico o druido, Intelligenza per mago, Carisma per stregone).<br />Il tentacolo infligge 2d8 + Livello dell'incantatore (max.<br />+20) punti di Danno con un colpo riuscito.<br />Ogni creatura di taglia Grande o inferiore colpita da un tentacolo d'acqua nera deve superare un salvataggio di Tempra o acquisire un Livello Negativo.<br />Colpi multipli inflitti dallo stesso tentacolo sono cumulativi, ma i Livelli Negativi durano solo per la Durata dell'incantesimo.<br />Il tentacolo non fornisce mai né beneficia di un bonus di Fiancheggiamento.<br />Una volta che un tentacolo è stato diretto ad attaccare un nemico, continua a farlo finché l'incantesimo non viene reindirizzato verso un nuovo bersaglio (un'Azione di Movimento).<br />Il tentacolo ha 5 Punti Ferita per Livello dell'incantatore e una CA di 10 + Livello dell'incantatore.<br />Fallisce automaticamente tutti i salvataggi.<br />Se ridotto a 0 PF, il tentacolo viene distrutto.<br />Componente materiale: becco di calamaro in polvere e una singola ventosa essiccata di un tentacolo di kraken.</p>",
+    "desc_html": "<p>L'incantatore crea una massa di acqua nera a forma di tentacolo, attinta dalle fosse oceaniche più profonde, per attaccare un nemico secondo le direzioni date.<br />Il tentacolo appare in un punto particolare entro la gittata e non può spostarsi da quella posizione.<br />Attacca l'avversario designato una volta per ogni round, a partire dal round in cui l'incantesimo viene lanciato.<br />Ha una portata di 6 metri (sebbene non possa effettuare attacchi di opportunità).<br />Il suo bonus di Attacco è pari al Livello dell'incantatore più il Modificatore di Caratteristica normalmente utilizzato per stabilire la CD del tiro salvezza (Saggezza per il Chierico o il Druido, Intelligenza per il Mago, Carisma per lo Stregone).<br />Il tentacolo infligge 2d8 + Livello dell'incantatore (max.<br />+20) punti di Danno con un colpo riuscito.<br />Qualsiasi creatura di taglia Grande o inferiore colpita da un Tentacolo d'Acqua Nera deve superare un tiro salvezza sulla Tempra o acquisire un Livello Negativo.<br />Colpi multipli inflitti dallo stesso tentacolo sono cumulativi, ma i Livelli Negativi durano solo per la Durata dell'incantesimo.<br />Il tentacolo non fornisce mai né beneficia di un bonus di Fiancheggiamento.<br />Una volta che un tentacolo è stato indirizzato ad attaccare un nemico, continua a farlo finché l'incantesimo non viene reindirizzato verso un nuovo bersaglio (un'Azione di Movimento).<br />Il tentacolo ha 5 Punti Ferita per Livello dell'incantatore e una CA di 10 + Livello dell'incantatore.<br />Fallisce automaticamente tutti i tiri salvezza.<br />Se ridotto a 0 PF, il tentacolo viene distrutto.<br />Componente Materiale: Becco di calamaro in polvere e una singola ventosa essiccata proveniente dal tentacolo di un kraken.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (un salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "blade-brothers",
     "name": "Fratelli di Spada",
-    "desc_html": "<p>L'incantatore allunga la mano e tocca due creature, e un legame scintillante di luce multicolore si forma brevemente tra di esse.<br />Una volta durante la Durata di questo Incantesimo, quando uno dei soggetti dell'Incantesimo tenta un Tiro Salvezza, entrambi i destinatari possono tirare e applicare il risultato più favorevole.<br />Nel tirare, ogni soggetto usa il proprio bonus e i propri modificatori di salvataggio.<br />Se entrambi i Tiri Salvezza falliscono, entrambe le creature subiscono le conseguenze di un salvataggio fallito, anche se l'effetto che ha causato il Tiro Salvezza ha colpito solo uno dei soggetti.<br />Se le creature colpite si allontanano l'una dall'altra per più di 36 metri dopo che l'Incantesimo è stato lanciato, l'effetto termina.</p>",
+    "desc_html": "<p>Il personaggio allunga la mano e tocca due creature, e un legame scintillante di luce multicolore si forma brevemente tra loro.<br />Una volta durante la Durata di questo Incantesimo, quando uno dei soggetti dell'Incantesimo tenta un Tiro Salvezza, entrambi i destinatari possono tirare e applicare il risultato più favorevole.<br />Nel tirare, ogni soggetto usa il proprio bonus al tiro salvezza e i propri modificatori al tiro salvezza.<br />Se entrambi i tiri salvezza falliscono, entrambe le creature subiscono le conseguenze di un Tiro Salvezza fallito, anche se l'effetto che ha causato il tiro salvezza ha colpito solo uno dei soggetti.<br />Se le creature colpite si allontanano l'una dall'altra per più di 36 metri dopo che l'Incantesimo è stato lanciato, l'effetto termina.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (un salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "blade-of-blood",
@@ -3204,15 +3180,12 @@
   },
   {
     "slug": "burning-blood",
-    "desc_html": "<p>L'incantatore contamina il sangue di una creatura vivente con un'infusione calda e corrosiva, infliggendo 1d8 punti di danno da acido e 1d8 punti di danno da fuoco per round.<br />Il soggetto può tentare un tiro salvezza di Tempra ogni round per negare il danno, ma un salvataggio riuscito non impedisce il danno nei round futuri.<br />Il dolore bruciante limita il soggetto a una singola Azione di Movimento in qualsiasi round in cui fallisce il suo tiro salvezza di Tempra.<br />Il Sangue Bruciante non influisce su creature di tipo costrutto, elementale, melma, pianta o non morto.<br />Componente materiale: Una goccia di sangue e un pizzico di salnitro.</p>",
+    "desc_html": "<p>Il personaggio contamina il sangue di una creatura vivente con un'infusione calda e corrosiva, infliggendo 1d8 punti di Danno da acido e 1d8 punti di Danno da fuoco per round.<br />Il soggetto può tentare un tiro salvezza sulla Tempra ogni round per negare il danno, ma un tiro salvezza riuscito non impedisce il danno nei round successivi.<br />Il dolore bruciante limita il soggetto a una singola Azione di Movimento in ogni round in cui fallisce il tiro salvezza sulla Tempra.<br />Sangue Bruciante non influenza creature di tipo Costrutto, Elementale, Melma, pianta o Non Morto.<br />Componente materiale: una goccia di sangue e un pizzico di salnitro.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (un salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "burning-brand",
@@ -3723,15 +3696,12 @@
   },
   {
     "slug": "channel-celestial",
-    "desc_html": "<p>L'incantatore invita una creatura celestiale a occupare il proprio corpo, come descritto nella sezione relativa a Incanalare Celestiale nel Capitolo 2.<br />Il celestiale deve essere presente quando l'incantatore lancia l'incantesimo, deve essere consenziente e non può avere più di 12 DV.<br />Non è necessario che possieda la capacità simile a un incantesimo innato di incanalare il proprio potere attraverso i mortali; questo incantesimo conferisce tale capacità al celestiale.<br />Se l'incantatore incanala un celestiale che è stato evocato sul Piano Materiale tramite un incantesimo di evocare mostri o simile, l'incanalamento termina quando termina la durata dell'incantesimo di evocazione, indipendentemente da qualsiasi durata residua dell'incantesimo incanalare celestiale.<br />Componente di Astinenza: L'incantatore deve astenersi dall'uso di intossicanti e stimolanti per 24 ore prima di lanciare questo incantesimo.<br />L'incantatore non deve essere il soggetto di alcun altro incantesimo nel momento in cui lancia questo incantesimo.<br />L'incantatore non deve soffrire di alcun danno alle caratteristiche, risucchio di caratteristica o risucchio di energia nel momento in cui lancia questo incantesimo, inclusi gli effetti di qualsiasi incantesimo di santificazione lanciato precedentemente.<br />Sacrificio: 1d3 punti di danno alla Forza e alla Destrezza.</p>",
+    "desc_html": "<p>Il personaggio invita una creatura celeste a occupare il proprio corpo, come descritto nella sezione sull'Incanalamento Celeste nel Capitolo 2.<br />Il celeste deve essere presente quando l'incantatore lancia l'incantesimo, deve essere consenziente e non può avere più di 12 DV.<br />Non è necessario che possieda la Capacità Magica innata di incanalare il proprio potere attraverso i mortali; questo incantesimo conferisce tale capacità al celeste.<br />Se l'incantatore incanala un celeste che è stato evocato sul Piano Materiale tramite un incantesimo evoca mostri o simile, l'incanalamento termina quando termina la durata dell'incantesimo di evocazione, a prescindere da qualsiasi durata rimanente dell'incantesimo incanalare celestiale.<br />Componente di Astinenza: Il personaggio deve astenersi da intossicanti e stimolanti per 24 ore prima di lanciare questo incantesimo.<br />Il personaggio non deve essere il soggetto di alcun altro incantesimo nel momento in cui lancia questo incantesimo.<br />Il personaggio non deve soffrire di alcun Danno alle Caratteristiche, Risucchio di Caratteristica o Risucchio di Energia nel momento in cui lancia questo incantesimo, inclusi gli effetti di qualsiasi incantesimo santificato lanciato precedentemente.<br />Sacrificio: 1d3 punti di Danno alla Forza e alla Destrezza.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (Spell-Like Ability = Capacità Magica)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "channel-greater-celestial",
@@ -3755,11 +3725,11 @@
   {
     "slug": "channel-the-mishtai",
     "name": "Canalizzare il Mishtai",
-    "desc_html": "<p>L'incantatore invita l'energia spirituale di un mishtai scomparso da tempo (vedi le descrizioni delle razze rilkan e skarn nel Capitolo 1) a condividere un corpo vivente.<br />Il potenziale ospite deve avere un'Intelligenza, una Saggezza e un Carisma di almeno 5.<br />Il mishtai che l'incantatore canalizza proviene da un'epoca particolare dei millenni di antica storia mishtai, e possiede un grado particolare nell'altamente ordinata società mishtai.<br />Il mishtai aiuta o ostacola, ma non controlla il soggetto.<br />Tira 1d6 e consulta la tabella sottostante per determinare la natura del mishtai che condivide il corpo del soggetto e i suoi effetti su di esso (se il soggetto è uno skarn o un rilkan, tira invece 1d10).<br />Essentia: Ogni punto di essentia investito in questo incantesimo estende la Durata di 1 minuto.</p>",
+    "desc_html": "<p>L'incantatore invita l'energia spirituale di un mishtai scomparso da tempo (si vedano le descrizioni delle razze rilkan e skarn nel Capitolo 1) a condividere un corpo vivente.<br />Il potenziale ospite deve avere un'Intelligenza, una Saggezza e un Carisma di almeno 5.<br />Il mishtai incanalato proviene da un'era particolare dei millenni della storia antica dei mishtai, e possiede un grado particolare nella società mishtai, altamente ordinata.<br />Il mishtai aiuta o ostacola, ma non controlla il soggetto.<br />Tira 1d6 e consulta la tabella seguente per determinare la natura del mishtai che condivide il corpo del soggetto e i suoi effetti su di lui (se il soggetto è un skarn o un rilkan, tira invece 1d10).<br />Essentia: ogni punto di essentia investito in questo Incantesimo ne prolunga la Durata di 1 minuto.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
+    "translation_date": "2026-12-07",
     "reviewed": false,
     "review_flags": [
       "desc_html: seconda_persona (Tira)"
@@ -3850,11 +3820,11 @@
   },
   {
     "slug": "charm-person-mass",
-    "desc_html": "<p>Questo incantesimo funziona come charme su persone, eccetto che charme di massa colpisce un numero di creature i cui DV combinati non superino il doppio del livello dell'incantatore, o almeno una creatura indipendentemente dai DV.<br />Se ci sono più bersagli potenziali di quanti l'incantatore possa colpire, questi vengono scelti uno alla volta finché non viene scelta una creatura con troppi DV.</p>",
+    "desc_html": "<p>Questo incantesimo funziona come Charme su Persone, eccetto che Mass Charm Person influenza un numero di creature i cui DV combinati non superano il doppio del livello del personaggio, o almeno una creatura a prescindere dai DV.<br />Se ci sono più bersagli potenziali di quanti il personaggio possa influenzare, questi sceglie i bersagli uno alla volta finché non sceglie una creatura con troppi DV.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
+    "translation_date": "2026-12-07",
     "reviewed": false,
     "review_flags": [
       "desc_html: termine_mancante (Mass Charm Person = Charme su Persone di Massa)"
@@ -3905,15 +3875,12 @@
   {
     "slug": "checkmates-light",
     "name": "Luce dello Scacco Matto",
-    "desc_html": "<p><em>L'incantatore intona il nome della propria divinità e l'arma toccata emette un ronzio armonico prima di illuminarsi di un rassicurante bagliore rosso.</em></p>\n<p>L'incantatore imbuyisce l'arma toccata con un bonus di potenziamento di +1 ogni tre livelli dell'incantatore (massimo +5 al 15° livello), e l'arma è considerata di allineamento legale ai fini del superamento della Riduzione del Danno. Inoltre, è possibile far sì che emetta un bagliore rosso luminoso quanto una torcia. Qualsiasi creatura all'interno del raggio della sua illuminazione chiara (6 metri) riceve un bonus al morale di +1 alle prove di salvataggio contro gli effetti di paura.</p>\n<p>Se l'arma sfugge alla presa, l'effetto dell'Incantesimo viene soppresso finché l'incantatore o un altro fedele della propria divinità non la raccolga. Il tempo che trascorre mentre gli effetti dell'Incantesimo sono soppressi viene conteggiato nella Durata dell'Incantesimo.</p>",
+    "desc_html": "<p><em>L'incantatore intona il nome della propria divinità e l'arma toccata emette un ronzio armonico prima di illuminarsi di un rassicurante bagliore rosso.</em></p>\n<p>L'incantatore imbuyisce l'arma toccata con un bonus di potenziamento +1 per ogni tre livelli dell'incantatore (massimo +5 al 15° livello), e l'arma è considerata di allineamento legale ai fini del superamento della Riduzione del Danno. In aggiunta, è possibile far sì che l'arma emetta un bagliore rosso luminoso quanto una torcia. Ogni creatura entro il raggio della sua illuminazione chiara (6 metri) riceve un bonus di morale +1 ai tiri salvezza contro gli effetti di paura.</p>\n<p>Se l'arma sfugge dalla presa, l'effetto dell'incantesimo è soppresso finché l'incantatore o un altro fedele della sua divinità non la raccolga. Il tempo che trascorre mentre gli effetti dell'incantesimo sono soppressi viene contato nella Durata dell'incantesimo.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (prove di salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "child-of-shadow",
@@ -4983,15 +4950,12 @@
   {
     "slug": "corona-of-cold",
     "name": "Corona di Freddo",
-    "desc_html": "<p><em>Mentre l'incantatore completa l'incantesimo, sente le proprie estremità diventare gelide, intorpidite e lente. La sensazione svanisce mentre il freddo defluisce dal corpo verso l'aria circostante, facendo sì che il respiro emerga come sbuffi bianchi nell'aria ora gelida.</em></p>\n<p>Il personaggio è circondato da un'aura protettiva di freddo che infligge anche danno agli altri entro il suo raggio. Il personaggio ottiene resistenza al fuoco 10.</p>\n<p>A partire dal round in cui viene lanciato l'incantesimo, <em>corona di freddo</em> infligge inoltre 1d12 punti di danno da freddo ogni round all'inizio del turno del personaggio a tutte le altre creature all'interno dell'area. Un salvataggio riuscito impedisce il danno causato dall'incantesimo in quel round, ma non impedisce il danno nei round successivi. Le creature danneggiate dall'incantesimo tremano incontrollatamente, subendo una penalità di &#8212;2 alla loro Forza e Destrezza e muovendosi a metà velocità per tutto il tempo in cui rimangono nell'area; queste penalità non si cumulano con round di danno consecutivi o incantesimi di <em>corona di freddo</em> aggiuntivi.</p>",
+    "desc_html": "<p><em>Mentre l'incantatore completa l'incantesimo, sente le proprie estremità diventare gelide, intorpidite e lente. La sensazione svanisce mentre il freddo si drena dal corpo nell'aria circostante, facendo sì che il respiro emerga come sbuffi bianchi nell'aria ora gelida.</em></p>\n<p>Il personaggio è circondato da un'aura protettiva di freddo che causa anche danno ad altri entro il suo raggio. Il personaggio ottiene resistenza al fuoco 10.</p>\n<p>A partire dal turno in cui l'incantatore lancia l'incantesimo, <em>corona di freddo</em> infligge inoltre 1d12 punti di danno da freddo ogni turno all'inizio del proprio turno a tutte le altre creature nell'area. Un tiro salvezza riuscito evita il danno causato dall'incantesimo in quel turno, ma non evita il danno nei turni successivi. Le creature colpite dal danno dell'incantesimo tremano incontrollatamente, subendo una penalità di &#8212;2 alla loro Forza e Destrezza e muovendosi a metà velocità per quanto rimangono nell'area; queste penalità non si cumulano con turni consecutivi di danno o incantesimi <em>corona di freddo</em> aggiuntivi.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (Un salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "corporeal-instability",
@@ -5798,15 +5762,12 @@
   {
     "slug": "daunting-strike",
     "name": "Colpo Intimidatorio",
-    "desc_html": "<p><em>Il personaggio attacca il nemico con un colpo travolgente, abbattendo scudo e armatura per squarciare la sua carne. Questa dimostrazione di potenza bruta lo costringe a indietreggiare, con il terrore negli occhi.</em></p>\n<p>Come parte di questa manovra, l'incantatore effettua un attacco di mischia contro un avversario che minaccia. Se l'attacco colpisce, il nemico deve effettuare un salvataggio della Volontà con una CD pari al danno inflitto o diventare scosso per 1 minuto.</p>",
+    "desc_html": "<p><em>Il personaggio attacca il suo nemico con un colpo travolgente, sfondando lo scudo e l'armatura per squarciare la sua carne. Questa dimostrazione di potenza bruta lo costringe a inciampare all'indietro, con il terrore negli occhi.</em></p>\n<p>Come parte di questa manovra, il personaggio effettua un Attacco di Mischia contro un oppositore che minaccia. Se l'Attacco colpisce, il nemico deve effettuare un tiro salvezza sulla Volontà con una CD pari al Danno inflitto o diventare Scosso per 1 minuto.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (un salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "dawn",
@@ -5880,15 +5841,12 @@
   {
     "slug": "deadly-lahar",
     "name": "Lahar Mortale",
-    "desc_html": "<p>Un torrente impetuoso di roccia liquida erompe dal terreno, travolgendo i nemici.<br />L'incantatore crea una frana liquida di materiale vulcanico incandescente.<br />Tutte le creature nell'area dell'incantesimo subiscono 10d6 punti di danno da fuoco.<br />Inoltre, tali creature vengono ricoperte da uno spesso strato della sostanza viscosa, che le rallenta (come l'incantesimo lentezza) per i successivi 3 round e infligge ulteriori 5d6 punti di danno da fuoco per round.<br />Un successfulo salvataggio sui Riflessi riduce il danno iniziale della metà e previene l'effetto di rallentamento e il danno aggiuntivo.</p>",
+    "desc_html": "<p>Un torrente impetuoso di roccia liquida erompe dal terreno, travolgendo i nemici.<br />Il personaggio crea una frana liquida di materiale vulcanico fuso.<br />Tutte le creature nell'area dell'incantesimo subiscono 10d6 punti di danno da fuoco.<br />Inoltre, tali creature vengono rivestite da uno spesso strato della sostanza viscosa, venendo rallentate (come l'incantesimo rallentamento) per i successivi 3 round e subendo ulteriori 5d6 punti di danno da fuoco per round.<br />Un tiro salvezza sui Riflessi superato dimezza il danno iniziale e impedisce l'effetto di rallentamento e il danno aggiuntivo.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (salvataggio sui Riflessi (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "deadly-sunstroke",
@@ -5970,15 +5928,12 @@
   {
     "slug": "death-from-above",
     "name": "Morte dall'Alto",
-    "desc_html": "<p><em>Con un grido di guerra, il personaggio balza in aria e solleva l'arma ben alta sopra la testa. Mentre scende in arco, il proprio peso e lo slancio conferiscono una forza devastante all'Attacco.</em></p>\n<p>Come un fulmine, il personaggio si abbatte sul nemico dall'alto. Balza sull'avversario e lo schiaccia contro il terreno. L'impatto dell'Attacco conferisce una forza extra, permettendo di infliggere un colpo letale.</p>\n<p>Per usare questa manovra, il personaggio deve essere adiacente a un nemico. Come parte di questa manovra, tenta una prova di Saltare con CD 20. Se questa prova ha successo, il personaggio può effettuare un singolo Attacco di Mischia contro un avversario che era adiacente all'inizio della manovra. Questo Attacco avviene in aria mentre il personaggio sovrasta l'avversario, sempre come parte della manovra. L'Attacco infligge 4d6 punti Danno extra, e l'avversario è considerato Colto alla Sprovvista contro questo Attacco. Successivamente, il personaggio atterra in qualsiasi casella adiacente al bersaglio di questo Attacco, a una distanza non superiore a 6 metri dalla posizione iniziale.</p>\n<p>Se la prova di Saltare fallisce, il personaggio rimane nell'ultima casella occupata prima della prova di Saltare e può effettuare un singolo Attacco normalmente. La manovra è comunque considerata esaurita.</p>",
+    "desc_html": "<p><em>Con un Urlo di Guerra, il personaggio balza in aria e solleva l'arma ben alta sopra la testa. Mentre scende in arco, il proprio peso e lo slancio conferiscono una forza devastante al proprio Attacco.</em></p>\n<p>Come un fulmine, il personaggio si scaglia sul nemico dall'alto. Balza sull'avversario e lo schiaccia al suolo. L'impatto del proprio Attacco conferisce una forza extra, permettendo di infliggere un colpo letale.</p>\n<p>Per utilizzare questa manovra, il personaggio deve essere adiacente a un nemico. Come parte di questa manovra, il personaggio effettua una prova di Saltare con CD 20. Se questa prova ha successo, il personaggio può effettuare un singolo Attacco in Mischia contro un avversario che era adiacente a lui all'inizio della manovra. Questo Attacco avviene in aria mentre il personaggio sorvola l'avversario, sempre come parte della manovra. Il proprio Attacco infligge 4d6 punti di Danno extra, e l'avversario è considerato Colto alla Sprovvista contro questo Attacco. Il personaggio atterra quindi in qualsiasi quadretto adiacente al bersaglio di questo Attacco, purché non sia a più di 6 metri dalla posizione di partenza.</p>\n<p>Se la prova di Saltare fallisce, il personaggio rimane nell'ultimo quadretto occupato prima della prova di Saltare e può effettuare un singolo Attacco normalmente. La manovra è comunque considerata esaurita.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (War Cry = Urlo di Guerra)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "death-grimace",
@@ -6051,15 +6006,12 @@
   {
     "slug": "deaths-call",
     "name": "Richiamo della Morte",
-    "desc_html": "<p>L'incantatore rilascia un urlo che gela l'aria con energia mortale.<br />Tutte le creature viventi nell'area (tranne l'incantatore) subiscono 1 punto di Danno per Livello dell'incantatore (massimo 5) e diventano Affaticate.<br />Un successful salvataggio di Tempra nega l'affaticamento.<br />Qualsiasi Sciame nell'area del richiamo della morte subisce invece 1d4 punti di Danno per Livello dell'incantatore (massimo 5d4) e diventa Affaticato (un salvataggio di Tempra nega l'affaticamento).<br />Questo sostituisce il normale +50% di Danno inflitto a uno Sciame da un Incantesimo ad area.</p>",
+    "desc_html": "<p>L'incantatore rilascia un urlo che gela l'aria con energia mortale.<br />Tutte le creature viventi all'interno dell'area (eccetto l'incantatore) subiscono 1 punto di Danno per Livello dell'incantatore (massimo 5) e diventano Affaticate.<br />Un tiro salvezza sulla Tempra superato nega l'Affaticamento.<br />Qualsiasi Sciame nell'area di Richiamo della Morte subisce invece 1d4 punti di Danno per Livello dell'incantatore (massimo 5d4) e diventa Affaticato (un tiro salvezza sulla Tempra nega l'Affaticamento).<br />Questo sostituisce il normale +50% di Danno inflitto a uno Sciame da un Incantesimo d'area.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (salvataggio di Tempra (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "deathsight",
@@ -6328,15 +6280,12 @@
   {
     "slug": "desert-diversion",
     "name": "Diversione Desertica",
-    "desc_html": "<p>Un raggio grigio striato di rosso scatta dalla mano tesa dell'incantatore.<br />È necessario effettuare un Attacco di Contatto a Distanza per colpire il bersaglio.<br />Il bersaglio colpito viene coperto da un campo rosso scintillante che usurpa alcune forme di viaggio planare.<br />Le forme di viaggio prese il sopravvento da diversione desertica includono porta dimensionale, transizione eterea, eterealità, porta, teletrasporto maggiore,<br />spostamento planare, camminare nelle ombre, teletrasporto, teletrasporto degli oggetti, cerchio di teletrasporto, e incantesimi e capacità simili a incantesimi simili.<br />Se il soggetto di diversione desertica lancia uno degli incantesimi sopra citati, lui e coloro che viaggiano con lui (o chiunque utilizzi la porta o il cerchio di teletrasporto) vengono deviati.<br />Questo incantesimo può essere lanciato anche su una porta o un cerchio di teletrasporto,<br />deviando successivamente tutti coloro che utilizzano l'incantesimo colpito per la Durata di diversione desertica.<br />I soggetti vengono deviati verso un luogo desolato, scelto dall'incantatore o determinato casualmente.<br />Finché diversione desertica non termina o viene dissipata, i soggetti dell'incantesimo non possono usare nessuno degli incantesimi sopra menzionati per viaggiare fuori dall'area.<br />Se ci provano, l'esecuzione dell'incantesimo semplicemente li riporta nello stesso punto nel mezzo della landa desolata.<br />Quando la Durata scade, la diversione termina e i soggetti tornano al loro punto di origine.</p>",
+    "desc_html": "<p>Un raggio grigio screziato di rosso scatta dalla mano tesa dell'incantatore.<br />È necessario effettuare un Attacco di Contatto a Distanza per colpire il bersaglio.<br />Un bersaglio colpito viene coperto da un campo rosso scintillante che usurpa alcune forme di viaggio planare.<br />Le forme di viaggio prese al controllo da diversione desertica includono Porta Dimensionale, Transizione Eterea, eterealità, porta, Teletrasporto Superiore,<br />Spostamento Planare, Camminare nelle Ombre, teletrasporto, Teletrasporto degli Oggetti, Cerchio di Teletrasporto, e Incantesimi e capacità simili a incantesimi.<br />Se il soggetto di diversione desertica lancia uno degli Incantesimi sopra citati, egli e coloro che viaggiano con lui (o chiunque utilizzi la porta o il Cerchio di Teletrasporto) vengono deviati.<br />Questo Incantesimo può essere lanciato anche su una porta o un Cerchio di Teletrasporto,<br />deviando in seguito chiunque utilizzi l'incantesimo colpito per la Durata di diversione desertica.<br />I soggetti vengono deviati verso una zona desolata, scelta dall'incantatore o determinata casualmente.<br />Finché diversione desertica non termina o viene dissipata, i soggetti dell'incantesimo non possono usare nessuno degli Incantesimi sopra menzionati per viaggiare fuori dall'area.<br />Se ci provano, l'incantesimo li riporta semplicemente nello stesso punto nel mezzo della desolazione.<br />Quando la Durata scade, la diversione termina e i soggetti tornano al loro punto di origine.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (Greater Teleport = Teletrasporto Superiore)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "desert-tempest",
@@ -6799,15 +6748,12 @@
   {
     "slug": "dirge",
     "name": "Canto Funebre",
-    "desc_html": "<p><em>Mentre l'incantatore canta, teschii spettrali traslucidi fluttuano verso il basso dal cielo come neve che cade.</em></p>\n<p>Il canto attira le energie della morte e della distruzione sui nemici. Ogni round, ogni nemico nell'<br />area subisce 2 punti di danno a Forza e Destrezza. I soggetti possono tentare un tiro salvezza sulla Tempra ogni round per negare il danno, ma un salvataggio riuscito non previene il danno nei round futuri.</p>",
+    "desc_html": "<p><em>Mentre il personaggio canta, teschi spettrali traslucidi fluttuano giù dal cielo come neve che cade.</em></p>\n<p>Il canto del personaggio attira le energie della morte e della distruzione sui suoi nemici. Ogni round, ogni nemico nell'<br />area subisce 2 punti di Danno alla Forza e alla Destrezza. I soggetti possono tentare un tiro salvezza sulla Tempra ogni round per negare il danno, ma un tiro salvezza riuscito non impedisce il danno nei round futuri.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (un salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "disarming-strike",
@@ -7407,15 +7353,12 @@
   {
     "slug": "downdraft",
     "name": "Corrente Discendente",
-    "desc_html": "<p><em>Lasciando cadere a terra la piccola scultura che il personaggio tiene in mano, la schiaccia con il piede mentre recita le ultime parole dell'incantesimo. In lontananza, si vede una colonna d'aria diventare di un grigio nebuloso. La colonna d'aria poi si scaglia verso il suolo, e si ode un lontano fruscio.</em></p>\n<p><em>Corrente Discendente</em> scaglia una colonna di aria turbolenta verso la terra. Le creature volanti colte nell'area di una corrente discendente devono superare un salvataggio sui Riflessi o precipitare immediatamente fino a 30 metri dritto verso il basso, subendo danni da caduta (1d6 punti di danno per ogni 3 metri caduti) se la corrente discendente le costringe a colpire il suolo o a urtare un oggetto. Coloro che superano il salvataggio sui Riflessi precipitano solo per 15 metri.</p>\n<p>Le creature che si trovano già a terra devono superare un salvataggio sui Riflessi o essere abbattute in posizione prona dall'incantesimo.</p>\n<p><em>Componente Materiale:</em> Una scultura di un uccello in legno di balsa, che viene schiacciata sotto il piede.</p>",
+    "desc_html": "<p><em>Lasciando cadere a terra la piccola scultura che tiene in mano, il personaggio la schiaccia con il piede mentre recita le ultime parole dell'incantesimo. In lontananza, vede una colonna d'aria diventare di un grigio nebuloso. La colonna d'aria poi si abbatte verso il suolo, e si ode un lontano fruscio.</em></p>\n<p><em>Corrente Discendente</em> invia una colonna d'aria turbolenta che precipita verso la terra. Le creature volanti colpite nell'area di una corrente discendente devono superare un tiro salvezza sui Riflessi o precipitare immediatamente fino a 30 metri dritto verso il basso, subendo danni da caduta (1d6 punti di danno per ogni 3 metri caduti) se la corrente discendente le fa colpire il suolo o collidere con un oggetto. Coloro che superano il tiro salvezza sui Riflessi precipitano solo di 15 metri.</p>\n<p>Le creature che si trovano già a terra devono superare un tiro salvezza sui Riflessi o essere rese prono dall'incantesimo.</p>\n<p><em>Componente Materiale:</em> Una scultura di uccello in legno di balsa, che viene schiacciata sotto il piede.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (un salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "draconic-might",
@@ -7543,7 +7486,7 @@
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
+    "translation_date": "2026-12-07",
     "reviewed": false,
     "review_flags": [
       "desc_html: termine_errato (prove di salvataggio (tiro salvezza))"
@@ -8178,15 +8121,12 @@
   {
     "slug": "electric-orb",
     "name": "Sfera Elettrica",
-    "desc_html": "<p>Come <em>sfera di acido</em>, eccetto che la sfera elettrica infligge danno da elettricità.<br />Una creatura colpita direttamente subisce il danno della sfera, e il gioco di elettricità lascia i suoi equipaggiamenti metallici magnetizzati per 1 round.<br />Una creatura che indossa un'armatura metallica risulta effettivamente intralciata e subisce una penalità di -2 ai tiri di attacco e una penalità di -4 alla Destrezza effettiva.<br />Se le superfici che circondano la creatura sono metalliche, essa non può muoversi.<br />Altrimenti, si muove a metà velocità e non può correre o caricare.<br />Se la creatura tenta di lanciare un incantesimo, deve superare una prova di Concentrazione (CD 15) o perdere l'incantesimo.<br />Un successfulo salvataggio di Tempra dimezza il danno e annulla il magnetismo.</p>",
+    "desc_html": "<p>Come <em>Sfera di Acido</em>, eccetto che la Sfera Elettrica infligge Danno da Elettricità.<br />Una creatura colpita direttamente subisce il Danno della sfera, e il gioco di elettricità lascia i suoi equipaggiamenti metallici magnetizzati per 1 round.<br />Una creatura che indossa un'armatura di metallo è effettivamente Intralciata e subisce una penalità di -2 ai tiri di Attacco e una penalità di -4 alla Destrezza effettiva.<br />Se le superfici che circondano la creatura sono metalliche, essa non può muoversi.<br />In caso contrario, si muove a metà velocità e non può correre o caricare.<br />Se la creatura tenta di lanciare un Incantesimo, deve superare una prova di Concentrazione (CD 15) o perdere l'Incantesimo.<br />Un tiro salvezza sulla Tempra superato riduce il Danno della metà e annulla il magnetismo.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (salvataggio di Tempra (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "electric-orb-lesser",
@@ -8795,15 +8735,12 @@
   {
     "slug": "evacuation-rune",
     "name": "Runa di Evacuazione",
-    "desc_html": "<p>Nel momento in cui l'incantatore finisce di incidere questa runa insanguinata, il segno brilla per un istante e poi svanisce.<br />Anche se la runa è scomparsa, l'incantatore sente di poter tornare a essa semplicemente desiderandolo.<br />L'incantatore crea un segno magico verso cui può teleportarsi in qualsiasi momento.<br />Lanciando questo incantesimo e toccando una superficie o un oggetto inanimato, l'incantatore crea una runa invisibile simile a quella creata dall'incantesimo sigillo arcano (PH 201).<br />In qualsiasi momento durante la durata dell'incantesimo, l'incantatore può teleportarsi (come l'incantesimo teleport maggiore) verso il segno con un'azione veloce.<br />Questo pone fine alla durata dell'incantesimo.<br />Dopo essersi teleportati in questo modo, l'incantatore non può intraprendere altre azioni fino al proprio turno successivo.<br />Il segno creato da questo incantesimo può essere rilevato negli stessi modi in cui può essere rilevato un sigillo arcano invisibile.<br />L'incantatore non viene avvisato se il segno viene dissipato o se l'oggetto su cui è inciso viene distrutto.<br />Qualsiasi tentativo di teleportarsi verso un segno dissipato o distrutto richiede comunque un'azione veloce, ma fallisce.<br />Se la runa di evacuazione è stata creata su un oggetto trasportabile, tale oggetto può essere spostato da un'altra creatura.<br />L'incantatore non ha modo di sapere se il proprio segno sia stato spostato o dove si trovi e, teleportandosi nella sua posizione, è soggetto a qualsiasi condizione avversa.<br />Se il segno è stato spostato in un altro piano, ogni tentativo di teleportarsi verso di esso fallisce.<br />Se l'oggetto inciso con la runa di evacuazione viene spostato in un luogo troppo piccolo per permettere all'incantatore di apparire o è coperto da un corpo solido, l'incantatore subisce 1d6 punti di danno e viene spostato in uno spazio aperto casuale su una superficie adatta entro 30 metri dalla posizione prevista.<br />Se non vi è spazio libero entro 30 metri, l'incantatore subisce ulteriori 2d6 punti di danno e viene spostato in uno spazio libero entro 300 metri.<br />Se non vi è spazio libero entro 300 metri, l'incantatore subisce ulteriori 4d6 punti di danno e il tentativo di teleporto semplicemente fallisce.<br />Componente Materiale: il sangue di un gufo, un falco o un'aquila.</p>",
+    "desc_html": "<p>Mentre l'incantatore finisce di incidere questa runa insanguinata, il segno brilla per un istante e poi svanisce.<br />Anche se la runa è scomparsa, l'incantatore sente di poter tornare a essa semplicemente desiderandolo.<br />L'incantatore crea un segno magico presso il quale può teletrasportarsi in qualsiasi momento.<br />Lanciando questo incantesimo e toccando una superficie o un oggetto inanimato, l'incantatore crea una runa invisibile simile a quella creata dall'incantesimo Sigillo Arcano (PH 201).<br />In qualsiasi momento durante la Durata dell'incantesimo, l'incantatore può teletrasportarsi (come l'incantesimo teletrasporto superiore) verso il segno come Azione Veloce.<br />Ciò pone fine alla Durata dell'incantesimo.<br />Dopo essersi teletrasportato in questo modo, l'incantatore non può compiere altre azioni fino al proprio turno successivo.<br />Il segno creato da questo incantesimo può essere rilevato negli stessi modi in cui può essere rilevato un Sigillo Arcano invisibile.<br />L'incantatore non viene avvisato se il segno viene dissipato o se l'oggetto su cui è inscritto viene distrutto.<br />Qualsiasi tentativo di teletrasportarsi verso un segno dissipato o distrutto richiede comunque un'Azione Veloce, ma fallisce.<br />Se l'incantatore ha creato la Runa di Evacuazione su un oggetto trasportabile, tale oggetto può essere spostato da un'altra creatura.<br />L'incantatore non ha modo di sapere se il proprio segno è stato spostato o dove si trovi e, teletrasportandosi nella sua posizione, è soggetto a qualsiasi condizione avversa.<br />Se il segno è stato spostato in un altro piano, ogni tentativo di teletrasportarsi verso di esso fallisce.<br />Se l'oggetto inscritto con la Runa di Evacuazione viene spostato in un luogo troppo piccolo per permettere all'incantatore di apparire o è altrimenti coperto da un corpo solido, l'incantatore subisce 1d6 punti di Danno ed è spostato in uno spazio aperto casuale su una superficie adatta entro 30 metri dalla posizione prevista.<br />Se non c'è spazio libero entro 30 metri, l'incantatore subisce ulteriori 2d6 punti di Danno ed è spostato in uno spazio libero entro 300 metri.<br />Se non c'è spazio libero entro 300 metri, l'incantatore subisce ulteriori 4d6 punti di Danno e il tentativo di teletrasporto semplicemente fallisce.<br />Componente Materiale: Il sangue di un gufo, un falco o un'aquila.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (Greater Teleport = Teletrasporto Superiore)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "evards-menacing-tentacles",
@@ -9187,7 +9124,7 @@
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
+    "translation_date": "2026-12-07",
     "reviewed": false,
     "review_flags": [
       "desc_html: termine_mancante (Greater Teleport = Teletrasporto Superiore)"
@@ -9517,15 +9454,12 @@
   },
   {
     "slug": "fimbulwinter",
-    "desc_html": "<p>L'incantatore cambia il tempo in uno stato di inverno permanente, o rafforza le condizioni invernali già presenti. Sono necessari 10 minuti per lanciare l'incantesimo e altri 10 minuti affinché gli effetti si manifestino. Le condizioni meteorologiche naturali attuali sono determinate dal DM. Successivamente, l'incantatore sceglie quali condizioni invernali desidera manifestare; l'intensità dell'inverno dipende dal clima esistente e dalla stagione dell'area.</p>\n<p>Il vento quotidiano e le nevicate durante un fimbulwinter sono determinati utilizzando la tabella sottostante. Aggiungi +8 al tiro quando l'incantesimo è lanciato durante l'inverno, +4 in primavera o autunno, -2 in estate, +2 per un clima freddo, -2 per un clima temperato, e -6 per un clima caldo. Effettua tiri separati per il vento e la neve. La neve e il vento indicati sono i massimi possibili per la giornata; a discrezione dell'incantatore, il vento o la neve possono essere inferiori.</p>",
+    "desc_html": "<p>L'incantatore cambia il clima in uno stato di inverno permanente, o rafforza le condizioni invernali già presenti. Sono necessari 10 minuti per lanciare l'incantesimo e altri 10 minuti affinché gli effetti si manifestino. Le condizioni meteorologiche naturali attuali sono determinate dal DM. Il personaggio sceglie quindi quali condizioni invernali desidera manifestare; l'intensità dell'inverno dipende dal clima esistente e dalla stagione dell'area.</p>\n<p>Il vento e le precipitazioni nevose giornaliere durante un fimbulwinter sono determinati utilizzando la tabella seguente. Aggiungere +8 al tiro quando l'incantesimo è lanciato durante l'inverno, +4 in primavera o autunno, ?2 in estate, +2 per un clima freddo, ?2 per un clima temperato e ?6 per un clima caldo. Effettuare tiri separati per il vento e per la neve. La neve e il vento indicati sono i massimi possibili per la giornata; a discrezione dell'incantatore, il vento o la neve possono essere inferiori.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: seconda_persona (Aggiungi)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "find-temple",
@@ -10317,15 +10251,12 @@
   {
     "slug": "freeze",
     "name": "Congelamento",
-    "desc_html": "<p><em>Richiamando il potere divino, la mano dell'incantatore diventa fredda e insensibile mentre completa l'incantesimo. Un istante dopo, un sottile raggio blu striato di bianco scatta dalla mano tesa, lasciando una leggera nebbia nell'aria dove passa.</em></p>\n<p>È necessario che il personaggio riesca in un Attacco di Contatto a Distanza con il raggio per colpire un bersaglio. Un bersaglio colpito subisce 2d6 punti di Danno da freddo. Una creatura colpita deve superare un salvataggio sui Riflessi o essere racchiusa in un guscio di ghiaccio spesso 12,5 cm e rimanere immobilizzata (e quindi Indifesa). Una creatura racchiusa nel ghiaccio subisce 2d6 punti di Danno da freddo ogni round fino a quando non viene liberata. Un bersaglio racchiuso nel ghiaccio è consapevole e respira normalmente, ma non può parlare o muoversi se non per tentare di liberarsi effettuando una prova di Forza (vedi sotto). Può comunque eseguire azioni puramente mentali, come l'uso di una Capacità Magica. Un incantatore può lanciare un incantesimo senza componenti Verbale o Somatica a patto che l'incantesimo non richieda un focus o una componente materiale, oppure che la componente materiale, il focus o il Focus Divino siano già nella mano dell'incantatore.</p>\n<p>Il ghiaccio blocca la Linea di effetto. Una creatura alata non può battere le ali e cade. Un nuotatore non può nuotare, ma poiché il ghiaccio galleggia, il nuotatore racchiuso salirà in superficie e fluttuerà.</p>\n<p>Una prova di Forza CD 22 rompe il ghiaccio, liberando la creatura racchiusa. Creature diverse dal bersaglio possono anche attaccare il ghiaccio. Il ghiaccio ha Durezza 0 e 15 Punti Ferita. Quando la Durata dell'incantesimo scade, il ghiaccio si scioglie e la creatura racchiusa viene liberata. Il Danno che colpirebbe la creatura deve prima infliggere Danno sufficiente a distruggere il ghiaccio prima che la creatura subisca danni, e il Danno inflitto al ghiaccio viene sottratto dal Danno che sarebbe stato inflitto alla creatura.</p>",
+    "desc_html": "<p><em>Appellandosi al Potere Divino, la mano dell'incantatore diventa fredda e intorpidita mentre completa l'incantesimo. Un istante dopo, un sottile raggio blu striato di bianco scatta dalla mano tesa, lasciando una leggera nebbia nell'aria dove passa.</em></p>\n<p>Il personaggio deve riuscire in un Attacco di Contatto a Distanza con il raggio per colpire un bersaglio. Un bersaglio colpito subisce 2d6 punti di Danno da freddo. Una creatura colpita deve superare un tiro salvezza sui Riflessi o essere racchiusa in un guscio di ghiaccio spesso 12,5 cm ed essere immobilizzata (e quindi Indifesa). Una creatura racchiusa nel ghiaccio subisce 2d6 punti di Danno da freddo ogni round fino a quando non viene liberata. Un bersaglio racchiuso nel ghiaccio resta consapevole e respira normalmente, ma non può parlare né muoversi se non per tentare di fuggire effettuando una prova di Forza (vedi sotto). Può comunque eseguire azioni puramente mentali, come l'uso di una Capacità Magica. Un incantatore può lanciare un Incantesimo senza componenti Verbale o Somatica a patto che l'incantesimo non richieda un focus o una componente materiale, oppure che la componente materiale, il focus o il Focus Divino siano già nella mano dell'incantatore.</p>\n<p>Il ghiaccio blocca la Linea di effetto. Una creatura alata non può battere le ali e cade. Un nuotatore non può nuotare ma, poiché il ghiaccio galleggia, il nuotatore racchiuso salirà in superficie e fluttuerà.</p>\n<p>Una prova di Forza di CD 22 rompe il ghiaccio, liberando la creatura racchiusa. Creature diverse dal bersaglio possono anche attaccare il ghiaccio. Il ghiaccio ha Durezza 0 e 15 Punti Ferita. Quando scade la Durata dell'Incantesimo, il ghiaccio si scioglie e la creatura racchiusa viene liberata. Il Danno che colpirebbe la creatura deve prima infliggere Danno sufficiente a distruggere il ghiaccio prima che la creatura subisca Danno, e il Danno inflitto al ghiaccio viene sottratto dal Danno che sarebbe stato inflitto alla creatura.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (un salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "freeze-armor",
@@ -10561,15 +10492,12 @@
   {
     "slug": "gemjump",
     "name": "Salto della Gemma",
-    "desc_html": "<p><em>L'incantatore mormora parole sopra la gemma iridescente e sfaccettata. Essa brilla in risposta, e si avverte un forte legame tra l'incantatore e la pietra. Quando verrà pronunciata la parola, i due saranno riuniti.</em></p>\n<p>Questo incantesimo teletrasporta l'incantatore presso la posizione di una gemma appositamente preparata.</p>\n<p>L'incantatore lancia inizialmente salto della gemma sul focus, che deve essere toccato. Come azione standard in qualsiasi momento dopo aver preparato la pietra, l'incantatore può pronunciare una parola di comando e teletrasportarsi istantaneamente presso la posizione della gemma, a condizione che l'incantatore e la pietra si trovino sullo stesso piano.<br />Il teletrasporto è sempre preciso (come se l'incantatore stesse usando un incantesimo di teletrasporto maggiore). Se l'area che contiene la gemma è troppo piccola per l'incantatore, questi appare nello spazio sufficientemente grande più vicino.<br />L'incantatore può trasportare, oltre a se stesso, una creatura di taglia Media o inferiore ogni tre livelli dell'incantatore, e può portare con sé oggetti purché il loro peso non superi il proprio carico massimo.<br />Una creatura non consenziente non può essere teletrasportata da salto della gemma. Allo stesso modo, il tiro salvezza Volontà (o la resistenza agli incantesimi) di una creatura impedisce che gli oggetti in suo possesso vengano teletrasportati. Gli oggetti non magici e non presidiati non effettuano alcun tiro salvezza. <br /><em>Focus</em>: Una gemma del valore di 500 mo.</p>",
+    "desc_html": "<p><em>Il personaggio mormora parole sopra la gemma iridescente e sfaccettata. Essa brilla in risposta, e l'incantatore sente un forte legame tra sé e la pietra. Quando pronuncerà la parola, i due saranno riuniti.</em></p>\n<p>Questo incantesimo teletrasporta il personaggio nella posizione di una gemma appositamente preparata.</p>\n<p>Inizialmente l'incantatore lancia gemjump sul focus, che deve essere toccato. Come Azione Standard in qualsiasi momento dopo aver preparato la pietra, il personaggio può pronunciare una parola di comando e teletrasportarsi istantaneamente nella posizione della gemma, a patto che l'incantatore e la pietra si trovino sullo stesso piano.<br />Il teletrasporto è sempre preciso (come se si stesse usando un incantesimo teletrasporto superiore). Se l'area che contiene la gemma è troppo piccola per il personaggio, questi appare nello spazio più vicino sufficientemente grande.<br />Oltre a se stesso, l'incantatore può trasportare una creatura di taglia Media o inferiore ogni tre livelli dell'incantatore, e può portare con sé oggetti fintanto che il loro peso non superi il proprio carico massimo.<br />Una creatura riluttante non può essere teletrasportata da gemjump. Allo stesso modo, il tiro salvezza sulla Volontà (o la Resistenza agli Incantesimi) di una creatura impedisce che gli oggetti in suo possesso vengano teletrasportati. Gli oggetti non magici incustoditi non effettuano alcun tiro salvezza. <br /><em>Focus</em>: Una gemma del valore di 500 mo.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (Greater Teleport = Teletrasporto Superiore)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "general-of-undeath",
@@ -10787,15 +10715,12 @@
   },
   {
     "slug": "ghoul-gauntlet",
-    "desc_html": "<p><em>Il tocco dell'incantatore trasforma gradualmente una vittima vivente in un ghoul vorace e mangiatore di carne.</em></p>\n<p>Il soggetto subisce 3d6 punti di Danno per round mentre il suo corpo muore lentamente e la sua carne si trasforma nella fredda carne immortale dei Non Morti. Quando la vittima raggiunge 0 Punti Ferita, diventa un ghoul (MM 118). <br />Se il bersaglio fallisce il suo Tiro Salvezza iniziale, Rimuovi Malattia, Dissolvi Magie, cura ferite, Desiderio Limitato, miracolo, disgiunzione di Mordenkainen, Rimuovi Maledizione, desiderio o restaurazione superiore negano il cambiamento graduale. Gli Incantesimi di cura possono prolungare temporaneamente il processo aumentando i Punti Ferita della vittima, ma la trasformazione continua senza sosta. <br />Il ghoul creato rimane sotto il controllo dell'incantatore a tempo indeterminato. Indipendentemente da quanti ghoul vengano generati con questo Incantesimo, tuttavia, l'incantatore può controllare solo un numero di creature Non Morte pari a 4 DV per Livello dell'incantatore (ciò include Non Morti da tutte le fonti sotto il suo controllo). Se si supera questo numero, tutte le creature appena create passano sotto il suo controllo e qualsiasi eccesso di Non Morti da lanci precedenti diventa incontrollato (l'incantatore sceglie quali creature vengono rilasciate). Se l'incantatore è un Chierico, qualsiasi Non Morto che possa comandare in virtù del suo potere di comandare o Intimorire Non Morti non conta ai fini del limite.</p>",
+    "desc_html": "<p><em>Il tocco dell'incantatore trasforma gradualmente una vittima vivente in un ghoul vorace e mangiatore di carne.</em></p>\n<p>Il soggetto subisce 3d6 punti di Danno per round mentre il suo corpo muore lentamente e la sua carne viene trasformata nella fredda carne immortale dei Non Morti. Quando la vittima raggiunge 0 Punti Ferita, diventa un ghoul (MM 118). <br />Se il bersaglio fallisce il suo tiro salvezza iniziale, rimuovi malattia, dissolvi magie, cura ferite, desiderio limitato, miracolo, disgiunzione di Mordenkainen, rimuovi maledizione, desiderio o ristorare superiore negano il cambiamento graduale. Gli incantesimi di cura possono prolungare temporaneamente il processo aumentando i Punti Ferita della vittima, ma la trasformazione continua senza sosta. <br />Il ghoul creato rimane sotto il controllo dell'incantatore a tempo indeterminato. Indipendentemente da quanti ghoul vengano generati con questo incantesimo, tuttavia, l'incantatore può controllare solo una quantità di creature Non Morte pari a 4 DV per livello dell'incantatore (ciò include i Non Morti da tutte le fonti sotto il proprio controllo). Se si supera questo numero, tutte le creature appena create cadono sotto il controllo dell'incantatore, e ogni eccesso di Non Morti da lanci precedenti diventa incontrollato (l'incantatore sceglie quali creature vengono liberate). Se l'incantatore è un Chierico, ogni Non Morto che potrebbe comandare in virtù del proprio potere di comandare o intimorire Non Morti non conta ai fini del limite.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (Greater Restoration = Ristorare Superiore)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "ghoul-gesture",
@@ -11111,15 +11036,12 @@
   {
     "slug": "great-worm-of-the-earth",
     "name": "Grande Verme della Terra",
-    "desc_html": "<p>Con un ruggito terrificante, un'enorme bocca simile a un verme esplode dalla terra sotto i piedi dell'avversario, tentando di inghiottirlo interamente.<br />L'incantatore evoca una grande bocca simile a un verme dal terreno sotto i piedi di un'altra creatura, che immediatamente morde e tenta di inghiottire tale creatura.<br />Un salvataggio Riflessi riuscito significa che la creatura subisce solo 4d6 punti di Danno e l'incantesimo termina.<br />Se la creatura fallisce il salvataggio, subisce 8d6 punti di Danno e viene \"inghiottita\" dalla bocca, trascinata sotto terra.<br />Una creatura così intrappolata non può agire se non per tentare di fuggire e subisce ulteriori 2d6 punti di Danno da acido ogni round durante il turno dell'incantatore, mentre il verme la \"digerisce\".<br />Ogni round, durante il proprio turno, una creatura intrappolata all'interno del verme può usare un'Azione di Round Completo per tentare un nuovo salvataggio Riflessi per fuggire.<br />In caso di successo, la creatura appare in stato Prono nel suo spazio originale e l'incantesimo termina.<br />Un alleato all'interno o adiacente allo spazio originale della creatura può usare l'azione aiutare un altro per aiutarla a liberarsi; una prova di Forza di CD 10 riuscita concede un bonus di +2 al prossimo salvataggio Riflessi della creatura per fuggire.<br />L'effetto di questo incantesimo può essere posizionato solo su un'area orizzontale di terra o pietra spessa almeno 3 metri.<br />Qualsiasi creatura a più di 1,5 metri dal terreno non può essere colpita da questo incantesimo.</p>",
+    "desc_html": "<p>Con un ruggito terrificante, un'enorme bocca simile a un verme esplode dalla terra sotto i piedi dell'avversario, tentando di inghiottirlo interamente.<br />L'incantatore evoca una grande fauce simile a un verme dal terreno sotto i piedi di un'altra creatura, la quale morde immediatamente e tenta di inghiottire tale creatura.<br />Un tiro salvezza sui Riflessi riuscito significa che la creatura subisce solo 4d6 punti di Danno e l'incantesimo termina.<br />Se la creatura fallisce il suo tiro salvezza, subisce 8d6 punti di Danno e viene \"inghiottita\" dalla bocca, trascinata sotto terra.<br />Una creatura così intrappolata non può agire se non per tentare di fuggire e subisce ulteriori 2d6 punti di Danno da acido ogni round durante il turno dell'incantatore mentre il verme la \"digerisce\".<br />Ogni round, durante il proprio turno, una creatura intrappolata all'interno del verme può usare un'Azione di Round Completo per tentare un nuovo tiro salvezza sui Riflessi per fuggire.<br />In caso di successo, la creatura appare in posizione Prono nel suo spazio originale e l'incantesimo termina.<br />Un alleato nello spazio originale della creatura o adiacente ad esso può usare l'azione aiutar un altro per aiutare a riesumarla; una prova di Forza con CD 10 riuscita concede un bonus di +2 al prossimo tiro salvezza sui Riflessi della creatura per fuggire.<br />L'effetto di questo incantesimo può essere posizionato solo su un'area orizzontale di terra o pietra spessa almeno 3 metri.<br />Qualsiasi creatura a più di 1,5 metri di distanza dal terreno non può essere colpita da questo incantesimo.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (Un salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "green-blockade",
@@ -11419,15 +11341,12 @@
   },
   {
     "slug": "hammer-of-righteousness",
-    "desc_html": "<p>Un grande martello da guerra di energia positiva appare all'improvviso, scatta verso un bersaglio che l'incantatore può vedere entro la gittata dell'incantesimo e colpisce infallibilmente.<br />Il martello della giustizia infligge 1d6 punti di danno per livello dell'incantatore al bersaglio, o 1d8 punti di danno per livello dell'incantatore se il bersaglio è malvagio.<br />L'incantatore può decidere di infliggere danno non letale invece di danno letale con il martello, oppure può dividere equamente il danno tra i due tipi.<br />Il modo in cui il danno viene diviso deve essere deciso prima che il danno venga tirato.<br />Il martello è considerato un effetto di forza e non ha possibilità di mancare quando colpisce un bersaglio incorporeo.<br />Un successful salvataggio di Tempra dimezza il danno.<br />Sacrificio: 1d3 punti di danno da Forza.</p>",
+    "desc_html": "<p>Un grande martello da guerra di energia positiva appare improvvisamente, scatta verso un bersaglio che l'incantatore può vedere entro la gittata dell'incantesimo, e colpisce infallibilmente.<br />Il Martello della Giustizia infligge 1d6 punti di Danno per Livello dell'incantatore al bersaglio, oppure 1d8 punti di Danno per Livello dell'incantatore se il bersaglio è malvagio.<br />L'incantatore può decidere di infliggere Danno Non Letale invece del danno letale con il martello, oppure può dividere il danno equamente tra i due tipi.<br />Il modo in cui il danno viene diviso deve essere deciso prima che il danno venga tirato.<br />Il martello è considerato un effetto di forza e non ha possibilità di mancare quando colpisce un bersaglio Incorporeo.<br />Un tiro salvezza sulla Tempra superato dimezza il danno.<br />Sacrificio: 1d3 punti di Danno alla Forza.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (salvataggio di Tempra (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "hamstring-attack",
@@ -13448,15 +13367,12 @@
   {
     "slug": "investiture-of-the-orthon",
     "name": "Investitura dell'Orthon",
-    "desc_html": "<p>Un sordo ronzio risuona brevemente, e l'aria scoppietta con il terribile potere di un orthon.<br />Mentre è sotto l'effetto di questo incantesimo, una creatura è infusa con il potere dirompente di un orthon.<br />Come azione immediata, il soggetto di questo incantesimo può erigere un campo con raggio di 6 metri che interrompe gli incantesimi o gli effetti di teletrasporto.<br />A tutte le creature nell'area è impedito l'uso di qualsiasi incantesimo, capacità magica o capacità soprannaturale che fornisca tale movimento, come se si trovassero nell'area di un incantesimo serratura dimensionale.<br />Ogni uso di questo campo dura 1 round.<br />Inoltre, il soggetto dell'incantesimo ottiene il beneficio di uno scudo sonico per finché l'incantesimo rimane in effetto.<br />Questo scudo funziona come l'incantesimo scudo di fuoco, tranne per il fatto che infligge danno sonico invece di freddo o fuoco, e il soggetto subisce metà danno dagli attacchi basati sull'acido.<br />Se esposto a un attacco acido che permette un salvataggio Riflessi per dimezzare il danno, il soggetto non subisce alcun danno con un salvataggio riuscito.<br />Il soggetto ottiene resistenza al fuoco 10.<br />Questa resistenza si somma alla resistenza concessa da altri incantesimi investitura malvagi (ma non con lanci multipli di investitura dell'orthon).<br />Mentre questo incantesimo è in effetto, le armi magiche con l'abilità speciale malvagio esterno letale hanno pieno effetto contro il soggetto dell'investitura.<br />Dopo che la durata dell'incantesimo scade (o se viene dissipato o terminato attraverso altri mezzi), il soggetto è affaticato per 1 minuto.<br />Componente Materiale: Un pezzo di zolfo grande quanto un pugno.</p>",
+    "desc_html": "<p>Un sordo ronzio risuona brevemente, e l'aria scoppietta con il terribile potere di un orthon.<br />Finché è sotto l'effetto di questo incantesimo, una creatura è infusa con il potere dirompente di un orthon.<br />Come azione immediata, il soggetto di questo incantesimo può erigere un campo con raggio di 6 metri che interrompe gli incantesimi o gli effetti di teletrasporto.<br />Tutte le creature nell'area sono impossibilitate a usare qualsiasi incantesimo, capacità magica o capacità soprannaturale che fornisca tale movimento, come se si trovassero nell'area di un incantesimo serratura dimensionale.<br />Ogni uso di questo campo dura 1 round.<br />Inoltre, il soggetto dell'incantesimo ottiene il beneficio di uno scudo sonico per tutto il tempo in cui l'incantesimo rimane in effetto.<br />Questo scudo funziona come l'incantesimo scudo di fuoco, tranne per il fatto che infligge danno sonico invece di freddo o fuoco, e il soggetto subisce metà danno dagli attacchi basati sull'acido.<br />Se esposto a un attacco acido che permette un tiro salvezza sui Riflessi per metà danno, il soggetto non subisce alcun danno se il tiro salvezza ha successo.<br />Il soggetto ottiene resistenza al fuoco 10.<br />Questa resistenza si somma a quella concessa da altri incantesimi investitura malvagia (ma non con lanci multipli di investitura dell'orthon).<br />Mentre questo incantesimo è in effetto, le armi magiche con l'abilità speciale malvagio esterno letale hanno pieno effetto contro il soggetto dell'investitura.<br />Dopo che la durata dell'incantesimo scade (o se viene dissipato o terminato attraverso altri mezzi), il soggetto è affaticato per 1 minuto.<br />Componente Materiale: Un pezzo di zolfo grande quanto un pugno.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (un salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "investiture-of-the-pit-fiend",
@@ -13934,7 +13850,7 @@
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
+    "translation_date": "2026-12-07",
     "reviewed": false,
     "review_flags": [
       "desc_html: seconda_persona (Effettua)"
@@ -14302,15 +14218,12 @@
   {
     "slug": "leading-the-attack",
     "name": "Guidare l'Attacco",
-    "desc_html": "<p>Il personaggio colpisce audacemente il nemico. Mentre effettua l'Attacco, lancia un grido di guerra per dimostrare che la vittoria è vicina. Questo Attacco ispira gli alleati nelle vicinanze a unirsi alla mischia con Vigore Rinnovato._</p>\n<p>Quando il personaggio effettua un Attacco, i suoi alleati traggono coraggio dal suo esempio e combattono con un obiettivo rinnovato. Alimentando il fuoco della battaglia nei cuori degli alleati, l'incantatore li ispira a compiere gesta eroiche ancora più grandi.</p>",
+    "desc_html": "<p>Il personaggio colpisce audacemente il proprio nemico. Mentre effettua un Attacco, lancia un Urlo di Guerra per dimostrare che la vittoria è vicina. Questo Attacco ispira gli alleati nelle vicinanze a unirsi alla mischia con un Vigore Rinnovato._</p>\n<p>Quando il personaggio effettua un Attacco, i propri alleati traggono coraggio dal suo esempio e combattono con una determinazione rinnovata. Alimentando il fuoco della battaglia nei cuori dei propri alleati, l'incantatore li ispira a imprese più eroiche.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (War Cry = Urlo di Guerra)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "leading-the-charge",
@@ -14375,11 +14288,11 @@
   {
     "slug": "legion-of-sentinels",
     "name": "Legione di Sentinelle",
-    "desc_html": "<p>Una falange di spadaccini spettrali appare. Le loro lame sono sguainate e sono pronti a colpire.</p>\n<p>Uno spadaccino incorporeo e spettrale appare in ogni quadretto coperto dall'area di questo incantesimo. Uno spadaccino può condividere uno spazio con un'altra creatura o oggetto. Ogni spadaccino minaccia i quadretti adiacenti a sé e può effettuare un attacco di opportunità per round. Gli spadaccini non ostacolano il movimento, non bloccano il terreno, né bloccano la linea di effetto. Possono fiancheggiare un avversario tra di loro e con gli alleati dell'incantatore.</p>\n<p>Ogni spadaccino ha punti ferita pari a due volte il livello dell'incantatore e una Classe Armatura di 25. Effettua tiri salvezza o prove con un bonus pari al livello dell'incantatore.</p>\n<p>Gli attacchi degli spadaccini hanno un bonus pari al livello dell'incantatore, minacciano colpi critici con 19 o 20, e infliggono 1d8 punti di danno da taglio con un bonus di +1 ogni tre livelli dell'incantatore (max +5). Effettuano solo attacchi di opportunità, e il danno della loro arma è da taglio ed è influenzato dalla riduzione del danno.</p>\n<p>Componente Materiale: Una miniatura di spadaccino in stagno.</p>",
+    "desc_html": "<p>Una falange di spadaccini spettrali appare. Le loro lame sono sguainate e sono pronti a colpire.</p>\n<p>Uno spadaccino spettrale, Incorporeo, appare in ogni quadratino coperto dall'area di questo Incantesimo. Uno spadaccino può condividere lo spazio con un'altra creatura o oggetto. Ogni spadaccino minaccia i quadratini adiacenti a sé e può effettuare un Attacco di Opportunità per round. Gli spadaccini non ostacolano il movimento, non bloccano il terreno, né bloccano la Linea di effetto. Possono fiancheggiare un avversario tra di loro e insieme agli alleati del personaggio.</p>\n<p>Ogni spadaccino ha Punti Ferita pari a due volte il Livello dell'incantatore e una Classe Armatura di 25. Effettua tiri salvezza o prove con un bonus pari al Livello dell'incantatore.</p>\n<p>Gli attacchi degli spadaccini hanno un bonus pari al Livello dell'incantatore, minacciano colpi critici con 19 o 20, e infliggono 1d8 punti di Danno tagliente con un bonus di +1 ogni tre livelli dell'incantatore (max +5). Effettuano solo Attacchi di Opportunità, e il Danno della loro arma è tagliente ed è influenzato dalla Riduzione del Danno.</p>\n<p>Componente Materiale: Una miniatura di spadaccino in peltro.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
+    "translation_date": "2026-12-07",
     "reviewed": false,
     "review_flags": [
       "desc_html: seconda_persona (Effettua)"
@@ -14605,15 +14518,12 @@
   {
     "slug": "lightning-throw",
     "name": "Lancio di Fulmine",
-    "desc_html": "<p><em>Il personaggio lancia la propria arma nell'aria, facendola roteare per colpire con un'accuratezza soprannaturale e una forza terribile. Lascia dietro di sé una scia di nemici sbanditati.</em></p>\n<p>Gli insegnamenti più esoterici della tradizione del Cuore di Ferro permettono a uno studente di trasformare qualsiasi arma da Mischia in un proiettile lanciato. Concentrandosi e sintonizzando i sensi con l'equilibrio della propria arma, il personaggio può lanciare quasi ogni cosa.</p>\n<p>Quando viene utilizzato questo colpo, il personaggio effettua un singolo attacco di Mischia (anche se sta lanciando l'arma). Infligge Danno a ogni creatura nell'area della manovra pari al normale Danno da Mischia (incluso il Danno derivante dal modificatore di Forza, Talenti, abilità magiche dell'arma, e così via), più altri 12d6 punti di Danno. Ogni creatura nell'area dell'attacco può effettuare un tiro Salvezza sui Riflessi con una CD pari al risultato del proprio Tiro per colpire. Un salvataggio riuscito dimezza il Danno inflitto.</p>",
+    "desc_html": "<p><em>Il personaggio lancia la propria arma nell'aria, facendola roteare per colpire con Precisione Incredibile e una forza terribile. Lascia dietro di sé una scia di nemici sbaragliati.</em></p>\n<p>Gli insegnamenti più esoterici della tradizione del Cuore di Ferro permettono a uno studente di trasformare qualsiasi arma da Mischia in un proiettile lanciato. Concentrandosi e sintonizzando i sensi sull'equilibrio della propria arma, il personaggio può lanciare quasi ogni cosa.</p>\n<p>Quando viene usato questo colpo, il personaggio effettua un singolo Attacco in Mischia (anche se sta lanciando la propria arma). Infligge Danno a ogni creatura nell'area della manovra pari al normale Danno in Mischia (incluso il Danno derivante dal modificatore di Forza, Talenti, capacità magiche dell'arma e così via), più un ulteriore Danno di 12d6 punti. Ogni creatura nell'area dell'Attacco può effettuare un tiro salvezza sui Riflessi con una CD pari al risultato del proprio Tiro per colpire. Un tiro salvezza riuscito dimezza il Danno inflitto.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (Un salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "lingering-chorus",
@@ -15049,15 +14959,12 @@
   },
   {
     "slug": "magic-fang-superior",
-    "desc_html": "<p><em>L'incantatore pronuncia le antiche parole dell'incantesimo e le sue mani risplendono di un'aura gialla che lampeggia sulle punte delle dita.</em></p>\n<p>Zanna Magica Superiore conferisce a ogni arma naturale posseduta dal personaggio un bonus di potenziamento alle prove di Attacco e alle prove di Danno pari a +1 per ogni quattro livelli dell'incantatore (massimo +5 al 20° livello).</p>",
+    "desc_html": "<p><em>L'incantatore pronuncia le antiche parole dell'incantesimo e le sue mani brillano di un'aura gialla che lampeggia sulle punte delle dita.</em></p>\n<p>Zanna Magica Soverchiante conferisce a ogni Arma Naturale posseduta dal personaggio un bonus di potenziamento ai tiri per l'Attacco e ai tiri per il Danno pari a +1 per ogni quattro livelli dell'incantatore (massimo +5 al 20° livello).</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (Superior Magic Fang = Zanna Magica Soverchiante)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "magic-miasma",
@@ -16180,15 +16087,12 @@
   {
     "slug": "mordenkainens-trusted-bloodhound",
     "name": "Segugio Fidato di Mordenkainen",
-    "desc_html": "<p>L'incantatore evoca un cane fantasma, capace di seguire tracce e abbattere la preda.<br />Questo incantesimo funziona come il cane fedele di Mordenkainen,<br />eccetto che il cane da seguetracce fantasma creato può anche seguire tracce di una creatura come se avesse il Talento Seguire Tracce.<br />Il suo modificatore di Sopravvivenza è pari al livello dell'incantatore per questo scopo, ma non può usare l'Abilità Sopravvivenza per nessun altro compito.<br />Un cane da seguetracce fidato ha una velocità di terra pari a quella del personaggio, e può muoversi a piena velocità senza subire penalità alle prove di Sopravvivenza per seguire tracce.<br />Un cane da seguetraccia fidato non può attaccare, fornire un fiancheggiamento o avere qualsiasi altro effetto sul combattimento.<br />Tuttavia, con un'Azione Standard, l'incantatore può istruire un cane da seguetracce fidato a fungere da cane da guardia; in questo ruolo funziona identicamente al cane fedele di Mordenkainen, eccetto che il suo bonus di Attacco è pari al livello dell'incantatore.<br />L'incantatore può ordinare a un cane da seguetracce fidato di riprendere il inseguimento con un'Azione Standard.</p>",
+    "desc_html": "<p>L'incantatore evoca un segugio fantasma, in grado di seguire e abbattere la preda.<br />Questo incantesimo funziona come il Segugio fedele di Mordenkainen,<br />tranne per il fatto che il segugio fantasma creato può anche seguire una creatura come se possedesse il Talento Seguire Tracce.<br />Il suo modificatore di Sopravvivenza è pari al livello dell'incantatore a questo scopo, ma non può usare l'Abilità Sopravvivenza per qualsiasi altro compito.<br />Un segugio fidato ha una velocità di terra pari a quella dell'incantatore e può muoversi a piena velocità senza subire penalità alle prove di Sopravvivenza per seguire tracce.<br />Un segugio fidato non può attaccare, fornire un fiancheggiamento o avere qualsiasi altro effetto sul combattimento.<br />Tuttavia, con un'Azione Standard, l'incantatore può istruire un segugio fidato a fungere da cane da guardia; in questo ruolo funziona identicamente al Segugio fedele di Mordenkainen, tranne per il fatto che il suo bonus di Attacco è pari al livello dell'incantatore.<br />L'incantatore può ordinare a un segugio fidato di riprendere l'inseguimento con un'Azione Standard.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (Mordenkainen's Faithful Hound = Segugio fedele di Mordenkainen)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "mortal-wound",
@@ -16283,15 +16187,12 @@
   {
     "slug": "mysterious-redirection",
     "name": "Rindirizzamento Misterioso",
-    "desc_html": "<p>Gli attacchi del nemico deviano misteriosamente verso altri bersagli.<br />Questo incantesimo crea un campo attorno al personaggio che deflette i colpi fisici.<br />Il campo influenza gli attacchi di mischia e a distanza effettuati con armi naturali o manufatte, ma non gli incantesimi o gli attacchi magici a meno che non siano veicolati tramite un attacco di contatto fisico.<br />Chiunque miri un attacco di mischia o a distanza contro il personaggio deve effettuare un tiro salvezza sulla Volontà per superare l&#39;effetto dell&#39;incantesimo.<br />Se il salvataggio fallisce, tutti gli attacchi che quell&#39;individuo sferra contro il personaggio per tutta la durata dell&#39;incantesimo hanno il 50% di probabilità di essere invece deflessi verso un altro bersaglio.<br />La Resistenza agli Incantesimi si applica a questo effetto.<br />Se un attacco di mischia viene deflesso, il nuovo bersaglio deve essere una creatura che sia sia adiacente al personaggio che entro la portata di mischia dell&#39;attaccante.<br />Se un attacco a distanza viene deflesso, il nuovo bersaglio deve essere sia adiacente al personaggio che entro la gittata dell&#39;attaccante.<br />Se è disponibile più di un bersaglio, si determina casualmente quale creatura venga attaccata.<br />Eventuali modificatori di combattimento (come la copertura) si applicano all&#39;attacco.<br />Una creatura che abbia copertura totale rispetto all&#39;attaccante non può essere selezionata come bersaglio, così come l&#39;attaccante stesso.<br />Se non esiste alcun bersaglio idoneo, l&#39;attacco manca.<br />Come azione immediata mentre l&#39;incantesimo è attivo, il personaggio può scegliere di reindirizzare un attacco deflesso verso l&#39;attaccante.<br />È possibile attendere di prendere questa decisione fin dopo che si è saputo che un attacco è stato deflesso, ma bisogna farlo prima di sapere quale creatura sia il bersaglio dell&#39;attacco deflesso.<br />L&#39;uso di questa capacità pone fine alla durata dell&#39;incantesimo.</p>",
+    "desc_html": "<p>Gli attacchi del nemico deviano misteriosamente verso altri bersagli.<br />Questo incantesimo crea un campo intorno al personaggio che deflette i colpi fisici.<br />Il campo influenza gli attacchi di Mischia e di Distanza effettuati con armi naturali o manufatte, ma non gli incantesimi o gli attacchi magici, a meno che non siano erogati con un Attacco di Contatto fisico.<br />Chiunque miri un attacco di Mischia o di Distanza contro il personaggio deve effettuare un tiro salvezza sulla Volontà per superare l'effetto dell'incantesimo.<br />Se il tiro salvezza fallisce, tutti gli attacchi che quell'individuo effettua contro il personaggio per tutta la Durata dell'incantesimo hanno il 50% di probabilità di essere deflessi verso un altro bersaglio.<br />La Resistenza agli Incantesimi si applica a questo effetto.<br />Se un attacco di Mischia viene deflesso, il nuovo bersaglio deve essere una creatura che sia sia adiacente al personaggio che entro la portata di Mischia dell'attaccante.<br />Se un attacco di Distanza viene deflesso, il nuovo bersaglio deve essere sia adiacente al personaggio che entro la gittata dell'attaccante.<br />Se è disponibile più di un bersaglio, si determina casualmente quale creatura venga attaccata.<br />Qualsiasi modificatore di combattimento (come la copertura) si applica all'attacco.<br />Una creatura che ha Copertura totale rispetto all'attaccante non può essere selezionata come bersaglio, così come l'attaccante stesso.<br />Se non esiste alcun bersaglio idoneo, l'attacco manca.<br />Come Azione Immediata mentre l'incantesimo è attivo, il personaggio può scegliere di reindirizzare un attacco deflesso verso l'attaccante.<br />Il personaggio può attendere di prendere questa decisione fino a quando non saprà che un attacco è stato deflesso, ma deve farlo prima di sapere quale creatura sia il bersaglio dell'attacco deflesso.<br />L'uso di questa abilità pone fine alla Durata dell'incantesimo.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (il salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "mystic-aegis",
@@ -16725,15 +16626,12 @@
   {
     "slug": "numbing-sphere",
     "name": "Sfera Intorpidente",
-    "desc_html": "<p>Una sfera di intensa energia gelida rotola nella direzione indicata dall'incantatore e infligge danni a chiunque colpisca.<br />Si muove di 9 metri per round.<br />Come parte di questo movimento, può salire o saltare fino a 9 metri per colpire un bersaglio.<br />Se entra in uno spazio occupato da una creatura, smette di muoversi per il round e infligge 1d6 punti di Danno da freddo oltre a 1d4 punti di Danno alla Destrezza a tale creatura, sebbene un successfulo salvataggio sui Riflessi neghi sia il Danno da freddo che il Danno alla Destrezza.<br />Una Sfera Intorpidente scavalca barriere alte meno di 1,2 metri, come mobili e muretti.<br />Congela istantaneamente l'acqua che incontra in sezioni cubiche di 1,5 metri, creando blocchi di ghiaccio in grandi masse d'acqua.<br />La sfera si muove finché l'incantatore la dirige attivamente (un'Azione di Movimento per l'incantatore); in caso contrario, rimane semplicemente ferma.<br />La sfera può essere distrutta da attacchi diretti contro di essa.<br />Ha 10 Punti Ferita e Riduzione del Danno 5/-.<br />La superficie della sfera ha una consistenza spugnosa e cedevole, pertanto non causa Danno se non per il freddo estremo.<br />Non può spingere via creature riluttanti o abbattere grandi ostacoli.<br />Una Sfera Intorpidente svanisce se supera la portata dell'Incantesimo.<br />Componente Materiale Arcana: un pezzetto di spugna e una goccia d'acqua.</p>",
+    "desc_html": "<p>Una sfera di intensa energia fredda rotola in qualunque direzione il personaggio la indirizzi e infligge danni a chi colpisce.<br />Si muove di 9 metri per round.<br />Come parte di questo movimento, può salire o saltare fino a 9 metri per colpire un bersaglio.<br />Se entra in uno spazio occupato da una creatura, smette di muoversi per il round e infligge 1d6 punti di Danno da freddo così come 1d4 punti di Danno alla Destrezza a quella creatura, sebbene un tiro salvezza sui Riflessi riuscito neghi sia il Danno da freddo che il Danno alla Destrezza.<br />Una Sfera Intorpidente rotola sopra barriere alte meno di 1,2 metri, come mobili e muretti.<br />Congela istantaneamente l'acqua che incontra in sezioni di cubo di 1,5 metri, creando blocchi di ghiaccio in grandi masse d'acqua.<br />La sfera si muove finché il personaggio la dirige attivamente (un'Azione di Movimento per il personaggio); altrimenti, rimane semplicemente a riposo.<br />La sfera può essere distrutta da attacchi diretti contro di essa.<br />Ha 10 Punti Ferita e Riduzione del Danno 5/-.<br />La superficie della sfera ha una consistenza spugnosa e cedevole e quindi non causa danni se non per il freddo estremo.<br />Non può spingere via creature riluttanti né abbattere grandi ostacoli.<br />Una Sfera Intorpidente svanisce se eccede la portata dell'Incantesimo.<br />Componente Materiale Arcana: un pezzetto di spugna e una goccia d'acqua.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (salvataggio sui Riflessi (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "nybors-gentle-reminder",
@@ -17055,15 +16953,12 @@
   {
     "slug": "painful-echoes",
     "name": "Echi Dolorosi",
-    "desc_html": "<p>Il grido dell'incantatore sembra riecheggiare nell'eternità, causando sussulti e contorsioni ai nemici mentre le riverberazioni li colpiscono internamente.<br />L'incantatore stabilisce vibrazioni dolorose all'interno dei soggetti.<br />Ogni round, l'incantesimo infligge 1d4 punti di danno sonoro e induce nausea in ogni soggetto per 1 round.<br />Un superamento del salvataggio della Tempra nega il danno e l'effetto di nausea per quel round, ma il soggetto deve continuare a effettuare il salvataggio ogni round fino alla scadenza della durata.<br />Le creature immuni al danno extra dei colpi critici sono immuni all'effetto di nausea.<br />Se un soggetto sotto l'effetto di echi dolorosi è colpito da esplosione assordante (vedi pagina 101) o agonia risonante (vedi pagina 115), i due incantesimi interagiscono per creare un effetto maggiore.<br />Si vedano gli incantesimi esplosione assordante e agonia risonante per i dettagli.</p>",
+    "desc_html": "<p>L'urlo del personaggio sembra riecheggiare nell'eternità, causando ai suoi nemici sussulti e contorsioni mentre le riverberazioni li colpiscono internamente.<br />Il personaggio stabilisce vibrazioni dolorose all'interno dei soggetti.<br />Ogni round, l'incantesimo infligge 1d4 punti di danno sonoro e rende ogni soggetto malato per 1 round.<br />Un tiro salvezza sulla Tempra superato nega il danno e l'effetto di malattia per quel round, ma il soggetto deve continuare a effettuare il tiro salvezza ogni round fino alla scadenza della durata.<br />Le creature che sono immuni al danno extra da colpi critici sono immuni all'effetto di malattia.<br />Se un soggetto sotto l'effetto di Echi Dolorosi è colpito da Esplosione Assordante (vedi pagina 101) o Agonia Risonante (vedi pagina 115), i due incantesimi interagiscono per creare un effetto superiore.<br />Si vedano gli incantesimi Esplosione Assordante e Agonia Risonante per i dettagli.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (del salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "painless-death",
@@ -17378,15 +17273,12 @@
   {
     "slug": "plague",
     "name": "Piaga",
-    "desc_html": "<p>La pelle si riempie di brividi mentre l'incantatore pronuncia le parole e compie i gesti di questo incantesimo.<br />Improvvisamente, una o più creature bersaglio sembrano sopraffatte da una terribile malattia.<br />I soggetti contraggono una malattia selezionata dalla tabella seguente, che colpisce immediatamente (senza periodo di incubazione).<br />La malattia progredisce rapidamente; i soggetti devono effettuare tiri salvezza addizionali ogni round, invece che ogni giorno.<br />Usa la CD di piaga per tutti i tiri salvezza.<br />Vedi pagina 292 della Guida del Dungeon Master per ulteriori informazioni su queste malattie.</p>",
+    "desc_html": "<p>La pelle del personaggio s'arripioisce mentre pronuncia le parole e compie i gesti di questo incantesimo.<br />Improvvisamente, una o più creature bersaglio sembrano colpite da un terribile male.<br />I soggetti contraggono una malattia selezionata dalla tabella sottostante, che colpisce immediatamente (senza periodo di incubazione).<br />La malattia progredisce rapidamente; i soggetti devono tentare tiri salvezza addizionali ogni round, invece che ogni giorno.<br />Si utilizzi la CD di plague per tutti i tiri salvezza.<br />Si veda pagina 292 della Guida del Dungeon Master per ulteriori informazioni su queste malattie.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: seconda_persona (Usa)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "plague-carrier",
@@ -17431,27 +17323,21 @@
   },
   {
     "slug": "planar-exchange",
-    "desc_html": "<p>Questo incantesimo funziona come <em>scambio planare minore</em>, tranne dove indicato diversamente. Il personaggio scambia di posto se stesso con una guardia avora (MM 141), un diavolo osseo (MM 52) o un demone babau (MM 40). La creatura evocata ha pieno accesso a tutte le sue capacità, con un'unica eccezione: un demone o un diavolo evocato non può convocare altre creature. Se la creatura viene uccisa, il personaggio subisce 3d6 punti di danno e l'incantesimo termina.</p>",
+    "desc_html": "<p>Questo incantesimo funziona come <em>scambio planare inferiore</em>, tranne quanto indicato qui. Il personaggio scambia di posto se stesso con una guardia avora (MM 141), un diavolo osseo (MM 52) o un demone babau (MM 40). La creatura chiamata ha pieno accesso a tutte le sue capacità, con un'eccezione: un demone o un diavolo evocato dal personaggio non può evocare altre creature. Se la creatura viene uccisa, il personaggio subisce 3d6 punti di danno e l'incantesimo termina.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (Lesser Planar Exchange = Scambio Planare Inferiore)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "planar-exchange-greater",
-    "desc_html": "<p>Questo incantesimo funziona come <em>scambio planare minore</em>, eccetto per quanto indicato qui. Il personaggio scambia di posto se stesso con un guardinale leonino (MM 142), un diavolo spinato (MM 51) o un demone hezrou (MM 44). La creatura evocata ha pieno accesso a tutte le sue capacità, con un'unica eccezione: un demone o un diavolo evocato non può evocare altre creature. Se la creatura viene uccisa, l'incantatore subisce 4d6 punti di danno e l'incantesimo termina.</p>",
+    "desc_html": "<p>Questo incantesimo funziona come <em>scambio planare inferiore</em>, eccetto quanto indicato qui. Il personaggio scambia di posto se stesso con un guardiano leonino (MM 142), un diavolo spinoso (MM 51) o un demone hezrou (MM 44). La creatura evocata ha pieno accesso a tutte le sue abilità, con un'unica eccezione: un demone o un diavolo evocato non può convocare altre creature. Se la creatura viene uccisa, il personaggio subisce 4d6 punti di danno e l'incantesimo termina.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (Lesser Planar Exchange = Scambio Planare Inferiore)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "planar-exchange-lesser",
@@ -17634,15 +17520,12 @@
   {
     "slug": "portal-well",
     "name": "Pozzo Portale",
-    "desc_html": "<p>Quando il personaggio entra in un portale influenzato da questo incantesimo, può attendere per un breve periodo all'interno di uno spazio extradimensionale tra l'entrata e l'uscita del portale.<br />Questo incantesimo funziona solo su un portale che il personaggio è in grado di attivare; per esempio, se il personaggio è tra gli Elfi e il portale bersaglio non funziona per gli Elfi, non può usare questo incantesimo sul portale.<br />Lo spazio extradimensionale creato da questo incantesimo è simile a quello creato da un incantesimo Trucco della Corda, ma può ospitare solo il personaggio e la sua equipaggiamento (fino al suo carico pesante massimo).<br />Quando l'incantesimo termina, il personaggio esce dal portale, sia nel punto di ingresso che nella destinazione del portale.<br />Mentre si trova in questo spazio extradimensionale, il personaggio può vedere i luoghi di origine e di destinazione, sebbene le immagini siano sfocate (molto simile a osservare il Piano Materiale dal Piano Etereo).<br />Dissolvi Magie o Sigillo del Portale intrappolano il personaggio all'interno dello spazio extradimensionale per tutto il tempo in cui il portale è negato o sigillato (come accadrebbe circondando entrambe le estremità con un'area di magia morta).<br />Dissoluzione di Mordenkainen o qualche altro effetto che distrugga direttamente un portale espellono forzatamente il personaggio da un'estremità casuale del portale e infliggono 5d6 punti di Danno.<br />Questo incantesimo ebbe origine nella chiesa di Shaundakul ed è difficile da<br>trovare altrove.<br />Componente Materiale Arcana: Un filo d'argento legato in un nodo.</p>",
+    "desc_html": "<p>Quando il personaggio entra in un portale influenzato da questo incantesimo, può attendere per un breve periodo all'interno di uno spazio extradimensionale tra l'entrata e l'uscita del portale.<br />Questo incantesimo funziona solo su un portale che il personaggio è in grado di attivare; per esempio, se il personaggio è uno dei Elfi e il portale bersaglio non funziona per i Elfi, non può usare questo incantesimo sul portale.<br />Lo spazio extradimensionale creato da questo incantesimo è simile a quello creato da un trucco della corda incantesimo ma può contenere solo il personaggio e la sua equipaggiamento (fino al suo carico pesante massimo).<br />Quando l'incantesimo termina, il personaggio esce dal portale sia nel suo punto di ingresso che nella destinazione del portale.<br />Mentre si trova all'interno di questo spazio extradimensionale, il personaggio può vedere i luoghi di origine e di destinazione, sebbene le immagini siano sfocate (molto simile a osservare il Piano Materiale dal Piano Etereo).<br />Dissolvi Magie o Sigillo del Portale intrappolano il personaggio all'interno dello spazio extradimensionale per tutto il tempo in cui il portale è negato o sigillato (come accadrebbe circondando entrambe le estremità con un'area di magia morta).<br />Disgiunzione di Mordenkainen o qualche altro effetto che distrugga completamente un portale espelle forzatamente il personaggio da un'estremità casuale del portale e infligge 5d6 punti di Danno al personaggio.<br />Questo incantesimo ha avuto origine nella chiesa di Shaundakul ed è difficile da<br />trovare altrove.<br />Componente Materiale Arcana: Un filo d'argento legato a nodo.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (Mordenkainen's Disjunction = Disgiunzione di Mordenkainen)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "positive-energy-aura",
@@ -18044,15 +17927,12 @@
   {
     "slug": "profane-item",
     "name": "Oggetto Profano",
-    "desc_html": "<p>Forze negative fluiscono attraverso le mani dell'incantatore e nell'oggetto che egli impugna, riempiendolo di un potere dal bagliore oscuro che brilla per un istante, per poi attenuarsi.<br />L'incantatore imbuyisce un oggetto toccato con energia negativa latente.<br />Se l'oggetto successivamente tocca o viene toccato da un animale o una pianta di qualsiasi Allineamento, o da un Esterno o un Mutaforma di allineamento buono, l'energia negativa si scarica con un forte schiocco, infliggendo 1d4 punti di Danno da energia negativa per Livello dell'incantatore (massimo 10d4) a quella creatura.<br />Se la creatura che scarica l'oggetto è un animale o una pianta, deve effettuare un tiroio salvataggio contro la paura o fuggirà terrorizzata (o si rannicchierà, se non può muoversi) per 1d4 minuti.<br />In caso di successo al salvataggio, la creatura è semplicemente Scossa per la stessa durata.<br />Se la creatura che scarica l'oggetto è un Mutaforma, un'immagine della sua forma naturale o della sua Forma Alternata più comune appare per 1d4 round, sovrapposta al suo corpo, rivelando la sua vera natura a tutti i testimoni.<br />L'Oggetto Profano contrasta e dispelle l'oggetto sacro (vedi sotto).</p>",
+    "desc_html": "<p>Forze negative fluiscono attraverso le mani dell'incantatore e nell'oggetto che egli tiene, riempiendolo di un potere dal bagliore oscuro che brilla per un momento, per poi svanire.<br />Il personaggio imbuye un oggetto toccato con energia negativa latente.<br />Se l'oggetto successivamente tocca o viene toccato da un animale o una pianta di qualsiasi Allineamento, o da un Esterno o un Mutaforma di allineamento buono, l'energia negativa si scarica con un forte schiocco, infliggendo 1d4 punti di Danno da energia negativa per Livello dell'incantatore (massimo 10d4) a tale creatura.<br />Se la creatura che scarica l'oggetto è un animale o una pianta, essa deve effettuare un tiro salvezza contro la paura o fuggire terrorizzata (o rannicchiarsi, se non può muoversi) per 1d4 minuti.<br />Se il tiro salvezza ha successo, la creatura è semplicemente Scossa per la stessa durata.<br />Se la creatura che scarica l'oggetto è un Mutaforma, un'immagine della sua forma naturale o della sua Forma Alternata più comune appare per 1d4 round, sovrapposta al suo corpo, rivelando la sua vera natura a tutti i testimoni.<br />Un Oggetto Profano contrasta e dissolve un Oggetto Sacro (vedi sotto).</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (al salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "pronouncement-of-fate",
@@ -18291,15 +18171,12 @@
   },
   {
     "slug": "quickshift",
-    "desc_html": "<p>Per la Durata di questo Incantesimo, la Capacità Magica di teleporto o teleporto maggiore dell'incantatore è rapida (come se fosse potenziata con il Talento Incantesimi Rapidi).<br />Questo Incantesimo non ha effetto su altri Incantesimi o Capacità Magiche.</p>",
+    "desc_html": "<p>Per la Durata di questo Incantesimo, la capacità magica teleport o teletrasporto superiore dell&#39;incantatore è accelerata (come se fosse potenziata dal Talento Incantesimi Rapidi).<br />Questo Incantesimo non ha effetto su altri Incantesimi o capacità magiche.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (Greater Teleport = Teletrasporto Superiore)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "quicksilver-motion",
@@ -18782,15 +18659,12 @@
   },
   {
     "slug": "razorfangs",
-    "desc_html": "<p><em>L'incantatore pronuncia le parole di questo incantesimo e i suoi artigli risplendono di una lucente luce gialla, diventando più sottili e affilati sotto i suoi occhi.</em></p>\n<p>Scegli una delle proprie armi naturali che infligga danni taglienti o perforanti (come un morso o un singolo artiglio). L'intervallo di minaccia di quell'arma naturale raddoppia (nella maggior parte dei casi, diventando 19&#8212;20). L'effetto di questo incantesimo non si cumula con altri effetti che aumentano l'intervallo di minaccia di un'arma.</p>",
+    "desc_html": "<p><em>L'incantatore pronuncia le parole di questo incantesimo e i suoi artigli risplendono di una lucente luce gialla, diventando più sottili e affilati sotto i suoi occhi.</em></p>\n<p>Il personaggio sceglie una delle proprie Arma Naturale che infligge Danno tagliente o perforante (come un morso o un singolo artiglio). L'intervallo di minaccia di quell'Arma Naturale raddoppia (nella maggior parte dei casi, diventando 19&#8212;20). L'effetto di questo incantesimo non si cumula con altri effetti che aumentano l'intervallo di minaccia di un'arma.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: seconda_persona (Scegli)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "razorscales",
@@ -19301,15 +19175,12 @@
   {
     "slug": "resistance-superior",
     "name": "Resistenza Superiore",
-    "desc_html": "<p><em>Mentre l'incantatore termina di lanciare l'incantesimo, si sente pervaso dalla sensazione che qualcosa di più grande di sé lo stia proteggendo. Quando l'incantatore tocca il soggetto scelto e rilascia l'incantesimo, la sensazione scompare.</em></p>\n<p>Questo incantesimo funziona come <em>resistenza</em> (PH 272), eccetto per quanto indicato qui. Il soggetto riceve un bonus di resistenza di +6 alle prove di salvataggio.</p>",
+    "desc_html": "<p><em>Mentre l'incantatore termina di lanciare l'incantesimo, sente di essere investito dalla sensazione che qualcosa di più grande di lui lo stia proteggendo. Quando l'incantatore tocca il soggetto prescelto e rilascia l'incantesimo, la sensazione svanisce.</em></p>\n<p>Questo incantesimo funziona come <em>resistenza</em> (PH 272), tranne quanto indicato qui. Il personaggio conferisce al soggetto un bonus di resistenza +6 ai tiri salvezza.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (prove di salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "resonating-agony",
@@ -19467,15 +19338,12 @@
   {
     "slug": "revitalize-legacy-least",
     "name": "Rivitalizzare Eredità, Minore",
-    "desc_html": "<p>Resistenza all&#39;incantesimo: No<br />Scegli una delle abilità di Eredità Minore del proprio oggetto d&#224; legacies che abbia un limite di utilizzi giornalieri.<br />Il personaggio recupera un utilizzo giornaliero dell&#224; abilità scelta.<br />Questo utilizzo deve essere consumato entro la Durata dell&#224; Incantesimo, altrimenti andrà perduto.<br />Se tutti gli utilizzi giornalieri di tutte le abilità di Eredità Minore dell&#224; oggetto sono ancora disponibili, questo Incantesimo non ha effetto (ovvero, non può aumentare il numero di utilizzi giornalieri disponibili oltre il massimo normale).<br />Nessun oggetto d&#224; legacies può essere influenzato da questo Incantesimo più di una volta in un periodo di 24 ore.<br />Componente focalizzatore: L&#224; oggetto d&#224; legacies, che deve essere impugnato, indossato o brandito dal personaggio.</p>",
+    "desc_html": "<p>Resistenza: No<br />Il personaggio sceglie una delle abilità di Eredità Minore del proprio oggetto d'eredità che abbia un limite di utilizzi giornalieri.<br />Il personaggio recupera un utilizzo giornaliero dell'abilità scelta.<br />Tale utilizzo deve essere consumato entro la Durata dell'incantesimo, altrimenti andrà perduto.<br />Se tutti gli utilizzi giornalieri di tutte le abilità di Eredità Minore dell'oggetto sono ancora disponibili, questo incantesimo non ha effetto (ovvero, non può aumentare il numero di utilizzi giornalieri disponibili oltre il massimo normale).<br />Nessun oggetto d'eredità può essere influenzato da questo incantesimo più di una volta in un periodo di 24 ore.<br />Componente focalizzatore: Il proprio oggetto d'eredità, che deve essere tenuto in mano, indossato o impugnato.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: seconda_persona (Scegli)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "revitalize-legacy-lesser",
@@ -19780,15 +19648,12 @@
   {
     "slug": "rushing-waters",
     "name": "Acque Impetuose",
-    "desc_html": "<p><em>L'incantatore invoca i poteri della natura e una grande fontana sorge davanti a lui, inviando onde in tutte le direzioni.</em></p>\n<p>L'acqua fredda sgorga in una grande onda a partire dal punto scelto, diffondendosi violentemente fino ai limiti dell'area. Questa onda effettua un tentativo di carica travolgente contro ogni creatura nell'area interessata senza provocare attacchi di opportunità. L'onda ha un bonus di +15 alla prova di Forza contrapposta. Se l'onda vince la prova di Forza contrapposta, il difensore viene spostato di 1,5 metri direttamente lontano dal punto d'origine dell'incantesimo, più ulteriori 1,5 metri per ogni 5 punti per cui il risultato della prova dell'onda eccede quello del difensore. Ogni creatura spostata di 5 o più piedi dalle Acque Impetuose deve superare un salvataggio sui Riflessi o cadere in posizione prona.</p>\n<p>L'onda inoltre inzuppa tutto ciò che si trova nella sua area ed estingue qualsiasi fuoco normale grande quanto un falò.</p>",
+    "desc_html": "<p><em>L'incantatore invoca i poteri della natura, e una grande fontana sorge davanti a lui, inviando onde in tutte le direzioni.</em></p>\n<p>L'acqua fredda sgorga in una grande onda che si propaga verso l'esterno dal punto scelto, diffondendosi violentemente fino ai limiti dell'area. Questa onda compie un tentativo di carica travolgente contro ogni creatura nell'area interessata senza provocare attacchi di opportunità. L'onda ha un bonus di +15 alla prova di Forza contrapposta. Se l'onda vince la prova di Forza contrapposta, il difensore viene spostato di 1,5 metri direttamente lontano dal punto d'origine dell'incantesimo, più ulteriori 1,5 metri per ogni 5 punti per cui il risultato della prova dell'onda supera quello del difensore. Ogni creatura spostata di 5 o più piedi dalle Acque Impetuose deve superare un tiro salvezza sui Riflessi o cadere in posizione prona.</p>\n<p>L'onda inoltre bagna tutto ciò che si trova nella sua area e spegne ogni fuoco normale grande quanto un falò.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (un salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "rust-ray",
@@ -20343,15 +20208,12 @@
   {
     "slug": "seething-eyebane",
     "name": "Flagello degli Occhi",
-    "desc_html": "<p>Gli occhi del soggetto esplodono, spruzzando acido su tutti entro 1,5 metri.<br />Il soggetto è Accecato e subisce 1d6 punti di Danno da acido.<br />Coloro che vengono colpetti dallo spruzzo subiscono 1d6 punti di Danno da acido (tira di salvataggio sui Riflessi per dimezzare).<br />Le creature senza occhi non possono essere Accecate, ma potrebbero subire Danno da acido se qualcuno nelle vicinanze è il soggetto di flagello degli occhi.<br />Costo di Corruzione: 1d6 punti di Danno alla Costituzione.</p>",
+    "desc_html": "<p>Gli occhi del soggetto esplodono, spruzzando acido su chiunque si trovi entro 1,5 metri.<br />Il soggetto è Accecato e subisce 1d6 punti di Danno da acido.<br />Coloro che vengono colpetti dallo spruzzo subiscono 1d6 punti di Danno da acido (tiro salvezza sui Riflessi per dimezzare).<br />Le creature senza occhi non possono essere Accecate, ma potrebbero subire Danni da acido se qualcuno nelle vicinanze è il soggetto di Flagello degli Occhi.<br />Costo della Corruzione: 1d6 punti di Danno alla Costituzione.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (salvataggio sui Riflessi (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "semblance-of-life",
@@ -20508,15 +20370,12 @@
   {
     "slug": "shadow-double",
     "name": "Doppio d'Ombra",
-    "desc_html": "<p>L'incantatore completa l'incantazione e le ombre circostanti si aggregano, assumendo approssimativamente le sue dimensioni e la sua forma.<br />Viene creato un duplicato d'ombra di se stessi in un punto indicato entro la gittata.<br />Il Doppio d'Ombra attacca qualsiasi bersaglio adiacente (indipendentemente dall'arma che sembra impugnare), come desiderato dall'incantatore, a partire dal round in cui l'incantesimo viene lanciato.<br />Attacca durante il turno dell'incantatore una volta per round, colpendolo con un bonus di Attacco pari al Bonus di Attacco Base dell'incantatore + il modificatore per le CD del tiro salvezza dei suoi incantesimi.<br />Ogni colpo infligge 1 punto di Danno da Forza al bersaglio.<br />La prima volta che un bersaglio viene colpito, può tentare un salvataggio di Volontà per non credere all'effetto; ciò nega il danno e lo rende immune a ulteriori attacchi del Doppio d'Ombra.<br />Il Doppio d'Ombra occupa uno spazio identico a quello dell'incantatore.<br />Non è Incorporeo, e quindi non può condividere uno spazio con un'altra creatura o oggetto.<br />Può fornire un bonus di Fiancheggiamento contro qualsiasi creatura che non abbia ancora superato con successo il salvataggio contro di esso.<br />Il Doppio d'Ombra può colpire creature Incorporee, ma non creature eteree.<br />Ogni round dopo il primo, l'incantatore può usare un'Azione Standard per dirigere il Doppio d'Ombra ad attaccare un altro bersaglio.<br />Per attaccare questo nuovo bersaglio, il Doppio d'Ombra può muoversi in qualsiasi nuovo spazio legale entro 9 metri (si muove tramite Teletrasporto Istantanea).<br />Se non riceve l'ordine di cambiare bersaglio, continua ad attaccare lo stesso bersaglio.<br />Un Doppio d'Ombra può essere attaccato.<br />Ha una Classe Armatura pari a 10 + il modificatore di taglia dell'incantatore + un Bonus di deviazione pari al modificatore per le CD del tiro salvezza degli incantesimi dell'incantatore, e possiede un quinto dei Punti Ferita totali normali dell'incantatore.<br />Se il Doppio d'ombra è ridotto a 0 Punti Ferita, o se l'incantatore crea un secondo Doppio d'Ombra mentre il primo esiste ancora, l'incantesimo termina.</p>",
+    "desc_html": "<p>L'incantatore completa l'incantazione e le ombre circostanti si aggregano, assumendo le dimensioni e la forma approssimative del personaggio.<br />Il personaggio crea un duplicato d'ombra di se stesso in un punto indicato entro la portata.<br />Il Doppio d'Ombra attacca qualsiasi bersaglio adiacente (indipendentemente dall'arma che sembra impugnare), secondo il desiderio dell'incantatore, a partire dal turno in cui viene lanciato l'incantesimo.<br /> Esso attacca nel turno del personaggio una volta per round, colpendone con un bonus di Attacco pari al Bonus di Attacco Base del personaggio + il modificatore delle CD del tiro salvezza dei suoi incantesimi.<br />Ogni colpo infligge 1 punto di Danno alla Forza del bersaglio.<br />La prima volta che un bersaglio viene colpito, può tentare un tiro salvezza sulla Volontà per non credere all'effetto; ciò nega il Danno e rende il bersaglio immune a ulteriori Attacchi del Doppio d'Ombra.<br />Il Doppio d'Ombra occupa uno spazio identico a quello del personaggio.<br />Non è Incorporeo, e pertanto non può condividere uno spazio con un'altra creatura o oggetto.<br />Può fornire un bonus di Fiancheggiamento contro qualsiasi creatura che non abbia ancora superato con successo il tiro salvezza contro di esso.<br />Il Doppio d'Ombra può colpire creature Incorporee, ma non creature eteree.<br />Ogni round dopo il primo, l'incantatore può usare un'Azione Standard per dirigere il Doppio d'Ombra ad Attaccare un altro bersaglio.<br />Per Attaccare questo nuovo bersaglio, il Doppio d'Ombra può muoversi in qualsiasi nuovo spazio legale entro 9 metri (si muove tramite Teletrasporto Istantanea).<br />Se non riceve l'ordine di cambiare bersaglio, continua ad Attaccare lo stesso bersaglio.<br />Un Doppio d'Ombra può essere Attaccato.<br />Ha una Classe Armatura pari a 10 + il modificatore di taglia del personaggio + un Bonus di deviazione pari al modificatore delle CD del tiro salvezza dei suoi incantesimi, e ha un quinto dei Punti Ferita totali normali del personaggio.<br />Se il Doppio d'Ombra è ridotto a 0 Punti Ferita, o se il personaggio crea un secondo Doppio d'Ombra quando il primo esiste ancora, l'incantesimo termina.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (un salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "shadow-garrote",
@@ -20706,15 +20565,12 @@
   {
     "slug": "shadowy-grappler",
     "name": "Lottatore Ombroso",
-    "desc_html": "<p><em>L'incantatore sente una forza spettrale formarsi vicino a sé, come se un essere d'ombra intangibile stesse lì accanto. Una volta scelto il bersaglio dell'incantesimo, si percepisce la forza ombrosa allontanarsi dal proprio fianco, muovendosi veloce come il pensiero verso la creatura designata come bersaglio. Si vede la creatura bersaglio muoversi come se fosse attaccata da un nemico invisibile.</em></p>\n<p>Lanciando questo incantesimo, l'incantatore crea una forza ombrosa che afferra automaticamente il bersaglio (PH 156). La forza ombrosa tenta immediatamente di stabilire una presa sul bersaglio con un bonus alla prova di Lotta pari alla CD di questo incantesimo. Se il bersaglio ha successo nel suo tiro salvezza, il bonus alla prova di Lotta del lottatore ombroso è dimezzato. Per esempio, uno stregone con un Carisma di 16 che lancia questo incantesimo crea un lottatore ombroso con un bonus alla prova di Lotta di +19 se il bersaglio fallisce il salvataggio e di +9 se il bersaglio riesce nel salvataggio.</p>\n<p>Ogni turno, durante il turno dell'incantatore, il lottatore ombroso effettua una prova di Lotta contro il bersaglio. Una volta ottenuta una presa, la forza ombrosa tenta di immobilizzare il bersaglio nel turno successivo. Se il lottatore stabilisce un'immobilizzazione, utilizza l'opzione per impedire al bersaglio di parlare. Il lottatore tenta sempre di mantenere la Lotta o di lavorare per ottenere un'immobilizzazione.</p>\n<p>Un lottatore ombroso occupa lo stesso quadretto del bersaglio e si muove con il bersaglio per tutta la durata dell'incantesimo. Altre creature non possono unirsi alla Lotta, né per assistere il bersaglio né il lottatore.</p>\n<p>Componente Materiale: un tentacolo di calamaro essiccato.</p>",
+    "desc_html": "<p><em>L'incantatore sente una forza spettrale formarsi nelle vicinanze, come se un essere d'ombra intangibile stesse lì accanto. Nel scegliere il bersaglio dell'incantesimo, l'incantatore avverte la forza ombrosa allontanarsi dal proprio fianco, muovendosi veloce come il pensiero verso la creatura designata come bersaglio. Il personaggio vede la creatura bersaglio muoversi come se fosse attaccata da un nemico invisibile.</em></p>\n<p>Lanciando questo incantesimo, l'incantatore crea una forza ombrosa che afferra automaticamente il bersaglio (PH 156). La forza ombrosa tenta immediatamente di stabilire una presa sul bersaglio con un bonus alla prova di Lotta pari alla CD di questo incantesimo. Se il bersaglio riesce nel suo tiro salvezza, il bonus alla prova di Lotta del Lottatore Ombroso è dimezzato. Per esempio, uno Stregone con un Carisma di 16 che lancia questo incantesimo crea un Lottatore Ombroso con un bonus alla prova di Lotta di +19 se il bersaglio fallisce il suo tiro salvezza e di +9 se il bersaglio riesce nel suo tiro salvezza.</p>\n<p>Ogni round nel proprio turno, il Lottatore Ombroso effettua una prova di Lotta contro il bersaglio. Una volta stabilita la presa, la forza ombrosa tenta di immobilizzare il bersaglio nel round seguente. Se il lottatore stabilisce l'immobilizzazione, utilizza l'opzione per impedire al bersaglio di parlare. Il lottatore tenta sempre di mantenere la Lotta o di lavorare per ottenere l'immobilizzazione.</p>\n<p>Un Lottatore Ombroso occupa lo stesso quadretto del bersaglio e si muove con il bersaglio per tutta la durata dell'incantesimo. Altre creature non possono unirsi alla Lotta, né per assistere il bersaglio né il lottatore.</p>\n<p>Componente Materiale: Un tentacolo di calamaro essiccato.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (il salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "shalanthas-delicate-disk",
@@ -21247,15 +21103,12 @@
   {
     "slug": "skin-of-the-cactus",
     "name": "Pelle del Cactus",
-    "desc_html": "<p>Questo incantesimo conferisce a una creatura vivente la robustezza, la resilienza e gli aghi di un cactus.<br />L'effetto conferisce un bonus di potenziamento di +3 al bonus di armatura naturale esistente della creatura.<br />Questo bonus di potenziamento aumenta a +4 al 10° livello dell'incantatore e fino a un massimo di +5 al 13° livello dell'incantatore.<br />Oltre al bonus di potenziamento, pelle del cactus provoca la crescita di aghi sulla pelle, sugli abiti o sull'armatura del soggetto.<br />Qualsiasi creatura in lotta con il soggetto o che lo colpisca con armi naturali subisce 1d6 punti di danno perforante causati dagli aghi.<br />Infine, il soggetto di questo incantesimo è protetto dal danno non letale dovuto alla disidratazione.<br />Pelle del cactus fornisce al soggetto un bonus di +4 alle prove di salvataggio per resistere alla disidratazione causata dal calore o dall'esposizione, ma non offre protezione contro il danno da essiccazione o incantesimi che causano la disidratazione del bersaglio.<br />Il bonus di potenziamento fornito da pelle del cactus si somma al bonus di armatura naturale del bersaglio, ma non ad altri bonus di potenziamento all'armatura naturale.<br />Una creatura senza armatura naturale ha un bonus di armatura naturale effettivo di +0, proprio come un personaggio che indossa solo abiti normali ha un bonus di armatura di +0.<br />Componente Materiale: Una spina di cactus.</p>",
+    "desc_html": "<p>Questo incantesimo conferisce a una creatura vivente la robustezza, la resilienza e gli aghi di un cactus.<br />L'effetto conferisce un bonus di potenziamento di +3 al bonus di armatura naturale esistente della creatura.<br />Questo bonus di potenziamento aumenta a +4 al livello dell'incantatore 10° e fino a un massimo di +5 al livello dell'incantatore 13°.<br />Oltre al bonus di potenziamento, Pelle del Cactus fa sì che al soggetto crescano aghi dalla pelle, dagli abiti o dall'armatura.<br />Qualsiasi creatura In Lotta con il soggetto o che lo colpisca con armi naturali subisce 1d6 punti di Danno perforante dagli aghi.<br />Infine, il soggetto di questo incantesimo è protetto dal Danno Non Letale dovuto alla disidratazione.<br />Pelle del Cactus fornisce al soggetto un bonus di +4 ai tiri salvezza per resistere alla disidratazione causata dal calore o dall'esposizione, ma non offre protezione contro il danno da disseccamento o incantesimi che causano la disidratazione di un bersaglio.<br />Il bonus di potenziamento fornito da Pelle del Cactus si cumula con il bonus di armatura naturale del bersaglio, ma non con altri bonus di potenziamento all'armatura naturale.<br />Una creatura senza armatura naturale ha un bonus di armatura naturale effettivo di +0, così come un personaggio che indossa solo abiti normali ha un bonus di armatura di +0.<br />Componente Materiale: Una spina di cactus.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (prove di salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "skin-of-the-steel-dragon",
@@ -21428,15 +21281,12 @@
   {
     "slug": "slow-consumption",
     "name": "Consumo Lento",
-    "desc_html": "<p>L'incantatore assorbe la forza vitale e la forma fisica da un soggetto vivente e la usa per se stesso.<br />La vittima deve essere resa indifesa per lanciare questo incantesimo su di lei.<br />Per quel giorno, l'incantatore guarisce al doppio della velocità naturale normale e non ha bisogno di mangiare.<br />Il soggetto, d'altra parte, non guarisce naturalmente in quel giorno e subisce 1 punto di danno da Costituzione.<br />Finché l'incantatore tocca il soggetto una volta al giorno, egli ottiene i benefici e il soggetto subisce il danno da Costituzione.<br />Se l'incantatore non tocca il soggetto entro 24 ore dall'ultima volta che l'ha toccato, l'incantesimo termina.<br />I malfattori spesso usano questo incantesimo su prigionieri, che a volte vengono mantenuti in vita da incantesimi di restaurazione minore affinché possano servire per anni come sostentamento malvagio.<br />Componente di Posizionamento: Un'area sotto l'effetto di un incantesimo di profanare o consacrare (versione malvagia).</p>",
+    "desc_html": "<p>L'incantatore assorbe la forza vitale e la forma fisica da un soggetto vivente e la usa per se stesso.<br />La vittima deve essere resa Indifesa per lanciare questo incantesimo su di lei.<br />Per quel giorno, l'incantatore guarisce al doppio della velocità naturale normale e non ha bisogno di mangiare.<br />Il soggetto, d'altra parte, non guarisce naturalmente in quel giorno e subisce 1 punto di Danno alla Costituzione.<br />Finché l'incantatore tocca il soggetto una volta al giorno, egli ottiene i benefici e il soggetto subisce il Danno alla Costituzione.<br />Se l'incantatore non tocca il soggetto entro 24 ore dall'ultima volta che l'ha toccata, l'incantesimo termina.<br />I malvaggi spesso usano questo incantesimo sui prigionieri, che a volte sono sostenuti da incantesimi ristorare inferiore così da poter servire per anni come sostentamento malvagio.<br />Componente di Località: Un'area sotto l'effetto di un incantesimo desecrate o profanare.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (Lesser Restoration = Ristorare Inferiore)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "smell-of-fear",
@@ -21964,11 +21814,11 @@
   {
     "slug": "soulmeld-disjunction",
     "name": "Disgiunzione di Sincronia Anima",
-    "desc_html": "<p>Questo incantesimo lacera le fusioni d'anima modellate su una creatura particolare, smantellandole in un'esplosione di incarnum disperso.<br />Effettua una prova di livello dell'incantatore (1d20 + livello dell'incantatore, massimo +25) contro ognuna delle fusioni d'anima modellate sulla creatura scelta (contro una CD di 11 + livello del modellatore di fusioni), partendo dalla fusione d'anima con l'investimento di essentia più alto (in caso di pareggio, decidi casualmente).<br />Aggiungi +4 alla CD se la fusione d'anima è legata a un chakra.<br />L'essentia investita in fusioni d'anima smantellate ritorna nella riserva di essentia del proprietario.</p>",
+    "desc_html": "<p>Questo incantesimo lacera i soulmeld plasmati su una creatura particolare, smontandoli in un'esplosione di incarnum disperso.<br />Effettua una prova di Livello dell'incantatore (1d20 + Livello dell'incantatore, massimo +25) contro ciascuno dei soulmeld plasmati sulla creatura scelta (contro una CD di 11 + livello del meldshaper), partendo dal soulmeld con l'investimento di essentia più alto (in caso di parità, l'ordine è casuale).<br />Aggiungi +4 alla CD se il soulmeld è legato a un chakra.<br />L'essentia investita in soulmeld smontati ritorna nel pool di essentia del proprietario.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
+    "translation_date": "2026-12-07",
     "reviewed": false,
     "review_flags": [
       "desc_html: seconda_persona (Effettua)"
@@ -22203,15 +22053,12 @@
   {
     "slug": "spell-shield",
     "name": "Scudo di Incantesimi",
-    "desc_html": "<p>Il soggetto ottiene un bonus di resistenza di +3 alle prove di salvataggio contro incantesimi e capacità simili a incantesimi, ma non contro capacità soprannaturali o straordinarie.<br />All'11° livello, l'incantatore può lanciare questo incantesimo su se stesso come azione gratuita.</p>",
+    "desc_html": "<p>Il soggetto riceve un bonus di resistenza di +3 ai tiri salvezza contro gli incantesimi e le capacità simili a incantesimi, ma non contro le capacità soprannaturali o straordinarie.<br />All'11° livello, l'incantatore può lanciare questo incantesimo su se stesso come azione gratuita.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (prove di salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "spell-snare",
@@ -22511,7 +22358,7 @@
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
+    "translation_date": "2026-12-07",
     "reviewed": false,
     "review_flags": [
       "desc_html: termine_errato (un salvataggio (tiro salvezza))"
@@ -22942,7 +22789,7 @@
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
+    "translation_date": "2026-12-07",
     "reviewed": false,
     "review_flags": [
       "desc_html: seconda_persona (Ignora)"
@@ -22991,15 +22838,12 @@
   {
     "slug": "sticky-floor",
     "name": "Pavimento Appiccicoso",
-    "desc_html": "<p>Per un istante, un bagliore traslucido visibile solo all'incantatore ricopre l'area designata.<br />Le creature che si trovano all'interno o che entrano nell'area di un incantesimo pavimento appiccicoso rimangono immediatamente bloccate sul posto e intralciate.<br />Un successful salvataggio sui Riflessi permette alla creatura di muoversi dal proprio spazio, ma viene comunque considerata intralciata fintanto che rimane nell'area.<br />Una creatura bloccata sul posto può liberarsi usando un'Azione Standard per effettuare una prova di Forza di CD 15 o una prova di Artista della Fuga.<br />Ogni round, all'inizio del turno dell'incantatore, ogni creatura all'interno dell'area deve superare un altro salvataggio sui Riflessi per evitare di rimanere bloccata sul posto di nuovo.<br />L'effetto di questo incantesimo si estende persino attraverso le calzature, quindi il semplice togliersi gli stivali non libera il personaggio dall'effetto.<br />Le creature non in contatto con la superficie del terreno (come creature volanti, scavatrici o incorporee) non sono influenzate da pavimento appiccicoso.<br />I maghi kobold usano spesso questo incantesimo per proteggere i loro covi, e alcuni teorizzano che l'abbiano appreso dai draghi.<br />Componente Materiale: Una goccia di linfa d'albero indurita, che deve essere mangiata dall'incantatore.</p>",
+    "desc_html": "<p>Per un istante, un riflesso traslucido che solo l'incantatore può vedere ricopre l'area designata.<br />Le creature che si trovano all'interno o che entrano nell'area di un incantesimo pavimento appiccicoso rimangono immediatamente bloccate sul posto e intralciate.<br />Un tiro salvezza sui Riflessi riuscito permette alla creatura di muoversi dal proprio spazio, ma essa è comunque considerata intralciata finché rimane nell'area.<br />Una creatura bloccata sul posto può liberarsi usando un'azione standard per effettuare una prova di Forza CD 15 o una prova di Artista della Fuga.<br />Ogni round, all'inizio del turno dell'incantatore, ogni creatura all'interno dell'area deve superare un altro tiro salvezza sui Riflessi per evitare di rimanere bloccata sul posto nuovamente.<br />L'effetto di questo incantesimo si estende persino attraverso le calzature, quindi il semplice togliersi gli stivali non libera il personaggio dall'effetto.<br />Le creature che non sono a contatto con la superficie del terreno (come creature volanti, scavatrici o incorporee) non sono influenzate da pavimento appiccicoso.<br />I sorcereri kobold usano spesso questo incantesimo per proteggere i loro rifugi, e alcuni teorizzano che l'abbiano appreso dai draghi.<br />Componente materiale: Una goccia di resina d'albero indurita, che deve essere mangiata dall'incantatore.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (salvataggio sui Riflessi (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "sticky-saddle",
@@ -23074,15 +22918,12 @@
   {
     "slug": "stone-dragons-fury",
     "name": "Furia del Dragone di Pietra",
-    "desc_html": "<p><em>Con un potente grido di guerra, il personaggio abbatte l'arma contro una piccola crepa o altro difetto di un oggetto. L'oggetto trema per un momento prima di collassare in frammenti infranti.</em></p>\n<p>L'sintonizzazione del personaggio con la natura terrena del Drago di Pietra gli permette di individuare difetti negli oggetti con una precisione soprannaturale. Il personaggio usa questa conoscenza a proprio vantaggio, potendo sferrare attacchi devastanti contro oggetti e costrutti.</p>",
+    "desc_html": "<p><em>Con un potente Urlo di Guerra, il personaggio colpisce con la propria arma una piccola crepa o altro difetto in un oggetto. L'oggetto trema per un istante prima di collassare in schegge rotte.</em></p>\n<p>L'sintonizzazione del personaggio con la natura terrena di Stone Drago gli permette di individuare i difetti negli oggetti con una precisione soprannaturale. Il personaggio usa questa conoscenza a proprio vantaggio, potendo sferrare attacchi devastanti contro oggetti e costrutti.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (War Cry = Urlo di Guerra)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "stone-fist",
@@ -23189,15 +23030,12 @@
   {
     "slug": "stone-walk",
     "name": "Cammino di Pietra",
-    "desc_html": "<p>L'incantatore collega magicamente un luogo a un altro in modo che egli stesso o qualcun altro possa pronunciare una parola di comando a un'estremità e venire teletrasportato all'altra.<br />Prima di lanciare questo incantesimo, l'incantatore deve preparare le estremità del collegamento, che devono essere entrambe aree di pietra di 1,5 metri di lato.<br />Questa preparazione richiede 1 ora, e le estremità servono per lanci ripetuti dell'incantesimo finché le pietre non vengono danneggiate.<br />Quando l'incantatore lancia cammino di pietra, designa una parola di comando e tocca una delle pietre.<br />Entrambe le pietre diventano quindi sintonizzate con la parola di comando designata.<br />Da quel momento, ogni creatura che pronuncia la parola di comando mentre si trova sopra una delle pietre viene teletrasportata (come tramite teletrasporto maggiore) istantaneamente all'altra pietra.<br />Le pietre funzionano una volta per ogni quattro livelli dell'incantatore posseduti, e ogni utilizzo può trasportare una creatura di taglia Media o inferiore consenziente, più una creatura di taglia Media o inferiore consenziente aggiuntiva (ognuna trasportando equipaggiamento o oggetti fino al proprio carico massimo) o l'equivalente ogni tre livelli dell'incantatore.<br />Una creatura grande conta come due creature di taglia Media, una creatura Enorme conta come due creature di taglia Grande, e così via.<br />Tutte le creature da trasportare devono essere a contatto tra loro.<br />A causa del collegamento speciale tra le pietre, il viaggio tramite questo incantesimo non è ostacolato da abiurazioni come serratura dimensionale o interdetto.<br />Un incantesimo sigillo del portale lanciato su una delle due pietre sopprime l'effetto di cammino di pietra.<br />Componenti Materiali: La preparazione di ogni estremità del collegamento richiede una pasta fatta di rubini e ambra del valore di 2.500 mo.<br />Lanciare l'incantesimo richiede un diamante del valore di 2.500 mo.<br />L'attivazione di una delle pietre collegate, una volta lanciato l'incantesimo, non richiede componenti materiali.</p>",
+    "desc_html": "<p>L'incantatore collega magicamente un luogo a un altro in modo che l'incantatore o qualcun altro possa pronunciare una parola di comando a un'estremità e venire teletrasportato all'altra.<br />Prima di lanciare questo incantesimo, l'incantatore deve preparare le estremità del collegamento, che devono essere entrambe aree di pietra di 1,5 metri quadrate.<br />Questa preparazione richiede 1 ora, e le estremità servono per lanci ripetuti dell'incantesimo finché le pietre non vengono danneggiate.<br />Quando l'incantatore lancia cammino di pietra, designa una parola di comando e tocca una delle pietre.<br />Entrambe le pietre diventano quindi sintonizzate con la parola di comando designata.<br />Successivamente, qualsiasi creatura che pronunci la parola di comando mentre si trova sopra una delle pietre viene teletrasportata (come tramite teletrasporto superiore) istantaneamente all'altra pietra.<br />Le pietre funzionano una volta per ogni quattro livelli dell'incantatore posseduti, e ogni utilizzo può trasportare una creatura Media o più piccola consenziente, più una creatura Media o più piccola consenziente addizionale (ciascuna trasportando equipaggiamento o oggetti fino al proprio carico massimo) o l'equivalente per ogni tre livelli dell'incantatore.<br />Una creatura grande conta come due creature Medie, una creatura Enorme conta come due creature grandi, e così via.<br />Tutte le creature da trasportare devono essere in contatto tra loro.<br />A causa del collegamento speciale tra le pietre, il viaggio tramite questo incantesimo non è ostacolato da abiurazioni come serratura dimensionale o interdizione.<br />Un incantesimo sigillo del portale lanciato su una delle due pietre sopprime l'effetto di cammino di pietra.<br />Componenti materiali: la preparazione di ogni estremità del collegamento richiede una pasta fatta di rubini e ambra del valore di 2.500 mo.<br />Lanciare l'incantesimo richiede un diamante del valore di 2.500 mo.<br />L'attivazione di una delle pietre collegate, una volta che l'incantesimo è stato lanciato, non richiede componenti materiali.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (Greater Teleport = Teletrasporto Superiore)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "stonefire",
@@ -23321,11 +23159,11 @@
   {
     "slug": "stormvoice",
     "name": "Voce della Tempesta",
-    "desc_html": "<p>La voce dell'incantatore viene amplificata notevolmente.<br />Sottrai 10 alla CD delle prove di Ascoltare effettuate per sentire l'incantatore mentre parla (anche se sussurra).<br />L'incantatore ottiene inoltre un bonus di competenza di +2 alle prove di Intimidire.<br />Mentre questo incantesimo è attivo, l'incantatore può usare un'azione veloce per creare, con un urlo, un'esplosione a forma di cono lunga 4,5 metri di suono intenso.<br />Ogni creatura nell'area subisce 1d8 punti di danno sonoro e deve superare un tiro salvezza di Tempra per evitare di essere stordita per 1 round.<br />Effettuare quest'azione esaurisce l'incantesimo.<br />Le creature che non possono sentire non vengono stordite, ma subiscono comunque il danno.</p>",
+    "desc_html": "<p>La voce del personaggio è fortemente amplificata.<br />Sottrai 10 dalla CD delle prove di Ascoltare effettuate per sentire il personaggio parlare (anche se sussurra).<br />Il personaggio ottiene inoltre un bonus di competenza di +2 alle prove di Intimidire.<br />Mentre questo incantesimo è attivo, il personaggio può usare un'azione veloce per creare, con un grido, un'esplosione a forma di cono lunga 4,5 metri di suono intenso.<br />Ogni creatura nell'area subisce 1d8 punti di danno sonoro e deve superare un tiro salvezza sulla Tempra per evitare di rimanere stordita per 1 round.<br />Effettuare quest'azione scarica l'incantesimo.<br />Le creature che non possono sentire non rimangono stordite, ma subiscono comunque il danno.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
+    "translation_date": "2026-12-07",
     "reviewed": false,
     "review_flags": [
       "desc_html: seconda_persona (Sottrai)"
@@ -24193,15 +24031,12 @@
   {
     "slug": "swarming-assault",
     "name": "Assalto di Sciame",
-    "desc_html": "<p><em>Il personaggio attacca un avversario con forza brutale, distruggendo le sue difese. Mentre colpisce, lancia comandi incisivi ai suoi alleati, spronandoli all'azione e permettendo loro di approfittare dell'apertura.</em></p>\n<p>Il personaggio ispira i propri alleati con un discorso stimolante, un grido di guerra, una sfida al nemico o un altro gesto di sfida. Combinando questo grido con un Attacco accorto, priva un nemico delle sue difese, permettendo ai propri alleati di sferrare Attacchi potenzialmente<br />devastanti.</p>",
+    "desc_html": "<p><em>Il personaggio attacca un avversario con forza brutale, mandando in frantumi le sue difese. Mentre colpisce, grida comandi secchi ai propri alleati, spronandoli all'azione e permettendo loro di approfittare dell'apertura.</em></p>\n<p>Il personaggio ispira i propri alleati con un discorso incoraggiante, un Urlo di Guerra, una sfida al nemico o un altro gesto di sfida. Combinando questa grida con un Attacco accorto, priva il nemico delle sue difese, permettendo ai propri alleati di sferrare attacchi potenzialmente<br />devastanti.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (War Cry = Urlo di Guerra)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "sweet-water",
@@ -24838,15 +24673,12 @@
   {
     "slug": "touch-of-juiblex",
     "name": "Tocco di Juiblex",
-    "desc_html": "<p>Il soggetto si trasforma in melma verde nell'arco di 4 round.<br />Se un incantesimo rimuovi maledizione, polimorfia altra, cura, restaurazione superiore,<br />desiderio limitato, miracolo o desiderio viene lanciato durante i 4 round di trasformazione, il soggetto torna normale ma subisce comunque 3d6 punti di danno.<br />Costo di Corruzione: 1d6 punti di danno da Forza.</p>",
+    "desc_html": "<p>Il soggetto si trasforma in slime verde nell'arco di 4 round.<br />Se un incantesimo rimuovi maledizione, polimorfismo altrui, cura, ristorare superiore,<br />desiderio limitato, miracolo o desiderio viene lanciato durante i 4 round di trasformazione, il soggetto torna normale ma subisce comunque 3d6 punti di danno.<br />Costo della Corruzione: 1d6 punti di danno alla Forza.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (Greater Restoration = Ristorare Superiore)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "touch-of-madness",
@@ -24988,15 +24820,12 @@
   {
     "slug": "trance-of-the-verdant-domain",
     "name": "Trance del Dominio Verdante",
-    "desc_html": "<p>Un alone di luce verde-oro circonda l'incantatore, e poi si allunga verso la mente di un nemico vicino.<br />L'incantatore proietta un'ondata istantanea di energia mentale che travolge un nemico dalla mente debole.<br />Il bersaglio si ferma e fissa il vuoto, Affascinato per 3 round.<br />Inoltre, qualsiasi creatura sotto l'effetto di questo incantesimo subisce una penalità di -2 alle prove di salvataggio contro gli effetti di influenza mentale creati dall'incantatore.<br />Speciale: Un drago verde capace di lanciare incantesimi da stregone di 6° livello può lanciare questo incantesimo come un'azione veloce.</p>",
+    "desc_html": "<p>Un alone di luce verde-oro circonda il personaggio, e poi si allunga verso la mente di un nemico vicino.<br />Il personaggio proietta un'improvvisa ondata Istantanea di energia mentale che travolge un nemico dalla mente debole.<br />Il bersaglio si ferma e fissa il vuoto, Affascinato per 3 round.<br />Inoltre, ogni creatura sotto l'effetto di questo Incantesimo subisce una penalità di -2 ai tiri salvezza contro gli effetti di Influenza mentale creati dal personaggio.<br />Speciale: Un Drago verde capace di lanciare Incantesimi da Stregone di 6° livello può lanciare questo Incantesimo come Azione Veloce.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (prove di salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "transcend-mortality",
@@ -25262,28 +25091,22 @@
   {
     "slug": "truename-binding-greater",
     "name": "Legame del Vero Nome Superiore",
-    "desc_html": "<p>Questo incantesimo funziona come legame planare minore, eccetto che l'incantatore può chiamare una singola creatura di GS 14 o inferiore.<br />Costo in PE: 300 PE.</p>",
+    "desc_html": "<p>Questo incantesimo funziona come legame planare inferiore, eccetto che l'incantatore può evocare una singola creatura di GS 14 o inferiore.<br />Costo in PE: 300 PE.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (Lesser Planar Binding = Legame Planare Inferiore)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "truename-binding-lesser",
     "name": "Vincolo del Vero Nome, Minore",
-    "desc_html": "<p>Con un gesto delle mani, la creatura appare nella trappola magica che è stata preparata.<br />L'incantatore la minaccia con il potere del suo nome vero personale, e la creatura china il capo accettando di rendere un servizio per conto dell'incantatore.<br />Questo incantesimo funziona come legame planare minore, eccetto per il fatto che è possibile chiamare una singola creatura di GS 6 o inferiore, ed è necessario conoscerne il nome vero personale per chiamarla.<br />Una volta dimostrata la padronanza di tale nome vero con una prova di Linguaggio Vero riuscita, l'incantatore può costringere la creatura a rendere un servizio per proprio conto; se viene tirato 1 nella prova di Linguaggio Vero richiesta da questo incantesimo, la creatura si libera dal legame e può fuggire o lanciare un Attacco contro l'incantatore.<br />La creatura effettua il suo tiro salvezza di Volontà e la Resistenza agli Incantesimi normalmente, come per legame planare minore.<br />Se la creatura non si libera, l'incantatore tenta di costringerla a rendere un servizio non tramite prove di Carisma contrapposte, ma con la prova di Linguaggio Vero effettuata al momento del lancio dell'incantesimo.<br />La creatura legata si oppone a questa prova con una prova di Linguaggio Vero, pronunciando il proprio nome vero personale, oppure con una prova di Carisma.<br />Se è possibile assegnare un compito a tempo indeterminato, come &quot;difendimi dagli Attacchi&quot;, il servizio dura un giorno.<br />Una volta che il servizio richiesto è stato completato, la creatura deve solo informare l'incantatore per essere istantaneamente rimandata al luogo di provenienza.<br />L'incantatore può estendere la Durata del servizio della creatura con una prova di Linguaggio Vero particolarmente alta.<br />Per ogni 5 punti per cui la prova di Linguaggio Vero (effettuata al lancio dell'incantesimo) superi la prova di Linguaggio Vero o di Carisma della creatura, la Durata del servizio della creatura è estesa di un giorno aggiuntivo.<br />Componente Nome Vero: quando l'incantatore lancia questo incantesimo, deve pronunciare correttamente il nome vero personale della creatura bersaglio che sta cercando di legare al servizio.<br />Costo in PE: 100 PE.</p>",
+    "desc_html": "<p>Con un gesto delle mani, la creatura appare nella trappola magica che il personaggio ha predisposto.<br />Il personaggio la minaccia con il potere del suo nome vero personale, e la creatura china il capo acconsentendo a rendere un servizio per conto del personaggio.<br />Questo incantesimo funziona come Legame Planare Inferiore, eccetto per il fatto che il personaggio può chiamare una singola creatura di GS 6 o inferiore, e deve conoscerne il nome vero personale per chiamarla.<br />Una volta dimostrata la padronanza di tale nome vero con una prova di Linguaggio Vero riuscita, il personaggio può costringere la creatura a rendere un servizio per proprio conto; se il personaggio ottiene un 1 nella prova di Linguaggio Vero richiesta da questo incantesimo, la creatura si libera dal legame e può fuggire o lanciare un Attacco contro di lui.<br />La creatura effettua il suo tiro salvezza sulla Volontà e la sua Resistenza agli Incantesimi normalmente, come per Legame Planare Inferiore.<br />Se la creatura non si libera, il personaggio tenta di costringerla a rendere un servizio non con prove contrapposte di Carisma, ma con la prova di Linguaggio Vero effettuata al momento del lancio dell'incantesimo.<br />La creatura legata si oppone a questa prova con una prova di Linguaggio Vero, pronunciando il proprio nome vero personale, oppure con una prova di Carisma.<br />Se il personaggio può assegnare un compito a termine aperto, come &quot;difendimi da ogni Attacco&quot;, il servizio dura per un giorno.<br />Una volta che il servizio richiesto è stato eseguito, la creatura deve solo informare il personaggio per essere istantaneamente rimandata da dove proveniva.<br />Il personaggio può estendere la Durata del servizio della creatura con una prova di Linguaggio Vero particolarmente alta.<br />Per ogni 5 punti per i quali la prova di Linguaggio Vero (effettuata al lancio dell'incantesimo) superi la prova di Linguaggio Vero o di Carisma della creatura, la Durata del servizio della creatura viene estesa di un giorno aggiuntivo.<br />Componente Nome Vero: Quando il personaggio lancia questo incantesimo, deve pronunciare correttamente il nome vero personale della creatura bersaglio che sta tentando di legare al servizio.<br />Costo in PE: 100 PE.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_mancante (Lesser Planar Binding = Legame Planare Inferiore)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "truename-dispel",
@@ -25330,15 +25153,12 @@
   {
     "slug": "turn-anathema",
     "name": "Allontanare l'Anatema",
-    "desc_html": "<p>Quando l'incantatore stringe il proprio simbolo sacro, esso pulsa brevemente di Potere Divino, per poi diventare stranamente freddo sotto le dita.<br />Scegli un aspetto non neutrale del proprio Allineamento&#8212;<br />caotico, malvagio, buono o legale.<br />Se l'incantatore è neutrale, deve scegliere una componente di allineamento per questo Incantesimo al primo lancio, e questa scelta non può essere alterata per i lanci successivi a meno che l'Allineamento non sia cambiato in modo tale da rendere tale scelta inadeguata.<br />L'Incantesimo assume il descrittore della componente di allineamento selezionata.<br />Dopo aver lanciato questo Incantesimo, l'incantatore può utilizzare uno dei propri tentativi giornalieri di allontanare o rimproverare per allontanare creature con il sottotipo di allineamento opposto come se fossero Non Morti.<br />Per esempio, se l'incantatore lancia Allontanare l'Anatema come un Incantesimo buono, potrebbe tentare di allontanare creature del sottotipo malvagio, come i demoni.<br />Non potrebbe, tuttavia, allontanare un Drago rosso, poiché sebbene sia una creatura malvagia, non possiede il sottotipo malvagio.<br />Questo Incantesimo permette solo di allontanare, non di rimproverare o distruggere, anche se normalmente l'incantatore rimprovera invece di allontanare.<br />L'incantatore può utilizzare quanti dei propri tentativi giornalieri di allontanare/rimproverare desideri in questo modo per la Durata dell'Incantesimo.</p>",
+    "desc_html": "<p>Quando il personaggio stringe il proprio simbolo sacro, esso pulsa brevemente di Potere Divino, per poi diventare stranamente freddo sotto le dita.<br />Il personaggio sceglie un aspetto non neutrale del proprio Allineamento&#8212;<br />Caotico, malvagio, buono o Legale.<br />Se il personaggio è neutrale, deve scegliere una componente di allineamento per questo Incantesimo al primo lancio, e tale scelta non può essere alterata per i lanci successivi a meno che il proprio Allineamento non sia cambiato in modo da rendere tale scelta inadatta.<br />L'Incantesimo assume il descrittore della componente di allineamento selezionata.<br />Al lancio di questo Incantesimo, il personaggio può usare uno dei propri tentativi giornalieri di allontanare o rimproverare per allontanare creature con il sottotipo di allineamento opposto come se fossero Non Morti.<br />Per esempio, se il personaggio lancia allontanare l'anatema come un Incantesimo buono, potrebbe tentare di allontanare creature del sottotipo malvagio, come i demoni.<br />Tuttavia, non potrebbe allontanare un Drago rosso, poiché, sebbene sia una creatura malvagia, non possiede il sottotipo malvagio.<br />Questo Incantesimo permette solo l'allontanamento, non il rimprovero o la distruzione, anche se il personaggio normalmente rimprovera invece di allontanare.<br />Il personaggio può utilizzare quanti dei propri tentativi giornalieri di allontanare/rimproverare desideri in questo modo per la Durata dell'Incantesimo.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: seconda_persona (Scegli)"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "tvash-prulls-bonefiddle",
@@ -25909,15 +25729,12 @@
   {
     "slug": "vestigewrack",
     "name": "Tormento dei Vestigi",
-    "desc_html": "<p>L'incantatore solleva il pugnale curvo e, mentre lo sventola nell'aria verso la creatura incorporea di fronte a sé, pronuncia parole di potere che le ricordano la vita che una volta ebbe e il dolore della sua perdita.<br />Impugnando la lama curva, l'incantatore compie un movimento di taglio verso il basso che produce un campo di luce rossa, pulsante e empia, intorno a sé.<br />Ogni creatura incorporea all'interno di questa luce deve superare un salvataggio di Tempra o essere tormentata da sensazioni di perdita.<br />Questo effetto si manifesta come una penalità di -2 ai tiri di Attacco, ai tiri di Danno, alle prove di Abilità e ai salvataggi per tutto il tempo in cui la creatura rimane entro portata, e per 1d4 round successivi.<br />Inoltre, ogni utilizzatore corporeo di magia dei patti ottiene un bonus di +2 alle prove di legame effettuate contro qualsiasi vestigio entro la portata di questo Incantesimo.<br />Focus: Un pugnale sacrificale ornamentale o un kukri del valore di 300 mo.</p>",
+    "desc_html": "<p>Il personaggio solleva il pugnale curvo e, mentre lo fende nell'aria verso la creatura incorporea davanti a sé, pronuncia parole di potere che le ricordano la vita che un tempo aveva e il dolore della sua perdita.<br />Impugnando una lama curva, il personaggio compie un movimento di taglio verso il basso che produce un campo di luce rossa, pulsante e empia, intorno a sé.<br />Ogni creatura incorporea all'interno di questa luce deve superare un tiro salvezza sulla Tempra o essere tormentata da sensazioni di perdita.<br />Questo effetto si manifesta come una penalità di -2 ai tiri di Attacco, ai tiri di Danno, alle prove di Abilità e ai tiri salvezza per tutto il tempo in cui la creatura rimane nel raggio d'azione, e per 1d4 round successivi.<br />Inoltre, ogni utilizzatore corporeo di magia dei patti ottiene un bonus di +2 alle prove di legame effettuate contro qualsiasi vestigio entro il raggio di questo Incantesimo.<br />Focus: Un pugnale sacrificale ornato o un kukri del valore di 300 mo.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: termine_errato (un salvataggio (tiro salvezza))"
-    ]
+    "translation_date": "2026-12-07",
+    "reviewed": false
   },
   {
     "slug": "vigilant-slumber",
@@ -26599,11 +26416,11 @@
   {
     "slug": "webfoot",
     "name": "Piede Palustre",
-    "desc_html": "<p>La creatura trasmutata si adatta meglio alle zone umide e agli ambienti acquatici.<br />Otteniene un bonus di +4 alle prove di Nuotare e non è ostacolata quando si muove attraverso terreni paludosi poco profondi.<br />Considera un'area di palude profonda come palude poco profonda ai fini del movimento e delle prove di Acrobazia (vedi Terreno Paludoso a pagina 88 della Guida del Dungeon Master).</p>",
+    "desc_html": "<p>La creatura trasmutata diventa più acclimatata alle zone umide e agli ambienti acquatici.<br />Ottiene un bonus di +4 alle prove di Nuotare e non è ostacolata quando si muove attraverso terreni palustri poco profondi.<br />Considera un'area di palude profonda come palude poco profonda ai fini del movimento e delle prove di Acrobazia (vedere Terreno Palustre a pagina 88 della Guida del Dungeon Master).</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
-    "translation_date": "2026-12-03",
+    "translation_date": "2026-12-07",
     "reviewed": false,
     "review_flags": [
       "desc_html: seconda_persona (Considera)"
