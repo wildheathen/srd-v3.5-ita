@@ -35,7 +35,7 @@ MODEL = "google/gemma-4-31B-it-qat-w4a16-ct"
 VLLM_ARGS = ["--max-model-len", "8192", "--limit-mm-per-prompt", '{"image":0,"video":0}']
 SAMPLING = {"temperature": 1.0, "top_p": 0.95, "extra_body": {"top_k": 64}}
 # 1: prima versione. 2: nomi ufficiali già scritti in italiano nel sorgente (mc.presubstitute) e regola nel prompt.
-PROMPT_VERSION = 3
+PROMPT_VERSION = 4
 # --ricontrolla: anche i campi senza problemi registrati si rivalutano con i controlli di oggi (vedi needs_retry)
 RICONTROLLA = False
 MAX_TOKENS = 4000
@@ -50,6 +50,7 @@ Regole:
 - Usa lo stile del manuale italiano: terza persona ("l'incantatore", "il personaggio") al posto di "you" e degli imperativi ("Choose an energy form" -> "Il personaggio sceglie una forma di energia").
 - "Saving throw" e "save" sono sempre "tiro salvezza", mai "salvataggio": "Fortitude save" = "tiro salvezza sulla Tempra", "Reflex save" = "tiro salvezza sui Riflessi", "Will save" = "tiro salvezza sulla Volontà", "save DC" = "CD del tiro salvezza". "Masterwork" = "perfetto" ("masterwork arrow" = "freccia perfetta").
 - Non lasciare parole inglesi nel testo, tranne i nomi propri.
+- Espressioni di regole, anche in minuscolo: "attack of opportunity" = "attacco di opportunità", "hit points" = "punti ferita", "spell resistance" = "resistenza agli incantesimi", "damage reduction" = "riduzione del danno", "caster level" = "livello dell'incantatore", "base attack bonus" = "bonus di attacco base", "full-round action" = "azione di round completo", "standard action" = "azione standard", "move action" = "azione di movimento", "free action" = "azione gratuita", "touch attack" = "attacco di contatto", "flat-footed" = "colto alla sprovvista", "Armor Class" = "Classe Armatura". "a successful save" = "un tiro salvezza superato".
 - Usa SEMPRE le traduzioni obbligatorie dei termini indicate, anche nei rimandi ad altri incantesimi o talenti.
 - Alcuni nomi di incantesimi, talenti, abilità, classi e creature sono già scritti in italiano dentro il testo inglese (per esempio "a colpo infuocato spell", "<i>dissolvi magie superiore</i>", "(Sop)"): sono i nomi ufficiali. Lasciali esattamente come sono, con le stesse parole e le stesse maiuscole; adatta solo la frase intorno ("un incantesimo colpo infuocato").
 - Le sigle delle capacità sono (Str) straordinaria, (Sop) soprannaturale, (Mag) magica: mai (Ex), (Su), (Sp).

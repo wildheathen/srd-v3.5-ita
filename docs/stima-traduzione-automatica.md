@@ -49,15 +49,7 @@ Solo i piedi vengono convertiti (1 piede = 0,3 m). Le altre unità restano come 
 
 | Unità | Campi |
 |---|---|
-| libbra | 1.288 |
-| pollice | 194 |
-| miglio | 154 |
-| piede cubo | 44 |
 | grado Fahrenheit | 26 |
-| iarda | 23 |
-| oncia | 22 |
-| gallone | 11 |
-| piede quadrato | 10 |
 
 ### Che cosa fa l'SRD italiano
 

@@ -61,3 +61,21 @@ def test_manuali_senza_conflitti_lascia_crowdin_dove_i_due_differiscono():
     assert by["Haste"]["Origine"] == "manuale"
     assert by["Allegro"]["Description"].startswith("[Manuali]")
     assert stats == {"conflitto_lasciato": 1, "confermato": 1, "aggiunto": 1}
+
+
+def test_scelte_a_mano_vincono_e_ricordano_la_forma_precedente():
+    out = [{"Term": "Phieran's Resolve", "Term (IT)": "Risolutezza di Pheran", "Description": "[Spells] Spell",
+            "Origine": "manuale", "Term (IT) Crowdin": "Risolutezza di Phirean", "Occorrenze SRD IT": 0},
+           {"Term": "Haste", "Term (IT)": "Velocità", "Description": "[Spells] Spell", "Origine": "crowdin",
+            "Term (IT) Crowdin": "", "Occorrenze SRD IT": 0}]
+    n = bog.apply_scelte(out, "", {"Phieran's Resolve": ("Risolutezza di Phieran", "refuso")})
+    assert n == 1 and out[0]["Term (IT)"] == "Risolutezza di Phieran" and out[0]["Origine"] == "scelta"
+    assert out[0]["Term (IT) Crowdin"] == "Risolutezza di Phirean" and out[1]["Term (IT)"] == "Velocità"
+
+
+def test_le_scelte_riguardano_termini_del_glossario():
+    import csv
+    with open(bog.CROWDIN, encoding="utf-8-sig", newline="") as f:
+        terms = {r["Term"].strip() for r in csv.DictReader(f)}
+    terms |= {m["EN"] for m in bog.load_manuali().values()}  # termini aggiunti dal glossario dei manuali
+    assert set(bog.SCELTE) <= terms

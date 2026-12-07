@@ -41,6 +41,10 @@ MODELS = {
     "gemma31qat": {"hf": "google/gemma-4-31B-it-qat-w4a16-ct",
                    "args": ["--max-model-len", "8192", "--limit-mm-per-prompt", '{"image":0,"video":0}'],
                    "sampling": {"temperature": 1.0, "top_p": 0.95, "extra_body": {"top_k": 64}}},
+    # Qwen4 (dicembre 2026): MoE con ~3B parametri attivi; in FP8 ~57 GB, solo su G4 (96 GB)
+    "qwen4fp8": {"hf": "Qwen/Qwen4-35B-A3B-FP8",
+                 "args": ["--max-model-len", "8192", "--limit-mm-per-prompt", '{"image":0,"video":0}'],
+                 "sampling": {"temperature": 0.7, "top_p": 0.8, "extra_body": {"top_k": 20, "chat_template_kwargs": {"enable_thinking": False}}}},
     # Varianti per GPU da 24 GB (L4), quando G4 e A100 non sono disponibili
     "qwen9": {"hf": "Qwen/Qwen3.5-9B",
               "args": ["--max-model-len", "8192", "--quantization", "fp8", "--limit-mm-per-prompt", '{"image":0,"video":0}'],

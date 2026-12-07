@@ -522,6 +522,10 @@ def check_field(en_html, it_ph, items, terms_given=None, finish="stop"):
     m = _SALVATAGGIO.search(plain)
     if m:
         add("termine_errato", f"{m.group(0)} (tiro salvezza)")
+    for d in termini_comuni(en_html, final):
+        add("termine_comune", d)
+    for w in inglese_isolato(final):
+        add("inglese_isolato", w)
     for x in mt_units.leftover(en_html):
         add("misura_non_riconosciuta", x)
     return final, problems
@@ -561,6 +565,53 @@ def fix_terms(html):
         return part
     return "".join(p if p.startswith("<") else one(p) for p in re.split(r"(<[^>]*>)", html))
 
+
+# Espressioni di regole cercate senza badare alle maiuscole: (inglese, forma italiana attesa, descrizione).
+# Il glossario le trova solo come nomi (maiuscola o corsivo): "a masterwork arrow" sfuggiva (lotto di dicembre).
+TERMINI_COMUNI = [
+    (r"\bmasterwork\b", r"\bperfett[oaie]\b", "masterwork = perfetto"),
+    (r"\battacks? of opportunity\b", r"\battacch?[oi] di opportunità\b", "attack of opportunity = attacco di opportunità"),
+    (r"\bhit points?\b", r"\bpunt[oi] ferita\b|\bPF\b", "hit points = punti ferita"),
+    (r"\bspell resistance\b", r"\bresistenza agli incantesimi\b|\bRI\b", "spell resistance = resistenza agli incantesimi"),
+    (r"\bdamage reduction\b", r"\briduzione del danno\b|\bRD\b", "damage reduction = riduzione del danno"),
+    (r"\bcaster level\b", r"\blivell[oi] (?:dell'|di )incantatore\b", "caster level = livello dell'incantatore"),
+    (r"\bfull[- ]round action\b", r"\bazion[ei] di round completo\b", "full-round action = azione di round completo"),
+    (r"\bstandard action\b", r"\bazion[ei] standard\b", "standard action = azione standard"),
+    (r"\bmove action\b", r"\bazion[ei] di movimento\b", "move action = azione di movimento"),
+    (r"\bfree action\b", r"\bazion[ei] gratuit[ae]\b", "free action = azione gratuita"),
+    (r"\btouch attack\b", r"\battacch?[oi] di contatto\b", "touch attack = attacco di contatto"),
+    (r"\bflat[- ]footed\b", r"\bcolt[oaie] alla sprovvista\b|\bimpreparat", "flat-footed = colto alla sprovvista"),
+    (r"\barmor class\b", r"\bclasse armatura\b|\bCA\b", "armor class = classe armatura"),
+    (r"\bbase attack bonus\b", r"\bbonus di attacco base\b|\bbonus base (?:di|all') ?attacco\b|\bBAB\b", "base attack bonus = bonus di attacco base"),
+    (r"\b(?:fortitude|reflex|will) saves?\b|\bsaving throws?\b|\bsave dc\b", r"\btir[oi] salvezza\b|\bTS\b", "saving throw = tiro salvezza"),
+]
+EN_ONLY = {"however","which","while","whose","although","because","without","within","whereas","whether","though","unless","neither","either"}
+def _strip(h):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h or ""))
+
+
+def testo_senza_titoli(h):
+    """Testo senza corsivi e link: titoli di manuali e nomi lasciati in inglese di proposito."""
+    h=re.sub(r"<(i|em|a)\b[^>]*>.*?</\1>"," ",h or "",flags=re.S|re.I)
+    return _strip(h)
+def termini_comuni(en, it):
+    """Espressioni di regole dell'inglese (anche in minuscolo) senza la forma italiana attesa nel testo."""
+    en_t, it_t = _strip(en).lower(), _strip(it)
+    return [d for e,i,d in TERMINI_COMUNI if re.search(e,en_t) and not re.search(i,it_t,re.I)]
+def inglese_isolato(it):
+    """Parole solo inglesi nel testo italiano, fuori da corsivi e link e non dentro un nome con le maiuscole."""
+    toks=re.findall(r"[A-Za-zÀ-ÿ']+", testo_senza_titoli(it))
+    out=set()
+    for i,w in enumerate(toks):
+        if not w.islower():
+            continue
+        prev = toks[i-1] if i else ""
+        nxt = toks[i+1] if i+1 < len(toks) else ""
+        if prev[:1].isupper() and nxt[:1].isupper():
+            continue  # dentro un titolo: "Lords of Madness"
+        if (w.endswith("ly") and len(w) >= 5) or w in EN_ONLY:
+            out.add(w)
+    return sorted(out)
 
 def recheck(field, en_text, index=None):
     """Ricontrolla un campo di testo già tradotto con le regole attuali, dopo aver corretto sigle e termini.
