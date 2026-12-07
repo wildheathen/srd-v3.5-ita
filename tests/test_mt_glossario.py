@@ -415,3 +415,31 @@ class TestControlliNuovi:
     def test_prompt_nomina_tiro_salvezza_e_perfetto(self):
         import translate_batch as tb
         assert "tiro salvezza" in tb.SYSTEM and "perfett" in tb.SYSTEM and tb.PROMPT_VERSION >= 3
+
+
+class TestRicontrolla:
+    """--ricontrolla: anche i campi senza problemi registrati si rivalutano con i controlli di oggi."""
+
+    def _args(self):
+        en = "<p>Benefit: Choose an energy form. You gain resistance 5 against that type of energy damage.</p>"
+        d = {"it_ph": "<p>Beneficio: Scegli una forma di energia. Il personaggio ottiene resistenza 5 contro quel tipo.</p>",
+             "misure": [], "problemi": [], "hash_sorgente": tb.source_hash(en)}
+        entry = {"fields": {"desc_html": en}}
+        rec = {"prompt_version": 1, "campi": {"desc_html": d}}
+        return entry, "desc_html", rec, d, {"seconda_persona"}, mc.TermIndex({})
+
+    def test_senza_ricontrolla_il_campo_ok_resta(self):
+        old = tb.RICONTROLLA
+        try:
+            tb.RICONTROLLA = False
+            assert tb.needs_retry(*self._args()) is False
+        finally:
+            tb.RICONTROLLA = old
+
+    def test_con_ricontrolla_il_campo_ok_con_errori_di_oggi_si_ritraduce(self):
+        old = tb.RICONTROLLA
+        try:
+            tb.RICONTROLLA = True
+            assert tb.needs_retry(*self._args()) is True
+        finally:
+            tb.RICONTROLLA = old

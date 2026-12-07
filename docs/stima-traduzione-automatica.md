@@ -75,4 +75,4 @@ Confronto a mano tra incantesimi inglesi e SRD italiano. Sono **indizi, non rego
 
 Quando una regola è confermata si scrive il fattore in `scripts/colab/mt_units.py` e si rilancia `mt_apply.py`. Non serve ritradurre.
 
-Termini passati al modello: 3.222.
+Termini passati al modello: 3.269.

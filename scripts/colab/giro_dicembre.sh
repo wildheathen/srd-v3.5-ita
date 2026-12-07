@@ -5,7 +5,7 @@
 #   /content/prev_mt.tgz   traduzioni già fatte (facoltativo): la ripresa salta i campi con lo stesso inglese
 #   /content/pdf/*.pdf     PDF da leggere con l'OCR (facoltativo)
 # Variabili: OCR="ID=/content/pdf/file.pdf" (OCR italiano prima della traduzione), SHARD="i/n",
-# MT=0 per fermarsi dopo l'OCR (GPU piccole), RETRY=tipi di problema da ritradurre se tradotti con un prompt precedente, WORKERS (predefinito 32).
+# MT=0 per fermarsi dopo l'OCR (GPU piccole), RICONTROLLA=1 per rivalutare anche i campi senza problemi registrati, RETRY=tipi di problema da ritradurre se tradotti con un prompt precedente, WORKERS (predefinito 32).
 # Scrive /content/out/giro.log; finisce con GIRO_FINITO. Il kernel va tenuto attivo dal PC (keepalive.sh).
 set -u
 WORKERS=${WORKERS:-32}; OCR=${OCR:-}; SHARD=${SHARD:-}; MT=${MT:-1}
@@ -31,5 +31,5 @@ fi
 [ "$MT" = 1 ] || { log "GIRO_FINITO (solo OCR)"; exit 0; }
 log "traduzione ${SHARD:+parte $SHARD}, ritraduzione: $RETRY"
 python translate_batch.py --out /content/out/mt --skip-books "CAr,CD,CAd,CW" --retry-flagged "$RETRY" \
-  --workers "$WORKERS" ${SHARD:+--shard "$SHARD"} >> /content/out/mt.log 2>&1
+  --workers "$WORKERS" ${SHARD:+--shard "$SHARD"} ${RICONTROLLA:+--ricontrolla} >> /content/out/mt.log 2>&1
 log "GIRO_FINITO (uscita $?)"
