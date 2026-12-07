@@ -64,18 +64,18 @@ class TestUnits:
         assert mu.leftover("a 2d6 feet fall")
 
     @pytest.mark.parametrize("text, unit, shown", [
-        ("5 pounds", "libbra", "5 libbre"), ("10 lb.", "libbra", "10 libbre"), ("3 miles", "miglio", "3 miglia"),
-        ("1 mile", "miglio", "1 miglio"), ("2 inches", "pollice", "2 pollici"), ("10 cubic feet", "piede cubo", "10 piedi cubi"),
-        ("5 square feet", "piede quadrato", "5 piedi quadrati"),
+        ("5 pounds", "libbra", "2,5 kg"), ("10 lb.", "libbra", "5 kg"), ("3 miles", "miglio", "4,5 km"),
+        ("1 mile", "miglio", "1,5 km"), ("2 inches", "pollice", "5 cm"), ("10 cubic feet", "piede cubo", "270 dm3"),
+        ("5 square feet", "piede quadrato", "0,45 metri quadrati"),
     ])
-    def test_other_units_are_not_converted(self, text, unit, shown):
+    def test_other_units_are_converted(self, text, unit, shown):
+        """Regole verificate sull'SRD italiano (dal 2026-12-07; prove in tests/test_mt_unita_regole.py)."""
         prot, items = mu.protect(text)
-        assert mu.UNITA[unit]["fattore"] is None
         assert mu.restore(prot, items)[0] == shown
-        assert mu.unverified(items) == [unit]
+        assert mu.unverified(items) == []
 
-    def test_only_feet_have_a_verified_rule(self):
-        assert [u for u, r in mu.UNITA.items() if r["fattore"] is not None] == ["piede"]
+    def test_only_fahrenheit_is_still_unverified(self):
+        assert [u for u, r in mu.UNITA.items() if r["fattore"] is None] == ["grado Fahrenheit"]
         assert mu.UNITA["piede"]["fattore"] == 0.3
 
     def test_placeholder_problems(self):
@@ -400,6 +400,8 @@ class TestApply:
         en = "<p>It weighs 5 pounds.</p>"
         base = [{"slug": "a", "name": "A", "desc_html": en}]
         res = [result(desc="<p>Pesa [[M1]].</p>", en=en)]
+        # senza regola: unità di partenza e avviso
+        monkeypatch.setitem(mu.UNITA, "libbra", {**mu.UNITA["libbra"], "fattore": None})
         out, _ = self.run(base=base, results=res)
         assert out[0]["desc_html"] == "<p>Pesa 5 libbre.</p>"
         assert out[0]["review_flags"] == ["desc_html: unita_da_verificare (libbra)"]

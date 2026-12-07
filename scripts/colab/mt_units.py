@@ -3,9 +3,10 @@
 Prima di tradurre, ogni misura del testo inglese diventa un segnaposto [[M1]], [[M2]], ...
 Dopo la traduzione il codice rimette i valori in italiano. Così il modello non fa conti.
 
-Regola verificata sul Manuale del Giocatore italiano: 1 piede = 0,3 m.
-Le altre unità NON hanno una regola fissata ("fattore": None in UNITA): il valore resta nell'unità
-di partenza ("5 libbre") e la voce è segnalata. Quando la regola sarà controllata sul manuale basta
+Regole verificate sull'SRD italiano ufficiale (sources/pdf-ita; prove in tests/test_mt_unita_regole.py):
+1 piede = 0,3 m; 1 libbra = 0,5 kg (sotto il mezzo chilo in grammi); 1 miglio = 1,5 km; 1 pollice = 2,5 cm;
+1 gallone = 3,7 litri. Dedotte da queste: iarda (3 piedi), piede quadrato e cubo, oncia (1/16 di libbra).
+Le unità con "fattore": None (oggi solo i gradi Fahrenheit) restano nell'unità di partenza e la voce è segnalata. Quando la regola sarà controllata sul manuale basta
 scrivere il fattore qui e rilanciare scripts/mt_apply.py: i risultati conservano il testo con i
 segnaposto, quindi non serve ritradurre.
 """
@@ -15,14 +16,14 @@ from html import unescape
 # fattore: None = da verificare sul manuale. da/a: nome italiano dell'unità di partenza e di arrivo
 UNITA = {
     "piede": {"fattore": 0.3, "da": ("piede", "piedi"), "a": ("m", "metri")},
-    "piede quadrato": {"fattore": None, "da": ("piede quadrato", "piedi quadrati"), "a": ("m2", "metri quadrati")},
-    "piede cubo": {"fattore": None, "da": ("piede cubo", "piedi cubi"), "a": ("dm3", "dm3")},
-    "miglio": {"fattore": None, "da": ("miglio", "miglia"), "a": ("km", "km")},
-    "libbra": {"fattore": None, "da": ("libbra", "libbre"), "a": ("kg", "kg")},
-    "pollice": {"fattore": None, "da": ("pollice", "pollici"), "a": ("cm", "cm")},
-    "iarda": {"fattore": None, "da": ("iarda", "iarde"), "a": ("m", "metri")},
-    "gallone": {"fattore": None, "da": ("gallone", "galloni"), "a": ("litri", "litri")},
-    "oncia": {"fattore": None, "da": ("oncia", "once"), "a": ("g", "grammi")},
+    "piede quadrato": {"fattore": 0.09, "da": ("piede quadrato", "piedi quadrati"), "a": ("m2", "metri quadrati")},  # dedotta
+    "piede cubo": {"fattore": 27, "da": ("piede cubo", "piedi cubi"), "a": ("dm3", "dm3")},  # dedotta: 0,3^3 m3
+    "miglio": {"fattore": 1.5, "da": ("miglio", "miglia"), "a": ("km", "km")},
+    "libbra": {"fattore": 0.5, "da": ("libbra", "libbre"), "a": ("kg", "kg")},
+    "pollice": {"fattore": 2.5, "da": ("pollice", "pollici"), "a": ("cm", "cm")},
+    "iarda": {"fattore": 0.9, "da": ("iarda", "iarde"), "a": ("m", "metri")},  # dedotta: 3 piedi
+    "gallone": {"fattore": 3.7, "da": ("gallone", "galloni"), "a": ("litri", "litri")},
+    "oncia": {"fattore": 31.25, "da": ("oncia", "once"), "a": ("g", "grammi")},  # dedotta: 1/16 di libbra
     "grado Fahrenheit": {"fattore": None, "da": ("grado Fahrenheit", "gradi Fahrenheit"), "a": ("°C", "°C")},
 }
 
@@ -83,6 +84,8 @@ def convert(value, unita, spelled=True):
     v = value * u["fattore"]
     if unita == "piede" and 0 < v < 1:  # il manuale italiano scrive 30 cm, 60 cm, 90 cm
         return f"{fmt_it(v * 100)} cm", True
+    if unita == "libbra" and 0 < v < 0.5:  # l'SRD italiano scrive 62,5 grammi, 500 grammi
+        return f"{fmt_it(v * 1000)} {'grammi' if spelled else 'g'}", True
     return f"{fmt_it(v)} {u['a'][1] if spelled else u['a'][0]}", True
 
 

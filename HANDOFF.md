@@ -347,7 +347,7 @@ Codice pronto e provato in locale. **La traduzione non è ancora partita e il mo
 
 Decisioni che aspettano Davide:
 - confermare i conflitti in `docs/glossario-conflitti.md` (il dubbio maggiore: i nomi dei maghi come *di Melf*);
-- la regola per libbre, miglia e altre unità (indizi in `docs/stima-traduzione-automatica.md`). Si scrive in `mt_units.py` e si rilancia `mt_apply.py`, senza ritradurre;
+- ~~la regola per libbre, miglia e altre unità~~ fatta il 2026-12-07 (vedi CHANGELOG); restano i gradi Fahrenheit;
 - includere o no 295 voci con testo misto (`--include-mixed`) e 397 voci dei manuali in OCR (`--skip-books`);
 - caricare i suggerimenti su Crowdin (`crowdin-suggestions.yml`), **mai** con l'approvazione automatica.
 

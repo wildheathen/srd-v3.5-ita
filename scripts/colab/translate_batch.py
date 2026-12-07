@@ -36,6 +36,8 @@ VLLM_ARGS = ["--max-model-len", "8192", "--limit-mm-per-prompt", '{"image":0,"vi
 SAMPLING = {"temperature": 1.0, "top_p": 0.95, "extra_body": {"top_k": 64}}
 # 1: prima versione. 2: nomi ufficiali già scritti in italiano nel sorgente (mc.presubstitute) e regola nel prompt.
 PROMPT_VERSION = 3
+# --ricontrolla: anche i campi senza problemi registrati si rivalutano con i controlli di oggi (vedi needs_retry)
+RICONTROLLA = False
 MAX_TOKENS = 4000
 STRUTTURA = {"troncata", "vuota", "tag_blocco", "tag_in_linea", "misura_mancante", "misura_ripetuta",
              "segnaposto_inventato", "misura_scritta_dal_modello", "numeri_mancanti", "numeri_in_piu",
@@ -191,8 +193,9 @@ def needs_retry(entry, f, rec, d, retry, index=None):
     spegnimento riprende, non rifà i campi già ritentati. I problemi che si correggono senza ritradurre
     (le sigle (Su) -> (Sop), "3.5" che viene dal glossario) non contano. Un campo senza problemi nel file non si
     ritraduce mai, anche se i controlli di oggi ne trovano uno: si ritraduce solo ciò che era già da rivedere.
+    Con RICONTROLLA (--ricontrolla) invece sì: serve dopo l'arrivo di controlli nuovi.
     """
-    if not retry or not d.get("problemi") or field_version(rec, d) >= PROMPT_VERSION:
+    if not retry or (not d.get("problemi") and not RICONTROLLA) or field_version(rec, d) >= PROMPT_VERSION:
         return False
     probs = current_problems(entry, f, d, index)
     return bool(probs) if retry is True else any(p["tipo"] in retry for p in probs)
@@ -329,10 +332,14 @@ def main():
     ap.add_argument("--retry-flagged", nargs="?", const="tutti", default="",
                     help="ritraduce i campi con problemi tradotti con un prompt precedente; facoltativo un elenco "
                          "di tipi separati da virgole (per esempio termine_mancante,tag_blocco)")
+    ap.add_argument("--ricontrolla", action="store_true",
+                    help="con --retry-flagged: rivaluta anche i campi senza problemi registrati, con i controlli di oggi")
     ap.add_argument("--no-server", action="store_true", help="usa un server vLLM già acceso")
     ap.add_argument("--dry-run", action="store_true", help="non traduce: mostra quante voci restano e un prompt")
     ap.add_argument("--summary-only", action="store_true")
     a = ap.parse_args()
+    global RICONTROLLA
+    RICONTROLLA = a.ricontrolla
     out = Path(a.out)
     a.retry_flagged = parse_retry(a.retry_flagged)
     if a.summary_only:
