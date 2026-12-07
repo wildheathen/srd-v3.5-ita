@@ -4458,15 +4458,12 @@
   },
   {
     "slug": "craft-psionic-seal",
-    "desc_html": "<p>Una creatura con questo Talento può creare glifi o simboli psionici che contengono incantesimi o poteri psionici fino a quando non vengono attivati.</p>\n<p><strong>Prerequisito:</strong> INT 15, livello dell'incantatore o livello del manifestatore 7°, capacità psionica (capacità simili a incantesimi descritte come psioniche, capacità simili a poteri o poteri psionici),</p>\n<p><strong>Beneficio:</strong></p>\n<p>Una creatura può lanciare o manifestare qualsiasi incantesimo arcano o potere psionico a cui abbia accesso come un sigillo psionico. Se sta creando un sigillo psionico di un incantesimo arcano, deve aver preparato l'incantesimo da trascrivere e deve fornire qualsiasi componente materiale o focalizzatore richiesto dall'incantesimo. Se lanciare l'incantesimo o manifestare il potere riducesse il totale di PE della creatura, essa paga tale costo all'inizio della creazione del sigillo, in aggiunta al Costo in PE per realizzare il sigillo stesso. Allo stesso modo, le componenti materiali vengono consumate quando la creatura inizia a trascrivere il sigillo, ma i focalizzatori no. Un singolo oggetto di taglia Media o inferiore può contenere un solo sigillo psionico. Un oggetto più grande può contenere un sigillo ogni 100 piedi quadrati di superficie. Una creatura può inoltre trascrivere un sigillo psionico su una creatura consenziente, ma una creatura può contenere un solo sigillo psionico alla volta; qualsiasi sigillo aggiuntivo trascritto su tale creatura fallisce automaticamente. Un sigillo psionico ha un prezzo pari al livello dell'incantesimo o del potere × livello dell'incantatore o del manifestatore × 50 mo. (Un incantesimo o potere di livello 0 conta come 1/2 livello.) La creatura che realizza il sigillo deve spendere 1/25 del prezzo in PE e utilizzare materie prime per un valore pari alla metà del prezzo per trascrivere il sigillo.</p>",
+    "desc_html": "<p>Una creatura con questo Talento può creare glifi o simboli psionici che contengono incantesimi o poteri psionici fino a quando non vengono attivati.</p>\n<p><strong>Prerequisito:</strong> INT 15, livello dell'incantatore o livello del manifestatore 7°, capacità psionica (capacità simili a incantesimi descritte come psioniche, capacità simili a poteri o poteri psionici),</p>\n<p><strong>Beneficio:</strong></p>\n<p>Una creatura può lanciare o manifestare qualsiasi incantesimo arcano o potere psionico a cui abbia accesso come un sigillo psionico. Se sta creando un sigillo psionico di un incantesimo arcano, deve aver preparato l'incantesimo da trascrivere e deve fornire qualsiasi componente materiale o focalizzatore richiesto dall'incantesimo. Se lanciare l'incantesimo o manifestare il potere riducesse il totale di PE della creatura, essa paga tale costo all'inizio della creazione del sigillo, in aggiunta al Costo in PE per realizzare il sigillo stesso. Allo stesso modo, le componenti materiali vengono consumate quando la creatura inizia a trascrivere il sigillo, ma i focalizzatori no. Un singolo oggetto di taglia Media o inferiore può contenere un solo sigillo psionico. Un oggetto più grande può contenere un sigillo ogni 9 metri quadrati di superficie. Una creatura può inoltre trascrivere un sigillo psionico su una creatura consenziente, ma una creatura può contenere un solo sigillo psionico alla volta; qualsiasi sigillo aggiuntivo trascritto su tale creatura fallisce automaticamente. Un sigillo psionico ha un prezzo pari al livello dell'incantesimo o del potere × livello dell'incantatore o del manifestatore × 50 mo. (Un incantesimo o potere di livello 0 conta come 1/2 livello.) La creatura che realizza il sigillo deve spendere 1/25 del prezzo in PE e utilizzare materie prime per un valore pari alla metà del prezzo per trascrivere il sigillo.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-07",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (piede quadrato)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "craft-rune-circle",
@@ -5740,15 +5737,12 @@
   {
     "slug": "dimensional-reach",
     "name": "Portata Dimensionale",
-    "desc_html": "<p>Il personaggio può trasportare piccoli oggetti verso di sé con un atto di volontà.</p>\n<p><strong>Prerequisito:</strong> Capacità di lanciare Incantesimi di 3° livello,</p>\n<p><strong>Beneficio:</strong></p>\n<p>Finché l'incantatore ha a disposizione un incantesimo di Evocazione (evocazione creature) di 3° livello o superiore da lanciare, può trasportare piccoli oggetti direttamente nella propria mano come Azione Standard. Deve avere linea di visuale verso l'oggetto che desidera trasportare in questo modo, e l'oggetto deve essere incustodito. Questa abilità funziona a una distanza fino a 1,5 metri per ogni livello dell'incantesimo di evocazione di livello più alto disponibile per essere lanciato, e l'oggetto può pesare fino a 2 libbre per ogni livello di quell'incantesimo. Come beneficio secondario, il personaggio ottiene un bonus di competenza di +1 al proprio Livello dell'incantatore quando lancia Incantesimi di Evocazione (evocazione creature).</p>",
+    "desc_html": "<p>Il personaggio può trasportare piccoli oggetti verso di sé con un atto di volontà.</p>\n<p><strong>Prerequisito:</strong> Capacità di lanciare Incantesimi di 3° livello,</p>\n<p><strong>Beneficio:</strong></p>\n<p>Finché l'incantatore ha a disposizione un incantesimo di Evocazione (evocazione creature) di 3° livello o superiore da lanciare, può trasportare piccoli oggetti direttamente nella propria mano come Azione Standard. Deve avere linea di visuale verso l'oggetto che desidera trasportare in questo modo, e l'oggetto deve essere incustodito. Questa abilità funziona a una distanza fino a 1,5 metri per ogni livello dell'incantesimo di evocazione di livello più alto disponibile per essere lanciato, e l'oggetto può pesare fino a 1 kg per ogni livello di quell'incantesimo. Come beneficio secondario, il personaggio ottiene un bonus di competenza di +1 al proprio Livello dell'incantatore quando lancia Incantesimi di Evocazione (evocazione creature).</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (libbra)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "diminutive-wild-shape",
@@ -7087,15 +7081,12 @@
   {
     "slug": "draw-from-the-land",
     "name": "Attingere dalla Terra",
-    "desc_html": "<p>Il personaggio può trarre forza e sostentamento dalla terra stessa.</p>\n<p><strong>Prerequisito:</strong> Ethran. REGIONE: Rashemen,</p>\n<p><strong>Beneficio:</strong></p>\n<p>Prima di riposare, il personaggio può attingere al potere della terra per rivitalizzare il proprio corpo e la propria mente. Questo gli permette di recuperare 2 Punti Ferita per ogni giorno di attività leggera, oppure 4 Punti Ferita per livello per ogni giorno di riposo completo, e 2 punti di Punteggio di Caratteristica per giorno, oppure 4 punti di Punteggio di Caratteristica per ogni giorno di riposo completo. Questo effetto si cumula con i benefici delle cure a lungo termine fornite da qualcuno con l'Abilità Guarire (vedere Capitolo 5: Abilità nel Manuale del Giocatore 3.5). Il personaggio può anche usare l'energia della terra per alimentare il bisogno di cibo e acqua del proprio corpo. Questo conferisce un bonus di +10 alle prove di Costituzione effettuate per evitare danni non letali da fame e sete (vedere Pericoli da Inedia e Sete nel Capitolo 3: Gestire il Gioco nella Guida del Dungeon Master). Infine, il personaggio può usare il potere della terra per rinfrescare la propria mente e il proprio corpo come integrazione al sonno. Il personaggio necessita della metà del sonno normale (sebbene debba comunque riposare per un pieno 8 ore per preparare Incantesimi o recuperare slot di Incantesimo). Al di fuori di Rashemen, il personaggio deve effettuare una prova di Concentrazione (CD 10 + 2 per 100 miglia dal confine di Rashemen) per attivare questa abilità. In caso di fallimento, non può riprovare per 1 giorno.</p>",
+    "desc_html": "<p>Il personaggio può trarre forza e sostentamento dalla terra stessa.</p>\n<p><strong>Prerequisito:</strong> Ethran. REGIONE: Rashemen,</p>\n<p><strong>Beneficio:</strong></p>\n<p>Prima di riposare, il personaggio può attingere al potere della terra per rivitalizzare il proprio corpo e la propria mente. Questo gli permette di recuperare 2 Punti Ferita per ogni giorno di attività leggera, oppure 4 Punti Ferita per livello per ogni giorno di riposo completo, e 2 punti di Punteggio di Caratteristica per giorno, oppure 4 punti di Punteggio di Caratteristica per ogni giorno di riposo completo. Questo effetto si cumula con i benefici delle cure a lungo termine fornite da qualcuno con l'Abilità Guarire (vedere Capitolo 5: Abilità nel Manuale del Giocatore 3.5). Il personaggio può anche usare l'energia della terra per alimentare il bisogno di cibo e acqua del proprio corpo. Questo conferisce un bonus di +10 alle prove di Costituzione effettuate per evitare danni non letali da fame e sete (vedere Pericoli da Inedia e Sete nel Capitolo 3: Gestire il Gioco nella Guida del Dungeon Master). Infine, il personaggio può usare il potere della terra per rinfrescare la propria mente e il proprio corpo come integrazione al sonno. Il personaggio necessita della metà del sonno normale (sebbene debba comunque riposare per un pieno 8 ore per preparare Incantesimi o recuperare slot di Incantesimo). Al di fuori di Rashemen, il personaggio deve effettuare una prova di Concentrazione (CD 10 + 2 per 150 km dal confine di Rashemen) per attivare questa abilità. In caso di fallimento, non può riprovare per 1 giorno.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (miglio)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "dread-tyranny",
@@ -7699,15 +7690,12 @@
   {
     "slug": "ectoplasm",
     "name": "Ectoplasma",
-    "desc_html": "<p>, Shaper] Il personaggio può creare ectoplasma, una manifestazione fisica viscida di energia spirituale soprannaturale base.</p>\n<p><strong>Beneficio:</strong></p>\n<p>Con un'Azione Standard, il personaggio può creare abbastanza ectoplasma da riempire le mani a coppa di un essere umano (approssimativamente 1 libbra, sufficiente a rivestire un'area quadrata di 1,5 metri con una pellicola). Può manifestare questo ectoplasma dalle mani, dagli occhi, dalla bocca o da qualsiasi altra parte del proprio corpo. Il suo colore può essere grigio pallido, azzurro, verde chiaro o giallo pallido. L'ectoplasma è materiale <em>tocco del fantasma</em> ed è appiccicoso o scivoloso a discrezione del suo creatore. L'ectoplasma svanisce nel nulla dopo 10 minuti.</p>\n<p><strong>Speciale:</strong> Un personaggio con il Talento ectoplasma non subisce la consueta penalità di -5 alle prove di Conoscenza della Natura quando tenta di tracciare un fantasma manifestato. Un personaggio con ectoplasma appiccicoso sulle mani e sui piedi ottiene un bonus di circostanza di +2 alle prove di Scalare (questo bonus non si cumula con bonus di circostanza simili alla scalata, come quelli derivanti da un kit da scalatore). Un personaggio coperto di ectoplasma scivoloso (10 libbre per una creatura di taglia Media, 5 libbre per una creatura Piccola) ottiene un bonus di circostanza di +4 alle prove di Artista della Fuga. Un personaggio con questo Talento ottiene un bonus di circostanza di +2 alle prove di Guarire effettuate per trattare i fantasmi. Un personaggio con ectoplasma scivoloso sui piedi ottiene un bonus di circostanza di +2 alle prove di Muoversi Silenziosamente. Se si muove per più della metà della propria velocità in un round, deve superare una prova di Equilibrio (CD 10) in ogni round di movimento o cadere. Se si muove per più della propria velocità in un singolo round, la CD per la prova di Equilibrio aumenta a 15. Se l'ectoplasma appiccicoso viene applicato a un'arma, l'arma è trattata come un'arma Tocco del Fansma, ma infligge solo metà Danno. Le proprietà speciali di un'arma che creano energia (come fiammeggiante, gelida o urtante) distruggono un rivestimento di ectoplasma in 1d4 round.</p>",
+    "desc_html": "<p>, Shaper] Il personaggio può creare ectoplasma, una manifestazione fisica viscida di energia spirituale soprannaturale base.</p>\n<p><strong>Beneficio:</strong></p>\n<p>Con un'Azione Standard, il personaggio può creare abbastanza ectoplasma da riempire le mani a coppa di un essere umano (approssimativamente 0,5 kg, sufficiente a rivestire un'area quadrata di 1,5 metri con una pellicola). Può manifestare questo ectoplasma dalle mani, dagli occhi, dalla bocca o da qualsiasi altra parte del proprio corpo. Il suo colore può essere grigio pallido, azzurro, verde chiaro o giallo pallido. L'ectoplasma è materiale <em>tocco del fantasma</em> ed è appiccicoso o scivoloso a discrezione del suo creatore. L'ectoplasma svanisce nel nulla dopo 10 minuti.</p>\n<p><strong>Speciale:</strong> Un personaggio con il Talento ectoplasma non subisce la consueta penalità di -5 alle prove di Conoscenza della Natura quando tenta di tracciare un fantasma manifestato. Un personaggio con ectoplasma appiccicoso sulle mani e sui piedi ottiene un bonus di circostanza di +2 alle prove di Scalare (questo bonus non si cumula con bonus di circostanza simili alla scalata, come quelli derivanti da un kit da scalatore). Un personaggio coperto di ectoplasma scivoloso (5 kg per una creatura di taglia Media, 2,5 kg per una creatura Piccola) ottiene un bonus di circostanza di +4 alle prove di Artista della Fuga. Un personaggio con questo Talento ottiene un bonus di circostanza di +2 alle prove di Guarire effettuate per trattare i fantasmi. Un personaggio con ectoplasma scivoloso sui piedi ottiene un bonus di circostanza di +2 alle prove di Muoversi Silenziosamente. Se si muove per più della metà della propria velocità in un round, deve superare una prova di Equilibrio (CD 10) in ogni round di movimento o cadere. Se si muove per più della propria velocità in un singolo round, la CD per la prova di Equilibrio aumenta a 15. Se l'ectoplasma appiccicoso viene applicato a un'arma, l'arma è trattata come un'arma Tocco del Fansma, ma infligge solo metà Danno. Le proprietà speciali di un'arma che creano energia (come fiammeggiante, gelida o urtante) distruggono un rivestimento di ectoplasma in 1d4 round.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (libbra)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "edgewalker-sentinel",
@@ -8584,15 +8572,12 @@
   {
     "slug": "enspell-familiar",
     "name": "Incantesimo per il Familiare",
-    "desc_html": "<p>L'incantatore può lanciare incantesimi sul proprio famiglio a distanza.</p>\n<p><strong>Prerequisito:</strong> Capacità di ottenere un famiglio, Livello dell'incantatore 1°,</p>\n<p><strong>Beneficio:</strong></p>\n<p>L'incantatore è sempre considerato in contatto con il proprio famiglio ai fini del lancio di incantesimi condivisi, purché quest'ultimo si trovi entro 1 miglio da lui. Pertanto, qualsiasi incantesimo lanciato su se stessi influenza anche il proprio famiglio.</p>\n<p><strong>Normale:</strong> Il famiglio deve trovarsi entro 1,5 metri dall'incantatore nel momento in cui tale incantesimo viene lanciato.</p>",
+    "desc_html": "<p>L'incantatore può lanciare incantesimi sul proprio famiglio a distanza.</p>\n<p><strong>Prerequisito:</strong> Capacità di ottenere un famiglio, Livello dell'incantatore 1°,</p>\n<p><strong>Beneficio:</strong></p>\n<p>L'incantatore è sempre considerato in contatto con il proprio famiglio ai fini del lancio di incantesimi condivisi, purché quest'ultimo si trovi entro 1,5 km da lui. Pertanto, qualsiasi incantesimo lanciato su se stessi influenza anche il proprio famiglio.</p>\n<p><strong>Normale:</strong> Il famiglio deve trovarsi entro 1,5 metri dall'incantatore nel momento in cui tale incantesimo viene lanciato.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (miglio)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "entangling-exhalation",
@@ -10420,15 +10405,14 @@
   {
     "slug": "fiendish-legacy",
     "name": "Eredità Infernale",
-    "desc_html": "<p>I poteri magici dei tuoi antenati si manifestano in te.</p>\n<p><strong>Prerequisito:</strong> Eredità Immonda (CM), livello del personaggio 9°, allineamento non buono,</p>\n<p><strong>Beneficio:</strong></p>\n<p>Il personaggio acquisisce le seguenti capacità simili a incantesimi, ognuna utilizzabile una volta al giorno: teleportare (solo sé stesso più 50 libbre di oggetti), evoca mostri V (solo creature immonde) e influenza sacrilega. Il livello dell'incantatore è uguale al livello del personaggio</p>",
+    "desc_html": "<p>I poteri magici dei tuoi antenati si manifestano in te.</p>\n<p><strong>Prerequisito:</strong> Eredità Immonda (CM), livello del personaggio 9°, allineamento non buono,</p>\n<p><strong>Beneficio:</strong></p>\n<p>Il personaggio acquisisce le seguenti capacità simili a incantesimi, ognuna utilizzabile una volta al giorno: teleportare (solo sé stesso più 25 kg di oggetti), evoca mostri V (solo creature immonde) e influenza sacrilega. Il livello dell'incantatore è uguale al livello del personaggio</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-07",
     "reviewed": false,
     "review_flags": [
-      "desc_html: seconda_persona (tuoi)",
-      "desc_html: unita_da_verificare (libbra)"
+      "desc_html: seconda_persona (tuoi)"
     ]
   },
   {
@@ -12264,15 +12248,12 @@
   {
     "slug": "green-bond",
     "name": "Legame Verde",
-    "desc_html": "<p>Il personaggio ha un legame empatico con uno degli alberi spirituali intorno a Manifest.</p>\n<p><strong>Prerequisito:</strong> SAG 11, permesso di un albero spirituale,</p>\n<p><strong>Beneficio:</strong></p>\n<p>Il personaggio ottiene un bonus di +2 a tutte le prove di Conoscenze (Natura) e Conoscenza della Natura quando si trova nel Bosco Spirituale. L'albero spirituale legato può comunicare telepaticamente con il personaggio a una distanza di 1 miglio. Questo contatto può essere iniziato solo dall'albero legato; il personaggio non può inviare messaggi a meno che non sia stato contattato prima dal proprio albero legato e che quest'ultimo stia mantenendo il collegamento telepatico.</p>\n<p><strong>Speciale:</strong> Questo talento può essere acquisito più volte. I suoi effetti non si cumulano. Ogni volta che si acquisisce questo talento, il personaggio si lega a un altro albero spirituale. La maggior parte degli alberi spirituali preferisce che i loro guardiani siano legati a un solo albero alla volta, ma ci sono eccezioni. Se l'albero spirituale legato viene ucciso, il personaggio perde tutti i benefici di questo talento finché non si lega a un altro albero.</p>",
+    "desc_html": "<p>Il personaggio ha un legame empatico con uno degli alberi spirituali intorno a Manifest.</p>\n<p><strong>Prerequisito:</strong> SAG 11, permesso di un albero spirituale,</p>\n<p><strong>Beneficio:</strong></p>\n<p>Il personaggio ottiene un bonus di +2 a tutte le prove di Conoscenze (Natura) e Conoscenza della Natura quando si trova nel Bosco Spirituale. L'albero spirituale legato può comunicare telepaticamente con il personaggio a una distanza di 1,5 km. Questo contatto può essere iniziato solo dall'albero legato; il personaggio non può inviare messaggi a meno che non sia stato contattato prima dal proprio albero legato e che quest'ultimo stia mantenendo il collegamento telepatico.</p>\n<p><strong>Speciale:</strong> Questo talento può essere acquisito più volte. I suoi effetti non si cumulano. Ogni volta che si acquisisce questo talento, il personaggio si lega a un altro albero spirituale. La maggior parte degli alberi spirituali preferisce che i loro guardiani siano legati a un solo albero alla volta, ma ci sono eccezioni. Se l'albero spirituale legato viene ucciso, il personaggio perde tutti i benefici di questo talento finché non si lega a un altro albero.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (miglio)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "green-dragon-lineage",
@@ -14048,15 +14029,12 @@
   {
     "slug": "improved-homunculus",
     "name": "Omeunculo Migliorato",
-    "desc_html": "<p>Il personaggio è esperto nel migliorare e modificare il proprio homunculus. Ogni volta che fa avanzare i Dadi Vita del proprio homunculus, può anche dotarlo di speciali capacità soprannaturali.</p>\n<p><strong>Prerequisito:</strong> Creare (qualsiasi) 6 gradi, Creare Costrutto o privilegio di classe creare homunculus,</p>\n<p><strong>Beneficio:</strong></p>\n<p>L'homunculus del personaggio ottiene armatura naturale e capacità speciali basate sui suoi DV (vedi tabella). Se viene usato il talento Creare Costrutto per costruire un homunculus, quest'ultimo ottiene queste capacità al momento della creazione. Se viene usato il privilegio di classe creare homunculus della classe artefice, l'homunculus ottiene armatura naturale e capacità speciali basate sui suoi DV attuali, e ulteriore armatura naturale o capacità speciali se in seguito i suoi DV vengono aumentati.</p>\n<p>Tutte le capacità speciali sono descritte di seguito; quelle che richiedono informazioni aggiuntive seguono la tabella. A meno che non sia diversamente specificato, una capacità può essere scelta una sola volta.</p>\n<p>Ogni volta che l'homunculus ottiene un DV, il personaggio può scegliere di rimuovere una qualsiasi capacità speciale già concessa da questo talento e selezionarne un'altra per sostituire quella persa. Per esempio, un artefice con un homunculus di 4 DV che possiede la capacità speciale scalatore potrebbe scegliere di dotarlo invece di attacco furtivo se i Dadi Vita dell'homunculus venissero aumentati a 5.</p>\n<p>Questo talento si applica all'homunculus del personaggio indipendentemente dal suo tipo. Per i nuovi tipi di homunculus, vedere il Capitolo 6.</p>\n<table>\n<tr>\n<th>Dadi Vita </th>\n<th>Armatura Naturale </th>\n<th>Totale Capacità Speciali </th>\n</tr>\n<tr>\n<td>1&#8212;2 </td>\n<td> +0 </td>\n<td> 0 </td>\n</tr>\n<tr>\n<td>3&#8212;5 </td>\n<td> +2 </td>\n<td> 1 </td>\n</tr>\n<tr>\n<td>6&#8212;8 </td>\n<td> +4 </td>\n<td> 2 </td>\n</tr>\n<tr>\n<td>9&#8212;11 </td>\n<td> +6 </td>\n<td> 3 </td>\n</tr>\n<tr>\n<td>12&#8212;14 </td>\n<td> +8 </td>\n<td> 4 </td>\n</tr>\n<tr>\n<td>15&#8212;17 </td>\n<td> +10 </td>\n<td> 5 </td>\n</tr>\n<tr>\n<td>18+ </td>\n<td> +12 </td>\n<td> 6 </td>\n</tr>\n</table>\n<table>\n<tr>\n<th colspan=\"2\"><span class=\"caps\">CAPACITÀ</span> <span class=\"caps\">DELL'HOMUNCULUS</span> </th>\n</tr>\n<tr>\n<td>Scalatore <sup>1</sup> </td>\n<td> Ottiene velocità di scalata 6 m o la velocità di scalata esistente migliora di 6 m. </td>\n</tr>\n<tr>\n<td>Destro </td>\n<td> Ottiene +2 alla Destrezza </td>\n</tr>\n<tr>\n<td>Resistente <sup>1</sup> </td>\n<td> Ottiene 10 pv </td>\n</tr>\n<tr>\n<td>Eludere </td>\n<td> Come privilegio di classe del monaco </td>\n</tr>\n<tr>\n<td>Volatore <sup>1</sup> </td>\n<td> Ottiene velocità di volo 6 m (buona) o la velocità di volo esistente migliora di 6 m e la manovrabilità migliora di una categoria </td>\n</tr>\n<tr>\n<td>Abile <sup>2</sup> </td>\n<td> Ottiene un bonus di competenza di +3 a una prova di abilità scelta </td>\n</tr>\n<tr>\n<td>Attacco furtivo <sup>1</sup> </td>\n<td> Ottiene attacco furtivo +1d6 (come privilegio di classe del ladro) </td>\n</tr>\n<tr>\n<td>Immagazzinare infusione </td>\n<td> L'homunculus può immagazzinare un'infusione fino al 3° livello </td>\n</tr>\n<tr>\n<td>Forte </td>\n<td> Ottiene +2 alla Forza </td>\n</tr>\n<tr>\n<td>Nuotatore <sup>1</sup> </td>\n<td> Ottiene velocità di nuoto 6 m o la velocità di nuoto esistente migliora di 6 m. </td>\n</tr>\n<tr>\n<td>Gittata telepatia </td>\n<td> La gittata della telepatia tra l'homunculus e il creatore aumenta a 1 miglio/livello del creatore </td>\n</tr>\n<tr>\n<td>Capacità d'arma <sup>2</sup> </td>\n<td> Le armi naturali ottengono una capacità speciale </td>\n</tr>\n</table>\n<p><sup>1</sup> Può essere scelta più di una volta. Le selezioni multiple si cumulano. <br /><sup>2</sup> Può essere scelta più di una volta. Le selezioni multiple non si cumulano; invece, ogni selezione della capacità si applica a una nuova abilità o capacità d'arma. </p>\n<p><strong>Immagazzinare Infusione:</strong> All'inizio di ogni giorno, l'artefice può immagazzinare un'infusione fino al 3° livello nell'homunculus. Questa infusione deve essere una di quelle che l'artefice potrebbe normalmente infondere nell'homunculus. Questa infusione non prende effetto quando viene immagazzinata per la prima volta. Invece, l'homunculus può usare un'azione standard per infondere se stesso con l'infusione. Nessun homunculus può immagazzinare più di un'infusione alla volta.</p>\n<p><strong>Capacità d'arma:</strong> Quando questa capacità viene concessa, scegliere un'abilità speciale dell'arma con un modificatore di prezzo base di &quot;bonus +1&quot;, come tocco spettrale, acuto o shock. Le armi naturali dell'omuncolo sono trattate come se avessero questa abilità speciale.</p>",
+    "desc_html": "<p>Il personaggio è esperto nel migliorare e modificare il proprio homunculus. Ogni volta che fa avanzare i Dadi Vita del proprio homunculus, può anche dotarlo di speciali capacità soprannaturali.</p>\n<p><strong>Prerequisito:</strong> Creare (qualsiasi) 6 gradi, Creare Costrutto o privilegio di classe creare homunculus,</p>\n<p><strong>Beneficio:</strong></p>\n<p>L'homunculus del personaggio ottiene armatura naturale e capacità speciali basate sui suoi DV (vedi tabella). Se viene usato il talento Creare Costrutto per costruire un homunculus, quest'ultimo ottiene queste capacità al momento della creazione. Se viene usato il privilegio di classe creare homunculus della classe artefice, l'homunculus ottiene armatura naturale e capacità speciali basate sui suoi DV attuali, e ulteriore armatura naturale o capacità speciali se in seguito i suoi DV vengono aumentati.</p>\n<p>Tutte le capacità speciali sono descritte di seguito; quelle che richiedono informazioni aggiuntive seguono la tabella. A meno che non sia diversamente specificato, una capacità può essere scelta una sola volta.</p>\n<p>Ogni volta che l'homunculus ottiene un DV, il personaggio può scegliere di rimuovere una qualsiasi capacità speciale già concessa da questo talento e selezionarne un'altra per sostituire quella persa. Per esempio, un artefice con un homunculus di 4 DV che possiede la capacità speciale scalatore potrebbe scegliere di dotarlo invece di attacco furtivo se i Dadi Vita dell'homunculus venissero aumentati a 5.</p>\n<p>Questo talento si applica all'homunculus del personaggio indipendentemente dal suo tipo. Per i nuovi tipi di homunculus, vedere il Capitolo 6.</p>\n<table>\n<tr>\n<th>Dadi Vita </th>\n<th>Armatura Naturale </th>\n<th>Totale Capacità Speciali </th>\n</tr>\n<tr>\n<td>1&#8212;2 </td>\n<td> +0 </td>\n<td> 0 </td>\n</tr>\n<tr>\n<td>3&#8212;5 </td>\n<td> +2 </td>\n<td> 1 </td>\n</tr>\n<tr>\n<td>6&#8212;8 </td>\n<td> +4 </td>\n<td> 2 </td>\n</tr>\n<tr>\n<td>9&#8212;11 </td>\n<td> +6 </td>\n<td> 3 </td>\n</tr>\n<tr>\n<td>12&#8212;14 </td>\n<td> +8 </td>\n<td> 4 </td>\n</tr>\n<tr>\n<td>15&#8212;17 </td>\n<td> +10 </td>\n<td> 5 </td>\n</tr>\n<tr>\n<td>18+ </td>\n<td> +12 </td>\n<td> 6 </td>\n</tr>\n</table>\n<table>\n<tr>\n<th colspan=\"2\"><span class=\"caps\">CAPACITÀ</span> <span class=\"caps\">DELL'HOMUNCULUS</span> </th>\n</tr>\n<tr>\n<td>Scalatore <sup>1</sup> </td>\n<td> Ottiene velocità di scalata 6 m o la velocità di scalata esistente migliora di 6 m. </td>\n</tr>\n<tr>\n<td>Destro </td>\n<td> Ottiene +2 alla Destrezza </td>\n</tr>\n<tr>\n<td>Resistente <sup>1</sup> </td>\n<td> Ottiene 10 pv </td>\n</tr>\n<tr>\n<td>Eludere </td>\n<td> Come privilegio di classe del monaco </td>\n</tr>\n<tr>\n<td>Volatore <sup>1</sup> </td>\n<td> Ottiene velocità di volo 6 m (buona) o la velocità di volo esistente migliora di 6 m e la manovrabilità migliora di una categoria </td>\n</tr>\n<tr>\n<td>Abile <sup>2</sup> </td>\n<td> Ottiene un bonus di competenza di +3 a una prova di abilità scelta </td>\n</tr>\n<tr>\n<td>Attacco furtivo <sup>1</sup> </td>\n<td> Ottiene attacco furtivo +1d6 (come privilegio di classe del ladro) </td>\n</tr>\n<tr>\n<td>Immagazzinare infusione </td>\n<td> L'homunculus può immagazzinare un'infusione fino al 3° livello </td>\n</tr>\n<tr>\n<td>Forte </td>\n<td> Ottiene +2 alla Forza </td>\n</tr>\n<tr>\n<td>Nuotatore <sup>1</sup> </td>\n<td> Ottiene velocità di nuoto 6 m o la velocità di nuoto esistente migliora di 6 m. </td>\n</tr>\n<tr>\n<td>Gittata telepatia </td>\n<td> La gittata della telepatia tra l'homunculus e il creatore aumenta a 1,5 km/livello del creatore </td>\n</tr>\n<tr>\n<td>Capacità d'arma <sup>2</sup> </td>\n<td> Le armi naturali ottengono una capacità speciale </td>\n</tr>\n</table>\n<p><sup>1</sup> Può essere scelta più di una volta. Le selezioni multiple si cumulano. <br /><sup>2</sup> Può essere scelta più di una volta. Le selezioni multiple non si cumulano; invece, ogni selezione della capacità si applica a una nuova abilità o capacità d'arma. </p>\n<p><strong>Immagazzinare Infusione:</strong> All'inizio di ogni giorno, l'artefice può immagazzinare un'infusione fino al 3° livello nell'homunculus. Questa infusione deve essere una di quelle che l'artefice potrebbe normalmente infondere nell'homunculus. Questa infusione non prende effetto quando viene immagazzinata per la prima volta. Invece, l'homunculus può usare un'azione standard per infondere se stesso con l'infusione. Nessun homunculus può immagazzinare più di un'infusione alla volta.</p>\n<p><strong>Capacità d'arma:</strong> Quando questa capacità viene concessa, scegliere un'abilità speciale dell'arma con un modificatore di prezzo base di &quot;bonus +1&quot;, come tocco spettrale, acuto o shock. Le armi naturali dell'omuncolo sono trattate come se avessero questa abilità speciale.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (miglio)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "improved-ki-strike",
@@ -14298,15 +14276,12 @@
   },
   {
     "slug": "improved-rock-hurling",
-    "desc_html": "<p>La precisione e l'efficacia del personaggio nello scagliare rocce migliorano.</p>\n<p><strong>Prerequisito:</strong> Scagliare Rocce (RS), FOR 23, taglia Grande o superiore (i goliath qualificano grazie al loro tratto razziale corporatura potente),</p>\n<p><strong>Beneficio:</strong></p>\n<p>Il personaggio può scagliare rocce dal peso di 40 libbre a 50 libbre (oggetti Piccoli) con un incremento di gittata di 24 metri. Le rocce infliggono 2d6 punti di danno più il modificatore di Forza. Le rocce hanno una gittata massima di cinque incrementi di gittata. Inoltre, si ottiene un bonus di +1 alle prove di attacco quando si scagliano rocce.</p>",
+    "desc_html": "<p>La precisione e l'efficacia del personaggio nello scagliare rocce migliorano.</p>\n<p><strong>Prerequisito:</strong> Scagliare Rocce (RS), FOR 23, taglia Grande o superiore (i goliath qualificano grazie al loro tratto razziale corporatura potente),</p>\n<p><strong>Beneficio:</strong></p>\n<p>Il personaggio può scagliare rocce dal peso di 20 kg a 25 kg (oggetti Piccoli) con un incremento di gittata di 24 metri. Le rocce infliggono 2d6 punti di danno più il modificatore di Forza. Le rocce hanno una gittata massima di cinque incrementi di gittata. Inoltre, si ottiene un bonus di +1 alle prove di attacco quando si scagliano rocce.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (libbra)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "improved-scent",
@@ -15200,15 +15175,12 @@
   {
     "slug": "inscribe-rune",
     "name": "Inscribere Rune",
-    "desc_html": "<p>Il personaggio può creare rune magiche che contengono incantesimi fino a quando non vengono attivate.</p>\n<p><strong>Prerequisito:</strong> INT 13, appropriata Abilità Artigianato, livello da incantatore divino 3°,</p>\n<p><strong>Beneficio:</strong></p>\n<p>Il personaggio può lanciare qualsiasi incantesimo divino a cui abbia accesso sotto forma di runa. L'incantesimo da incidere deve essere stato preparato e il personaggio deve fornire ogni componente materiale o focalizzatore richiesto dall'incantesimo. Se il lancio dell'incantesimo riducesse il totale dei PE, tale costo viene pagato all'inizio della creazione della runa, in aggiunta al Costo in PE per la realizzazione della runa stessa. Allo stesso modo, le componenti materiali vengono consumate quando si inizia a scrivere la runa, mentre i focalizzatori no. Si veda Magia delle Rune nel Capitolo 2 del Manuale di Campagna FORGOTTEN REALMS per i dettagli sulle rune e sulla magia delle rune. Un singolo oggetto di taglia Media o inferiore può contenere una sola runa. Un oggetto più grande può contenere una runa ogni 25 piedi quadrati di superficie. Le rune non possono essere poste su creature, sebbene possano essere disegnate sull'equipaggiamento che una creatura trasporta. La runa ha un prezzo pari al suo Livello dell'incantesimo × Livello dell'incantatore × 50 mo. (Un incantesimo di livello 0 conta come livello 1/2.) Il personaggio deve spendere 1/25 del prezzo in PE e consumare materiali grezzi per un valore pari a metà del prezzo per incidere la runa. Nota: Il moltiplicatore del costo della runa indicato qui (50 mo) sostituisce quello indicato nel Manuale di Campagna FORGOTTEN REALMS (100 mo).</p>",
+    "desc_html": "<p>Il personaggio può creare rune magiche che contengono incantesimi fino a quando non vengono attivate.</p>\n<p><strong>Prerequisito:</strong> INT 13, appropriata Abilità Artigianato, livello da incantatore divino 3°,</p>\n<p><strong>Beneficio:</strong></p>\n<p>Il personaggio può lanciare qualsiasi incantesimo divino a cui abbia accesso sotto forma di runa. L'incantesimo da incidere deve essere stato preparato e il personaggio deve fornire ogni componente materiale o focalizzatore richiesto dall'incantesimo. Se il lancio dell'incantesimo riducesse il totale dei PE, tale costo viene pagato all'inizio della creazione della runa, in aggiunta al Costo in PE per la realizzazione della runa stessa. Allo stesso modo, le componenti materiali vengono consumate quando si inizia a scrivere la runa, mentre i focalizzatori no. Si veda Magia delle Rune nel Capitolo 2 del Manuale di Campagna FORGOTTEN REALMS per i dettagli sulle rune e sulla magia delle rune. Un singolo oggetto di taglia Media o inferiore può contenere una sola runa. Un oggetto più grande può contenere una runa ogni 2,25 metri quadrati di superficie. Le rune non possono essere poste su creature, sebbene possano essere disegnate sull'equipaggiamento che una creatura trasporta. La runa ha un prezzo pari al suo Livello dell'incantesimo × Livello dell'incantatore × 50 mo. (Un incantesimo di livello 0 conta come livello 1/2.) Il personaggio deve spendere 1/25 del prezzo in PE e consumare materiali grezzi per un valore pari a metà del prezzo per incidere la runa. Nota: Il moltiplicatore del costo della runa indicato qui (50 mo) sostituisce quello indicato nel Manuale di Campagna FORGOTTEN REALMS (100 mo).</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-07",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (piede quadrato)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "inside-connection",
@@ -15575,15 +15547,12 @@
   {
     "slug": "jotunbrud",
     "name": "Sterminatore di Giganti",
-    "desc_html": "<p>Il personaggio discende dai giganti che regnavano sull'impero di Ostoria, che si estendeva tra le montagne in epoche passate, e possiede una statura davvero impressionante.</p>\n<p><strong>Prerequisito:</strong> umano damarano o illuskano. Regioni: Damara, Il Nord,</p>\n<p><strong>Beneficio:</strong></p>\n<p>Ogni volta che il personaggio riceve un modificatore basato sulla propria taglia in una prova contrapposta (come durante i tentativi di Lotta e carica travolgente), viene trattato come Grande se ciò è vantaggioso. Viene inoltre considerato Grande quando si determina se gli Attacchi Speciali di un mostro basati sulla taglia (come Afferrare migliorato o inghiottire intero) lo colpiscano. Se si desidera determinare l'altezza e il peso del personaggio casualmente, l'altezza base è 6 4 (maschio) o 6 0 (femmina), e il peso base è 210 libbre (maschio) o 170 libbre (femmina). Fare riferimento alla Tabella 6-6 nel Manuale del Giocatore 3.5.</p>\n<p><strong>Speciale:</strong> Questo Talento può essere scelto solo come personaggio di 1° livello.</p>",
+    "desc_html": "<p>Il personaggio discende dai giganti che regnavano sull'impero di Ostoria, che si estendeva tra le montagne in epoche passate, e possiede una statura davvero impressionante.</p>\n<p><strong>Prerequisito:</strong> umano damarano o illuskano. Regioni: Damara, Il Nord,</p>\n<p><strong>Beneficio:</strong></p>\n<p>Ogni volta che il personaggio riceve un modificatore basato sulla propria taglia in una prova contrapposta (come durante i tentativi di Lotta e carica travolgente), viene trattato come Grande se ciò è vantaggioso. Viene inoltre considerato Grande quando si determina se gli Attacchi Speciali di un mostro basati sulla taglia (come Afferrare migliorato o inghiottire intero) lo colpiscano. Se si desidera determinare l'altezza e il peso del personaggio casualmente, l'altezza base è 6 4 (maschio) o 6 0 (femmina), e il peso base è 105 kg (maschio) o 85 kg (femmina). Fare riferimento alla Tabella 6-6 nel Manuale del Giocatore 3.5.</p>\n<p><strong>Speciale:</strong> Questo Talento può essere scelto solo come personaggio di 1° livello.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (libbra)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "judged-by-aurifar",
@@ -15854,15 +15823,12 @@
   {
     "slug": "knight-ot-tyrs-merciful-sword",
     "name": "Cavaliere della Spada Misericordiosa di Tyr",
-    "desc_html": "<p>Il personaggio può attingere al potere di Tyr per percepire dove sia necessario il suo intervento.</p>\n<p><strong>Prerequisito:</strong> SAG 13, membro dei Cavalieri della Spada Misericordiosa (vedi pagina 102),</p>\n<p><strong>Beneficio:</strong></p>\n<p>Il personaggio ottiene la capacità soprannaturale di percepire l'ingiustizia e il grande male. Una volta a settimana, come azione standard, può concentrarsi per percepire la direzione della più grande ingiustizia o del male entro 1 miglio da sé (determinazione del DM). In alternativa, può meditare per 8 ore per espandere la propria portata a 10 miglia per quell'uso del talento. L'omicidio, il tradimento e la presenza di esterni malvagi hanno il rango più alto con questo senso, mentre altri crimini, ingiustizie e creature malvage hanno un rango inferiore, simile alle intensità delle aure elencate nell'incantesimo individuazione del male. Il personaggio ottiene un bonus sacro di +1 alla Classe Armatura contro i demoni.</p>",
+    "desc_html": "<p>Il personaggio può attingere al potere di Tyr per percepire dove sia necessario il suo intervento.</p>\n<p><strong>Prerequisito:</strong> SAG 13, membro dei Cavalieri della Spada Misericordiosa (vedi pagina 102),</p>\n<p><strong>Beneficio:</strong></p>\n<p>Il personaggio ottiene la capacità soprannaturale di percepire l'ingiustizia e il grande male. Una volta a settimana, come azione standard, può concentrarsi per percepire la direzione della più grande ingiustizia o del male entro 1,5 km da sé (determinazione del DM). In alternativa, può meditare per 8 ore per espandere la propria portata a 15 km per quell'uso del talento. L'omicidio, il tradimento e la presenza di esterni malvagi hanno il rango più alto con questo senso, mentre altri crimini, ingiustizie e creature malvage hanno un rango inferiore, simile alle intensità delle aure elencate nell'incantesimo individuazione del male. Il personaggio ottiene un bonus sacro di +1 alla Classe Armatura contro i demoni.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (miglio)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "knight-training",
@@ -22642,15 +22608,12 @@
   },
   {
     "slug": "rock-hurling",
-    "desc_html": "<p>Il personaggio può scagliare rocce come un Gigante.</p>\n<p><strong>Prerequisito:</strong> FOR 19, taglia Grande o superiore (i goliath qualificano grazie al loro tratto razziale Costituzione Potente),</p>\n<p><strong>Beneficio:</strong></p>\n<p>Il personaggio può scagliare rocce con un peso da 40 libbre a 50 libbre (oggetti Piccoli) con un incremento di gittata di 4,5 metri. Le rocce infliggono 2d6 punti di danno più il modificatore di Forza. Le rocce hanno una gittata massima di cinque incrementi di gittata.</p>\n<p><strong>Normale:</strong> Come arma improvvisata, una roccia da 40 libbre a 50 libbre infligge 2d6 punti di danno con un incremento di gittata di 1,5 metri, e tale roccia può essere scagliata solo come Azione di Round Completo. Un personaggio senza il talento Scagliare Rocce è considerato non addestrato, subendo una penalità di -4 al tiro per colpire.</p>",
+    "desc_html": "<p>Il personaggio può scagliare rocce come un Gigante.</p>\n<p><strong>Prerequisito:</strong> FOR 19, taglia Grande o superiore (i goliath qualificano grazie al loro tratto razziale Costituzione Potente),</p>\n<p><strong>Beneficio:</strong></p>\n<p>Il personaggio può scagliare rocce con un peso da 20 kg a 25 kg (oggetti Piccoli) con un incremento di gittata di 4,5 metri. Le rocce infliggono 2d6 punti di danno più il modificatore di Forza. Le rocce hanno una gittata massima di cinque incrementi di gittata.</p>\n<p><strong>Normale:</strong> Come arma improvvisata, una roccia da 20 kg a 25 kg infligge 2d6 punti di danno con un incremento di gittata di 1,5 metri, e tale roccia può essere scagliata solo come Azione di Round Completo. Un personaggio senza il talento Scagliare Rocce è considerato non addestrato, subendo una penalità di -4 al tiro per colpire.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (libbra)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "roll-with-it",
@@ -22984,54 +22947,42 @@
   {
     "slug": "sand-camouflage",
     "name": "Mimetismo della Sabbia",
-    "desc_html": "<p>Il personaggio può nascondersi nella sabbia con un istante di preavviso.</p>\n<p><strong>Prerequisito:</strong> Sandskimmer (Sa), Nascondersi 5 gradi,</p>\n<p><strong>Beneficio:</strong></p>\n<p>Come azione standard, il personaggio può mimetizzarsi rapidamente in qualsiasi area di cenere, polvere, terra sciolta o sabbia che sia profonda almeno 1 pollice. In aree con 1 pollice a 11 pollici di terreno sciolto appropriato, il personaggio ottiene un bonus di +4 alle prove di Nascondersi. In aree con 12 pollici o più di terreno sciolto appropriato, ottiene invece un bonus di +10 alle prove di Nascondersi. Il personaggio deve comunque avere copertura o occultamento per effettuare una prova di Nascondersi, come descritto a pagina 76 del Manuale del Giocatore 3.5</p>",
+    "desc_html": "<p>Il personaggio può nascondersi nella sabbia con un istante di preavviso.</p>\n<p><strong>Prerequisito:</strong> Sandskimmer (Sa), Nascondersi 5 gradi,</p>\n<p><strong>Beneficio:</strong></p>\n<p>Come azione standard, il personaggio può mimetizzarsi rapidamente in qualsiasi area di cenere, polvere, terra sciolta o sabbia che sia profonda almeno 2,5 cm. In aree con 2,5 cm a 27,5 cm di terreno sciolto appropriato, il personaggio ottiene un bonus di +4 alle prove di Nascondersi. In aree con 30 cm o più di terreno sciolto appropriato, ottiene invece un bonus di +10 alle prove di Nascondersi. Il personaggio deve comunque avere copertura o occultamento per effettuare una prova di Nascondersi, come descritto a pagina 76 del Manuale del Giocatore 3.5</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (pollice)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "sand-dancer",
     "name": "Danzatore della Sabbia",
-    "desc_html": "<p>Mentre effettua un altro attacco, il personaggio tenta di accecare un nemico lanciandogli della sabbia.</p>\n<p><strong>Prerequisito:</strong> Acrobazia 4 gradi, SAG 13,</p>\n<p><strong>Beneficio:</strong></p>\n<p>In qualsiasi round in cui il personaggio si muova per la prima volta di almeno 3 metri usando la sua abilità di Acrobazia in un'area coperta da uno strato di almeno 1 pollice di cenere, polvere, terra smossa o sabbia, può integrare un attacco effettuato in quel medesimo round con materiale lanciato o calciato. Un nemico danneggiato dall'attacco deve effettuare un tiro salvezza di Tempra (CD 10 + 1/2 il livello del personaggio + modificatore di SAG) o essere accecato per 1 round.</p>",
+    "desc_html": "<p>Mentre effettua un altro attacco, il personaggio tenta di accecare un nemico lanciandogli della sabbia.</p>\n<p><strong>Prerequisito:</strong> Acrobazia 4 gradi, SAG 13,</p>\n<p><strong>Beneficio:</strong></p>\n<p>In qualsiasi round in cui il personaggio si muova per la prima volta di almeno 3 metri usando la sua abilità di Acrobazia in un'area coperta da uno strato di almeno 2,5 cm di cenere, polvere, terra smossa o sabbia, può integrare un attacco effettuato in quel medesimo round con materiale lanciato o calciato. Un nemico danneggiato dall'attacco deve effettuare un tiro salvezza di Tempra (CD 10 + 1/2 il livello del personaggio + modificatore di SAG) o essere accecato per 1 round.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (pollice)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "sand-snare",
     "name": "Laccio di Sabbia",
-    "desc_html": "<p>Quando il personaggio sbilancia i suoi nemici nella sabbia, essi hanno difficoltà a rialzarsi.</p>\n<p><strong>Prerequisito:</strong> Maestria in Combattimento (PH), Sbilanciare Migliorato (PH),</p>\n<p><strong>Beneficio:</strong></p>\n<p>Se il personaggio sbilancia con successo un avversario in qualsiasi area di cenere, polvere, terra smossa o sabbia che sia profonda almeno 1 pollice, quell'avversario deve utilizzare un'azione di round completo per rialzarsi durante il round successivo a essere stato sbilanciato. Dopo quel round, il bersaglio può rialzarsi con un'Azione di Movimento (come normale). L'avversario provoca comunque attacchi di opportunità mentre tenta di rialzarsi, come normale</p>",
+    "desc_html": "<p>Quando il personaggio sbilancia i suoi nemici nella sabbia, essi hanno difficoltà a rialzarsi.</p>\n<p><strong>Prerequisito:</strong> Maestria in Combattimento (PH), Sbilanciare Migliorato (PH),</p>\n<p><strong>Beneficio:</strong></p>\n<p>Se il personaggio sbilancia con successo un avversario in qualsiasi area di cenere, polvere, terra smossa o sabbia che sia profonda almeno 2,5 cm, quell'avversario deve utilizzare un'azione di round completo per rialzarsi durante il round successivo a essere stato sbilanciato. Dopo quel round, il bersaglio può rialzarsi con un'Azione di Movimento (come normale). L'avversario provoca comunque attacchi di opportunità mentre tenta di rialzarsi, come normale</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (pollice)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "sand-spinner",
     "name": "Sabbia Rotante",
-    "desc_html": "<p>Il personaggio spruzza sabbia con le proprie manovre acrobatiche.</p>\n<p><strong>Prerequisito:</strong> Danzatore della Sabbia (Sa), Acrobazia 8 gradi, SAG 13,</p>\n<p><strong>Beneficio:</strong></p>\n<p>In qualsiasi round in cui il personaggio si muova per la prima volta di almeno 3 metri usando l'abilità Acrobazia in un'area coperta da uno strato di almeno 1 pollice di cenere, polvere, terra smossa o sabbia, può compiere un'azione standard per scagliare uno spruzzo di sabbia negli occhi di tutte le creature in un'esplosione con raggio di 1,5 metri. Coloro che si trovano nell'area devono effettuare tiri salvezza sulla Tempra (CD 10 + 1/2 il proprio livello del personaggio + il modificatore di SAG) o essere accecati per 1 round.</p>",
+    "desc_html": "<p>Il personaggio spruzza sabbia con le proprie manovre acrobatiche.</p>\n<p><strong>Prerequisito:</strong> Danzatore della Sabbia (Sa), Acrobazia 8 gradi, SAG 13,</p>\n<p><strong>Beneficio:</strong></p>\n<p>In qualsiasi round in cui il personaggio si muova per la prima volta di almeno 3 metri usando l'abilità Acrobazia in un'area coperta da uno strato di almeno 2,5 cm di cenere, polvere, terra smossa o sabbia, può compiere un'azione standard per scagliare uno spruzzo di sabbia negli occhi di tutte le creature in un'esplosione con raggio di 1,5 metri. Coloro che si trovano nell'area devono effettuare tiri salvezza sulla Tempra (CD 10 + 1/2 il proprio livello del personaggio + il modificatore di SAG) o essere accecati per 1 round.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (pollice)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "sandskimmer",
@@ -23173,15 +23124,12 @@
   {
     "slug": "scorpions-instincts",
     "name": "Istinti dello Scorpione",
-    "desc_html": "<p>Il personaggio è difficile da trovare nella landa.</p>\n<p><strong>Prerequisito:</strong> Nascondersi 5 gradi, DES 13,</p>\n<p><strong>Beneficio:</strong></p>\n<p>Il personaggio possiede un senso innato di dove appostarsi senza essere visto, ottenendo un bonus di +2 alle prove di Nascondersi e riducendo la distanza entro la quale le creature possono rilevarlo tramite l'olfatto a 3 metri (6 metri se sopravvento, 1,5 metri se sottovento). Se il personaggio si trova in un'area coperta da uno strato di almeno 1 pollice di cenere, polvere, terra smossa o sabbia, ottiene un bonus aggiuntivo di +2 alle prove di Nascondersi, un bonus di +2 alle prove di Muoversi Silenziosamente, e una creatura può rilevarlo tramite l'olfatto solo se si trova entro 1,5 metri (individuando la posizione normalmente).</p>",
+    "desc_html": "<p>Il personaggio è difficile da trovare nella landa.</p>\n<p><strong>Prerequisito:</strong> Nascondersi 5 gradi, DES 13,</p>\n<p><strong>Beneficio:</strong></p>\n<p>Il personaggio possiede un senso innato di dove appostarsi senza essere visto, ottenendo un bonus di +2 alle prove di Nascondersi e riducendo la distanza entro la quale le creature possono rilevarlo tramite l'olfatto a 3 metri (6 metri se sopravvento, 1,5 metri se sottovento). Se il personaggio si trova in un'area coperta da uno strato di almeno 2,5 cm di cenere, polvere, terra smossa o sabbia, ottiene un bonus aggiuntivo di +2 alle prove di Nascondersi, un bonus di +2 alle prove di Muoversi Silenziosamente, e una creatura può rilevarlo tramite l'olfatto solo se si trova entro 1,5 metri (individuando la posizione normalmente).</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (pollice)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "scorpions-resolve",
@@ -23196,15 +23144,12 @@
   {
     "slug": "scorpions-sense",
     "name": "Senso dello Scorpione",
-    "desc_html": "<p>Come lo scorpione, il personaggio percepisce altre creature semplicemente avvertendo il loro contatto con la sabbia.</p>\n<p><strong>Beneficio:</strong></p>\n<p>Il personaggio è sensibile alle vibrazioni del terreno e può individuare automaticamente la posizione di qualsiasi cosa sia in movimento e in contatto con il suolo, purché si trovi entro 3 metri. La gittata si espande a 6 metri se il personaggio si trova in un'area coperta da uno strato di almeno 1 pollice di cenere, polvere, terra smossa o sabbia. Questa abilità indica solo in quale quadretto si trova la creatura, pertanto permangono le normali probabilità di sbagliare dovute all'Occultamento se il personaggio non può vedere la creatura.</p>",
+    "desc_html": "<p>Come lo scorpione, il personaggio percepisce altre creature semplicemente avvertendo il loro contatto con la sabbia.</p>\n<p><strong>Beneficio:</strong></p>\n<p>Il personaggio è sensibile alle vibrazioni del terreno e può individuare automaticamente la posizione di qualsiasi cosa sia in movimento e in contatto con il suolo, purché si trovi entro 3 metri. La gittata si espande a 6 metri se il personaggio si trova in un'area coperta da uno strato di almeno 2,5 cm di cenere, polvere, terra smossa o sabbia. Questa abilità indica solo in quale quadretto si trova la creatura, pertanto permangono le normali probabilità di sbagliare dovute all'Occultamento se il personaggio non può vedere la creatura.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (pollice)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "scourge-of-the-seas",
@@ -24363,15 +24308,12 @@
   {
     "slug": "snatch-trophy",
     "name": "Prendere Trofeo",
-    "desc_html": "<p>Il personaggio può raccogliere rapida e abilmente un trofeo della propria vittoria su un nemico abbattuto.</p>\n<p><strong>Beneficio:</strong></p>\n<p>Dopo aver inflitto a una creatura Danno sufficiente a portarla a Punti Ferita negativi, l'incantatore può recidere o strappare un trofeo come Azione Gratuita. Il personaggio deve essere adiacente alla creatura morta o Morente. Il trofeo potrebbe essere una piccola parte del corpo, come un dito o un orecchio. Intagliare un trofeo in questo modo richiede un'Arma Leggera tagliente o perforante e infligge 1d6 punti di Danno alla creatura bersaglio. (Una creatura con rigenerazione può far ricrescere la parte del corpo recisa.) In alternativa, è possibile prendere un piccolo oggetto indossato o trasportato dal nemico abbattuto, come un gioiello, un borsello, una pozione, un'Arma Leggera o un elmo, nel qual caso la vittima non subisce alcun danno. L'oggetto sottratto non può pesare più di 2 libbre. Il personaggio deve avere una mano libera per raccogliere il trofeo.</p>",
+    "desc_html": "<p>Il personaggio può raccogliere rapida e abilmente un trofeo della propria vittoria su un nemico abbattuto.</p>\n<p><strong>Beneficio:</strong></p>\n<p>Dopo aver inflitto a una creatura Danno sufficiente a portarla a Punti Ferita negativi, l'incantatore può recidere o strappare un trofeo come Azione Gratuita. Il personaggio deve essere adiacente alla creatura morta o Morente. Il trofeo potrebbe essere una piccola parte del corpo, come un dito o un orecchio. Intagliare un trofeo in questo modo richiede un'Arma Leggera tagliente o perforante e infligge 1d6 punti di Danno alla creatura bersaglio. (Una creatura con rigenerazione può far ricrescere la parte del corpo recisa.) In alternativa, è possibile prendere un piccolo oggetto indossato o trasportato dal nemico abbattuto, come un gioiello, un borsello, una pozione, un'Arma Leggera o un elmo, nel qual caso la vittima non subisce alcun danno. L'oggetto sottratto non può pesare più di 1 kg. Il personaggio deve avere una mano libera per raccogliere il trofeo.</p>",
     "text_origin": "machine_from_en",
     "translated_from": "en",
     "translation_model": "google/gemma-4-31B-it-qat-w4a16-ct",
     "translation_date": "2026-12-03",
-    "reviewed": false,
-    "review_flags": [
-      "desc_html: unita_da_verificare (libbra)"
-    ]
+    "reviewed": false
   },
   {
     "slug": "snatch-weapon",
