@@ -1,0 +1,17 @@
+{
+ "book_id": "BE",
+ "page_pdf": 0,
+ "page_printed": null,
+ "language": "it",
+ "model": "datalab-to/chandra-ocr-2",
+ "engine": "vllm",
+ "date": "2026-12-06",
+ "stato": "letta",
+ "flags": [],
+ "seconds": 41.4,
+ "output_tokens": 170,
+ "finish_reason": "stop",
+ "error": null,
+ "text_raw": "DUNGEONS  \nDRAGONS®\n\nSupplemento\n\n# Libro delle Imprese Eroiche\n\nJames Wyatt, Christopher Perkins,  \nDarrin Drader",
+ "raw_output": "<div data-bbox=\"304 81 671 180\" data-label=\"Text\"><p>DUNGEONS<br/>DRAGONS®</p></div><div data-bbox=\"654 149 746 166\" data-label=\"Text\"><p>Supplemento</p></div><div data-bbox=\"132 215 838 406\" data-label=\"Section-Header\"><h1>Libro delle<br/>Imprese Eroiche</h1></div><div data-bbox=\"249 932 711 979\" data-label=\"Text\"><p>James Wyatt, Christopher Perkins,<br/>Darrin Drader</p></div>"
+}
