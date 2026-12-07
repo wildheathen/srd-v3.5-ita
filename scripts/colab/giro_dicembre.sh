@@ -9,7 +9,7 @@
 # Scrive /content/out/giro.log; finisce con GIRO_FINITO. Il kernel va tenuto attivo dal PC (keepalive.sh).
 set -u
 WORKERS=${WORKERS:-32}; OCR=${OCR:-}; SHARD=${SHARD:-}; MT=${MT:-1}
-RETRY=${RETRY:-seconda_persona,termine_errato,termine_mancante,inglese_residuo}
+RETRY=${RETRY:-tutti}
 log() { echo "$(date +%T) $*"; }
 mkdir -p /content/out /content/ocr-batch/it /content/out/mt
 

@@ -114,3 +114,14 @@ su 498 voci; vedi `inputs/overlay_check.json`).
 - **vLLM 0.34:** MinerU va con `--max-model-len 8192` e senza `MinerULogitsProcessor` (richiede vLLM < 0.31); Qwen3.8 su 40 GB vuole `--max-num-seqs` basso (strati Mamba).
 - **Drive:** `colab drivemount` lo lancia una persona in WSL, con `export BROWSER=/mnt/c/Windows/explorer.exe` per aprire il link nel browser di Windows. Il primo tentativo può fallire (`mount failed`, DriveFS non legge l'utente): riprovare. Montato, la VM vede tutto il Drive: scrivere solo in `MyDrive/Progetto MCP D&D/` (`pdf/`, `ocr/`, `traduzioni/`, `embedding/`, `prove/`).
 - **Spegnere** con `colab stop` e controllare `colab sessions` e `colab usage`: le sessioni create con `--config` diverso compaiono come `[?]` nella lista predefinita.
+
+## Giro dal server (Hetzner, senza PC acceso)
+
+Colab chiude la VM ~20 minuti dopo che nessun client la tiene viva: per i giri lunghi il "custode" (`giro_pc.sh`) gira sul server
+`hetzner` (utente `dokploy`, alias in `~/.ssh/config` del PC) dentro il container `cb-colab` (python:3.12-slim + `google-colab-cli`,
+`--restart unless-stopped`). Cartelle: `~/cb-colab/home` (login e sessioni della CLI), `~/cb-colab/lavoro/colab` (questi script),
+`~/cb-colab/lavoro/stage` (`prev_mt.tgz`, PDF), `~/cb-colab/lavoro/risultati/<sessione>/` (copie e `out-finale.tgz`).
+
+1. Login (una volta, lo fa Davide): `ssh -t hetzner docker exec -it cb-colab colab usage`, apre il link, incolla il codice.
+2. Avvio: `ssh hetzner "docker exec -d -w /lavoro/colab -e CB_DEST=/lavoro/risultati -e TENTATIVI=90 cb-colab setsid bash giro_avvia.sh SESSIONE GPU /lavoro/stage SHARD=0/2"`
+3. Stato: `ssh hetzner "tail ~/cb-colab/lavoro/risultati/SESSIONE/giro_pc.log"`; risultati con `scp hetzner:cb-colab/lavoro/risultati/SESSIONE/out-finale.tgz .`

@@ -224,8 +224,11 @@ def load_manuali(path=MANUALI):
     return {k: v[0] for k, v in by.items() if len({x["IT"].strip().lower() for x in v}) == 1}
 
 
-def apply_manuali(out, corpus, manuali):
-    """Precedenza SRD italiano > manuale > Crowdin sulle righe del glossario (vedi la docstring del modulo)."""
+def apply_manuali(out, corpus, manuali, senza_conflitti=False):
+    """Precedenza SRD italiano > manuale > Crowdin sulle righe del glossario (vedi la docstring del modulo).
+
+    senza_conflitti: dove manuale e Crowdin differiscono resta Crowdin (conflitti ancora da decidere).
+    """
     stats = Counter()
     used = set()
     for row in out:
@@ -244,6 +247,8 @@ def apply_manuali(out, corpus, manuali):
             stats["confermato"] += 1
         elif en in MANUALI_RIFIUTATI:
             stats["rifiutato"] += 1
+        elif senza_conflitti:
+            stats["conflitto_lasciato"] += 1
         else:
             row["Term (IT) Crowdin"] = row["Term (IT)"]
             row["Term (IT)"] = m["IT"]
@@ -262,7 +267,7 @@ def apply_manuali(out, corpus, manuali):
     return stats
 
 
-def build(manuali=False):
+def build(manuali=False, senza_conflitti=False):
     with open(CROWDIN, encoding="utf-8-sig", newline="") as f:
         rows = [r for r in csv.DictReader(f) if r["Term"].strip() and r["Term (IT)"].strip()]
     corpus = load_corpus()
@@ -325,7 +330,7 @@ def build(manuali=False):
     dup = {k: sorted(v) for k, v in dup.items() if len({x.lower() for x in v}) > 1}
     decide = [(en, seen[en.lower()]["Term (IT)"], count(corpus, seen[en.lower()]["Term (IT)"]), it, count(corpus, it), why)
               for en, (it, why) in DA_DECIDERE.items() if en.lower() in seen]
-    man = apply_manuali(out, corpus, load_manuali()) if manuali else None
+    man = apply_manuali(out, corpus, load_manuali(), senza_conflitti) if manuali else None
     return {"rows": out, "conflicts": conflicts, "added": added, "unver": unver, "dup": dup, "decide": decide,
             "n_crowdin": len(rows), "n_core": len([r for r in out if not r["Description"].startswith(GENERIC)]),
             "manuali": man}
@@ -388,8 +393,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--manuali", action="store_true", help="applica anche data/glossary_manuali.csv (proposta)")
+    ap.add_argument("--senza-conflitti", action="store_true",
+                    help="con --manuali: dove manuale e Crowdin differiscono resta Crowdin")
     a = ap.parse_args()
-    d = build(manuali=a.manuali)
+    d = build(manuali=a.manuali, senza_conflitti=a.senza_conflitti)
     if d["manuali"] is not None:
         print("glossario dai manuali:", dict(d["manuali"]))
     print(f"termini Crowdin {d['n_crowdin']}, di gioco {d['n_core']}; conflitti {len(d['conflicts'])}",

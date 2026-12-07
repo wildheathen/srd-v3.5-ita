@@ -32,6 +32,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
   - i livelli con una nota («Wu Jen 1 (acqua)») ora contano; con una classe scelta non compaiono più gli incantesimi senza livello.
 
 ### Cambiato
+- Glossario della traduzione con i termini dei manuali italiani (`build_official_glossary.py --manuali --senza-conflitti`): 986 termini confermati da manuale, 58 aggiunti, 3.269 termini passati al modello; i 14 conflitti tra manuale e Crowdin restano con la forma di Crowdin finché Davide non li decide (`docs/glossario-manuali-conflitti.md`).
 - Valori dei campi in italiano (#39), con le misure in metri:
   - incantesimi: componenti, tempo di lancio, raggio, bersaglio/area/effetto, durata, tiro salvezza e resistenza agli incantesimi. Tradotti 19.048 valori su 20.010 (95,2%; prima 0). Per esempio Individuazione del Magico mostra «1 azione standard», «18 m», «Nessuno»;
   - mostri: tipo e taglia («Gigante Grande») e il blocco statistiche. Le capacità speciali sono ancora in gran parte in inglese (dal 26% al 34% tradotto);

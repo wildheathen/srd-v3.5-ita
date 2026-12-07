@@ -1,11 +1,11 @@
 # Stima della traduzione automatica
 
-File generato da `scripts/mt_prepare.py` il 2026-12-02: non modificarlo a mano.
+File generato da `scripts/mt_prepare.py` il 2026-12-07: non modificarlo a mano.
 
 ## In breve
 
-- Voci da tradurre: **8.950**, di cui 8.863 con almeno un testo.
-- Testo inglese: **19.135.306 caratteri**, divisi in 11.873 richieste.
+- Voci da tradurre: **8.951**, di cui 8.863 con almeno un testo.
+- Testo inglese: **19.067.168 caratteri**, divisi in 11.858 richieste.
 - Token da produrre: **circa 6,7 milioni**.
 - Tempo: **circa 6,3 ore** su A100 40 GB, cioè **circa 60 unità** di calcolo.
 
@@ -15,15 +15,15 @@ Il tempo è una stima, non una misura. Si basa sulla velocità della prova (298 
 
 | Categoria | Voci | Nomi | Voci con testo | Caratteri | Richieste | Token (stima) | Manuale in OCR italiano |
 |---|---|---|---|---|---|---|---|
-| Incantesimi | 3.021 | 2.319 | 3.015 | 2.253.215 | 3.022 | 794.783 | 16 |
-| Talenti | 2.861 | 2.199 | 2.860 | 2.038.659 | 2.868 | 719.102 | 276 |
-| Abilità | 111 | 52 | 106 | 332.413 | 408 | 117.253 | 0 |
-| Classi | 753 | 569 | 753 | 5.391.497 | 2.135 | 1.901.758 | 105 |
-| Razze | 35 | 33 | 35 | 150.669 | 74 | 53.146 | 0 |
-| Mostri | 2.146 | 1.943 | 2.083 | 8.090.360 | 3.125 | 2.853.736 | 0 |
-| Equipaggiamento | 8 | 8 | 0 | 0 | 0 | 0 | 0 |
+| Incantesimi | 3.020 | 2.315 | 3.014 | 2.251.880 | 3.021 | 794.312 | 12 |
+| Talenti | 2.861 | 2.199 | 2.860 | 2.038.594 | 2.868 | 719.079 | 276 |
+| Abilità | 112 | 53 | 107 | 333.680 | 410 | 117.700 | 0 |
+| Classi | 753 | 569 | 753 | 5.409.676 | 2.139 | 1.908.171 | 105 |
+| Razze | 35 | 33 | 35 | 150.173 | 74 | 52.971 | 0 |
+| Mostri | 2.146 | 1.943 | 2.083 | 8.004.672 | 3.105 | 2.823.511 | 0 |
+| Equipaggiamento | 9 | 9 | 0 | 0 | 0 | 0 | 0 |
 | Regole | 15 | 15 | 11 | 878.493 | 241 | 309.873 | 0 |
-| **Totale** | **8.950** | **7.138** | **8.863** | **19.135.306** | **11.873** | **6.749.651** | **397** |
+| **Totale** | **8.951** | **7.136** | **8.863** | **19.067.168** | **11.858** | **6.725.617** | **393** |
 
 L'ultima colonna conta le voci di manuali che stiamo già leggendo in italiano con l'OCR (i "Perfetto..."). Per queste arriverà il testo ufficiale: si possono saltare con `--skip-books`.
 
@@ -31,13 +31,13 @@ L'ultima colonna conta le voci di manuali che stiamo già leggendo in italiano c
 
 | Categoria | Testo ufficiale nell'SRD italiano | Testo misto | Revisionate da una persona | Slug doppi |
 |---|---|---|---|---|
-| Incantesimi | 0 | 0 | 0 | 0 |
+| Incantesimi | 1 | 0 | 0 | 0 |
 | Talenti | 8 | 0 | 0 | 0 |
-| Abilità | 0 | 0 | 0 | 1 |
+| Abilità | 0 | 0 | 0 | 0 |
 | Classi | 0 | 0 | 0 | 0 |
 | Razze | 0 | 0 | 0 | 0 |
 | Mostri | 0 | 0 | 0 | 0 |
-| Equipaggiamento | 0 | 0 | 0 | 9 |
+| Equipaggiamento | 0 | 0 | 0 | 0 |
 | Regole | 8 | 0 | 0 | 0 |
 
 - **Testo ufficiale:** l'overlay ha ancora l'inglese, ma l'SRD italiano ha il testo. Va copiato da lì, non tradotto.
@@ -50,7 +50,7 @@ Solo i piedi vengono convertiti (1 piede = 0,3 m). Le altre unità restano come 
 | Unità | Campi |
 |---|---|
 | libbra | 1.288 |
-| pollice | 193 |
+| pollice | 194 |
 | miglio | 154 |
 | piede cubo | 44 |
 | grado Fahrenheit | 26 |
@@ -75,4 +75,4 @@ Confronto a mano tra incantesimi inglesi e SRD italiano. Sono **indizi, non rego
 
 Quando una regola è confermata si scrive il fattore in `scripts/colab/mt_units.py` e si rilancia `mt_apply.py`. Non serve ritradurre.
 
-Termini passati al modello: 3.218.
+Termini passati al modello: 3.222.

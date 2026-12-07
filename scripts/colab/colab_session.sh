@@ -9,7 +9,7 @@
 #   bash colab_session.sh fetch           scarica /content/out in colab-out/ (fuori da git)
 #   bash colab_session.sh stop            spegne la VM e mostra sessioni e saldo
 set -euo pipefail
-C="/home/gonzo/.local/bin/colab ${CB_CONFIG:+--config $CB_CONFIG}"
+C="${COLAB_BIN:-$(command -v colab || echo /home/gonzo/.local/bin/colab)} ${CB_CONFIG:+--config $CB_CONFIG}"
 S=${CB_S:-cb-bench}
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"

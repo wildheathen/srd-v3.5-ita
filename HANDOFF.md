@@ -4,6 +4,15 @@ Stato del lavoro per chi riprende (persona o agente). Aggiornato a ogni passaggi
 
 Ultimo aggiornamento: 2026-12-07 notte.
 
+## Giro Colab dal server Hetzner (avviato il 2026-12-07 alle ~02:45) — da controllare al mattino
+
+Il custode delle VM non è più il PC: gira sul server `hetzner` (utente `dokploy`, alias in `~/.ssh/config` del PC, chiave `hetzner_dokploy` caricata nell'agente SSH di Windows; usare `C:\Windows\System32\OpenSSH\ssh.exe`) nel container Docker `cb-colab` (login della CLI salvato in `~/cb-colab/home`). Istruzioni in `scripts/colab/README.md`, "Giro dal server".
+- `cb-s0`: A100, traduzione parte 0/2; `cb-s1`: G4, parte 1/2 (90 tentativi, 3 ore). Prompt v3, ritraduzione di tutti i campi con problemi (`RETRY=tutti`), voci miste incluse (`mt_prepare.py --include-mixed`, 294 in più); restano fuori le voci dei quattro «Perfetto» (CAr, CD, CAd, CW). Lavoro: 2.973 voci. Glossario con i termini dei manuali acceso senza i 14 conflitti (`--manuali --senza-conflitti`, 3.269 termini). Per accendere anche i conflitti dopo la decisione di Davide: rilanciare con solo `--manuali` (o mettere in `MANUALI_RIFIUTATI` quelli da tenere), poi `mt_prepare.py --terms-only`.
+- Punto di partenza: `stage/prev_mt.tgz` con tutte le traduzioni precedenti più le 200 voci della notte (A100 fermata alle 01:57 a 200/1407 della parte 0/2).
+- Stato: `ssh hetzner "tail -n 3 ~/cb-colab/lavoro/risultati/cb-s0/giro_pc.log ~/cb-colab/lavoro/risultati/cb-s1/giro_pc.log; grep -a -E 'giro avviato|nessuna VM' ~/cb-colab/lavoro/risultati/avvio-*.log"` e `ssh hetzner docker exec cb-colab colab usage`.
+- A fine giro: `scp hetzner:cb-colab/lavoro/risultati/cb-s*/out-finale.tgz`, estrarre `out/mt` sopra `colab-out/out/translate_batch/`, poi `python scripts/mt_apply.py`, `python scripts/fix_issue47.py`, test, PR. Se `cb-s1` non ha mai avuto la G4 la parte 1/2 resta da fare (rilanciare con un'altra GPU).
+- Se un giro si interrompe: le copie ogni 20 minuti sono in `risultati/<sessione>/out-HHMM.tgz`; la ripresa salta le voci già fatte.
+
 ## Punto della situazione (2026-12-07, notte)
 
 **Unito in `master` il 2026-12-06 sera:** #48 (barra in basso senza `dvh`), #49 (OCR inglese di DM e del resto di DD), #51 (issue #47: tabelle, link alle abilità, HTML; script `scripts/fix_issue47.py`), #50 (traduzione automatica nell'app: `data/i18n/it-machine/`, etichetta «Traduzione automatica, non ancora rivista»).
