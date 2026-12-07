@@ -12,49 +12,49 @@ Inglese: voci con `book_id` del manuale. *prima/dopo* = voci con `page_printed_e
 
 | Manuale | Voci | Pag. EN prima | Trovate EN | Aggiunte | Confermate | Solo PDF | Conflitti | Dubbi | Non trovate | Pag. EN dopo | Provate dal testo dopo |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| BE | 113 | 112 | 112 | 1 | 111 | 0 | 0 | 0 | 1 | 113 | 112 |
+| BE | 113 | 113 | 112 | 0 | 112 | 0 | 0 | 0 | 1 | 113 | 112 |
 | CAd | 50 | 50 | 49 | 0 | 49 | 0 | 0 | 0 | 1 | 50 | 49 |
-| CAr | 123 | 120 | 120 | 2 | 118 | 0 | 0 | 0 | 3 | 122 | 120 |
-| CC | 52 | 50 | 52 | 2 | 50 | 0 | 0 | 0 | 0 | 52 | 52 |
-| CD | 106 | 0 | 106 | 106 | 0 | 0 | 0 | 0 | 0 | 106 | 106 |
+| CAr | 123 | 122 | 120 | 0 | 120 | 0 | 0 | 0 | 3 | 122 | 120 |
+| CC | 52 | 52 | 52 | 0 | 52 | 0 | 0 | 0 | 0 | 52 | 52 |
+| CD | 106 | 106 | 106 | 0 | 106 | 0 | 0 | 0 | 0 | 106 | 106 |
 | CM | 131 | 128 | 128 | 0 | 128 | 0 | 0 | 0 | 3 | 128 | 128 |
 | CP | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| CS | 28 | 2 | 28 | 26 | 2 | 0 | 0 | 0 | 0 | 28 | 28 |
-| CW | 1 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| CS | 28 | 28 | 28 | 0 | 28 | 0 | 0 | 0 | 0 | 28 | 28 |
+| CW | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 1 |
 | DD | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| DM | 42 | 2 | 41 | 39 | 1 | 0 | 1 | 0 | 1 | 41 | 40 |
+| DM | 42 | 41 | 41 | 0 | 40 | 0 | 1 | 0 | 1 | 41 | 40 |
 | DMG | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 |
 | Dr | 3 | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 3 | 3 |
 | EA | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| EL | 1 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| EL | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 1 |
 | FF | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Fr | 96 | 1 | 95 | 94 | 1 | 0 | 0 | 0 | 1 | 95 | 95 |
-| HB | 22 | 0 | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 22 | 22 |
-| MH | 25 | 23 | 24 | 1 | 23 | 0 | 0 | 0 | 1 | 24 | 24 |
+| Fr | 96 | 95 | 95 | 0 | 95 | 0 | 0 | 0 | 1 | 95 | 95 |
+| HB | 22 | 22 | 22 | 0 | 22 | 0 | 0 | 0 | 0 | 22 | 22 |
+| MH | 25 | 24 | 24 | 0 | 24 | 0 | 0 | 0 | 1 | 24 | 24 |
 | MIC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Mag | 38 | 0 | 36 | 34 | 0 | 2 | 0 | 0 | 2 | 34 | 36 |
+| Mag | 38 | 34 | 36 | 0 | 34 | 2 | 0 | 0 | 2 | 34 | 36 |
 | MoI | 37 | 37 | 37 | 0 | 37 | 0 | 0 | 0 | 0 | 37 | 37 |
 | PH | 605 | 605 | 603 | 0 | 602 | 0 | 1 | 0 | 2 | 605 | 602 |
-| PH2 | 122 | 3 | 122 | 114 | 3 | 5 | 0 | 0 | 0 | 117 | 122 |
+| PH2 | 122 | 117 | 122 | 0 | 117 | 5 | 0 | 0 | 0 | 117 | 122 |
 | PsiHB | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | SS | 10 | 8 | 7 | 0 | 7 | 0 | 0 | 0 | 3 | 8 | 7 |
 | ShS | 30 | 30 | 30 | 0 | 30 | 0 | 0 | 0 | 0 | 30 | 30 |
 | SpC | 752 | 751 | 730 | 0 | 730 | 0 | 0 | 1 | 21 | 751 | 730 |
 | ToB | 203 | 203 | 0 | 0 | 0 | 0 | 0 | 0 | 203 | 203 | 0 |
 | UA | 2 | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 2 | 2 |
-| **Totale** | 2594 | 2131 | 2349 | 443 | 1897 | 7 | 2 | 1 | 244 | 2574 | 2347 |
+| **Totale** | 2594 | 2574 | 2349 | 0 | 2340 | 7 | 2 | 1 | 244 | 2574 | 2347 |
 
 Italiano: voci il cui libro (vedi sopra) ha l'OCR italiano. *prima/dopo* = voci con `page_printed_it` di quel libro; *sostituite* = la pagina di prima (5clone.com) era diversa, dello stesso libro o di un libro letto dove il titolo non c'è: vince quella trovata; *altro manuale* = la pagina di prima è di un manuale italiano non letto (può essere una ristampa): resta; *solo PDF* = trovata, ma la pagina non ha il numero stampato leggibile; *non confrontabili* = come *solo PDF*, ma la voce aveva già un numero (resta).
 
 | Manuale | Voci | Pag. IT prima | Trovate IT | Aggiunte | Confermate | Sostituite | Altro manuale | Solo PDF | Non confrontabili | Dubbi | Non trovate | Pag. IT dopo | Provate dal testo dopo |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | BE | 119 | 113 | 109 | 0 | 0 | 0 | 0 | 5 | 104 | 1 | 9 | 113 | 5 |
-| CAd | 67 | 65 | 65 | 2 | 63 | 0 | 0 | 0 | 0 | 2 | 0 | 67 | 65 |
-| CAr | 145 | 139 | 142 | 3 | 129 | 3 | 1 | 0 | 6 | 0 | 3 | 142 | 135 |
-| CD | 110 | 100 | 106 | 4 | 95 | 0 | 5 | 0 | 2 | 0 | 4 | 104 | 99 |
-| CW | 7 | 0 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 6 | 6 |
-| PH | 605 | 561 | 597 | 39 | 550 | 8 | 0 | 0 | 0 | 1 | 7 | 602 | 597 |
-| **Totale** | 1053 | 978 | 1025 | 54 | 837 | 11 | 6 | 5 | 112 | 4 | 24 | 1034 | 907 |
+| CAd | 67 | 67 | 65 | 0 | 65 | 0 | 0 | 0 | 0 | 2 | 0 | 67 | 65 |
+| CAr | 145 | 142 | 142 | 0 | 135 | 0 | 1 | 0 | 6 | 0 | 3 | 142 | 135 |
+| CD | 110 | 104 | 106 | 0 | 99 | 0 | 5 | 0 | 2 | 0 | 4 | 104 | 99 |
+| CW | 7 | 6 | 6 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 1 | 6 | 6 |
+| PH | 605 | 602 | 597 | 0 | 597 | 0 | 0 | 0 | 0 | 1 | 7 | 602 | 597 |
+| **Totale** | 1053 | 1034 | 1025 | 0 | 902 | 0 | 6 | 5 | 112 | 4 | 24 | 1034 | 907 |
 
 ## Conflitti lasciati (8)
 
@@ -237,18 +237,9 @@ Pagine con un numero stampato che non ha lo scarto del resto del libro (lettura 
 - PsiHB (EN): pdf 157 = 1, pdf 158 = 2, pdf 159 = 3, pdf 160 = 4, pdf 161 = 5, pdf 162 = 6, pdf 163 = 7, pdf 164 = 8, pdf 165 = 9, pdf 166 = 10
 - UA (EN): pdf 221 = 223, pdf 222 = 224
 
-## Manuale italiano dell'overlay non coerente con la voce (697)
+## Manuale italiano dell'overlay non coerente con la voce (0)
 
-Voci che l'overlay italiano (Crowdin) attribuisce a un manuale italiano letto, ma che non vengono da quel libro (né `book_id`, né `source`, né `book_id_it`) e il cui titolo lì non c'è. È l'errore noto della memoria di traduzione di Crowdin ("Oriental Adventures" diventato "Perfetto Arcanista", vedi `docs/crowdin-da-correggere.csv`): l'app le mostra con quel manuale e senza pagina. Non corrette qui.
-
-- overlay BE, voce di DF (citazione inglese *Defenders of the Faith: A Guidebook to Clerics and Paladins*): 13
-- overlay CAd, voce di SaS (citazione inglese *Song and Silence: A Guidebook to Bards and Rogues*): 14
-- overlay CAd, voce di SpC (citazione inglese *Spell Compendium*): 556
-- overlay CAr, voce di OA (citazione inglese *Oriental Adventures*): 43
-- overlay CAr, voce di TB (citazione inglese *Tome and Blood: A Guidebook to Wizards and Sorcerers*): 19
-- overlay CD, voce di SpC (citazione inglese *Spell Compendium*): 1
-- overlay CD, voce di Und (citazione inglese *Underdark*): 13
-- overlay PH, voce di Mag (citazione inglese *Magic of Faerun*): 38
+Voci che l'overlay italiano (Crowdin) attribuisce a un manuale italiano letto, ma che non vengono da quel libro (né `book_id`, né `source`, né `book_id_it`) e il cui titolo lì non c'è. È l'errore noto della memoria di traduzione di Crowdin ("Oriental Adventures" diventato "Perfetto Arcanista", vedi `docs/crowdin-da-correggere.csv`). Le corregge `scripts/fix_manuali_crowdin.py` (anche all'import da Crowdin): qui restano solo quelle che il rilancio trova ancora.
 
 ## Non trovate
 
