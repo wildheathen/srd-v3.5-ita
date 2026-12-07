@@ -9,12 +9,17 @@ La tabella ha come chiave il nome inglese; per ogni voce:
 - `kind`: "base", "prestige" o "domain";
 - `it`: il nome italiano (manca se è uguale all'inglese);
 - `aliases`: altre grafie trovate nei dati (manca se non ce ne sono);
-- `uncertain`: true se la chiave inglese di un dominio presente solo nei dati italiani è una deduzione.
+- `evidence`: per un dominio presente solo nei dati italiani, le pagine lette che provano il nome inglese (#44): file
+  sotto data/ (`text-en/<libro>/pNNN.json` o `ocr/<libro>/pNNN.json`), `book`, `language`, `page_pdf`, `page`
+  (pagina stampata, se nota) e `quote`, la citazione, che deve comparire nel testo della pagina;
+- `uncertain`: true se la chiave inglese di un dominio presente solo nei dati italiani è una deduzione, con il motivo
+  in `uncertain_reason`.
 
 Da dove vengono i nomi:
 - classi: data/classes.json (nome inglese, `is_prestige`) e data/i18n/it/classes.json (nome italiano), più le poche
   classi che non stanno in classes.json (EXTRA_CLASSES);
-- domini: l'elenco DOMAINS qui sotto (i 22 dell'SRD, più quelli che compaiono solo nell'overlay italiano);
+- domini: l'elenco DOMAINS qui sotto (i 22 dell'SRD, più quelli che compaiono solo nell'overlay italiano), con le
+  prove DOMAIN_EVIDENCE e i motivi dei dubbi UNCERTAIN_REASONS;
 - grafie in più: ALIASES.
 
 Uso:
@@ -47,14 +52,60 @@ DOMAINS = {
     # presenti solo nell'overlay italiano (Spell Compendium e altri manuali)
     'Celerity': ('Celerità', False), 'Celestial': ('Celestiale', False), 'City': ('Città', True),
     'Cold': ('Freddo', False), 'Corruption': ('Corruzione', False), 'Courage': ('Coraggio', False),
-    'Darkness': ('Fosche Tenebre', True), 'Deathbound': ('Legame Mortale', False), 'Demonic': ('Demoniaco', False),
-    'Dragon': ('Drago', False), 'Endurance': ('Vigore', True), 'Entropy': ('Entropia', False),
-    'Fate': ('Destino', True), 'Herald': ('Araldi', True), 'Fey': ('Folletti', False), 'Fury': ('Furia', True), 'Glory': ('Gloria', False),
-    'Greed': ('Bramosia', True), 'Hatred': ('Rancore', False), 'Hunger': ('Fame', False), 'Joy': ('Gioia', False),
+    'Darkness': ('Fosche Tenebre', False), 'Deathbound': ('Legame Mortale', False), 'Demonic': ('Demoniaco', False),
+    'Dragon': ('Drago', False), 'Endurance': ('Vigore', False), 'Entropy': ('Entropia', False),
+    'Fate': ('Destino', True), 'Herald': ('Araldi', False), 'Fey': ('Folletti', False), 'Fury': ('Furia', True), 'Glory': ('Gloria', False),
+    'Greed': ('Bramosia', False), 'Hatred': ('Rancore', False), 'Hunger': ('Fame', False), 'Joy': ('Gioia', False),
     'Liberation': ('Liberazione', False), 'Madness': ('Follia', False), 'Mind': ('Mente', False),
     'Pact': ('Patto', False), 'Pleasure': ('Piacere', False), 'Purification': ('Purificazione', False),
     'Slime': ('Melme', False), 'Temptation': ('Tentazione', False), 'Weather': ('Tempo Atmosferico', False),
     'Wrath': ('Collera', False),
+}
+
+# Prove del nome inglese dei domini che compaiono solo nell'overlay italiano (#44): (file sotto data/, citazione).
+# La citazione deve stare nel testo della pagina (spazi compattati); libro e pagine si leggono dal file.
+DOMAIN_EVIDENCE = {
+    # darkbolt: nell'overlay viene da Signori della Follia (LoM, senza testo inglese); lo stesso incantesimo nello Spell
+    # Compendium è del dominio Darkness. «Fosche Tenebre» è la resa italiana di «Vile Darkness» (OCR BE p003).
+    'Darkness': [
+        ('text-en/SpC/p058.json', 'DARKBOLT Evocation [Darkness] Level: Darkness 5'),
+        ('text-en/SpC/p272.json', 'Darkness Domain Spells 1 Obscuring Mist'),
+        ('text-en/SpC/p272.json', '5 Darkbolt'),
+    ],
+    # refreshment e sustain: Libro delle Imprese Eroiche, inglese e italiano
+    'Endurance': [
+        ('text-en/BE/p085.json', 'Endurance Domain Spells'),
+        ('text-en/BE/p104.json', 'Refreshment Conjuration (Healing) [Good] Level: Apostle of peace 3, bard 3, cleric 3, '
+                                 'Endurance 3'),
+        ('text-en/BE/p108.json', 'Sustain Transmutation Level: Apostle of peace 4, cleric 4, Endurance 4'),
+        ('ocr/BE/p105.json', 'vassallo di Bahamut 3, Vigore 3'),
+        ('ocr/BE/p107.json', 'Sostentare Trasmutazione **Livello:** Apostolo di pace 4, chierico 4, Vigore 4'),
+    ],
+    # cheat, entice gift, phantasmal thief: Draconomicon (stessi livelli dell'overlay) e Spell Compendium
+    'Greed': [
+        ('text-en/Dr/p107.json', 'Greed Domain Spells 1 Cheat'),
+        ('text-en/Dr/p109.json', 'Cheat Transmutation [Evil] Level: Brd 1, Greed 1, Sor/Wiz 1'),
+        ('text-en/Dr/p113.json', 'Entice Gift Enchantment [Mind-Affecting] Level: Greed 2, Sor/Wiz 2'),
+        ('text-en/Dr/p114.json', 'Phantasmal Thief Conjuration (Creation) Level: Greed 8, Sor/Wiz 8'),
+        ('text-en/SpC/p275.json', 'Greed Domain Spells'),
+    ],
+    # aspect of the deity, greater: Libro delle Imprese Eroiche, inglese e italiano
+    'Herald': [
+        ('text-en/BE/p086.json', 'Herald Domain Spells'),
+        ('text-en/BE/p090.json', 'Level: Apostle of peace 9, exalted arcan- ist 9, Herald 9'),
+        ('ocr/BE/p091.json', 'Apostolo di pace 9, Araldi 9'),
+    ],
+}
+
+# Perché i domini segnati come incerti in DOMAINS restano incerti (#44)
+UNCERTAIN_REASONS = {
+    'City': "«Città» viene solo da Razze del Destino (RD), che non ha testo inglese in data/text-en; nessun manuale "
+            "letto ha un dominio City o un livello «City N», e i livelli inglesi di dndtools.net non riportano i domini.",
+    'Fate': "«Destino» viene da Razze del Destino (RD), senza testo inglese. Il dominio Fate esiste (CW p. 115, SpC "
+            "p. 274) ma con altri incantesimi (true strike, augury, bestow curse...), e il Perfetto Guerriero italiano "
+            "lo chiama «Dominio del Fato» (OCR CW p114): il dominio di RD potrebbe avere un altro nome inglese.",
+    'Fury': "«Furia» viene solo da Codex Immondo I (FCI), che non ha testo inglese in data/text-en; nessun manuale letto "
+            "ha un dominio Fury o un livello «Fury N».",
 }
 
 # classi che compaiono nei livelli ma non in data/classes.json: inglese -> tipo
@@ -106,8 +157,32 @@ def class_catalog(data=DATA):
     return out
 
 
+def page_text(path):
+    """Testo di una pagina letta (data/text-en o data/ocr), con gli spazi compattati."""
+    return ' '.join((load(path).get('text_raw') or '').split())
+
+
+def evidence_entries(key, data=DATA):
+    """Le prove di DOMAIN_EVIDENCE come voci della tabella; ValueError se una citazione non sta nella sua pagina."""
+    out = []
+    for rel, quote in DOMAIN_EVIDENCE.get(key, []):
+        page = load(data / rel)
+        if quote not in page_text(data / rel):
+            raise ValueError(f'{key}: citazione non trovata in data/{rel}: {quote!r}')
+        item = {'file': rel, 'book': page['book_id'], 'language': page['language'], 'page_pdf': page['page_pdf']}
+        if page.get('page_printed') is not None:
+            item['page'] = page['page_printed']
+        item['quote'] = quote
+        out.append(item)
+    return out
+
+
 def build(data=DATA):
     """Restituisce (tabella, nomi non risolti)."""
+    missing = [k for k, (_, unc) in DOMAINS.items() if unc and k not in UNCERTAIN_REASONS]
+    both = [k for k, (_, unc) in DOMAINS.items() if unc and k in DOMAIN_EVIDENCE]
+    if missing or both:
+        raise ValueError(f'domini incerti senza motivo: {missing}; incerti ma con prova: {both}')
     classes = class_catalog(data)
     lookup = {}  # nome minuscolo -> (chiave, tipo, italiano, incerto)
 
@@ -135,8 +210,11 @@ def build(data=DATA):
         entry = table.setdefault(key, {'kind': kind})
         if it and it != key:
             entry['it'] = it
+        if kind == 'domain' and key in DOMAIN_EVIDENCE and 'evidence' not in entry:
+            entry['evidence'] = evidence_entries(key, data)
         if uncertain:
             entry['uncertain'] = True
+            entry['uncertain_reason'] = UNCERTAIN_REASONS[key]
         if name not in (key, it):
             entry.setdefault('aliases', [])
             if name not in entry['aliases']:
