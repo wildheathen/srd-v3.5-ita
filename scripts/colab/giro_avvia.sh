@@ -3,14 +3,14 @@
 #   bash giro_avvia.sh SESSIONE GPU STAGING [VAR=valore ...]
 # STAGING contiene prev_mt.tgz (facoltativo) e i PDF da caricare (*.pdf, facoltativi). Le VAR vanno a
 # giro_dicembre.sh (OCR="BE=/content/pdf/BE-it.pdf", SHARD="0/2", RETRY=...). Chiede la GPU ogni 2 minuti
-# per al massimo 30 minuti (Colab risponde 503 quando non ce n'è), poi lancia giro_pc.sh in background.
+# per al massimo TENTATIVI volte (predefinito 15, cioè 30 minuti; Colab risponde 503 quando non ce n'è), poi lancia giro_pc.sh in background.
 set -u
 S=${1:?sessione}; GPU=${2:?gpu}; STAGE=${3:?cartella}; shift 3
 CFG="$HOME/.config/colab-cli/$S.json"
 C="/home/gonzo/.local/bin/colab --config $CFG"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 log() { echo "$(date +%T) [$S] $*"; }
-for i in $(seq 1 15); do
+for i in $(seq 1 "${TENTATIVI:-15}"); do
   $C new -s "$S" --gpu "$GPU" && break
   log "GPU $GPU non disponibile (tentativo $i), riprovo tra 2 minuti"; sleep 120
 done
