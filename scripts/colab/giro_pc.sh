@@ -7,7 +7,7 @@
 # riavvia il kernel: Colab a volte perde la connessione, ma i lavori staccati continuano.
 set -u
 S=${1:?sessione}; CFG=${2:?config}; DEST=${3:?cartella}; EVERY=${4:-240}; COPY=${5:-1200}; FINE=${FINE:-GIRO_FINITO}
-C="/home/gonzo/.local/bin/colab --config $CFG"
+C="${COLAB_BIN:-$(command -v colab || echo /home/gonzo/.local/bin/colab)} --config $CFG"
 STOP=/tmp/cb-giro-$S.stop; rm -f "$STOP"; mkdir -p "$DEST"
 log() { echo "$(date +%T) $*" | tee -a "$DEST/giro_pc.log"; }
 fetch() {  # $1 nome del file locale
