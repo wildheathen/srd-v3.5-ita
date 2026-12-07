@@ -2124,6 +2124,28 @@ function renderSourceBadge(item) {
   return html;
 }
 
+// Same book? A citation name against the catalog name (name_en / name_it) of a sources.json key,
+// ignoring case, the " v.3.5" / " 3.5" suffix and the subtitle after ":".
+function sameBookName(name, key, field) {
+  const src = key && sourcesData && sourcesData[key];
+  if (!src || !name || !src[field]) return false;
+  const norm = (s) => s.toLowerCase().replace(/\s+v?\.?3\.[05]$/, '').replace(/:\s.*$/, '').trim();
+  return norm(name) === norm(src[field]);
+}
+
+// Page of the cited book from the explicit fields (scripts/build_pagine_incantesimi.py, fix_books.py):
+// page_printed_en / page_pdf_en belong to book_id, page_printed_it / page_pdf_it to book_id_it, and count only
+// when that book is the one shown. The printed number wins over the citation's page (`cited`); page_pdf_* (the
+// 0-based PDF index, the page was found but its number was not readable) is used only when there is no citation page.
+function explicitPage(item, lang, bookName, cited) {
+  const it = lang === 'IT';
+  if (!sameBookName(bookName, it ? item.book_id_it : item.book_id, it ? 'name_it' : 'name_en')) return cited || '';
+  const printed = it ? item.page_printed_it : item.page_printed_en;
+  if (printed) return `${it ? 'pag.' : 'p.'} ${printed}`;
+  const pdf = it ? item.page_pdf_it : item.page_pdf_en;
+  return cited || (Number.isInteger(pdf) ? t('books.pdf_page', { n: pdf + 1 }) : '');
+}
+
 function renderSourceFooter(item) {
   // Collect per-language references
   // EN ref: _base_manual_name (preserved by overlay) or source_book or manual_name (when no overlay)
@@ -2143,13 +2165,14 @@ function renderSourceFooter(item) {
   // EN reference: prefer preserved base value, fallback to source_book, then manual_name if no overlay
   const enSourceBook = hasOverlaySourceBook ? item._base_source_book : item.source_book;
   const enBook = (hasOverlayManual ? item._base_manual_name : '') || enSourceBook || (!hasOverlayManual ? item.manual_name : '') || '';
-  const enPage = (hasOverlayRef ? item._base_reference : '') || (item.source_page ? `p. ${item.source_page}` : '') || (!hasOverlayRef ? item.reference : '') || '';
+  const enPage = explicitPage(item, 'EN', enBook,
+    (hasOverlayRef ? item._base_reference : '') || (item.source_page ? `p. ${item.source_page}` : '') || (!hasOverlayRef ? item.reference : '') || '');
   if (enBook) refs.push({ lang: 'EN', book: enBook, page: enPage });
 
   // IT reference: only when overlay provided the book (_base_ key exists)
   if (lang !== 'en' && (hasOverlayManual || hasOverlaySourceBook)) {
     const itBook = (hasOverlayManual ? item.manual_name : item.source_book) || '';
-    const itPage = hasOverlayRef ? (item.reference || '') : '';
+    const itPage = explicitPage(item, 'IT', itBook, hasOverlayRef ? (item.reference || '') : '');
     if (itBook) refs.push({ lang: 'IT', book: itBook, page: itPage });
   }
 
@@ -2176,7 +2199,7 @@ function renderSourceFooter(item) {
       }
     }
     if (itName && itName !== enBook) {
-      refs.push({ lang: 'IT', book: itName, page: '' });
+      refs.push({ lang: 'IT', book: itName, page: explicitPage(item, 'IT', itName) });
     }
   }
 

@@ -301,6 +301,8 @@ def fix_spells(base, overlay, full, sources, catalog):
 def wrong_page(e, full):
     """La pagina di book_id è provata sbagliata: oltre l'ultima pagina, o è quella del titolo in un altro libro."""
     n, book = e["page_printed_en"], e["book_id"]
+    if e.get("page_pdf_en") is not None:  # blocco di definizione trovato su quella pagina (build_pagine_incantesimi.py)
+        return False
     numbers = [p for p, _, _ in full[book] if p]
     if numbers and n > max(numbers):
         return True

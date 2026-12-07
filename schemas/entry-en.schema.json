@@ -48,7 +48,7 @@
     "page_pdf_en": {
       "type": "integer",
       "minimum": 0,
-      "description": "Indice (da 0) della pagina nel PDF inglese, quello di data/text-en o data/ocr."
+      "description": "Indice (da 0) della pagina nel PDF inglese, quello di data/text-en: il file pNNN.json in cui comincia la definizione. C'è solo dove la pagina è stata trovata nel testo (scripts/build_pagine_incantesimi.py); senza page_printed_en il numero stampato non è leggibile."
     },
     "page_printed_it": false,
     "page_pdf_it": false,
