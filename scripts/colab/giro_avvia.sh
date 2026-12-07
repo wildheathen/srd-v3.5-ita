@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Avvia un giro senza Drive su una VM nuova (da WSL, dalla cartella scripts/colab).          <- costa unità
-#   bash giro_avvia.sh SESSIONE GPU STAGING [VAR=valore ...]
+#   bash giro_avvia.sh SESSIONE GPU[,GPU...] STAGING [VAR=valore ...]
 # STAGING contiene prev_mt.tgz (facoltativo) e i PDF da caricare (*.pdf, facoltativi). Le VAR vanno a
 # giro_dicembre.sh (OCR="BE=/content/pdf/BE-it.pdf", SHARD="0/2", RETRY=...). Chiede la GPU ogni 2 minuti
 # CB_DEST: cartella dei risultati (predefinita quella del PC); COLAB_BIN: la CLI (predefinita: quella nel PATH).
@@ -11,10 +11,14 @@ CFG="$HOME/.config/colab-cli/$S.json"
 C="${COLAB_BIN:-$(command -v colab || echo /home/gonzo/.local/bin/colab)} --config $CFG"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 log() { echo "$(date +%T) [$S] $*"; }
+# GPU può essere un elenco separato da virgole (es. G4,A100): a ogni tentativo si prova la successiva
+IFS=, read -ra GPUS <<< "$GPU"; ok=""
 for i in $(seq 1 "${TENTATIVI:-15}"); do
-  $C new -s "$S" --gpu "$GPU" && break
-  log "GPU $GPU non disponibile (tentativo $i), riprovo tra 2 minuti"; sleep 120
+  g=${GPUS[$(( (i - 1) % ${#GPUS[@]} ))]}
+  $C new -s "$S" --gpu "$g" && { ok=$g; break; }
+  log "GPU $g non disponibile (tentativo $i), riprovo tra 2 minuti"; sleep 120
 done
+[ -n "$ok" ] && log "GPU ottenuta: $ok"
 $C sessions 2>&1 | grep -q "$S" || { log "nessuna VM ottenuta"; exit 1; }
 echo '!nvidia-smi --query-gpu=name,memory.total --format=csv' | $C exec -s "$S"
 CB_S=$S CB_CONFIG=$CFG CB_PAGES=/nessuna bash "$HERE/colab_session.sh" push >/dev/null
