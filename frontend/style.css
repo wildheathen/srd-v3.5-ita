@@ -1631,7 +1631,9 @@ details.english-text { border-top: 1px solid var(--line); }
 .settings-head h2 { font: 700 24px var(--f-cond); letter-spacing: .02em; }
 .settings-close { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; color: var(--ink); }
 .settings-body { overflow-y: auto; padding: 8px 20px 20px; }
-.settings fieldset { border: 0; padding: 20px 0 2px; }
+/* La legenda di un fieldset sta sopra il padding: lo spazio tra le sezioni va nel margine, così l'etichetta resta vicina al suo controllo */
+.settings fieldset { border: 0; padding: 0; margin: 24px 0 0; min-width: 0; }
+.settings fieldset:first-child { margin-top: 12px; }
 .settings legend { padding: 0; margin-bottom: 8px; color: var(--ink-2); font: 600 12px var(--f-cond); letter-spacing: .08em; text-transform: uppercase; }
 .segmented { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--card-2); }
 .seg { position: relative; flex: 1; }
