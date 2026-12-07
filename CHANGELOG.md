@@ -32,6 +32,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il p
   - i livelli con una nota («Wu Jen 1 (acqua)») ora contano; con una classe scelta non compaiono più gli incantesimi senza livello.
 
 ### Cambiato
+- Traduzione automatica, giro del 2026-12-07 (Colab A100 + G4 pilotate dal server, prompt v3, glossario con i termini dei manuali): 2.974 voci tradotte o ritradotte, comprese le 294 voci miste. Overlay `it-machine`: 8.450 voci, 15.400 campi (prima 8.088 e 14.137); mostri 2.099 (prima 1.761); «tiro salve» sparito, «salvataggio» da 190 a 101 voci. Con i controlli nuovi 2.504 voci risultano da rivedere (1.654 per unità da verificare). Le voci già «ok» con errori che i controlli di allora non vedevano (imperativi, «salvataggio») non sono state ritradotte: serve un giro con `--ricontrolla`.
 - Glossario della traduzione con i termini dei manuali italiani (`build_official_glossary.py --manuali --senza-conflitti`): 986 termini confermati da manuale, 58 aggiunti, 3.269 termini passati al modello; i 14 conflitti tra manuale e Crowdin restano con la forma di Crowdin finché Davide non li decide (`docs/glossario-manuali-conflitti.md`).
 - Valori dei campi in italiano (#39), con le misure in metri:
   - incantesimi: componenti, tempo di lancio, raggio, bersaglio/area/effetto, durata, tiro salvezza e resistenza agli incantesimi. Tradotti 19.048 valori su 20.010 (95,2%; prima 0). Per esempio Individuazione del Magico mostra «1 azione standard», «18 m», «Nessuno»;
