@@ -43,10 +43,19 @@ def test_no_question_mark_cells_except_known(rel):
         if '<table' not in v:
             continue
         q, _ = fx.table_report(v)
-        left = Counter(q) - Counter(OPEN['celle_?'].get(f'{rel}|{slug}|{field}', []))
+        left = Counter(q) - open_cells(rel, slug, field)
         if left:
             extra.append((slug, field, sorted(left.elements())[:4]))
     assert not extra, f'celle con «?» non elencate come casi aperti: {extra[:5]}: {FIX}'
+
+
+def open_cells(rel, slug, field):
+    """Celle «?» ammesse; come per le righe, la traduzione automatica eredita i casi aperti della voce inglese."""
+    known = OPEN['celle_?']
+    n = Counter(known.get(f'{rel}|{slug}|{field}', []))
+    if '/it-machine/' in rel:
+        n |= Counter(known.get(f"data/{rel.rsplit('/', 1)[1]}|{slug}|{field}", []))
+    return n
 
 
 def open_rows(rel, slug, field):
