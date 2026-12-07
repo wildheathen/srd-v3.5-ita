@@ -771,7 +771,7 @@ Hidecarved Dragon,Drago dalla Corazza Incisa,[Classes] Class,noun,crowdin,,0
 Hierophant,Ierofante,[Classes] Class,noun,crowdin,,0
 Highland Stalker,Predatore delle Montagne,[Classes] Class,noun,crowdin,,0
 Horizon Walker,Camminatore degli Orizzonti,[Classes] Class,noun,crowdin,,0
-Initiate of Pistis Sophia,Iniziato di Pistis Sofia,[Classes] Class,noun,crowdin,,0
+Initiate of Pistis Sophia,Iniziato di Pistis Sophia,[Classes] Class,noun,scelta,Iniziato di Pistis Sofia,0
 Initiate of the Draconic Mysteries,Iniziato ai Misteri Draconici,[Classes] Class,noun,crowdin,,0
 Initiate of the Sevenfold Veil,Iniziato dei Sette Veli,[Classes] Class,noun,crowdin,,0
 Invisible Blade,Lama Invisibile,[Classes] Class,noun,crowdin,,0
@@ -841,7 +841,7 @@ Streetfighter,Guerriero di Strada,[Classes] Class,noun,crowdin,,0
 Sublime Chord,Accordo Sublime,[Classes] Class,noun,crowdin,,0
 Suel Arcanamach,Arcanamach di Suel,[Classes] Class,noun,crowdin,,0
 Tempest,Tempesta,[Classes] Class,noun,manuale,,40
-Temple Raider of Olidammara,Predatore dei Templi di Olidammara,[Classes] Class,noun,crowdin,,0
+Temple Raider of Olidammara,Predatore di Templi di Olidammara,[Classes] Class,noun,scelta,Predatore dei Templi di Olidammara,0
 Thaumaturgist,Taumaturgo,[Classes] Class,noun,crowdin,,0
 Thayan Knight,Cavaliere Thayan,[Classes] Class,noun,crowdin,,0
 Thief-acrobat,Ladro-Acrobata,[Classes] Class,noun,crowdin,,0
@@ -1046,7 +1046,7 @@ Draconic Archivist,Archivista Draconico,[Feats] Feat,noun,crowdin,,0
 Draconic Breath,Soffio Draconico,[Feats] Feat,noun,manuale,,0
 Draconic Claw,Artigli Draconici,[Feats] Feat,noun,manuale,,0
 Draconic Flight,Volo Draconico,[Feats] Feat,noun,crowdin,,0
-Draconic Heritage,Eredità Draconico,[Feats] Feat,noun,crowdin,,0
+Draconic Heritage,Retaggio Draconico,[Feats] Feat,noun,manuale,Eredità Draconico,0
 Draconic Knowledge,Conoscenze Draconiche,[Feats] Feat,noun,crowdin,,0
 Draconic Legacy,Retaggio Draconico,[Feats] Feat,noun,crowdin,,0
 Draconic Presence,Presenza Draconica,[Feats] Feat,noun,manuale,,0
@@ -1309,7 +1309,7 @@ Intuitive Attack,Attacco Intuitivo,[Feats] Feat,noun,crowdin,,0
 Invest Armor,Avvolgere Armatura,[Feats] Feat,noun,crowdin,,0
 Investigator,Indagatore,[Feats] Feat,noun,srd_it,Investigatore,3
 Iron Will,Volontà di Ferro,[Feats] Feat,noun,manuale,,3
-Ironskin Chant,Canto della Pelle di Ferro,[Feats] Feat,noun,crowdin,,0
+Ironskin Chant,Canto della Pelle Ferrea,[Feats] Feat,noun,manuale,Canto della Pelle di Ferro,0
 Item Creation,Creazione Oggetto,[Feats] Feat type,adj,crowdin,,66
 Jack of All Trades,Factotum,[Feats] Feat,noun,manuale,,0
 Karmic Strike,Colpo Karmico,[Feats] Feat,noun,crowdin,,0
@@ -1437,7 +1437,7 @@ Power Dive,Picchiata Potente,[Feats] Feat,noun,crowdin,,0
 Power Throw,Lancio Poderoso,[Feats] Feat,noun,manuale,,0
 Powerful Bite,Morso Poderoso,[Feats] Feat,noun,crowdin,,0
 Powerful Wild shape,Forma Selvatica Poderosa,[Feats] Feat,noun,crowdin,,0
-Practiced Spellcaster,Incantatore Provetto,[Feats] Feat,noun,crowdin,,0
+Practiced Spellcaster,Incantatore Provetto,[Feats] Feat,noun,scelta,Incantatore Provetto,0
 Precise Shot,Tiro Preciso,[Feats] Feat,noun,manuale,,15
 Precocious Apprentice,Apprendista Precoce,[Feats] Feat,noun,crowdin,,0
 Precognitive Visions,Visioni Precognitive,[Feats] Feat,noun,crowdin,,0
@@ -1996,8 +1996,8 @@ Black Tentacles,Tentacoli Neri,[Spells] Spell (Evocazione),noun,srd_it,Tentacoli
 Blackfire,Fuoconero,[Spells] Spell (Necromanzia),noun,crowdin,,0
 Blade Barrier,Barriera di Lame,[Spells] Spell (Invocazione),noun,manuale,,9
 Blade of Pain and Fear,Lama del Dolore e della Paura,[Spells] Spell (Invocazione),noun,crowdin,,0
-Blade Storm,Tempesta di Frecce,[Spells] Spell (Trasmutazione),noun,crowdin,,0
-Blades of Fire,Lama di Fuoco,[Spells] Spell (Evocazione),noun,crowdin,,0
+Blade Storm,Tempesta di Lame,[Spells] Spell (Trasmutazione),noun,manuale,Tempesta di Frecce,0
+Blades of Fire,Lame di Fuoco,[Spells] Spell (Evocazione),noun,manuale,Lama di Fuoco,2
 Blasphemy,Blasfemia,[Spells] Spell (Invocazione),noun,crowdin,,9
 Blast of Flame,Scoppio di Fiamme,[Spells] Spell (Evocazione),noun,manuale,,2
 Blast of Force,Scoppio di Forza,[Spells] Spell (Evocazione),noun,manuale,,0
@@ -2552,7 +2552,7 @@ Last Judgment,Giudizio Finale,[Spells] Spell (Necromanzia),noun,manuale,,0
 Lastai's Caress,Carezza di Lastai,[Spells] Spell (Ammaliamento),noun,crowdin,,0
 Lay of the Land,Configurazione del Terreno,[Spells] Spell (Divinazione),noun,crowdin,,0
 Legend Lore,Conoscenza delle Leggende,[Spells] Spell (Divinazione),noun,manuale,,9
-Leomund's Hidden Lodge,Dimora Nascosa di Leomund,[Spells] Spell (Evocazione),noun,crowdin,,0
+Leomund's Hidden Lodge,Dimora Nascosta di Leomund,[Spells] Spell (Evocazione),noun,manuale,Dimora Nascosa di Leomund,0
 Leomund's Trap,Trappola di Leomund,[Spells] Spell (Illusione),noun,manuale,,0
 Leonal's Roar,Ruggito del Leonal,[Spells] Spell (Invocazione),noun,crowdin,,0
 Levitate,Levitazione,[Spells] Spell (Trasmutazione),noun,manuale,,9
@@ -2672,7 +2672,7 @@ Nimbus of Light,Alone di Luce,[Spells] Spell (Invocazione),noun,manuale,,1
 Nondetection,Anti-Individuazione,[Spells] Spell (Abiurazione),noun,manuale,,7
 Oath of Blood,Giuramento di Sangue,[Spells] Spell (Necromanzia),noun,crowdin,,0
 Obedient Avalanche,Valanga Obbediente,[Spells] Spell (Evocazione),noun,crowdin,,0
-Obscure Object,Occultare Oggetto,[Spells] Spell (Abiurazione),noun,crowdin,,0
+Obscure Object,Occulta Oggetto,[Spells] Spell (Abiurazione),noun,scelta,Occultare Oggetto,9
 Obscuring Mist,Foschia Occultante,[Spells] Spell (Evocazione),noun,manuale,,11
 Omen of Peril,Preavviso di Pericolo,[Spells] Spell (Divinazione),noun,manuale,,0
 Oozepuppet,Pupazzo di Melma,[Spells] Spell (Trasmutazione),noun,crowdin,,0
@@ -2718,7 +2718,7 @@ Phantom Steed,Destriero Fantomatico,[Spells] Spell (Evocazione),noun,manuale,,9
 Phantom Threat,Minaccia Fantomatica,[Spells] Spell (Illusione),noun,manuale,,0
 Phantom Wolf,Lupo Fantomatico,[Spells] Spell (Evocazione),noun,manuale,,0
 Phase Door,Porta in Fase,[Spells] Spell (Evocazione),noun,manuale,,12
-Phieran's Resolve,Risolutezza di Phirean,[Spells] Spell (Abiurazione),noun,crowdin,,0
+Phieran's Resolve,Risolutezza di Phieran,[Spells] Spell (Abiurazione),noun,scelta,Risolutezza di Phirean,0
 Phoenix Fire,Fuoco della Fenice,[Spells] Spell (Necromanzia),noun,manuale,,0
 Plague of Rats,Piaga dei Topi,[Spells] Spell (Evocazione),noun,crowdin,,0
 Plague of Undead,Piaga dei Non Morti,[Spells] Spell (Necromanzia),noun,crowdin,,0
@@ -2914,8 +2914,8 @@ Sign of Sealing,Segno del Sigillo,[Spells] Spell (Abiurazione),noun,manuale,,0
 "Sign of Sealing, Greater",Segno del Sigillo Superiore,[Spells] Spell (Abiurazione),noun,crowdin,,0
 Silence,Silenzio,[Spells] Spell (Illusione),noun,manuale,,30
 Silent Image,Immagine Silenziosa,[Spells] Spell (Illusione),noun,manuale,,29
-Silvered Claws,Artigli Argentei,[Spells] Spell (Trasmutazione),noun,crowdin,,0
-Silvered Weapon,Arma Argentea,[Spells] Spell (Trasmutazione),noun,crowdin,,0
+Silvered Claws,Artigli Argentati,[Spells] Spell (Trasmutazione),noun,scelta,Artigli Argentei,0
+Silvered Weapon,Arma Argentata,[Spells] Spell (Trasmutazione),noun,scelta,Arma Argentea,0
 Simulacrum,Simulacro,[Spells] Spell (Illusione),noun,manuale,,9
 Skyline Runner,Corridore Cittadino,[Spells] Spell (Trasmutazione),noun,crowdin,,0
 Slay Living,Distruggere Viventi,[Spells] Spell (Necromanzia),noun,crowdin,,5
@@ -2968,7 +2968,7 @@ Spiritual Weapon,Arma Spirituale,[Spells] Spell (Invocazione),noun,manuale,,9
 Spiritwall,Muro Spettrale,[Spells] Spell (Necromanzia),noun,manuale,,0
 Spread of Contentment,Propagazione di Cordialità,[Spells] Spell (Ammaliamento),noun,crowdin,,0
 Standing Wave,Onda Eretta,[Spells] Spell (Trasmutazione),noun,manuale,,0
-Starmantle,Mantello Stellare,[Spells] Spell (Abiurazione),noun,crowdin,,0
+Starmantle,Manto Stellare,[Spells] Spell (Abiurazione),noun,scelta,Mantello Stellare,0
 Stars of Arvandor,Stelle di Arvandor,[Spells] Spell (Invocazione),noun,manuale,,0
 Statue,Statua,[Spells] Spell (Trasmutazione),noun,manuale,,19
 Steam Breath,Soffio di Vapore,[Spells] Spell (Invocazione),noun,manuale,,0
@@ -3073,7 +3073,7 @@ Transfix,Immobilizzare,[Spells] Spell (Ammaliamento),noun,crowdin,,5
 Transformation,Trasformazione del Mago,[Spells] Spell (Trasmutazione),noun,srd_it,Trasformazione di Tenser,1
 Transmute Metal to Wood,Trasmutare Metallo in Legno,[Spells] Spell (Trasmutazione),noun,manuale,,3
 Transmute Mud to Rock,Trasmutare Fango in Roccia,[Spells] Spell (Trasmutazione),noun,manuale,,7
-Transmute Rock to Lava,Tramutare Roccia in Lava,[Spells] Spell (Trasmutazione),noun,crowdin,,0
+Transmute Rock to Lava,Trasmutare Roccia in Lava,[Spells] Spell (Trasmutazione),noun,manuale,Tramutare Roccia in Lava,0
 Transmute Rock to Mud,Trasmutare Roccia in Fango,[Spells] Spell (Trasmutazione),noun,manuale,,9
 Transport via Plants,Trasporto Vegetale,[Spells] Spell (Evocazione),noun,srd_it,Trasporto tramite Piante,3
 Trap the Soul,Intrappolare l'Anima,[Spells] Spell (Evocazione),noun,manuale,,4
@@ -3268,7 +3268,7 @@ Status,Status,[Manuali] incantesimo (PH),noun,manuale,,8
 Subduing Strike,Colpo Debilitante,[Manuali] talento (BE),noun,manuale,,0
 Swashbuckler,Rodomonte,[Manuali] classe base (CW),noun,manuale,,0
 Tenser's Floating Disk,Disco fluttuante di Tenser,[Manuali] incantesimo (PH),noun,manuale,,0
-Tenser's Transformation,Trasformazione di Tenser,[Manuali] incantesimo (PH),noun,manuale,,1
+Tenser's Transformation,Trasformazione del Mago,[Manuali] incantesimo (PH),noun,scelta,Trasformazione di Tenser,1
 Vigilante,Vigilante,[Manuali] classe di prestigio (CAd),noun,manuale,,0
 Void Disciple,Discepolo del Vuoto,[Manuali] classe di prestigio (CD),noun,manuale,,0
 War Cry,Urlo di Guerra,[Manuali] incantesimo (CAd),noun,manuale,,0

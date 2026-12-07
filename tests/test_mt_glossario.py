@@ -414,7 +414,7 @@ class TestControlliNuovi:
 
     def test_prompt_nomina_tiro_salvezza_e_perfetto(self):
         import translate_batch as tb
-        assert "tiro salvezza" in tb.SYSTEM and "perfett" in tb.SYSTEM and tb.PROMPT_VERSION >= 3
+        assert "tiro salvezza" in tb.SYSTEM and "perfett" in tb.SYSTEM and tb.PROMPT_VERSION >= 3 and "attacco di opportunità" in tb.SYSTEM
 
 
 class TestRicontrolla:
@@ -443,3 +443,35 @@ class TestRicontrolla:
             assert tb.needs_retry(*self._args()) is True
         finally:
             tb.RICONTROLLA = old
+
+
+class TestControlliTerminiComuni:
+    """Espressioni di regole cercate senza badare alle maiuscole e parole inglesi rimaste (2026-12-07)."""
+
+    def _tipi(self, en, it):
+        _, probs = mc.check_field(en, it, [], {}, "stop")
+        return {p["tipo"]: p["dettaglio"] for p in probs}
+
+    @pytest.mark.parametrize("en,it", [
+        ("<p>This spell is cast upon a masterwork arrow or bolt, turning its head into blue ice.</p>",
+         "<p>Questo incantesimo viene lanciato su una freccia o un dardo di superbia, trasformandone la punta in ghiaccio.</p>"),
+        ("<p>A successful Fortitude save reduces the damage dealt by the acid by half each round.</p>",
+         "<p>Un successfulo salvataggio della Tempra riduce il Danno inflitto dall'acido della metà ogni round.</p>"),
+    ])
+    def test_termine_comune_segnalato(self, en, it):
+        assert "termine_comune" in self._tipi(en, it)
+
+    def test_termine_comune_giusto_non_segnalato(self):
+        en = "<p>A successful Fortitude save halves the damage, and a masterwork arrow gains nothing more.</p>"
+        it = "<p>Un tiro salvezza sulla Tempra superato dimezza il danno, e una freccia perfetta non ottiene altro.</p>"
+        assert "termine_comune" not in self._tipi(en, it)
+
+    def test_inglese_isolato(self):
+        en = "<p>Your foe falls, snoring softly even as she hits the ground in the cave.</p>"
+        it = "<p>Il bersaglio cade, roncando softly anche mentre colpisce il terreno della caverna.</p>"
+        assert self._tipi(en, it).get("inglese_isolato") == "softly"
+
+    def test_titoli_e_corsivi_non_segnalati(self):
+        en = "<p>See the Lords of Madness supplement, which describes them, for full details.</p>"
+        it = "<p>Vedi il supplemento Lords of Madness, che li descrive, e <i>Ghastly Tales</i> per i dettagli.</p>"
+        assert "inglese_isolato" not in self._tipi(en, it)
