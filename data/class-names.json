@@ -66,7 +66,8 @@
   "City": {
     "kind": "domain",
     "it": "Città",
-    "uncertain": true
+    "uncertain": true,
+    "uncertain_reason": "«Città» viene solo da Razze del Destino (RD), che non ha testo inglese in data/text-en; nessun manuale letto ha un dominio City o un livello «City N», e i livelli inglesi di dndtools.net non riportano i domini."
   },
   "Cleric": {
     "kind": "base",
@@ -90,7 +91,32 @@
   "Darkness": {
     "kind": "domain",
     "it": "Fosche Tenebre",
-    "uncertain": true
+    "evidence": [
+      {
+        "file": "text-en/SpC/p058.json",
+        "book": "SpC",
+        "language": "en",
+        "page_pdf": 58,
+        "page": 58,
+        "quote": "DARKBOLT Evocation [Darkness] Level: Darkness 5"
+      },
+      {
+        "file": "text-en/SpC/p272.json",
+        "book": "SpC",
+        "language": "en",
+        "page_pdf": 272,
+        "page": 272,
+        "quote": "Darkness Domain Spells 1 Obscuring Mist"
+      },
+      {
+        "file": "text-en/SpC/p272.json",
+        "book": "SpC",
+        "language": "en",
+        "page_pdf": 272,
+        "page": 272,
+        "quote": "5 Darkbolt"
+      }
+    ]
   },
   "Death": {
     "kind": "domain",
@@ -150,7 +176,46 @@
   "Endurance": {
     "kind": "domain",
     "it": "Vigore",
-    "uncertain": true
+    "evidence": [
+      {
+        "file": "text-en/BE/p085.json",
+        "book": "BE",
+        "language": "en",
+        "page_pdf": 85,
+        "page": 86,
+        "quote": "Endurance Domain Spells"
+      },
+      {
+        "file": "text-en/BE/p104.json",
+        "book": "BE",
+        "language": "en",
+        "page_pdf": 104,
+        "page": 105,
+        "quote": "Refreshment Conjuration (Healing) [Good] Level: Apostle of peace 3, bard 3, cleric 3, Endurance 3"
+      },
+      {
+        "file": "text-en/BE/p108.json",
+        "book": "BE",
+        "language": "en",
+        "page_pdf": 108,
+        "page": 109,
+        "quote": "Sustain Transmutation Level: Apostle of peace 4, cleric 4, Endurance 4"
+      },
+      {
+        "file": "ocr/BE/p105.json",
+        "book": "BE",
+        "language": "it",
+        "page_pdf": 105,
+        "quote": "vassallo di Bahamut 3, Vigore 3"
+      },
+      {
+        "file": "ocr/BE/p107.json",
+        "book": "BE",
+        "language": "it",
+        "page_pdf": 107,
+        "quote": "Sostentare Trasmutazione **Livello:** Apostolo di pace 4, chierico 4, Vigore 4"
+      }
+    ]
   },
   "Entropy": {
     "kind": "domain",
@@ -166,7 +231,8 @@
   "Fate": {
     "kind": "domain",
     "it": "Destino",
-    "uncertain": true
+    "uncertain": true,
+    "uncertain_reason": "«Destino» viene da Razze del Destino (RD), senza testo inglese. Il dominio Fate esiste (CW p. 115, SpC p. 274) ma con altri incantesimi (true strike, augury, bestow curse...), e il Perfetto Guerriero italiano lo chiama «Dominio del Fato» (OCR CW p114): il dominio di RD potrebbe avere un altro nome inglese."
   },
   "Fey": {
     "kind": "domain",
@@ -179,7 +245,8 @@
   "Fury": {
     "kind": "domain",
     "it": "Furia",
-    "uncertain": true
+    "uncertain": true,
+    "uncertain_reason": "«Furia» viene solo da Codex Immondo I (FCI), che non ha testo inglese in data/text-en; nessun manuale letto ha un dominio Fury o un livello «Fury N»."
   },
   "Glory": {
     "kind": "domain",
@@ -192,7 +259,48 @@
   "Greed": {
     "kind": "domain",
     "it": "Bramosia",
-    "uncertain": true
+    "evidence": [
+      {
+        "file": "text-en/Dr/p107.json",
+        "book": "Dr",
+        "language": "en",
+        "page_pdf": 107,
+        "page": 107,
+        "quote": "Greed Domain Spells 1 Cheat"
+      },
+      {
+        "file": "text-en/Dr/p109.json",
+        "book": "Dr",
+        "language": "en",
+        "page_pdf": 109,
+        "page": 109,
+        "quote": "Cheat Transmutation [Evil] Level: Brd 1, Greed 1, Sor/Wiz 1"
+      },
+      {
+        "file": "text-en/Dr/p113.json",
+        "book": "Dr",
+        "language": "en",
+        "page_pdf": 113,
+        "page": 113,
+        "quote": "Entice Gift Enchantment [Mind-Affecting] Level: Greed 2, Sor/Wiz 2"
+      },
+      {
+        "file": "text-en/Dr/p114.json",
+        "book": "Dr",
+        "language": "en",
+        "page_pdf": 114,
+        "page": 114,
+        "quote": "Phantasmal Thief Conjuration (Creation) Level: Greed 8, Sor/Wiz 8"
+      },
+      {
+        "file": "text-en/SpC/p275.json",
+        "book": "SpC",
+        "language": "en",
+        "page_pdf": 275,
+        "page": 275,
+        "quote": "Greed Domain Spells"
+      }
+    ]
   },
   "Harper Scout": {
     "kind": "prestige"
@@ -214,7 +322,31 @@
   "Herald": {
     "kind": "domain",
     "it": "Araldi",
-    "uncertain": true
+    "evidence": [
+      {
+        "file": "text-en/BE/p086.json",
+        "book": "BE",
+        "language": "en",
+        "page_pdf": 86,
+        "page": 87,
+        "quote": "Herald Domain Spells"
+      },
+      {
+        "file": "text-en/BE/p090.json",
+        "book": "BE",
+        "language": "en",
+        "page_pdf": 90,
+        "page": 91,
+        "quote": "Level: Apostle of peace 9, exalted arcan- ist 9, Herald 9"
+      },
+      {
+        "file": "ocr/BE/p091.json",
+        "book": "BE",
+        "language": "it",
+        "page_pdf": 91,
+        "quote": "Apostolo di pace 9, Araldi 9"
+      }
+    ]
   },
   "Hexblade": {
     "kind": "base",
